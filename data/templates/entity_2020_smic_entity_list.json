@@ -1,0 +1,233 @@
+{
+  "schema_version": "2.0",
+  "case_id": "smic_entity_list_2020",
+  "title": "2020年中芯国际（SMIC）列入实体清单与先进制程许可审查",
+  "tool_id": "entity_list",
+  "simulation_mode": "teaching_simulation",
+  "initial_cutoff": "2020-12-17T23:59:59-05:00",
+  "cutoff_note": "美国国防部与商务部就中芯国际军民融合风险内部审议列入实体清单，围绕10纳米以下先进制程与成熟制程分层审批展开博弈。",
+  "forbidden_spoilers": [
+    "2020-12-18",
+    "12月18日",
+    "10纳米及以下推定拒绝",
+    "成熟制程逐案审查"
+  ],
+  "products": [
+    {
+      "hts": "SUB_10NM_FAB_ITEMS",
+      "label": "10纳米及以下先进节点晶圆制造设备与专用材料",
+      "category": "official_fact",
+      "origin": "美国",
+      "proposed_additional_rate_pct": 0
+    },
+    {
+      "hts": "MATURE_NODE_FAB_ITEMS",
+      "label": "28纳米及以上成熟制程设备耗材与备件",
+      "category": "official_fact",
+      "origin": "美国",
+      "proposed_additional_rate_pct": 0
+    }
+  ],
+  "facts": [
+    {
+      "id": "EF01",
+      "category": "official_fact",
+      "label": "跨部门审议将中国最大晶圆代工厂列入实体清单",
+      "public_date": "2020-12-17",
+      "text": "继前期实施出口许可信函审查后，美国商务部BIS与国防部、国务院、能源部组成的ERC正内部保密评估将中国最大半导体代工企业中芯国际（SMIC）及其关联公司正式列入实体清单。"
+    },
+    {
+      "id": "EF02",
+      "category": "official_fact",
+      "label": "先进节点与成熟制程的全球芯片供应差异",
+      "public_date": "2020-12-17",
+      "target_products": [
+        "SUB_10NM_FAB_ITEMS",
+        "MATURE_NODE_FAB_ITEMS"
+      ],
+      "text": "中芯国际是全球重要成熟制程（28nm及以上）电源管理、汽车电子与物联网芯片代工厂，同时服务多家美国无晶圆芯片设计公司；而10nm及以下先进制程则涉及美方高度关注的尖端军事与超算技术追赶。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "FAB_EQUIP_2020_SETTING",
+      "category": "teaching_setting",
+      "owner": "us_fab_equip_chip_designers",
+      "label": "美国设备商与无晶圆芯片设计公司联盟设定",
+      "text": "美国半导体设备商与依赖成熟代工产能的美国无晶圆芯片企业（技术与全球供应链类）警示全球芯片短缺背景下全面封杀成熟制程将重创美国汽车与消费电子客户，呼吁区分先进与成熟节点并审批成熟制程许可。"
+    },
+    {
+      "id": "CONG_DEFENSE_2020_SETTING",
+      "category": "teaching_setting",
+      "owner": "congress_defense_hawks",
+      "label": "国会国防与对华强硬派议员团体设定",
+      "text": "国会强硬派议员质疑“逐案审查”过于宽松，主张不仅对先进制程推定拒绝，还应对可能被转用于军工芯片的成熟制程设备一并严格卡死。"
+    },
+    {
+      "id": "CHINA_SMIC_SETTING",
+      "category": "teaching_setting",
+      "owner": "china_gov",
+      "label": "中国政府设定",
+      "text": "中国政府严厉批评美方无端打压中国半导体制造企业，强调企业坚持合法合规经营，美方做法损人不利己。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "us_fab_equip_chip_designers",
+      "label": "美国半导体设备商与芯片设计企业联盟",
+      "camp": "interest_group",
+      "group_type": "tech_ip",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "FAB_EQUIP_2020_SETTING"
+      ],
+      "product_scope": [
+        "SUB_10NM_FAB_ITEMS",
+        "MATURE_NODE_FAB_ITEMS"
+      ],
+      "allowed_skills": [
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "congress_defense_hawks",
+      "label": "国会国防安全强硬派议员团体",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CONG_DEFENSE_2020_SETTING"
+      ],
+      "product_scope": [
+        "SUB_10NM_FAB_ITEMS",
+        "MATURE_NODE_FAB_ITEMS"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "china_gov",
+      "label": "目标国政府（中国政府）",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CHINA_SMIC_SETTING"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "erc",
+      "label": "跨部门最终用户审查委员会（ERC）",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "SUB_10NM_FAB_ITEMS",
+        "MATURE_NODE_FAB_ITEMS"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "bis",
+      "label": "美国商务部工业与安全局（BIS）",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "SUB_10NM_FAB_ITEMS",
+        "MATURE_NODE_FAB_ITEMS"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "bis",
+      "skill_code": "initiate_action",
+      "label": "BIS与国防部内部立项评估SMIC列入实体清单"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "erc",
+      "skill_code": "review_recommendation",
+      "label": "ERC内部保密审查先进节点与成熟节点的分层许可标准"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "bis",
+      "skill_code": "final_decision",
+      "label": "BIS公布SMIC实体清单决定与分层审查政策"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "us_fab_equip_chip_designers",
+      "skill_code": "request_exemption",
+      "label": "美方设备与材料供应商申请成熟制程出口许可"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "congress_defense_hawks",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "bis"
+      ],
+      "label": "国会强硬派质疑成熟制程许可放行比例过高"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "bis",
+      "skill_code": "post_adjustment",
+      "label": "BIS批复成熟制程个案许可并维持先进制程封锁"
+    }
+  ],
+  "branch_after_index": 1,
+  "comparison_options": [
+    "blanket_denial_all_nodes",
+    "supply_shortage_buffer"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：分层管制——10nm及以下推定拒绝，成熟制程逐案审查",
+      "committee_instruction": "针对先进制程与成熟制程采取差异化审查标准，既阻止尖端技术突破又避免引爆全球成熟芯片断供潮。",
+      "foreign_instruction": "目标国政府公开抗议并反对泛化国家安全。"
+    },
+    "blanket_denial_all_nodes": {
+      "label": "只改「管制强度」：取消制程分层，所有节点设备耗材一律推定拒绝",
+      "committee_instruction": "采纳国会与国防强硬派立场，拒绝区隔成熟与先进节点，对所有设备与耗材实行全面推定拒绝。",
+      "foreign_instruction": "目标国政府发出对等反制警告。"
+    },
+    "supply_shortage_buffer": {
+      "label": "只改「审查权重」：重点防范疫情下汽车与工业芯片短缺冲击美国下游",
+      "committee_instruction": "高度重视美国车企与电子企业对成熟代工产能的急迫需求，为成熟制程耗材和维修备件提供更顺畅的许可通道。",
+      "foreign_instruction": "目标国政府公开抗议并呼吁保障全球芯片供应稳定。"
+    }
+  },
+  "history_file": "evaluation/smic_entity_list_2020_historical_results.json"
+}

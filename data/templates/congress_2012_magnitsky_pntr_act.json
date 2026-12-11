@@ -1,0 +1,256 @@
+{
+  "schema_version": "2.0",
+  "case_id": "magnitsky_pntr_act_2012",
+  "title": "2012年《马格尼茨基法治问责与对俄永久正常贸易关系法案》",
+  "tool_id": "congress_bill",
+  "simulation_mode": "teaching_simulation",
+  "initial_cutoff": "2012-08-22T23:59:59-04:00",
+  "cutoff_note": "俄罗斯正式加入WTO，美国国会就废除冷战时期杰克逊-瓦尼克修正案授予俄PNTR，与强制捆绑马格尼茨基定向制裁条款展开激烈立法博弈。",
+  "forbidden_spoilers": [
+    "2012-11-16",
+    "2012-12-06",
+    "2012-12-14",
+    "Public Law 112-208",
+    "季马·雅科夫列夫法",
+    "收养禁令"
+  ],
+  "products": [
+    {
+      "hts": "US_RUSSIA_WTO_ACCESS",
+      "label": "废除杰克逊-瓦尼克修正案并授予俄PNTR（兑现美企WTO市场准入）",
+      "category": "official_fact",
+      "origin": "双边贸易体制",
+      "proposed_additional_rate_pct": 0
+    },
+    {
+      "hts": "TARGETED_SANCTIONS_CLAUSE",
+      "label": "马格尼茨基定向资产冻结与签证限制制裁条款",
+      "category": "official_fact",
+      "origin": "跨国金融与人员流动",
+      "proposed_additional_rate_pct": 0
+    }
+  ],
+  "facts": [
+    {
+      "id": "BF01",
+      "category": "official_fact",
+      "label": "俄罗斯入世与美国冷战旧法困境",
+      "public_date": "2012-08-22",
+      "text": "俄罗斯于2012年8月22日正式成为世界贸易组织（WTO）成员。但由于美国国内法仍保留1974年冷战时期的杰克逊-瓦尼克（Jackson-Vanik）修正案，若国会不立法废除并授予俄罗斯永久正常贸易关系（PNTR），美国出口商、农场主和服务企业将无法享受俄罗斯入世承诺的降税和WTO争端保护，在俄市场落后于欧亚竞争对手。"
+    },
+    {
+      "id": "BF02",
+      "category": "official_fact",
+      "label": "国会捆绑马格尼茨基定向制裁提案",
+      "public_date": "2012-08-22",
+      "target_products": [
+        "US_RUSSIA_WTO_ACCESS",
+        "TARGETED_SANCTIONS_CLAUSE"
+      ],
+      "text": "国会两党大量议员坚持，废除杰克逊-瓦尼克修正案必须捆绑《谢尔盖·马格尼茨基法治问责法案》，强制要求行政部门公布涉嫌侵犯人权的俄官员名单并实施赴美签证禁令与金融资产冻结。白宫既急需PNTR助推美国出口，又担忧强制制裁条款激怒莫斯科破坏美俄关系“重启”。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "NAM_USRB_SETTING",
+      "category": "teaching_setting",
+      "owner": "us_manufacturers_russia_biz",
+      "label": "美国全国制造商协会与美俄商业理事会设定",
+      "text": "美国全国制造商协会与在俄美企联盟（出口市场依赖类）紧急呼吁国会尽快通过PNTR以免美企错失俄入世红利，担忧过激的定向制裁条款触发莫斯科报复在俄美商，希望行政部门在制裁名单上保留国家安全豁免弹性。"
+    },
+    {
+      "id": "HUMAN_RIGHTS_COALITION_SETTING",
+      "category": "teaching_setting",
+      "owner": "rule_of_law_coalition",
+      "label": "法治与人权问责倡导联盟设定",
+      "text": "法治问责与强硬派倡导组织（价值与强硬派团体）坚决反对无条件给予俄PNTR，要求法案必须包含强制公布制裁名单的马格尼茨基条款，杜绝行政部门私下搁置执法。"
+    },
+    {
+      "id": "CONG_MAGNITSKY_SETTING",
+      "category": "teaching_setting",
+      "owner": "congress_finance_foreign",
+      "label": "国会两院财政与外交委员会提案团体设定",
+      "text": "国会两党达成“一揽子捆绑”共识：一手通过PNTR帮美国制造商和农场主打开俄入世市场，一手硬性写入马格尼茨基问责制裁以替代旧的冷战条款。"
+    },
+    {
+      "id": "RUSSIA_2012_SETTING",
+      "category": "teaching_setting",
+      "owner": "russia_gov",
+      "label": "俄罗斯政府设定",
+      "text": "俄罗斯政府欢迎废除过时的杰克逊-瓦尼克修正案，但强烈警告若美国国会以马格尼茨基法案取而代之，俄方必将采取严厉对等立法反制并重创美俄双边合作。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "us_manufacturers_russia_biz",
+      "label": "美国全国制造商协会与美俄商业理事会",
+      "camp": "interest_group",
+      "group_type": "export_dependent",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "NAM_USRB_SETTING"
+      ],
+      "product_scope": [
+        "US_RUSSIA_WTO_ACCESS",
+        "TARGETED_SANCTIONS_CLAUSE"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "rule_of_law_coalition",
+      "label": "法治问责与强硬派倡导联盟",
+      "camp": "interest_group",
+      "group_type": "domestic_protection",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "HUMAN_RIGHTS_COALITION_SETTING"
+      ],
+      "product_scope": [
+        "TARGETED_SANCTIONS_CLAUSE"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "congress_finance_foreign",
+      "label": "国会两院财政与外交联合审议委员会",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CONG_MAGNITSKY_SETTING"
+      ],
+      "product_scope": [
+        "US_RUSSIA_WTO_ACCESS",
+        "TARGETED_SANCTIONS_CLAUSE"
+      ],
+      "allowed_skills": [
+        "legislative_action",
+        "congressional_inquiry",
+        "congressional_letter"
+      ]
+    },
+    {
+      "id": "russia_gov",
+      "label": "目标国政府（俄罗斯政府）",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "RUSSIA_2012_SETTING"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "obama_white_house",
+      "label": "白宫与国务院/财政部执法端",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "review_committee",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "US_RUSSIA_WTO_ACCESS",
+        "TARGETED_SANCTIONS_CLAUSE"
+      ],
+      "allowed_skills": [
+        "review_recommendation",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "congress_finance_foreign",
+      "skill_code": "legislative_action",
+      "label": "国会提出捆绑俄PNTR与马格尼茨基制裁合并法案"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "us_manufacturers_russia_biz",
+      "skill_code": "submit_comment",
+      "label": "制造商协会呼吁速通PNTR并保持制裁执法外交弹性"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "rule_of_law_coalition",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "congress_finance_foreign"
+      ],
+      "label": "法治倡导联盟游说国会坚持强制制裁条款不可削弱"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "russia_gov",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "public_rebuttal",
+        "russia_hard_retaliation": "targeted_retaliation",
+        "business_waiver_focus": "public_rebuttal"
+      },
+      "label": "俄方回应（外交交涉警告 vs 预告严厉对等立法反制）"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "congress_finance_foreign",
+      "skill_code": "legislative_action",
+      "label": "两院审议敲定合并法案并高票表决送白宫"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "obama_white_house",
+      "skill_code": "final_decision",
+      "label": "总统权衡美企入世利益与美俄关系决定签署法案"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "obama_white_house",
+      "skill_code": "post_adjustment",
+      "label": "财政部与国务院公布首批定向制裁名单并管理双边冲击"
+    }
+  ],
+  "branch_after_index": 3,
+  "comparison_options": [
+    "russia_hard_retaliation",
+    "business_waiver_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：一揽子捆绑通过——兑现美企PNTR + 确立定向金融签证制裁",
+      "committee_instruction": "在确保美国企业尽快享受俄罗斯入世关税减让的同时，接受国会捆绑的马格尼茨基定向问责条款并保留国家利益豁免与涉密附件弹性。",
+      "foreign_instruction": "俄罗斯政府公开抗议以新制裁取代旧修正案，发出外交警示。"
+    },
+    "russia_hard_retaliation": {
+      "label": "只改「外方回应」：莫斯科亮出对美政治与商业对等立法报复",
+      "committee_instruction": "面对俄方强烈政治报复信号，权衡签署合并法案与否决后导致美国出口商长期丧失俄WTO市场准入的两难代价。",
+      "foreign_instruction": "俄罗斯国家杜马明确预告将通过严厉对等反制法，禁止美方相关人员入境并全面收紧对美政治与民间合作。"
+    },
+    "business_waiver_focus": {
+      "label": "只改「审查权重」：最大限度保护在俄美企合规安全与豁免弹性",
+      "committee_instruction": "重点通过修订条款确保制裁精准针对个人而不波及在俄正常经营的美国制造业与农业出口商。",
+      "foreign_instruction": "俄罗斯政府公开抗议以新制裁取代旧修正案。"
+    }
+  },
+  "history_file": "evaluation/magnitsky_pntr_act_2012_historical_results.json"
+}

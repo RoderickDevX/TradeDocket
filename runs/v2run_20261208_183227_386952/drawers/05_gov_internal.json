@@ -1,0 +1,296 @@
+[
+  {
+    "id": "S16_COMMITTEE_REVIEW_RECOMMENDATION",
+    "drawer": "05_gov_internal",
+    "info_type": "政府内部审查或正式决定",
+    "speaker": "committee",
+    "speaker_camp": "gov_decision",
+    "step": 16,
+    "stage": "02_evaluate",
+    "skill_code": "review_recommendation",
+    "visibility": "gov_internal",
+    "published": false,
+    "receivers": [],
+    "evidence_ids": [
+      "F02",
+      "F03",
+      "F08",
+      "F09",
+      "F10",
+      "F12",
+      "F13",
+      "S03_TCL_SUBMIT_COMMENT",
+      "S04_BEST_BUY_SUBMIT_COMMENT",
+      "S05_MINDRAY_SUBMIT_COMMENT",
+      "S06_US_PHARMA_HOSPITAL_ASSOC_SUBMIT_COMMENT",
+      "S07_MACHINE_TOOL_ASSOC_SUBMIT_COMMENT",
+      "S13_CONGRESS_IMPORT_COMPETING_CONGRESSIONAL_LETTER",
+      "S15_MINDRAY_HEARING_RESPONSE"
+    ],
+    "summary": "Committee recommends deleting consumer and patient-facing items and retaining industrial machine tools tied to the investigated practices.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "committee",
+      "skill_code": "review_recommendation",
+      "summary": "Committee recommends deleting consumer and patient-facing items and retaining industrial machine tools tied to the investigated practices.",
+      "product_recommendations": [
+        {
+          "hts": "8528.72.64",
+          "recommendation": "delete",
+          "rationale": "Finished TV assembly is not a 'Made in China 2025' frontier sector, and negligible U.S. assembly capacity means the duty falls on U.S. importers and households without redirecting sourcing.",
+          "policy_effectiveness": "Weak linkage to the investigated practices; the duty would not meaningfully press the targeted conduct.",
+          "domestic_costs": "Disproportionate pass-through to U.S. consumers and importers with no viable domestic assembly alternative.",
+          "evidence_ids": [
+            "F02",
+            "F03",
+            "F08",
+            "S03_TCL_SUBMIT_COMMENT",
+            "S04_BEST_BUY_SUBMIT_COMMENT"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "3004.31.00",
+          "recommendation": "delete",
+          "rationale": "Insulin is a life-sustaining daily drug for U.S. diabetic patients; FDA approval and pharmacy-channel constraints prevent prompt sourcing shifts, so the duty burdens patient affordability.",
+          "policy_effectiveness": "Minimal near-term effect on the investigated practices given regulatory switching barriers.",
+          "domestic_costs": "Direct public-health and affordability exposure for U.S. patients, hospitals, and pharmacies.",
+          "evidence_ids": [
+            "F02",
+            "F03",
+            "F12",
+            "S06_US_PHARMA_HOSPITAL_ASSOC_SUBMIT_COMMENT"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "9018.12.00",
+          "recommendation": "delete",
+          "rationale": "Ultrasound is linked to the medical-device pillar, but FDA clearance and clinical validation lead times mean the duty burdens U.S. hospital budgets without promptly redirecting sourcing.",
+          "policy_effectiveness": "Policy linkage exists, yet regulatory switching delays undercut near-term effectiveness.",
+          "domestic_costs": "Disproportionate cost pressure on U.S. hospitals and clinics operating under tight budgets.",
+          "evidence_ids": [
+            "F02",
+            "F03",
+            "F09",
+            "S05_MINDRAY_SUBMIT_COMMENT",
+            "S15_MINDRAY_HEARING_RESPONSE"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "9032.10.00",
+          "recommendation": "conditional_exempt",
+          "rationale": "Thermostats span industrial control and household HVAC use; retain the industrial-instrumentation scope while exempting retail and intermediate-component channels to limit household pass-through.",
+          "policy_effectiveness": "Targeted retention preserves pressure on industrial-control practices where U.S. producers compete.",
+          "domestic_costs": "Exemption shields U.S. households and downstream appliance manufacturers from retail cost pass-through.",
+          "evidence_ids": [
+            "F02",
+            "F13",
+            "S04_BEST_BUY_SUBMIT_COMMENT",
+            "S07_MACHINE_TOOL_ASSOC_SUBMIT_COMMENT",
+            "S13_CONGRESS_IMPORT_COMPETING_CONGRESSIONAL_LETTER"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "8458.11.00",
+          "recommendation": "retain",
+          "rationale": "CNC lathes sit squarely in the 'high-end CNC machine tools' pillar, and viable U.S., German, Japanese, and South Korean alternatives let the duty redirect sourcing without household harm.",
+          "policy_effectiveness": "Strong alignment with the investigated industrial-policy practices and practicable sourcing redirection.",
+          "domestic_costs": "Industrial purchasers bear costs, but alternative suppliers limit disproportionate harm.",
+          "evidence_ids": [
+            "F02",
+            "F10",
+            "S07_MACHINE_TOOL_ASSOC_SUBMIT_COMMENT",
+            "S13_CONGRESS_IMPORT_COMPETING_CONGRESSIONAL_LETTER"
+          ],
+          "remaining_gaps": []
+        }
+      ],
+      "evidence_ids": [
+        "F02",
+        "F03",
+        "F08",
+        "F09",
+        "F10",
+        "F12",
+        "F13",
+        "S03_TCL_SUBMIT_COMMENT",
+        "S04_BEST_BUY_SUBMIT_COMMENT",
+        "S05_MINDRAY_SUBMIT_COMMENT",
+        "S06_US_PHARMA_HOSPITAL_ASSOC_SUBMIT_COMMENT",
+        "S07_MACHINE_TOOL_ASSOC_SUBMIT_COMMENT",
+        "S13_CONGRESS_IMPORT_COMPETING_CONGRESSIONAL_LETTER",
+        "S15_MINDRAY_HEARING_RESPONSE"
+      ],
+      "policy_state_changed": false
+    }
+  },
+  {
+    "id": "S17_USTR_FINAL_DECISION",
+    "drawer": "05_gov_internal",
+    "info_type": "政府内部审查或正式决定",
+    "speaker": "ustr",
+    "speaker_camp": "gov_decision",
+    "step": 17,
+    "stage": "03_decide",
+    "skill_code": "final_decision",
+    "visibility": "published_decision",
+    "published": true,
+    "receivers": [],
+    "evidence_ids": [
+      "F02",
+      "F03",
+      "F08",
+      "F09",
+      "F10",
+      "F12",
+      "F13",
+      "S03_TCL_SUBMIT_COMMENT",
+      "S04_BEST_BUY_SUBMIT_COMMENT",
+      "S05_MINDRAY_SUBMIT_COMMENT",
+      "S06_US_PHARMA_HOSPITAL_ASSOC_SUBMIT_COMMENT",
+      "S07_MACHINE_TOOL_ASSOC_SUBMIT_COMMENT",
+      "S13_CONGRESS_IMPORT_COMPETING_CONGRESSIONAL_LETTER",
+      "S15_MINDRAY_HEARING_RESPONSE"
+    ],
+    "summary": "I delete consumer- and patient-facing items, conditionally exempt retail thermostats, and retain the CNC lathe duty.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "ustr",
+      "skill_code": "final_decision",
+      "summary": "I delete consumer- and patient-facing items, conditionally exempt retail thermostats, and retain the CNC lathe duty.",
+      "product_decisions": [
+        {
+          "hts": "8528.72.64",
+          "outcome": "delete",
+          "rationale": "Finished TV assembly is not a 'Made in China 2025' frontier sector, and negligible U.S. assembly capacity means the duty falls on U.S. importers and households without redirecting sourcing.",
+          "policy_effectiveness": "Weak linkage to the investigated practices; the duty would not meaningfully press the targeted conduct.",
+          "domestic_costs": "Disproportionate pass-through to U.S. consumers and importers with no viable domestic assembly alternative.",
+          "evidence_ids": [
+            "F02",
+            "F08",
+            "S03_TCL_SUBMIT_COMMENT",
+            "S04_BEST_BUY_SUBMIT_COMMENT"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "3004.31.00",
+          "outcome": "delete",
+          "rationale": "Insulin is a life-sustaining daily drug for U.S. diabetic patients; FDA approval and pharmacy-channel constraints prevent prompt sourcing shifts, so the duty burdens patient affordability.",
+          "policy_effectiveness": "Minimal near-term effect on the investigated practices given regulatory switching barriers.",
+          "domestic_costs": "Direct public-health and affordability exposure for U.S. patients, hospitals, and pharmacies.",
+          "evidence_ids": [
+            "F02",
+            "F12",
+            "S06_US_PHARMA_HOSPITAL_ASSOC_SUBMIT_COMMENT"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "9018.12.00",
+          "outcome": "delete",
+          "rationale": "Ultrasound is linked to the medical-device pillar, but FDA clearance and clinical validation lead times mean the duty burdens U.S. hospital budgets without promptly redirecting sourcing.",
+          "policy_effectiveness": "Policy linkage exists, yet regulatory switching delays undercut near-term effectiveness.",
+          "domestic_costs": "Disproportionate cost pressure on U.S. hospitals and clinics operating under tight budgets.",
+          "evidence_ids": [
+            "F02",
+            "F09",
+            "S05_MINDRAY_SUBMIT_COMMENT",
+            "S15_MINDRAY_HEARING_RESPONSE"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "9032.10.00",
+          "outcome": "conditional_exempt",
+          "rationale": "Thermostats span industrial control and household HVAC use; retain the industrial-instrumentation scope while exempting retail and intermediate-component channels to limit household pass-through.",
+          "policy_effectiveness": "Targeted retention preserves pressure on industrial-control practices where U.S. producers compete.",
+          "domestic_costs": "Exemption shields U.S. households and downstream appliance manufacturers from retail cost pass-through.",
+          "evidence_ids": [
+            "F02",
+            "F13",
+            "S04_BEST_BUY_SUBMIT_COMMENT",
+            "S07_MACHINE_TOOL_ASSOC_SUBMIT_COMMENT",
+            "S13_CONGRESS_IMPORT_COMPETING_CONGRESSIONAL_LETTER"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "8458.11.00",
+          "outcome": "retain",
+          "rationale": "CNC lathes sit squarely in the 'high-end CNC machine tools' pillar, and viable U.S., German, Japanese, and South Korean alternatives let the duty redirect sourcing without household harm.",
+          "policy_effectiveness": "Strong alignment with the investigated industrial-policy practices and practicable sourcing redirection.",
+          "domestic_costs": "Industrial purchasers bear costs, but alternative suppliers limit disproportionate harm.",
+          "evidence_ids": [
+            "F02",
+            "F10",
+            "S07_MACHINE_TOOL_ASSOC_SUBMIT_COMMENT",
+            "S13_CONGRESS_IMPORT_COMPETING_CONGRESSIONAL_LETTER"
+          ],
+          "remaining_gaps": []
+        }
+      ],
+      "evidence_ids": [
+        "F02",
+        "F03",
+        "F08",
+        "F09",
+        "F10",
+        "F12",
+        "F13",
+        "S03_TCL_SUBMIT_COMMENT",
+        "S04_BEST_BUY_SUBMIT_COMMENT",
+        "S05_MINDRAY_SUBMIT_COMMENT",
+        "S06_US_PHARMA_HOSPITAL_ASSOC_SUBMIT_COMMENT",
+        "S07_MACHINE_TOOL_ASSOC_SUBMIT_COMMENT",
+        "S13_CONGRESS_IMPORT_COMPETING_CONGRESSIONAL_LETTER",
+        "S15_MINDRAY_HEARING_RESPONSE"
+      ],
+      "policy_state_changed": true
+    }
+  },
+  {
+    "id": "S19_USTR_POST_ADJUSTMENT",
+    "drawer": "05_gov_internal",
+    "info_type": "政府内部审查或正式决定",
+    "speaker": "ustr",
+    "speaker_camp": "gov_decision",
+    "step": 19,
+    "stage": "04_adjust",
+    "skill_code": "post_adjustment",
+    "visibility": "published_decision",
+    "published": true,
+    "receivers": [],
+    "evidence_ids": [
+      "S18_MINDRAY_REQUEST_EXEMPTION",
+      "S17_USTR_FINAL_DECISION",
+      "F02",
+      "F09"
+    ],
+    "summary": "I deny the ultrasound exclusion request, as 9018.12.00 was already deleted from the proposed list.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "ustr",
+      "skill_code": "post_adjustment",
+      "summary": "I deny the ultrasound exclusion request, as 9018.12.00 was already deleted from the proposed list.",
+      "adjustment_action": "reject_exemption",
+      "trigger_re_evaluation": false,
+      "product_adjustments": [
+        {
+          "hts": "9018.12.00"
+        }
+      ],
+      "rationale": "• The requested exclusion for 9018.12.00 is moot: my final decision already deleted this subheading, so no duty attaches to grant relief against.\n• Reopening a decided deletion on a single requester's petition would unsettle the Section 304(b) record without new evidence of disproportionate harm.\n• Retained items (8458.11.00; conditional 9032.10.00) remain unchanged pending the statutory hearing process.",
+      "evidence_ids": [
+        "S18_MINDRAY_REQUEST_EXEMPTION",
+        "S17_USTR_FINAL_DECISION",
+        "F02",
+        "F09"
+      ],
+      "policy_state_changed": true
+    }
+  }
+]

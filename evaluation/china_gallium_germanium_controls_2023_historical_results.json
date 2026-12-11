@@ -1,0 +1,21 @@
+{
+  "category": "historical_comparison",
+  "purpose": "两场同源对照推演完成并锁定后的历史真相比较，禁止作为角色资料输入",
+  "source": "中国商务部、海关总署2023年第23号公告（2023年8月1日起对镓、锗实施出口许可制并陆续核发合规民用许可）及第39号公告（2023年12月1日起优化并纳管高纯石墨）",
+  "official_url": "https://www.mofcom.gov.cn/article/zwgk/gkzcfb/202307/20230703419666.shtml",
+  "products": {
+    "CN_GALLIUM_ITEMS": {
+      "result": "2023年8月1日起实施出口许可制，后续向合规民用买家陆续核发个案许可",
+      "source_locator": "商务部/海关总署2023年第23号公告"
+    },
+    "CN_GERMANIUM_ITEMS": {
+      "result": "2023年8月1日起实施出口许可制，后续向合规民用买家陆续核发个案许可",
+      "source_locator": "商务部/海关总署2023年第23号公告"
+    },
+    "CN_GRAPHITE_ANODE": {
+      "result": "2023年10月公布、12月1日起将高纯度人造及天然石墨纳入出口许可管制",
+      "source_locator": "商务部/海关总署2023年第39号公告"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在锁定双场对照实验后核对，严禁进入任何智能体输入。"
+}

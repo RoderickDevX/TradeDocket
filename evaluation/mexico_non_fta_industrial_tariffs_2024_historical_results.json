@@ -1,0 +1,27 @@
+{
+  "category": "historical_comparison",
+  "purpose": "两场同源对照推演完成并锁定后的历史真相比较，禁止作为角色资料输入",
+  "source": "墨西哥联邦官方公报（DOF）2024年4月22日总统法令（4月23日起对544项非自贸伙伴商品加征5%–50%两年期临时关税，同时对部分汽车与电子组装关键投入品保留PROSEC免税豁免）",
+  "official_url": "https://www.dof.gob.mx/nota_detalle.php?codigo=5724207&fecha=22/04/2024",
+  "products": {
+    "7210.61.00_MX": {
+      "result": "实施25%–35%两年期临时关税，部分汽车级钢铝保留PROSEC豁免",
+      "additional_rate_pct": 35,
+      "effective_date": "2024-04-23",
+      "source_locator": "Mexico DOF Presidential Decree 2024-04-22"
+    },
+    "6403.99.00_MX": {
+      "result": "实施35%两年期临时关税保护本土鞋纺业",
+      "additional_rate_pct": 35,
+      "effective_date": "2024-04-23",
+      "source_locator": "Mexico DOF Presidential Decree 2024-04-22"
+    },
+    "8504.40.00_MX": {
+      "result": "实施25%临时关税并同步开放PROSEC电子电气行业豁免通道",
+      "additional_rate_pct": 25,
+      "effective_date": "2024-04-23",
+      "source_locator": "Mexico DOF Presidential Decree 2024-04-22"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在锁定双场对照实验后核对，严禁进入任何智能体输入。"
+}

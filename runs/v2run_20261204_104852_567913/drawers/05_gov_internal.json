@@ -1,0 +1,61 @@
+[
+  {
+    "id": "S04_PRESIDENT_ADMIN_FINAL_DECISION",
+    "drawer": "05_gov_internal",
+    "info_type": "政府内部审查或正式决定",
+    "speaker": "president_admin",
+    "speaker_camp": "gov_decision",
+    "step": 4,
+    "stage": "03_decide",
+    "skill_code": "final_decision",
+    "visibility": "published_decision",
+    "published": true,
+    "receivers": [],
+    "evidence_ids": [
+      "BF01",
+      "S01_CONGRESS_SPONSOR_LEGISLATIVE_ACTION",
+      "S03_CONGRESS_SPONSOR_LEGISLATIVE_ACTION"
+    ],
+    "summary": "签署法案生效，但以行政细则附条件豁免，强化溯源与举证宽限期。",
+    "payload": {
+      "simulated": true,
+      "actor_id": "president_admin",
+      "skill_code": "final_decision",
+      "summary": "签署法案生效，但以行政细则附条件豁免，强化溯源与举证宽限期。",
+      "product_decisions": [
+        {
+          "hts": "SOLAR_POLYSILICON",
+          "outcome": "amend_exemptions",
+          "rationale": "• 光伏供应链是法案核心目标，可反驳推定框架应保留以维持跨党派支持。\n• 但溯源举证责任过重会误伤美国国内下游安装商，需在细则中设宽限期与合规豁免通道。",
+          "policy_effectiveness": "与调查目标高度关联，可反驳推定能有效阻断特定地区供应链绕道。",
+          "domestic_costs": "美国国内光伏安装与零售企业面临短期合规成本上升，宽限期可缓冲。",
+          "evidence_ids": [
+            "BF01",
+            "S01_CONGRESS_SPONSOR_LEGISLATIVE_ACTION",
+            "S03_CONGRESS_SPONSOR_LEGISLATIVE_ACTION"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "TEXTILE_COTTON",
+          "outcome": "amend_exemptions",
+          "rationale": "• 纺织上游原料溯源难度大，一刀切禁令易推高美国国内服装零售价格。\n• 附条件豁免应聚焦可验证的供应链环节，避免全面冲击美国国内中小企业。",
+          "policy_effectiveness": "与调查目标关联度中等，需靠溯源细则精准锁定违规环节。",
+          "domestic_costs": "美国国内纺织服装中小企业与消费者面临成本传导压力，豁免程序可缓解。",
+          "evidence_ids": [
+            "BF01",
+            "S01_CONGRESS_SPONSOR_LEGISLATIVE_ACTION",
+            "S03_CONGRESS_SPONSOR_LEGISLATIVE_ACTION"
+          ],
+          "remaining_gaps": []
+        }
+      ],
+      "evidence_ids": [
+        "BF01",
+        "S01_CONGRESS_SPONSOR_LEGISLATIVE_ACTION",
+        "S03_CONGRESS_SPONSOR_LEGISLATIVE_ACTION"
+      ],
+      "policy_state_changed": true
+    }
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "id": "84368fda-3480-48b8-836d-1ed940e44e2b",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1831,
+    "completion_tokens": 328,
+    "total_tokens": 2159,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1831
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"retail_coalition\",\n  \"skill_code\": \"targeted_lobby\",\n  \"summary\": \"我们找两院立场相近议员施压，要求在法案中写入溯源举证宽限期与合规豁免条款。\",\n  \"rationale\": \"• 可反驳推定若不留举证缓冲，美国进口商与零售端将被迫在无法自证时断供，成本直接转嫁美国消费者。\\n• 宽限期与豁免程序是委员会阶段可谈的技术性条文，先锁定这两项，比整体反对法案更现实。\\n• 请议员在审议中提出修正案，把合规过渡安排写进框架，避免清单落地后被动应对。\",\n  \"evidence_ids\": [\n    \"RETAIL_SUPPLY_SETTING\",\n    \"BF01\",\n    \"S01_CONGRESS_SPONSOR_LEGISLATIVE_ACTION\"\n  ],\n  \"uncertainties\": [\n    \"委员会具体排期与可争取的议员名单尚未确认\",\n    \"豁免标准与举证责任分配条文尚未成形，宽限期长度无官方口径\"\n  ],\n  \"policy_state_changed\": false,\n  \"product_requests\": [\n    {\n      \"hts\": \"TEXTILE_COTTON\",\n      \"request\": \"amend\"\n    },\n    {\n      \"hts\": \"SOLAR_POLYSILICON\",\n      \"request\": \"amend\"\n    }\n  ],\n  \"receivers\": [\n    \"congress_sponsor\"\n  ]\n}",
+  "elapsed_seconds": 2.092
+}

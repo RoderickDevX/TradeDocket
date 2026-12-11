@@ -1,0 +1,14 @@
+[
+  {
+    "id": "BF01",
+    "drawer": "01_official_facts",
+    "info_type": "官方事实",
+    "category": "official_fact",
+    "label": "国会立法提案背景",
+    "text": "国会两院跨党派议员提出贸易进口限制法案，拟对特定供应链商品实施可反驳推定进口禁令，经两院审议表决并提交总统签署。",
+    "public_date": "2021-06-01",
+    "speaker": "official_source",
+    "step": 0,
+    "target_products": []
+  }
+]

@@ -1,0 +1,184 @@
+{
+  "branch_point_sha256": "7d5259005f65d973871e2b08dc75b668f56604b5c0b8eecb5b7578e0f232e6f9",
+  "parent_run_id": "v2run_20261204_104852_567913",
+  "next_index": 1,
+  "stage": "02_evaluate",
+  "state": {
+    "schema_version": "2.0",
+    "run_id": "v2run_20261204_104852_567913",
+    "case_id": "congress_trade_bill_demo",
+    "case_fingerprint": "c0857037f974fce661cad85f4daaa4233f8804c27f09e3b035e6ece977541325",
+    "tool_id": "congress_bill",
+    "simulation_mode": "teaching_simulation",
+    "condition": "baseline",
+    "custom_variable_note": "",
+    "model_name": "deepseek-flash",
+    "stage": "02_evaluate",
+    "stage_label": "02 评估与权衡",
+    "next_index": 1,
+    "total_steps": 5,
+    "runtime_status": "paused",
+    "current_actor": null,
+    "model_calls": 1,
+    "locked": false,
+    "parent_run_id": null,
+    "branch_point_sha256": null,
+    "products": {
+      "SOLAR_POLYSILICON": {
+        "label": "特定光伏多晶硅及组件供应链",
+        "status": "proposed",
+        "additional_rate_pct": 0,
+        "committee_recommendation": null,
+        "final_decision": null,
+        "effective_date": null,
+        "collecting_duty": false
+      },
+      "TEXTILE_COTTON": {
+        "label": "特定纺织服装上游原料",
+        "status": "proposed",
+        "additional_rate_pct": 0,
+        "committee_recommendation": null,
+        "final_decision": null,
+        "effective_date": null,
+        "collecting_duty": false
+      }
+    },
+    "actor_memories": {
+      "retail_coalition": [],
+      "labor_union": [],
+      "congress_sponsor": [
+        {
+          "step": 1,
+          "stage": "01_initiate",
+          "skill_code": "legislative_action",
+          "entry_id": "S01_CONGRESS_SPONSOR_LEGISLATIVE_ACTION",
+          "summary": "两院跨党派议员今日正式提出针对特定光伏与纺织供应链的进口限制法案，进入委员会审议程序。"
+        }
+      ],
+      "president_admin": []
+    },
+    "action_log": [
+      {
+        "step": 1,
+        "stage": "01_initiate",
+        "actor_id": "congress_sponsor",
+        "skill_code": "legislative_action",
+        "entry_id": "S01_CONGRESS_SPONSOR_LEGISLATIVE_ACTION",
+        "drawer": "02_public_record",
+        "summary": "两院跨党派议员今日正式提出针对特定光伏与纺织供应链的进口限制法案，进入委员会审议程序。"
+      }
+    ],
+    "errors": [],
+    "attempts": {
+      "0": 1
+    },
+    "drawers": {
+      "01_official_facts": [
+        {
+          "id": "BF01",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "国会立法提案背景",
+          "text": "国会两院跨党派议员提出贸易进口限制法案，拟对特定供应链商品实施可反驳推定进口禁令，经两院审议表决并提交总统签署。",
+          "public_date": "2021-06-01",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": []
+        }
+      ],
+      "02_public_record": [
+        {
+          "id": "S01_CONGRESS_SPONSOR_LEGISLATIVE_ACTION",
+          "drawer": "02_public_record",
+          "info_type": "公开意见与听证记录",
+          "speaker": "congress_sponsor",
+          "speaker_camp": "congress",
+          "step": 1,
+          "stage": "01_initiate",
+          "skill_code": "legislative_action",
+          "visibility": "public",
+          "published": true,
+          "receivers": [],
+          "evidence_ids": [
+            "BF01"
+          ],
+          "summary": "两院跨党派议员今日正式提出针对特定光伏与纺织供应链的进口限制法案，进入委员会审议程序。",
+          "payload": {
+            "simulated": true,
+            "actor_id": "congress_sponsor",
+            "skill_code": "legislative_action",
+            "summary": "两院跨党派议员今日正式提出针对特定光伏与纺织供应链的进口限制法案，进入委员会审议程序。",
+            "rationale": "• 法案采用可反驳推定进口禁令，聚焦特定光伏多晶硅及纺织上游原料两条供应链，先立框架再定清单。\n• 跨党派联署可降低后续两院表决阻力，但委员会阶段仍需就举证责任与豁免程序细化条文。\n• 本步仅为提案与交付审议，制裁尚未生效，最终范围取决于后续修改与总统签署。",
+            "evidence_ids": [
+              "BF01"
+            ],
+            "uncertainties": [
+              "委员会具体排期与联署议员名单尚未确认",
+              "可反驳推定的举证责任分配与豁免标准待条文细化"
+            ],
+            "policy_state_changed": false
+          }
+        }
+      ],
+      "03_lobby_and_pressure": [],
+      "04_foreign_signals": [],
+      "05_gov_internal": []
+    },
+    "re_evaluation_triggered": false
+  },
+  "drawers": {
+    "01_official_facts": [
+      {
+        "id": "BF01",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "国会立法提案背景",
+        "text": "国会两院跨党派议员提出贸易进口限制法案，拟对特定供应链商品实施可反驳推定进口禁令，经两院审议表决并提交总统签署。",
+        "public_date": "2021-06-01",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": []
+      }
+    ],
+    "02_public_record": [
+      {
+        "id": "S01_CONGRESS_SPONSOR_LEGISLATIVE_ACTION",
+        "drawer": "02_public_record",
+        "info_type": "公开意见与听证记录",
+        "speaker": "congress_sponsor",
+        "speaker_camp": "congress",
+        "step": 1,
+        "stage": "01_initiate",
+        "skill_code": "legislative_action",
+        "visibility": "public",
+        "published": true,
+        "receivers": [],
+        "evidence_ids": [
+          "BF01"
+        ],
+        "summary": "两院跨党派议员今日正式提出针对特定光伏与纺织供应链的进口限制法案，进入委员会审议程序。",
+        "payload": {
+          "simulated": true,
+          "actor_id": "congress_sponsor",
+          "skill_code": "legislative_action",
+          "summary": "两院跨党派议员今日正式提出针对特定光伏与纺织供应链的进口限制法案，进入委员会审议程序。",
+          "rationale": "• 法案采用可反驳推定进口禁令，聚焦特定光伏多晶硅及纺织上游原料两条供应链，先立框架再定清单。\n• 跨党派联署可降低后续两院表决阻力，但委员会阶段仍需就举证责任与豁免程序细化条文。\n• 本步仅为提案与交付审议，制裁尚未生效，最终范围取决于后续修改与总统签署。",
+          "evidence_ids": [
+            "BF01"
+          ],
+          "uncertainties": [
+            "委员会具体排期与联署议员名单尚未确认",
+            "可反驳推定的举证责任分配与豁免标准待条文细化"
+          ],
+          "policy_state_changed": false
+        }
+      }
+    ],
+    "03_lobby_and_pressure": [],
+    "04_foreign_signals": [],
+    "05_gov_internal": []
+  },
+  "created_at": "2026-12-04T10:48:54+08:00"
+}

@@ -1,0 +1,539 @@
+{
+  "schema_version": "2.0",
+  "case_id": "entity_list_huawei_2019_en_demo",
+  "title": "2019 U.S. Huawei Entity List Designation (EN Demo)",
+  "language": "en",
+  "tool_id": "entity_list",
+  "simulation_mode": "strict_cutoff_eval",
+  "initial_cutoff": "2019-05-15T23:59:59-04:00",
+  "cutoff_note": "Strict temporal cutoff (2019-05-15): models confidential EAR Part 744 / ERC review without prior public hearing, followed by immediate enactment and post-enactment Temporary General License (TGL), corporate lobbying, and congressional pressure across 4 graded items.",
+  "history_file": "evaluation/entity_list_huawei_2019_en_historical_results.json",
+  "forbidden_spoilers": [
+    "2019-05-16",
+    "2019-05-20",
+    "2019-05-21",
+    "2019-05-22",
+    "2019-05-31",
+    "2019-06-29",
+    "2019-08-19",
+    "2019-08-21",
+    "2019-11-18",
+    "2019-11-20",
+    "2020-02-16",
+    "May 16, 2019",
+    "May 20, 2019",
+    "May 21, 2019",
+    "August 19, 2019",
+    "November 18, 2019",
+    "84 FR 22961",
+    "84 FR 23468",
+    "84 FR 43487",
+    "84 FR 43493",
+    "84 FR 63551",
+    "68 non-U.S. affiliates",
+    "46 affiliates",
+    "Unreliable Entity List",
+    "Osaka G20",
+    "HarmonyOS",
+    "FDPR",
+    "Foreign Direct Product Rule"
+  ],
+  "products": [
+    {
+      "hts": "SEMICONDUCTOR_EDA",
+      "label": "Advanced Semiconductor EDA & Core IP",
+      "category": "official_fact",
+      "origin": "U.S. / EAR-Controlled Items",
+      "proposed_additional_rate_pct": 0
+    },
+    {
+      "hts": "CORE_5G_CHIPS",
+      "label": "5G Base-Station RF, Optical & Server Chips",
+      "category": "official_fact",
+      "origin": "U.S. / EAR-Controlled Items",
+      "proposed_additional_rate_pct": 0
+    },
+    {
+      "hts": "CONSUMER_OS_SOFTWARE",
+      "label": "Consumer OS & Commercial App Ecosystem",
+      "category": "official_fact",
+      "origin": "U.S. / EAR-Controlled Items",
+      "proposed_additional_rate_pct": 0
+    },
+    {
+      "hts": "RURAL_NETWORK_MAINT",
+      "label": "U.S. Rural Carrier Legacy Network Maintenance",
+      "category": "official_fact",
+      "origin": "U.S. / EAR-Controlled Items",
+      "proposed_additional_rate_pct": 0
+    }
+  ],
+  "facts": [
+    {
+      "id": "HF01",
+      "category": "official_fact",
+      "label": "EAR Entity List Authority & Presumption of Denial",
+      "public_date": "2018-08-13",
+      "text": "Under the Export Administration Regulations (15 CFR 744.11 & 744.16) and the Export Control Reform Act of 2018 (ECRA, enacted August 13, 2018), the Bureau of Industry and Security (BIS) may add foreign entities to the Entity List where reasonable cause indicates activities contrary to U.S. national security or foreign policy interests, imposing licensing requirements under a presumption of denial."
+    },
+    {
+      "id": "HF02",
+      "category": "official_fact",
+      "label": "Confidential Interagency ERC Review Procedure",
+      "public_date": "2019-05-15",
+      "text": "Under 15 CFR Part 744 Supplement No. 5, additions are reviewed confidentially by the End-User Review Committee (ERC: Commerce, State, Defense, Energy, Treasury) with NO pre-enactment public hearing. Additions require a majority vote; removals/modifications require unanimity. Upon immediate publication, affected firms may apply for Temporary General Licenses (TGL) or case-by-case licenses."
+    },
+    {
+      "id": "HF03",
+      "category": "official_fact",
+      "label": "Executive Order 13873 (ICTS Supply-Chain Emergency)",
+      "public_date": "2019-05-15",
+      "text": "On May 15, 2019, the U.S. President signed Executive Order 13873 under IEEPA declaring a national emergency regarding foreign-adversary threats to information and communications technology and services (ICTS) supply chains, advancing alongside BIS export-control deliberations."
+    },
+    {
+      "id": "HF04",
+      "category": "official_fact",
+      "label": "2012 House Intelligence Committee Telecom Report",
+      "public_date": "2012-10-08",
+      "text": "On October 8, 2012, the House Permanent Select Committee on Intelligence recommended that U.S. agencies and telecom carriers avoid Huawei and ZTE equipment in core infrastructure due to national-security concerns."
+    },
+    {
+      "id": "HF05",
+      "category": "official_fact",
+      "label": "NDAA FY2019 Section 889 Procurement Ban",
+      "public_date": "2018-08-13",
+      "text": "Section 889 of the John S. McCain National Defense Authorization Act for Fiscal Year 2019 (enacted August 13, 2018) prohibits federal agencies and contractors from procuring covered Huawei and ZTE telecommunications equipment."
+    },
+    {
+      "id": "HF06",
+      "category": "official_fact",
+      "label": "January 2019 DOJ Criminal Indictments",
+      "public_date": "2019-01-28",
+      "text": "On January 28, 2019, the U.S. Department of Justice unsealed criminal indictments alleging bank fraud, IEEPA Iran-sanctions violations via Skycom, obstruction of justice, and trade-secret misappropriation. Huawei denies the charges and no conviction has occurred, yet the indictments serve as key public evidence for BIS Entity List evaluation."
+    },
+    {
+      "id": "HF07",
+      "category": "official_fact",
+      "label": "Huawei U.S. Supply-Chain Exposure ($11 Billion)",
+      "public_date": "2019-05-15",
+      "text": "Public 2018 disclosures show Huawei spent roughly $70 billion globally on components, including approximately $11 billion directly with U.S. suppliers across semiconductors, EDA software, optical components, and commercial operating systems. U.S. semiconductor firms depend heavily on global sales revenue to fund advanced R&D."
+    },
+    {
+      "id": "HF08",
+      "category": "official_fact",
+      "label": "U.S. Rural Wireless Carrier Legacy Dependence (25%)",
+      "public_date": "2019-05-15",
+      "text": "In public filings to the FCC by early 2019, the Rural Wireless Association (RWA) estimated that roughly 25% of its small rural U.S. carrier members operate legacy Huawei or ZTE 3G/4G base-station gear; abruptly severing security patches and maintenance without transition funding risks rural emergency-communications outages."
+    },
+    {
+      "id": "HF09",
+      "category": "official_fact",
+      "label": "Item Profile: SEMICONDUCTOR_EDA",
+      "public_date": "2019-05-15",
+      "target_products": [
+        "SEMICONDUCTOR_EDA"
+      ],
+      "text": "Advanced EDA software and core semiconductor IP underpin cutting-edge 5G and AI chip design; U.S. firms hold near-monopoly leadership with minimal foreign alternatives and high national-security sensitivity."
+    },
+    {
+      "id": "HF10",
+      "category": "official_fact",
+      "label": "Item Profile: CORE_5G_CHIPS",
+      "public_date": "2019-05-15",
+      "target_products": [
+        "CORE_5G_CHIPS"
+      ],
+      "text": "5G RF chips, high-speed optical modules, and server chips directly support next-generation telecom infrastructure under core national-security scrutiny, yet represent a major share of the $11 billion U.S. supplier revenue stream."
+    },
+    {
+      "id": "HF11",
+      "category": "official_fact",
+      "label": "Item Profile: CONSUMER_OS_SOFTWARE",
+      "public_date": "2019-05-15",
+      "target_products": [
+        "CONSUMER_OS_SOFTWARE"
+      ],
+      "text": "General-purpose consumer laptop and smartphone operating systems and app ecosystems are mass-market civilian commercial software rather than military or core 5G network gear, though subject to EAR software controls."
+    },
+    {
+      "id": "HF12",
+      "category": "official_fact",
+      "label": "Item Profile: RURAL_NETWORK_MAINT",
+      "public_date": "2019-05-15",
+      "target_products": [
+        "RURAL_NETWORK_MAINT"
+      ],
+      "text": "Software security patches and transitional maintenance for existing equipment already deployed in rural U.S. telecom networks do not expand sensitive capacity; the policy tradeoff centers on protecting roughly 25% of rural wireless carriers from sudden service collapse."
+    }
+  ],
+  "settings": [
+    {
+      "id": "HP_SEMI",
+      "category": "official_fact",
+      "owner": "us_semi_industry",
+      "public_date": "2019-05-15",
+      "label": "U.S. Semiconductor & EDA Coalition Profile",
+      "text": "Represents U.S. chipmakers and EDA vendors (~$11 billion sales to Huawei per HF07), seeking case-by-case licenses for non-sensitive commercial chips to preserve R&D revenue."
+    },
+    {
+      "id": "HP_SOFTWARE",
+      "category": "official_fact",
+      "owner": "us_consumer_software",
+      "public_date": "2019-05-15",
+      "label": "U.S. Commercial Software Coalition Profile",
+      "text": "Represents U.S. consumer OS and app-ecosystem vendors serving civilian laptops/handsets, seeking clarity on consumer software updates and licensing."
+    },
+    {
+      "id": "HP_RURAL",
+      "category": "official_fact",
+      "owner": "us_rural_carriers",
+      "public_date": "2019-05-15",
+      "label": "Rural Wireless Association (RWA) Profile",
+      "text": "Represents small rural U.S. mobile carriers (~25% operating legacy Huawei/ZTE gear per HF08), urgently needing transitional maintenance and security-patch licenses."
+    },
+    {
+      "id": "HP_DEFENSE",
+      "category": "official_fact",
+      "owner": "us_security_hawks_industry",
+      "public_date": "2019-05-15",
+      "label": "U.S. Defense & Telecom Security Alliance Profile",
+      "text": "Represents domestic cybersecurity and defense-telecom suppliers urging strict enforcement of NDAA Section 889 and EAR presumption of denial against loopholes."
+    },
+    {
+      "id": "HP_CONG_SEC",
+      "category": "official_fact",
+      "owner": "congress_national_security",
+      "public_date": "2019-05-15",
+      "label": "Bipartisan National-Security Caucus Profile",
+      "text": "Lawmakers behind the 2012 intelligence report (HF04) and NDAA Section 889 (HF05), opposing broad licensing exemptions that could weaken national-security enforcement."
+    },
+    {
+      "id": "HP_CONG_PRAG",
+      "category": "official_fact",
+      "owner": "congress_tech_and_rural",
+      "public_date": "2019-05-15",
+      "label": "Tech & Rural Districts Caucus Profile",
+      "text": "Lawmakers from semiconductor hubs and rural states balancing rural outage alerts (HF08) and U.S. semiconductor R&D revenue exposure (HF07)."
+    },
+    {
+      "id": "HP_CHINA",
+      "category": "official_fact",
+      "owner": "china_gov",
+      "public_date": "2019-05-15",
+      "label": "Target Government (China) Profile",
+      "text": "Opposes extraterritorial export controls citing overbroad national-security grounds, weighing bilateral negotiations against reciprocal countermeasure signals."
+    }
+  ],
+  "actors": [
+    {
+      "id": "bis",
+      "label": "Commerce BIS (Final Authority)",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "SEMICONDUCTOR_EDA",
+        "CORE_5G_CHIPS",
+        "CONSUMER_OS_SOFTWARE",
+        "RURAL_NETWORK_MAINT"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    },
+    {
+      "id": "erc",
+      "label": "Interagency ERC (Confidential)",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "SEMICONDUCTOR_EDA",
+        "CORE_5G_CHIPS",
+        "CONSUMER_OS_SOFTWARE",
+        "RURAL_NETWORK_MAINT"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "us_semi_industry",
+      "label": "U.S. Semiconductor & EDA Coalition",
+      "camp": "interest_group",
+      "group_type": "tech_ip",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "HP_SEMI"
+      ],
+      "product_scope": [
+        "CORE_5G_CHIPS",
+        "SEMICONDUCTOR_EDA"
+      ],
+      "allowed_skills": [
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "us_consumer_software",
+      "label": "U.S. Commercial Software Coalition",
+      "camp": "interest_group",
+      "group_type": "import_sales",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "HP_SOFTWARE"
+      ],
+      "product_scope": [
+        "CONSUMER_OS_SOFTWARE"
+      ],
+      "allowed_skills": [
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "us_rural_carriers",
+      "label": "Rural Wireless Association (RWA)",
+      "camp": "interest_group",
+      "group_type": "import_input",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "HP_RURAL"
+      ],
+      "product_scope": [
+        "RURAL_NETWORK_MAINT"
+      ],
+      "allowed_skills": [
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "us_security_hawks_industry",
+      "label": "U.S. Defense Security Alliance",
+      "camp": "interest_group",
+      "group_type": "domestic_protection",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "HP_DEFENSE"
+      ],
+      "product_scope": [
+        "SEMICONDUCTOR_EDA",
+        "CORE_5G_CHIPS"
+      ],
+      "allowed_skills": [
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "congress_national_security",
+      "label": "National-Security Caucus",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "HP_CONG_SEC"
+      ],
+      "product_scope": [
+        "SEMICONDUCTOR_EDA",
+        "CORE_5G_CHIPS"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "congress_tech_and_rural",
+      "label": "Tech & Rural Caucus",
+      "camp": "congress",
+      "congress_type": "supply_chain",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "HP_CONG_PRAG"
+      ],
+      "product_scope": [
+        "RURAL_NETWORK_MAINT",
+        "CONSUMER_OS_SOFTWARE",
+        "CORE_5G_CHIPS"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "china_gov",
+      "label": "Government of China",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "HP_CHINA"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "bis",
+      "skill_code": "initiate_action",
+      "label": "BIS initiates confidential Entity List case"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "erc",
+      "skill_code": "review_recommendation",
+      "label": "ERC conducts confidential interagency review"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "bis",
+      "skill_code": "final_decision",
+      "label": "BIS publishes immediate Entity List designation"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "china_gov",
+      "skill_code": "public_rebuttal",
+      "label": "China issues public diplomatic rebuttal"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "us_rural_carriers",
+      "skill_code": "request_exemption",
+      "label": "RWA urgently requests Temporary General License (TGL)"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "us_semi_industry",
+      "skill_code": "request_exemption",
+      "label": "Semiconductor Coalition requests non-sensitive chip licenses"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "us_consumer_software",
+      "skill_code": "request_exemption",
+      "label": "Software Coalition requests consumer OS licensing"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "us_rural_carriers",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "congress_tech_and_rural"
+      ],
+      "label": "RWA lobbies Tech & Rural Caucus over outage risk"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "us_semi_industry",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "congress_tech_and_rural"
+      ],
+      "label": "Semiconductor Coalition lobbies over R&D revenue loss"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "us_security_hawks_industry",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "congress_national_security"
+      ],
+      "label": "Defense Alliance lobbies National-Security Caucus"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "china_gov",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "foreign_retaliation": "targeted_retaliation",
+        "domestic_cost_focus": "bilateral_consult",
+        "retaliation_and_cost": "targeted_retaliation"
+      },
+      "label": "China post-enactment response (consultation vs. retaliation)"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "congress_tech_and_rural",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "bis",
+        "erc",
+        "us_rural_carriers",
+        "us_semi_industry"
+      ],
+      "label": "Tech & Rural Caucus urges TGL & commercial carve-outs"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "congress_national_security",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "bis",
+        "erc",
+        "us_security_hawks_industry"
+      ],
+      "label": "National-Security Caucus demands strict license denial"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "bis",
+      "skill_code": "post_adjustment",
+      "label": "BIS adjudicates TGL, case-by-case licenses, and enforcement"
+    }
+  ],
+  "branch_after_index": 1,
+  "comparison_options": [
+    "foreign_retaliation",
+    "domestic_cost_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "Baseline: Security-led strict review & diplomatic consultation",
+      "committee_instruction": "Apply EAR Part 744 national-security standards: strictly restrict core frontier technologies while clearly differentiating legacy rural maintenance and non-sensitive civilian software.",
+      "foreign_instruction": "Prioritize bilateral diplomatic and trade consultation channels after public rebuttal rather than announcing immediate tech-sector retaliation."
+    },
+    "foreign_retaliation": {
+      "label": "Counterfactual (Foreign Retaliation): Reciprocal measures against U.S. tech firms",
+      "committee_instruction": "Apply EAR Part 744 national-security standards: strictly restrict core frontier technologies while clearly differentiating legacy rural maintenance and non-sensitive civilian software.",
+      "foreign_instruction": "Signal explicit reciprocal countermeasures against foreign tech suppliers cutting off supply, intensifying pressure on U.S. semiconductor and commercial software firms."
+    },
+    "domestic_cost_focus": {
+      "label": "Counterfactual (Domestic Cost Weight): Emphasize $11B R&D loss & 25% rural outages",
+      "committee_instruction": "While maintaining strict controls on frontier EDA tools, prioritize mitigating the $11 billion U.S. semiconductor revenue exposure and 25% rural carrier outage risks via tiered TGL and commercial exemptions.",
+      "foreign_instruction": "Prioritize bilateral diplomatic and trade consultation channels after public rebuttal rather than announcing immediate tech-sector retaliation."
+    },
+    "retaliation_and_cost": {
+      "label": "Combined Counterfactual: Foreign retaliation + heightened U.S. industry & rural cost weight",
+      "committee_instruction": "While maintaining strict controls on frontier EDA tools, weigh the $11 billion U.S. semiconductor exposure, foreign retaliation risks, and 25% rural wireless outage risks in favor of tiered TGL and civilian carve-outs.",
+      "foreign_instruction": "Signal explicit reciprocal countermeasures against foreign tech suppliers cutting off supply, intensifying pressure on U.S. semiconductor and commercial software firms."
+    }
+  }
+}

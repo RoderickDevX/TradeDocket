@@ -1,0 +1,17 @@
+{
+  "id": "40c08f27-de07-4062-86b1-cef96780afbc",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 6118,
+    "completion_tokens": 292,
+    "total_tokens": 6410,
+    "prompt_tokens_details": {
+      "cached_tokens": 3712
+    },
+    "prompt_cache_hit_tokens": 3712,
+    "prompt_cache_miss_tokens": 2406
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"kangrui_medical\",\n  \"skill_code\": \"submit_comment\",\n  \"summary\": \"康瑞医疗正式提交意见，请求将医用影像超声诊断仪从拟议清单中删除，反对加征25%关税。\",\n  \"rationale\": \"• 该税目直接关联《东海先进产业十年纲要》高性能医疗器械领域，但加税将推高西洲联邦医院与诊所采购成本，最终转嫁患者与公共医疗预算。\\n• 超声诊断仪受FMDA合规认证与临床适配周期约束，短期难以切换供应来源，税负将挤压本地医疗服务运营。\\n• 本分部供应链涵盖东海制造环节，加税将直接冲击本地库存周转与售后服务体系。\",\n  \"evidence_ids\": [\n    \"AP_KANGRUI\",\n    \"AF01\",\n    \"AF02\",\n    \"AF09\",\n    \"AF11\"\n  ],\n  \"uncertainties\": [\n    \"替代来源国供应能力与切换周期缺乏量化评估\",\n    \"拟议清单最终是否保留该税目尚待听证与ITRC审查\"\n  ],\n  \"policy_state_changed\": false,\n  \"product_requests\": [\n    {\n      \"hts\": \"TARIFF_ITEM_03\",\n      \"request\": \"delete\"\n    }\n  ]\n}",
+  "elapsed_seconds": 2.375
+}

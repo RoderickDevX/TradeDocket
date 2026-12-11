@@ -1,0 +1,17 @@
+{
+  "id": "5f0b8f4f-817b-417f-8aa2-7735510b2c99",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2591,
+    "completion_tokens": 509,
+    "total_tokens": 3100,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2591
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"erc\",\n  \"skill_code\": \"review_recommendation\",\n  \"summary\": \"建议对三类物项全部执行最严格推定拒绝，但设备与人员支持需附盟友同步条件。\",\n  \"product_recommendations\": [\n    {\n      \"hts\": \"ADVANCED_AI_GPU\",\n      \"recommendation\": \"list_entity\",\n      \"rationale\": \"高端AI芯片是军事超算与AI训练核心，技术代差封锁优先级最高，应直接推定拒绝。\",\n      \"policy_effectiveness\": \"直接切断中国获取先进算力，与绝对技术代差目标高度关联。\",\n      \"domestic_costs\": \"美企短期营收受损，但高端GPU替代来源有限，外溢可控。\",\n      \"evidence_ids\": [\n        \"EF01\",\n        \"EF02\"\n      ],\n      \"remaining_gaps\": []\n    },\n    {\n      \"hts\": \"SEMI_FAB_EQUIPMENT\",\n      \"recommendation\": \"conditional_license\",\n      \"rationale\": \"设备管制须以荷兰日本同步为条件，否则订单流向非美竞争对手，削弱封锁效果。\",\n      \"policy_effectiveness\": \"卡住先进制程设备可延缓中国技术升级，但单边执行效果打折。\",\n      \"domestic_costs\": \"美设备商失去最大单一市场，韩台在华晶圆厂维护亦受波及。\",\n      \"evidence_ids\": [\n        \"EF02\",\n        \"EF03\"\n      ],\n      \"remaining_gaps\": []\n    },\n    {\n      \"hts\": \"EDA_US_PERSONS\",\n      \"recommendation\": \"list_entity\",\n      \"rationale\": \"EDA与美籍人员支持是设计端卡脖子工具，应最严格推定拒绝，防止技术外溢。\",\n      \"policy_effectiveness\": \"切断设计工具与人才支持，直接压制中国先进芯片设计能力。\",\n      \"domestic_costs\": \"EDA美企营收受损，但生态锁定强，替代难度高。\",\n      \"evidence_ids\": [\n        \"EF01\",\n        \"EF02\"\n      ],\n      \"remaining_gaps\": []\n    }\n  ],\n  \"evidence_ids\": [\n    \"EF01\",\n    \"EF02\",\n    \"EF03\"\n  ],\n  \"policy_state_changed\": false\n}",
+  "elapsed_seconds": 2.69
+}

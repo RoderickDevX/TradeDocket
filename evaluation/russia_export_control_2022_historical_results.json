@@ -1,0 +1,21 @@
+{
+  "category": "historical_comparison",
+  "purpose": "两场同源对照推演完成并锁定后的历史真相比较，禁止作为角色资料输入",
+  "source": "美国商务部BIS 2022年2月24日对俄EAR全面出口管制规则（FR Doc. 2022-04300）及3月2日白俄扩展规则",
+  "official_url": "https://www.federalregister.gov/documents/2022/03/03/2022-04300/implementation-of-sanctions-against-russia-under-the-export-administration-regulations-ear",
+  "products": {
+    "AVIATION_AVIONICS": {
+      "result": "列入严格许可管制（推定拒绝），仅保留极窄口径民航飞行安全、人道救援与飞机撤离个案审查",
+      "source_locator": "BIS 2022-02-24 Russia Rule"
+    },
+    "DUAL_USE_MICROELECTRONICS": {
+      "result": "将49家俄军工实体列入实体清单并适用严厉Russia-MEU FDPR规则，几乎全面断供微电子与传感器",
+      "source_locator": "BIS 2022-02-24 Russia Rule"
+    },
+    "ENERGY_REFINING_TECH": {
+      "result": "全面限制深水/北极/页岩油气与炼油设备出口，仅设窄口径健康安全个案审查",
+      "source_locator": "BIS 2022-03-02 Oil Refining Rule"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在锁定双场对照实验后核对，严禁进入任何智能体输入。"
+}

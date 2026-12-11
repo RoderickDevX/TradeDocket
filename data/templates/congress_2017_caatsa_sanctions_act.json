@@ -1,0 +1,230 @@
+{
+  "schema_version": "2.0",
+  "case_id": "caatsa_sanctions_bill_2017",
+  "title": "2017年《以制裁反击美国敌人法案》（CAATSA）",
+  "tool_id": "congress_bill",
+  "simulation_mode": "teaching_simulation",
+  "initial_cutoff": "2017-06-14T23:59:59-04:00",
+  "cutoff_note": "美国国会两院跨党派推进对俄、伊、朝综合制裁法案，拟立法限制总统单方面解除对俄制裁并引入涉欧能源管道次级制裁，引发白宫与欧洲盟友激烈反弹。",
+  "forbidden_spoilers": [
+    "2017-07-27",
+    "2017-08-02",
+    "98比2",
+    "419比3",
+    "8月2日签署",
+    "Public Law 115-44"
+  ],
+  "products": [
+    {
+      "hts": "ENERGY_PIPELINE_TECH",
+      "label": "涉俄跨境能源管道建设与深水油气技术服务（含次级制裁）",
+      "category": "official_fact",
+      "origin": "跨国能源供应链",
+      "proposed_additional_rate_pct": 0
+    },
+    {
+      "hts": "DEFENSE_SECONDARY_TX",
+      "label": "涉俄国防与情报部门重大交易次级制裁条款",
+      "category": "official_fact",
+      "origin": "全球防务交易",
+      "proposed_additional_rate_pct": 0
+    }
+  ],
+  "facts": [
+    {
+      "id": "BF01",
+      "category": "official_fact",
+      "label": "参院跨党派强硬制裁法案与国会否决权机制",
+      "public_date": "2017-06-14",
+      "text": "美国参议院跨党派议员正审议《以制裁反击美国敌人法案》（CAATSA），拟将奥巴马时期对俄行政制裁法典化、设立“国会审查机制”禁止总统未经国会同意单方面松绑对俄制裁，并对参与俄出口能源管道建设和重大军购的外国实体授权实施次级制裁。"
+    },
+    {
+      "id": "BF02",
+      "category": "official_fact",
+      "label": "美欧能源利益分歧与行政外交弹性争议",
+      "public_date": "2017-06-14",
+      "target_products": [
+        "ENERGY_PIPELINE_TECH",
+        "DEFENSE_SECONDARY_TX"
+      ],
+      "text": "德国、奥地利与欧盟委员会强烈抗议法案中的能源管道次级制裁属于域外长臂管辖，危及欧洲天然气供应和欧洲能源企业利益；同时美国油气巨头与白宫担忧缺乏豁免弹性将束缚外交谈判并误伤美企参与的哈萨克斯坦等国际合资油气项目。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "US_ENERGY_BIZ_SETTING",
+      "category": "teaching_setting",
+      "owner": "us_energy_transatlantic_biz",
+      "label": "美国油气行业与跨大西洋商业联盟设定",
+      "text": "美国石油协会与欧美商业联盟（跨国能源供应链类）强烈游说国会修改过于宽泛的能源管道次级制裁措辞，要求加入“与盟友磋商”前提及对美企非控股国际合资油气项目的豁免保护。"
+    },
+    {
+      "id": "CONG_CAATSA_SETTING",
+      "category": "teaching_setting",
+      "owner": "congress_caatsa_sponsors",
+      "label": "国会两院跨党派制裁提案团体设定",
+      "text": "参众两院外交与银行委员会两党压倒性多数坚持立法锁死对俄制裁与总统解禁审查权，防止行政部门单方面放松对俄压力，但在听取盟友关切后可考虑将能源管道次级制裁设为“总统与盟友协调后酌情实施”。"
+    },
+    {
+      "id": "RUSSIA_EU_2017_SETTING",
+      "category": "teaching_setting",
+      "owner": "russia_gov",
+      "label": "俄罗斯政府设定",
+      "text": "俄罗斯政府斥责CAATSA彻底破坏双边关系正常化前景，并准备采取大幅裁减美国驻俄外交官人员和查封美外交物业等对等反制。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "us_energy_transatlantic_biz",
+      "label": "美国油气行业与跨大西洋商业联盟",
+      "camp": "interest_group",
+      "group_type": "import_input",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "US_ENERGY_BIZ_SETTING"
+      ],
+      "product_scope": [
+        "ENERGY_PIPELINE_TECH"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "congress_caatsa_sponsors",
+      "label": "国会两院跨党派CAATSA提案与审议委员会",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CONG_CAATSA_SETTING"
+      ],
+      "product_scope": [
+        "ENERGY_PIPELINE_TECH",
+        "DEFENSE_SECONDARY_TX"
+      ],
+      "allowed_skills": [
+        "legislative_action",
+        "congressional_inquiry",
+        "congressional_letter"
+      ]
+    },
+    {
+      "id": "russia_gov",
+      "label": "目标国政府（俄罗斯政府）",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "RUSSIA_EU_2017_SETTING"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "white_house_treasury",
+      "label": "白宫与财政部OFAC/国务院执法端",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "review_committee",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "ENERGY_PIPELINE_TECH",
+        "DEFENSE_SECONDARY_TX"
+      ],
+      "allowed_skills": [
+        "review_recommendation",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "congress_caatsa_sponsors",
+      "skill_code": "legislative_action",
+      "label": "参院跨党派推出CAATSA综合制裁与国会审查法案"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "us_energy_transatlantic_biz",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "congress_caatsa_sponsors"
+      ],
+      "label": "美国油气与欧美商业联盟游说修改管道次级制裁条款"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "russia_gov",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "public_rebuttal",
+        "russia_diplomatic_retaliation": "targeted_retaliation",
+        "ally_energy_exemption": "public_rebuttal"
+      },
+      "label": "俄方回应（公开反驳 vs 宣布削减美驻俄使团反制）"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "congress_caatsa_sponsors",
+      "skill_code": "legislative_action",
+      "label": "两院修订能源管道豁免措辞并以反否决多数表决通过"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "white_house_treasury",
+      "skill_code": "final_decision",
+      "label": "面对两院压倒性票数，白宫决定签署或行使否决权"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "us_energy_transatlantic_biz",
+      "skill_code": "request_exemption",
+      "label": "跨国能源与涉俄交易方申请OFAC通用许可与盟友豁免"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "white_house_treasury",
+      "skill_code": "post_adjustment",
+      "label": "财政部与国务院发布能源项目指引与盟友军购豁免细则"
+    }
+  ],
+  "branch_after_index": 2,
+  "comparison_options": [
+    "russia_diplomatic_retaliation",
+    "ally_energy_exemption"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：保留国会锁死机制，微调能源管道条款为“与盟友协调酌情制裁”",
+      "committee_instruction": "面对国会两院反否决超级多数，权衡勉强签署并保留签署声明保留外交解释权，同时对欧洲能源与合资油气项目作灵活执法。",
+      "foreign_instruction": "俄罗斯政府公开抗议美方单边制裁立法。"
+    },
+    "russia_diplomatic_retaliation": {
+      "label": "只改「外方回应」：俄方提前强硬反制削减美外交人员",
+      "committee_instruction": "在俄方率先采取激烈外交反制背景下，评估白宫被迫全面签署从严执法与国会强硬压力的叠加效应。",
+      "foreign_instruction": "俄罗斯强硬宣布削减数百名美国驻俄外交与技术人员并查封设施作为对CAATSA立法的对等回击。"
+    },
+    "ally_energy_exemption": {
+      "label": "只改「审查权重」：重点修补跨大西洋能源盟友裂痕与美企合资豁免",
+      "committee_instruction": "重点评估次级制裁激怒欧盟并招致欧盟阻断反制的风险，优先通过修正豁免条款与行政宽限保护美欧能源企业。",
+      "foreign_instruction": "俄罗斯政府公开抗议美方单边制裁立法。"
+    }
+  },
+  "history_file": "evaluation/caatsa_sanctions_bill_2017_historical_results.json"
+}

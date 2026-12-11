@@ -1,0 +1,27 @@
+{
+  "category": "historical_comparison",
+  "purpose": "Held-out ground truth unlocked only after paired branches are locked; never fed to agents.",
+  "source": "European Commission Implementing Regulation (EU) 2018/886 (adopted June 20, 2018; 25% rebalancing tariffs effective June 22, 2018 across bourbon, heavy motorcycles, and denim; suspended under Oct 2021 EU-U.S. TRQ truce).",
+  "official_url": "https://eur-lex.europa.eu/eli/reg_impl/2018/886/oj",
+  "products": {
+    "2208.30.00": {
+      "result": "Retained with 25% rebalancing duty effective June 22, 2018 (suspended 2021)",
+      "additional_rate_pct": 25,
+      "effective_date": "2018-06-22",
+      "source_locator": "Commission Implementing Regulation (EU) 2018/886"
+    },
+    "8711.50.00": {
+      "result": "Retained with 25% rebalancing duty effective June 22, 2018 (suspended 2021)",
+      "additional_rate_pct": 25,
+      "effective_date": "2018-06-22",
+      "source_locator": "Commission Implementing Regulation (EU) 2018/886"
+    },
+    "6203.42.00": {
+      "result": "Retained with 25% rebalancing duty effective June 22, 2018 (suspended 2021)",
+      "additional_rate_pct": 25,
+      "effective_date": "2018-06-22",
+      "source_locator": "Commission Implementing Regulation (EU) 2018/886"
+    }
+  },
+  "boundary": "Held-out historical ground truth for post-lock human evaluation only; strictly sealed from agent inputs."
+}

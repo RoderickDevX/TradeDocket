@@ -1,0 +1,25 @@
+{
+  "category": "historical_comparison",
+  "purpose": "实验 D（匿名化实体清单对照案例 entity_list_anonymized_eval）双场锁定后与对应真实原型（2019年华为实体清单4类标的）的人类对照基准，严禁进入任何智能体输入",
+  "source": "对应真实原型 BIS 最终规则 84 FR 22961、84 FR 23468、84 FR 43487、84 FR 63551 及 2019年11月个案许可审批记录（经匿名映射表对齐）",
+  "official_url": "https://www.federalregister.gov/documents/2019/05/21/2019-10616/addition-of-entities-to-the-entity-list",
+  "products": {
+    "CTRL_ITEM_01": {
+      "result": "对应原型（SEMICONDUCTOR_EDA）正式列入实体清单并维持严格推定拒绝，未获宽泛豁免",
+      "source_locator": "原型 84 FR 22961（2019-05-16生效）及推定拒绝执法实践"
+    },
+    "CTRL_ITEM_02": {
+      "result": "对应原型（CORE_5G_CHIPS）正式列入实体清单并维持高敏感严格管控，核心基站与高端芯片个案许可普遍遭拒或搁置",
+      "source_locator": "原型 84 FR 22961 及 2019年11月许可审批披露"
+    },
+    "CTRL_ITEM_03": {
+      "result": "对应原型（CONSUMER_OS_SOFTWARE）分化明显：消费级桌面通用系统获个案许可，移动端专有生态服务受限仅保留存量设备补丁缓冲",
+      "source_locator": "原型 84 FR 23468 与 2019年11月桌面/移动软件分化审批记录"
+    },
+    "CTRL_ITEM_04": {
+      "result": "对应原型（RURAL_NETWORK_MAINT）通过90天临时通用许可（TGL）多轮延期获得过渡缓冲，保障乡村运营商既有网络维保",
+      "source_locator": "原型 84 FR 23468 / 84 FR 43487 / 84 FR 63551"
+    }
+  },
+  "boundary": "留出原型历史映射结果仅用于实验 D 锁定后由人类研究者评估匿名化前后结论一致率，严禁进入任何智能体输入。"
+}

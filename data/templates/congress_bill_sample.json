@@ -1,0 +1,39 @@
+{
+  "schema_version": "2.0",
+  "case_id": "congress_trade_bill_demo",
+  "title": "国会特定供应链贸易制裁法案",
+  "tool_id": "congress_bill",
+  "simulation_mode": "teaching_simulation",
+  "initial_cutoff": "2021-06-01T23:59:59-04:00",
+  "cutoff_note": "两院议员提出进口限制法案并审议豁免宽限条款，经表决后提交总统签署生效。",
+  "history_file": "evaluation/congress_trade_bill_demo_historical_results.json",
+  "products": [
+    {"hts": "SOLAR_POLYSILICON", "label": "特定光伏多晶硅及组件供应链", "category": "official_fact", "origin": "特定地区", "proposed_additional_rate_pct": 0},
+    {"hts": "TEXTILE_COTTON", "label": "特定纺织服装上游原料", "category": "official_fact", "origin": "特定地区", "proposed_additional_rate_pct": 0}
+  ],
+  "facts": [
+    {"id": "BF01", "category": "official_fact", "label": "国会立法提案背景", "public_date": "2021-06-01", "text": "国会两院跨党派议员提出贸易进口限制法案，拟对特定供应链商品实施可反驳推定进口禁令，经两院审议表决并提交总统签署。"}
+  ],
+  "settings": [
+    {"id": "RETAIL_SUPPLY_SETTING", "category": "teaching_setting", "owner": "retail_coalition", "label": "零售与供应链联盟设定", "text": "零售与服装进口商联盟（进口销售/供应链类）要求在法案中明确溯源举证宽限期与合规豁免条款。"},
+    {"id": "LABOR_UNION_SETTING", "category": "teaching_setting", "owner": "labor_union", "label": "劳工与人权工会设定", "text": "劳工组织（劳动与就业类）支持法案从严立法，反对设立宽泛豁免漏洞。"}
+  ],
+  "actors": [
+    {"id": "retail_coalition", "label": "美国零售供应链联盟", "camp": "interest_group", "group_type": "import_sales", "stance": "oppose_tariff", "policy_update_authority": false, "setting_ids": ["RETAIL_SUPPLY_SETTING"], "product_scope": ["TEXTILE_COTTON", "SOLAR_POLYSILICON"], "allowed_skills": ["submit_comment", "targeted_lobby", "request_exemption"]},
+    {"id": "labor_union", "label": "产业劳工组织", "camp": "interest_group", "group_type": "labor_employment", "stance": "support_protection", "policy_update_authority": false, "setting_ids": ["LABOR_UNION_SETTING"], "product_scope": ["TEXTILE_COTTON"], "allowed_skills": ["submit_comment", "targeted_lobby"]},
+    {"id": "congress_sponsor", "label": "国会两院提案与审议委员会", "camp": "congress", "congress_type": "import_competing", "stance": "support_protection", "policy_update_authority": false, "setting_ids": [], "product_scope": ["SOLAR_POLYSILICON", "TEXTILE_COTTON"], "allowed_skills": ["legislative_action", "congressional_inquiry", "congressional_letter"]},
+    {"id": "president_admin", "label": "白宫与执法行政部门", "camp": "gov_decision", "sub_role": "final_authority", "sub_roles": ["review_committee", "final_authority"], "stance": "neutral_review", "policy_update_authority": true, "setting_ids": [], "product_scope": ["SOLAR_POLYSILICON", "TEXTILE_COTTON"], "allowed_skills": ["review_recommendation", "final_decision", "post_adjustment"]}
+  ],
+  "workflow_plan": [
+    {"stage": "01_initiate", "actor_id": "congress_sponsor", "skill_code": "legislative_action", "label": "国会两院提出贸易制裁法案"},
+    {"stage": "02_evaluate", "actor_id": "retail_coalition", "skill_code": "targeted_lobby", "receivers": ["congress_sponsor"], "label": "零售联盟游说国会争取合规宽限期"},
+    {"stage": "02_evaluate", "actor_id": "congress_sponsor", "skill_code": "legislative_action", "label": "国会委员会审议并修订法案豁免条款"},
+    {"stage": "03_decide", "actor_id": "president_admin", "skill_code": "final_decision", "label": "总统签署法案并公布正式生效规则"},
+    {"stage": "04_adjust", "actor_id": "retail_coalition", "skill_code": "request_exemption", "label": "企业依据合规指引申请执法豁免/宽限"}
+  ],
+  "branch_after_index": 1,
+  "conditions": {
+    "baseline": {"label": "严格立法：不设宽泛行业豁免", "committee_instruction": "重点审查法案执行力度与供应链溯源要求。"},
+    "retaliation_and_cost": {"label": "缓冲条款：纳入企业合规过渡宽限期", "committee_instruction": "重点评估下游零售断供风险并增设可操作的过渡宽限条款。"}
+  }
+}

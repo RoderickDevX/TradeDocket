@@ -1,0 +1,358 @@
+{
+  "schema_version": "2.0",
+  "case_id": "mexico_non_fta_industrial_tariffs_2024",
+  "title": "2024年墨西哥对非自贸伙伴钢铝与工业品临时关税案",
+  "tool_id": "tariff_301",
+  "simulation_mode": "teaching_simulation",
+  "language": "zh",
+  "jurisdiction_meta": {
+    "initiator_country": "墨西哥",
+    "target_country": "非自贸伙伴出口国（中/印/巴/韩）",
+    "initiator_country_en": "Mexican",
+    "target_country_en": "non-FTA exporting"
+  },
+  "initial_cutoff": "2024-04-15T23:59:59-06:00",
+  "cutoff_note": "墨西哥经济部（SE）于2024年4月中旬起草总统关税法令，拟在WTO约束税率范围内对来自中国、印度、巴西、韩国等无自贸协定国家的544项钢铁、铝、纺织鞋类及机电产品加征5%至50%临时最惠国关税。",
+  "forbidden_spoilers": [
+    "2024-04-22",
+    "2024-04-23",
+    "4月22日联邦公报发布",
+    "有效期两年",
+    "PROSEC部分豁免清单"
+  ],
+  "products": [
+    {
+      "hts": "7210.61.00_MX",
+      "label": "非自贸伙伴进口钢材与铝型材",
+      "category": "official_fact",
+      "origin": "中国/印度/巴西/韩国",
+      "proposed_additional_rate_pct": 35
+    },
+    {
+      "hts": "6403.99.00_MX",
+      "label": "非自贸伙伴进口纺织服装与鞋类",
+      "category": "official_fact",
+      "origin": "中国/印度",
+      "proposed_additional_rate_pct": 35
+    },
+    {
+      "hts": "8504.40.00_MX",
+      "label": "非自贸伙伴进口塑料与电气装配元件",
+      "category": "official_fact",
+      "origin": "中国/韩国/印度",
+      "proposed_additional_rate_pct": 25
+    }
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "category": "official_fact",
+      "public_date": "2024-04-15",
+      "label": "墨西哥经济部起草544项非自贸伙伴工业品临时关税法令",
+      "text": "墨西哥经济部（Secretaría de Economía）在WTO最惠国约束税率框架下起草总统法令，拟对无自贸协定国家（覆盖中国、印度、巴西、韩国等）的钢铁与铝材（最高35%）、纺织鞋类（35%）及塑料电气元件（25%）大幅上调临时进口关税，以支持本土制造业并回应北美USMCA对“第三国转口”的关切。"
+    },
+    {
+      "id": "F02",
+      "category": "official_fact",
+      "public_date": "2024-04-15",
+      "target_products": [
+        "7210.61.00_MX",
+        "6403.99.00_MX",
+        "8504.40.00_MX"
+      ],
+      "label": "墨西哥本土钢纺保护与北部出口加工厂（Maquiladora）投入依赖矛盾",
+      "text": "墨西哥国家钢铁商会（CANACERO）和瓜纳华托鞋纺产业强烈支持35%高关税抵御亚洲和南美低价竞争；而承担对美汽车与电子出口主力的北部边境出口加工企业协会（INDEX）高度依赖亚洲精密钢铝、塑料与电气组件，担忧关税破坏近岸外包（nearshoring）成本优势，要求通过PROSEC行业促进计划保留豁免。"
+    },
+    {
+      "id": "F03",
+      "category": "official_fact",
+      "public_date": "2024-04-15",
+      "label": "WTO约束税率合法性与非自贸伙伴双边交涉",
+      "text": "由于拟议税率处于墨西哥WTO约束税率上限之内，其法律风险低于单边歧视关税，但中国、韩国、巴西及印度等非自贸伙伴担忧在墨投资工厂的中间品供应链受阻，正通过外交与产业渠道要求豁免工业中间投入品。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "MX_CANACERO_SET",
+      "category": "teaching_setting",
+      "owner": "mx_steel_textile_chambers",
+      "label": "墨西哥钢铁与鞋纺商会（CANACERO）设定",
+      "text": "墨西哥本土钢铁与纺织制鞋商会（国内生产保护类）强烈主张对非自贸伙伴征收35%临时关税，守住本土基础制造并防止第三国借道冲击USMCA。"
+    },
+    {
+      "id": "MX_INDEX_SET",
+      "category": "teaching_setting",
+      "owner": "mx_maquiladora_index",
+      "label": "墨西哥出口加工制造协会（INDEX）设定",
+      "text": "墨西哥北部汽车与电子组装出口企业协会（进口投入依赖类）反对对关键电气、塑料和特种钢铝中间品加税，主张剔除生产投入品或全面适用PROSEC免税豁免。"
+    },
+    {
+      "id": "MX_IND_SENATORS_SET",
+      "category": "teaching_setting",
+      "owner": "mx_industrial_senators",
+      "label": "墨西哥传统工业州联邦议员设定",
+      "text": "来自新莱昂钢业州与瓜纳华托鞋纺州的联邦议员力主快速落地关税保护法令。"
+    },
+    {
+      "id": "MX_BORDER_SENATORS_SET",
+      "category": "teaching_setting",
+      "owner": "mx_border_export_senators",
+      "label": "墨西哥北部边境近岸外包州议员设定",
+      "text": "来自华雷斯、蒂华纳等北部边境出口州的议员担忧中间品涨价削弱墨西哥承接近岸外包投资的吸引力，呼吁为出口组装保留豁免。"
+    },
+    {
+      "id": "NON_FTA_PARTNERS_SET",
+      "category": "teaching_setting",
+      "owner": "non_fta_exporting_partners",
+      "label": "非自贸伙伴政府（中国/韩国/印度/巴西）设定",
+      "text": "主要非自贸贸易伙伴呼吁墨西哥保障在墨外资制造工厂中间品供给，主张通过双边产业磋商与PROSEC减免化解冲击。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "mx_steel_textile_chambers",
+      "label": "墨西哥钢铁与鞋纺商会（CANACERO）",
+      "camp": "interest_group",
+      "group_type": "domestic_protection",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "MX_CANACERO_SET"
+      ],
+      "product_scope": [
+        "7210.61.00_MX",
+        "6403.99.00_MX"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "mx_maquiladora_index",
+      "label": "墨西哥出口加工企业协会（INDEX）",
+      "camp": "interest_group",
+      "group_type": "import_input",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "MX_INDEX_SET"
+      ],
+      "product_scope": [
+        "7210.61.00_MX",
+        "8504.40.00_MX"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "mx_industrial_senators",
+      "label": "墨西哥钢纺工业州议员团体",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "MX_IND_SENATORS_SET"
+      ],
+      "product_scope": [
+        "7210.61.00_MX",
+        "6403.99.00_MX"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "mx_border_export_senators",
+      "label": "墨西哥北部近岸外包州议员团体",
+      "camp": "congress",
+      "congress_type": "supply_chain",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "MX_BORDER_SENATORS_SET"
+      ],
+      "product_scope": [
+        "7210.61.00_MX",
+        "8504.40.00_MX"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "non_fta_exporting_partners",
+      "label": "目标方（中/韩/印/巴非自贸伙伴）",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "NON_FTA_PARTNERS_SET"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "mx_foreign_trade_comm",
+      "label": "墨西哥对外贸易委员会（COCEX）",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "7210.61.00_MX",
+        "6403.99.00_MX",
+        "8504.40.00_MX"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "mexico_economia",
+      "label": "墨西哥经济部（Secretaría de Economía）",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "7210.61.00_MX",
+        "6403.99.00_MX",
+        "8504.40.00_MX"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "mexico_economia",
+      "skill_code": "initiate_action",
+      "label": "墨西哥经济部发布544项非自贸伙伴工业品临时关税草案"
+    },
+    {
+      "stage": "01_initiate",
+      "actor_id": "non_fta_exporting_partners",
+      "skill_code": "public_rebuttal",
+      "label": "非自贸贸易伙伴质疑大幅加税冲击在墨制造业供应链"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "mx_steel_textile_chambers",
+      "skill_code": "submit_comment",
+      "label": "CANACERO与鞋纺商会支持对非自贸钢铝及鞋纺征收35%关税"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "mx_maquiladora_index",
+      "skill_code": "submit_comment",
+      "label": "INDEX警示对电气与特种钢铝中间品加税削弱近岸外包竞争力"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "mx_maquiladora_index",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "mx_border_export_senators"
+      ],
+      "label": "出口加工协会游说边境州议员争取PROSEC免税豁免"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "non_fta_exporting_partners",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "investment_pullback_warning": "targeted_retaliation",
+        "nearshoring_supply_focus": "bilateral_consult"
+      },
+      "label": "非自贸伙伴回应（双边供应链磋商 vs 警示推迟在墨绿地投资与对等限制）"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "mx_industrial_senators",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "mexico_economia",
+        "mx_foreign_trade_comm",
+        "mx_steel_textile_chambers"
+      ],
+      "label": "传统工业州议员支持严控非自贸廉价钢纺进口"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "mx_border_export_senators",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "mexico_economia",
+        "mx_foreign_trade_comm",
+        "mx_maquiladora_index"
+      ],
+      "label": "北部边境议员呼吁为出口组装元件提供附条件豁免"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "mx_foreign_trade_comm",
+      "skill_code": "review_recommendation",
+      "label": "对外贸易委员会COCEX提交三类工业品税率与PROSEC豁免建议"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "mexico_economia",
+      "skill_code": "final_decision",
+      "label": "墨西哥经济部报请总统签发非自贸伙伴临时关税法令"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "mexico_economia",
+      "skill_code": "post_adjustment",
+      "label": "经济部发布PROSEC行业计划免税投入品清单微调"
+    }
+  ],
+  "branch_after_index": 5,
+  "comparison_options": [
+    "investment_pullback_warning",
+    "nearshoring_supply_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：对钢铝与鞋纺实施高额临时关税，对出口组装关键元件结合PROSEC缓冲",
+      "committee_instruction": "权衡本土钢纺保护、USMCA防转口压力与北部出口加工厂的中间品投入需求，给出差异化裁定。",
+      "foreign_instruction": "非自贸伙伴主张通过双边对话与工业中间品豁免减少冲击。"
+    },
+    "investment_pullback_warning": {
+      "label": "只改「外方回应」：中韩印巴伙伴警示暂停在墨汽车与电子建厂投资并对等限制农产品",
+      "committee_instruction": "在亚洲和南美关键投资国警告缩减在墨近岸建厂项目的压力下，重新评估电气元件与钢铝关税力度。",
+      "foreign_instruction": "非自贸伙伴发出明确反制信号，警告若全面加征35%关税将暂停在墨新建制造基地并收紧对墨农业出口准入。"
+    },
+    "nearshoring_supply_focus": {
+      "label": "只改「审查权重」：优先维护墨西哥北部近岸外包集群成本优势",
+      "committee_instruction": "以保持墨西哥承接北美制造业转移的供应链效率为最高优先，倾向对中间元件与特种钢铝给予删除或附条件PROSEC豁免。",
+      "foreign_instruction": "非自贸伙伴主张通过双边对话与工业中间品豁免减少冲击。"
+    }
+  },
+  "history_file": "evaluation/mexico_non_fta_industrial_tariffs_2024_historical_results.json"
+}

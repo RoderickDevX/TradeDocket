@@ -1,0 +1,349 @@
+{
+  "schema_version": "2.0",
+  "case_id": "india_solar_safeguard_duty_2018",
+  "title": "2018年印度光伏电池与组件保障措施关税案",
+  "tool_id": "tariff_301",
+  "simulation_mode": "teaching_simulation",
+  "language": "zh",
+  "jurisdiction_meta": {
+    "initiator_country": "印度",
+    "target_country": "中国与马来西亚出口方",
+    "initiator_country_en": "Indian",
+    "target_country_en": "Chinese and Malaysian"
+  },
+  "initial_cutoff": "2018-07-16T23:59:59+05:30",
+  "cutoff_note": "印度贸易救济总局（DGTR）于2018年7月16日发布终裁建议，拟对原产中国和马来西亚的进口光伏电池及组件征收阶梯式25%保障措施关税，引发印度本土制造与光伏电站开发商激烈博弈。",
+  "forbidden_spoilers": [
+    "2018-07-30",
+    "2020-07-29",
+    "7月30日财政部通知",
+    "第二年降至20%",
+    "第三年降至15%",
+    "2020年延长一年"
+  ],
+  "products": [
+    {
+      "hts": "8541.40.11_IN",
+      "label": "进口晶体硅太阳能光伏电池片",
+      "category": "official_fact",
+      "origin": "中国/马来西亚",
+      "proposed_additional_rate_pct": 25
+    },
+    {
+      "hts": "8541.40.12_IN",
+      "label": "进口封装太阳能光伏组件",
+      "category": "official_fact",
+      "origin": "中国/马来西亚",
+      "proposed_additional_rate_pct": 25
+    }
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "category": "official_fact",
+      "public_date": "2018-07-16",
+      "label": "印度DGTR提出对进口光伏电池及组件加征25%保障关税建议",
+      "text": "印度商工部下属贸易救济总局（DGTR）依据印度保障措施法规提交最终调查建议：由于进口光伏电池与组件激增冲击本土制造，拟对来自中国及马来西亚等主要发达与超份额发展中国家的进口光伏产品征收25%起步的阶梯保障关税，移交印度财政部最终拍板。"
+    },
+    {
+      "id": "F02",
+      "category": "official_fact",
+      "public_date": "2018-07-16",
+      "target_products": [
+        "8541.40.11_IN",
+        "8541.40.12_IN"
+      ],
+      "label": "印度“印度制造”雄心与100GW光伏装机目标冲突",
+      "text": "印度本土光伏电池产能仅能满足国内电站装机需求的一小部分，且大量处于经济特区（SEZ）内的本土厂商出口导向显著；而印度光伏开发商（NSEFI）与各邦电网公司已签署大量低价售电协议，约85%以上组件依赖中国和马来西亚进口，25%关税将推高印度电价并拖累100GW国家光伏装机目标。"
+    },
+    {
+      "id": "F03",
+      "category": "official_fact",
+      "public_date": "2018-07-16",
+      "label": "WTO保障措施规则与出口方磋商要求",
+      "text": "中国与马来西亚出口方指出印度国内产能短期无法替代，质疑损害因果认定不符合WTO《保障措施协定》要求，并提请依据WTO规则开展贸易补偿磋商。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "IN_ISMA_SET",
+      "category": "teaching_setting",
+      "owner": "in_solar_manufacturers",
+      "label": "印度本土太阳能制造商协会（ISMA）设定",
+      "text": "印度本土光伏电池与组件制造企业协会（国内生产保护类）力主财政部批准25%保障关税，落实“印度制造”计划并遏制廉价进口冲击。"
+    },
+    {
+      "id": "IN_NSEFI_SET",
+      "category": "teaching_setting",
+      "owner": "in_solar_developers",
+      "label": "印度国家太阳能联合会（NSEFI）与电力开发商设定",
+      "text": "印度新能源电站开发商与电网买方（进口投入依赖类）强烈反对25%关税，指出印度本土电池产能严重不足，加税将推高印度终端电价并导致已中标电站违约。"
+    },
+    {
+      "id": "IN_MP_MFG_SET",
+      "category": "teaching_setting",
+      "owner": "in_mfg_state_mps",
+      "label": "印度制造业邦国会议员设定",
+      "text": "来自古吉拉特等制造业大邦的印度国会议员力挺本土光伏产业链保护与产业自主。"
+    },
+    {
+      "id": "IN_MP_POWER_SET",
+      "category": "teaching_setting",
+      "owner": "in_power_state_mps",
+      "label": "印度清洁能源装机与用电邦议员设定",
+      "text": "来自拉贾斯坦与南部用电大邦的议员担忧25%光伏关税推高民众电费和拖慢国家清洁能源目标，要求设置豁免或大幅降税。"
+    },
+    {
+      "id": "CN_MY_EXP_SET",
+      "category": "teaching_setting",
+      "owner": "exporting_partners_in",
+      "label": "出口方政府（中国与马来西亚）设定",
+      "text": "中国与马来西亚经贸部门依据WTO《保障措施协定》要求开展磋商并反对不符合规则的歧视性征税，保留WTO申诉及对等再平衡权利。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "in_solar_manufacturers",
+      "label": "印度本土光伏制造商协会（ISMA）",
+      "camp": "interest_group",
+      "group_type": "domestic_protection",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "IN_ISMA_SET"
+      ],
+      "product_scope": [
+        "8541.40.11_IN",
+        "8541.40.12_IN"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "in_solar_developers",
+      "label": "印度光伏电站开发商联合会（NSEFI）",
+      "camp": "interest_group",
+      "group_type": "import_input",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "IN_NSEFI_SET"
+      ],
+      "product_scope": [
+        "8541.40.11_IN",
+        "8541.40.12_IN"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "in_mfg_state_mps",
+      "label": "印度制造业邦议员团体",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "IN_MP_MFG_SET"
+      ],
+      "product_scope": [
+        "8541.40.11_IN",
+        "8541.40.12_IN"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "in_power_state_mps",
+      "label": "印度清洁电力与用电邦议员团体",
+      "camp": "congress",
+      "congress_type": "supply_chain",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "IN_MP_POWER_SET"
+      ],
+      "product_scope": [
+        "8541.40.11_IN",
+        "8541.40.12_IN"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "exporting_partners_in",
+      "label": "目标出口方（中国与马来西亚）",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CN_MY_EXP_SET"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "india_dgtr",
+      "label": "印度贸易救济总局（DGTR）",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "8541.40.11_IN",
+        "8541.40.12_IN"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "india_ministry_finance",
+      "label": "印度财政部（Ministry of Finance）",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "8541.40.11_IN",
+        "8541.40.12_IN"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "india_ministry_finance",
+      "skill_code": "initiate_action",
+      "label": "印度财政部受理DGTR对光伏电池与组件25%保障关税建议"
+    },
+    {
+      "stage": "01_initiate",
+      "actor_id": "exporting_partners_in",
+      "skill_code": "public_rebuttal",
+      "label": "出口方质疑印度保障措施调查不符合WTO因果门槛"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "in_solar_manufacturers",
+      "skill_code": "submit_comment",
+      "label": "印度本土光伏制造商主张立即落地25%保护关税"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "in_solar_developers",
+      "skill_code": "submit_comment",
+      "label": "印度光伏电站开发商警示加税冲击100GW目标与售电合同"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "in_solar_developers",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "in_power_state_mps"
+      ],
+      "label": "开发商游说用电邦议员要求豁免已中标项目或延缓加税"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "exporting_partners_in",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "wto_rebalancing_threat": "targeted_retaliation",
+        "clean_energy_cost_focus": "bilateral_consult"
+      },
+      "label": "出口方回应（WTO保障磋商 vs 发出对等关税再平衡与WTO申诉信号）"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "in_mfg_state_mps",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "india_ministry_finance",
+        "india_dgtr",
+        "in_solar_manufacturers"
+      ],
+      "label": "制造业邦议员敦促扶持“印度制造”光伏产能"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "in_power_state_mps",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "india_ministry_finance",
+        "india_dgtr",
+        "in_solar_developers"
+      ],
+      "label": "用电邦议员呼吁避免推高电价与设立过渡豁免"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "india_dgtr",
+      "skill_code": "review_recommendation",
+      "label": "DGTR综合制造保护与电站成本提交阶梯保障税建议"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "india_ministry_finance",
+      "skill_code": "final_decision",
+      "label": "印度财政部作出光伏保障措施关税最终裁定"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "india_ministry_finance",
+      "skill_code": "post_adjustment",
+      "label": "财政部就已签合同“法律变更”补偿及后续递减机制发布细则"
+    }
+  ],
+  "branch_after_index": 5,
+  "comparison_options": [
+    "wto_rebalancing_threat",
+    "clean_energy_cost_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：征收阶梯递减保障措施关税并配套过渡缓冲机制",
+      "committee_instruction": "权衡扶持印度本土光伏制造的产业政策目标与短期电池产能不足的现实约束，评估阶梯保障关税方案。",
+      "foreign_instruction": "中国与马来西亚出口方依据WTO保障协定请求双边磋商与补偿沟通。"
+    },
+    "wto_rebalancing_threat": {
+      "label": "只改「外方回应」：出口方发出WTO再平衡报复关税与暂停组件供应信号",
+      "committee_instruction": "在主要组件供应方威胁WTO关税再平衡及市场供应趋紧的情境下，重新权衡25%税率与豁免力度。",
+      "foreign_instruction": "出口方发出明确反制信号，警告将依据WTO保障协定对印度出口农产品与工业品启动对等再平衡关税。"
+    },
+    "clean_energy_cost_focus": {
+      "label": "只改「审查权重」：优先保障印度100GW光伏装机进度与低电价",
+      "committee_instruction": "以不拖慢印度清洁能源转型和避免电站违约为最高优先，倾向对短期无本土替代的电池片实行删除或附条件豁免。",
+      "foreign_instruction": "中国与马来西亚出口方依据WTO保障协定请求双边磋商。"
+    }
+  },
+  "history_file": "evaluation/india_solar_safeguard_duty_2018_historical_results.json"
+}

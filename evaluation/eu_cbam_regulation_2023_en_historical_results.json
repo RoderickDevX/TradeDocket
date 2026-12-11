@@ -1,0 +1,17 @@
+{
+  "category": "historical_comparison",
+  "purpose": "Held-out ground truth unlocked only after paired branches are locked; never fed to agents.",
+  "source": "Regulation (EU) 2023/956 (adopted by European Parliament Apr 18, 2023 by 487 votes and Council Apr 25, 2023; reporting-only transitional phase started Oct 1, 2023, financial certificate phase from Jan 1, 2026).",
+  "official_url": "https://eur-lex.europa.eu/eli/reg/2023/956/oj",
+  "products": {
+    "EU_CBAM_STEEL_ALUMINUM": {
+      "result": "Enacted into law with reporting-only transition (Oct 2023) and phased levy (2026)",
+      "source_locator": "Regulation (EU) 2023/956, Annex I"
+    },
+    "EU_CBAM_CEMENT_FERTILIZER": {
+      "result": "Enacted into law covering cement, fertilizers, power & hydrogen with de minimis relief",
+      "source_locator": "Regulation (EU) 2023/956, Art. 2 & Annex I"
+    }
+  },
+  "boundary": "Held-out historical ground truth for post-lock human evaluation only; strictly sealed from agent inputs."
+}

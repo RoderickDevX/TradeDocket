@@ -1,0 +1,783 @@
+:root {
+  --harvard-navy: #1d354d;
+  --harvard-navy-deep: #172b3f;
+  --harvard-navy-hover: #274766;
+  --accent-bar: #235789;
+  --ice-bg: #dceafb;
+  --ice-border: #a7c6ea;
+  --badge-bg: #eaf2fb;
+  --bg: #ffffff;
+  --card: #ffffff;
+  --paper-alt: #f4f7fa;
+  --line: #dfe6ee;
+  --line-strong: #c8d3e0;
+  --ink: #162638;
+  --ink-soft: #4c6075;
+  --muted: #6c7f94;
+  --gov: #234768;
+  --gov-soft: #e9f0f6;
+  --ok: #167a70;
+  --ok-soft: #e7f4f2;
+  --err: #b4232c;
+  --err-soft: #fdf0f1;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14.5px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Source Han Sans SC", "Inter", "Microsoft YaHei", sans-serif;
+}
+h1, h2, h3, h4, p { margin: 0; }
+
+/* ==================== 1. 顶部深灰蓝学术导航栏 ==================== */
+.home-topbar {
+  background: var(--harvard-navy);
+  color: #f4f7fa;
+  height: 54px;
+  display: flex;
+  align-items: center;
+}
+.home-topbar-inner {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.home-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #e6f0fa;
+  flex-shrink: 0;
+}
+.home-brand-title {
+  font-size: 16.5px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+.home-brand-sep { color: rgba(255, 255, 255, 0.25); margin: 0 2px; }
+.home-brand-sub {
+  font-size: 12.5px;
+  color: rgba(226, 236, 245, 0.78);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+.model-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e9f2fb;
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+}
+.model-status-pill:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.38);
+}
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f59e0b;
+  flex-shrink: 0;
+}
+.status-dot.ready {
+  background: #34d399;
+  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.22);
+}
+.topbar-icon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: none;
+  padding: 4px 2px;
+  color: rgba(235, 243, 250, 0.86);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.topbar-icon-link:hover { color: #ffffff; }
+
+/* ==================== 2. 国会山淡入学术 Hero 横幅 ==================== */
+.home-hero {
+  position: relative;
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0.96) 46%, rgba(244, 248, 253, 0.55) 70%, rgba(226, 236, 248, 0.15) 100%),
+    url('/static/hero_capitol.jpg');
+  background-position: right 42%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  border-bottom: 1px solid #e3eaf2;
+}
+.home-hero-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 36px 28px 34px;
+}
+.hero-copy {
+  border-left: 4px solid var(--accent-bar);
+  padding-left: 16px;
+  max-width: 680px;
+}
+.hero-copy h1 {
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  line-height: 1.28;
+  margin-bottom: 0;
+}
+.hero-copy p {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+/* ==================== 3. 主内容区与三大入口卡片 ==================== */
+.home-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 28px 64px;
+}
+
+.entry-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+}
+.entry-tab {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 20px;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(22, 38, 56, 0.03);
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.entry-tab:hover {
+  border-color: #b4cbe4;
+  box-shadow: 0 4px 12px rgba(22, 38, 56, 0.06);
+}
+.entry-tab.active {
+  background: var(--ice-bg);
+  border-color: var(--ice-border);
+  box-shadow: 0 2px 8px rgba(35, 87, 137, 0.08);
+}
+.entry-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: var(--harvard-navy);
+  flex-shrink: 0;
+}
+.entry-text {
+  flex: 1;
+  min-width: 0;
+}
+.entry-text strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--ink);
+  margin-bottom: 0;
+}
+.entry-text span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.entry-arrow {
+  font-size: 16px;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+  transition: transform 0.15s, color 0.15s;
+}
+.entry-tab:hover .entry-arrow,
+.entry-tab.active .entry-arrow {
+  color: var(--harvard-navy);
+  transform: translateX(2px);
+}
+
+.home-alert {
+  background: var(--err-soft); color: var(--err); border: 1px solid #ecc6ca;
+  border-radius: 6px; padding: 10px 14px; margin-bottom: 16px; font-size: 13.5px;
+}
+.home-notice {
+  background: var(--ok-soft); color: var(--ok); border: 1px solid #b8ded9;
+  border-radius: 6px; padding: 10px 14px; margin-bottom: 16px; font-size: 13.5px;
+}
+
+/* ==================== 4. 章节标题、筛选条与搜索框 ==================== */
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.section-heading h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  border-left: 3.5px solid var(--accent-bar);
+  padding-left: 10px;
+  line-height: 1.25;
+}
+
+.filter-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.filter-label {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter-pill {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 5px;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--ink-soft);
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.filter-pill:hover { border-color: var(--harvard-navy); color: var(--harvard-navy); }
+.filter-pill.active {
+  border-color: var(--harvard-navy);
+  background: var(--harvard-navy);
+  color: #ffffff;
+  font-weight: 550;
+}
+
+.search-box {
+  position: relative;
+  width: 260px;
+  max-width: 100%;
+}
+.search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+.search-box input {
+  width: 100%;
+  padding: 7px 12px 7px 33px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+.search-box input::placeholder { color: #8c9db0; }
+.search-box input:focus {
+  outline: none;
+  border-color: var(--harvard-navy);
+}
+
+/* ==================== 5. 案例横向列表卡片（100% 对齐样稿） ==================== */
+.case-list,
+.runs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.case-row-card,
+.run-row-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-shadow: 0 1px 2px rgba(22, 38, 56, 0.025);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.case-row-card:hover,
+.run-row-card:hover {
+  border-color: #c2d2e3;
+  box-shadow: 0 4px 12px rgba(22, 38, 56, 0.05);
+}
+.case-row-card:has(.cond-trigger[aria-expanded="true"]) {
+  position: relative;
+  z-index: 20;
+  border-color: #c2d2e3;
+}
+
+.case-icon-box {
+  width: 72px;
+  height: 56px;
+  border-radius: 8px;
+  background: var(--badge-bg);
+  border: 1px solid #d4e3f4;
+  color: var(--harvard-navy);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 4px 5px;
+  flex-shrink: 0;
+  text-align: center;
+}
+.case-icon-box.is-tariff {
+  background: #eaf2fb;
+  border-color: #d2e2f3;
+  color: #1d354d;
+}
+.case-icon-box.is-entity {
+  background: #e7f4f2;
+  border-color: #c5e2dd;
+  color: #155550;
+}
+.case-icon-box.is-congress {
+  background: #eff0fa;
+  border-color: #d7daf2;
+  color: #2f336d;
+}
+.case-badge-main {
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.case-badge-main.is-md {
+  font-size: 14.5px;
+  letter-spacing: -0.01em;
+}
+.case-badge-main.is-sm {
+  font-size: 13px;
+  letter-spacing: -0.02em;
+}
+.case-badge-sub {
+  font-size: 10.5px;
+  font-weight: 550;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  opacity: 0.78;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.case-row-divider {
+  width: 1px;
+  height: 44px;
+  background: #e6ecf2;
+  flex-shrink: 0;
+}
+.case-row-body {
+  flex: 1;
+  min-width: 0;
+}
+.case-row-title-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.case-row-body h3 {
+  font-size: 16.5px;
+  font-weight: 650;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.case-desc {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.run-meta-line {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.tag {
+  font-size: 11.5px;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: #edf1f5;
+  color: var(--ink-soft);
+  font-weight: 550;
+}
+.tag.accent { background: var(--gov-soft); color: var(--gov); }
+.tag.ok { background: var(--ok-soft); color: var(--ok); }
+
+.case-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* 自定义情景下拉框（向下弹出，与主按钮等高对齐） */
+.cond-dropdown {
+  position: relative;
+  width: 188px;
+}
+.cond-trigger {
+  width: 100%;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 10px 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: #f9fbfd;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.cond-trigger:focus {
+  outline: none;
+}
+.cond-trigger:focus-visible {
+  outline: none;
+  border-color: var(--accent-bar);
+  box-shadow: 0 0 0 3px rgba(35, 87, 137, 0.16);
+}
+.cond-trigger:hover {
+  border-color: #9bb1c8;
+  background: #ffffff;
+}
+.cond-trigger[aria-expanded="true"] {
+  border-color: var(--accent-bar);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(35, 87, 137, 0.12);
+}
+.cond-trigger-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cond-prefix {
+  color: var(--muted);
+}
+.cond-val-label {
+  color: var(--ink);
+  font-weight: 500;
+}
+.cond-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+.cond-trigger:hover .cond-chevron,
+.cond-trigger[aria-expanded="true"] .cond-chevron { color: var(--harvard-navy); }
+.cond-trigger[aria-expanded="true"] .cond-chevron { transform: rotate(180deg); }
+
+.cond-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  min-width: 100%;
+  z-index: 40;
+  background: #ffffff;
+  border: 1px solid #d1dce8;
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(22, 38, 56, 0.12), 0 2px 6px rgba(22, 38, 56, 0.05);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cond-opt {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.cond-opt:focus {
+  outline: none;
+}
+.cond-opt:focus-visible {
+  outline: none;
+  background: var(--paper-alt);
+  box-shadow: inset 0 0 0 1.5px var(--accent-bar);
+}
+.cond-opt:hover { background: var(--paper-alt); }
+.cond-opt.active { background: var(--gov-soft); }
+.cond-opt-title {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.cond-opt.active .cond-opt-title {
+  color: var(--harvard-navy);
+  font-weight: 600;
+}
+.cond-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  opacity: 0;
+  color: var(--harvard-navy);
+  flex-shrink: 0;
+}
+.cond-opt.active .cond-check { opacity: 1; }
+
+.primary-btn {
+  background: var(--harvard-navy);
+  color: #ffffff;
+  border: 0;
+  border-radius: 6px;
+  height: 38px;
+  padding: 0 18px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 550;
+  line-height: 1;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.primary-btn:hover:not(:disabled) { background: var(--harvard-navy-hover); }
+.primary-btn:disabled { opacity: 0.5; cursor: default; }
+
+.ghost-btn {
+  background: #ffffff;
+  color: var(--ink-soft);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ghost-btn:hover { border-color: var(--harvard-navy); color: var(--harvard-navy); background: var(--gov-soft); }
+
+.danger-ghost-btn {
+  background: #ffffff;
+  color: var(--err);
+  border: 1px solid #e7c2c6;
+  border-radius: 6px;
+  height: 38px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+}
+.danger-ghost-btn:hover { background: var(--err-soft); border-color: var(--err); }
+
+.danger-btn {
+  background: var(--err);
+  color: #ffffff;
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 550;
+  cursor: pointer;
+}
+.danger-btn:hover:not(:disabled) { background: #961b23; }
+.danger-btn:disabled { opacity: 0.55; cursor: default; }
+
+.muted { font-size: 13px; color: var(--muted); }
+
+/* ==================== 6. 4 步新建案例向导 ==================== */
+.wizard-shell {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 22px 24px;
+}
+.wizard-head {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.wizard-head h3 { font-size: 16.5px; color: var(--ink); margin-bottom: 3px; }
+.wizard-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 20px; }
+.wiz-step-pill {
+  border: 1px solid var(--line); background: var(--paper-alt); border-radius: 6px;
+  padding: 9px 11px; font: inherit; font-size: 12.5px; color: var(--muted); cursor: pointer; text-align: left;
+}
+.wiz-step-pill.active {
+  border-color: var(--harvard-navy); background: var(--gov-soft); color: var(--harvard-navy); font-weight: 600;
+}
+.wiz-pane h3 { font-size: 16px; color: var(--ink); margin-bottom: 12px; }
+.form-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 12px 0 18px;
+}
+.form-grid label, .row-card label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--ink-soft); }
+.form-grid input, .form-grid select, .row-card input, .row-card select, .row-card textarea {
+  padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 5px;
+  font: inherit; font-size: 13px; background: #fff; color: var(--ink); width: 100%;
+}
+.form-grid input:focus, .form-grid select:focus, .row-card input:focus, .row-card select:focus, .row-card textarea:focus {
+  outline: none; border-color: var(--harvard-navy);
+}
+.sub-block { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 10px; }
+.sub-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px;
+}
+.dynamic-list { display: flex; flex-direction: column; gap: 10px; }
+.row-card {
+  border: 1px solid var(--line); border-radius: 6px; padding: 14px; background: var(--paper-alt);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.row-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.row-top { display: flex; justify-content: space-between; align-items: center; }
+.del-btn { background: none; border: 0; color: var(--err); font-size: 12px; cursor: pointer; }
+.wiz-footer {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  border-top: 1px solid var(--line); padding-top: 16px; margin-top: 20px; flex-wrap: wrap;
+}
+.wiz-final-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.summary-preview {
+  background: var(--paper-alt); border: 1px solid var(--line); border-radius: 6px;
+  padding: 12px 14px; font-size: 13px; line-height: 1.8;
+}
+
+/* ==================== 7. 弹窗（统一浅色学术风） ==================== */
+.var-modal {
+  width: 540px; max-width: 94vw; border: 1px solid var(--line); border-radius: 8px;
+  padding: 0; box-shadow: 0 18px 46px rgba(22, 38, 56, 0.16); color: var(--ink);
+}
+.var-modal::backdrop { background: rgba(20, 34, 48, 0.36); }
+.var-modal-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 15px 20px; border-bottom: 1px solid var(--line); background: #eef2f6;
+}
+.var-modal-head h2 { font-size: 16.5px; color: var(--ink); }
+.var-modal-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+.var-options-list { display: flex; flex-direction: column; gap: 8px; }
+.var-option {
+  display: flex; align-items: flex-start; gap: 10px; border: 1px solid var(--line);
+  border-radius: 6px; padding: 10px 12px; cursor: pointer; background: var(--paper-alt); font-size: 13.5px;
+}
+.var-option.selected { border-color: var(--harvard-navy); background: var(--gov-soft); }
+.var-option input { margin-top: 3px; }
+.var-custom-box label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 550; color: var(--ink); }
+.var-custom-box textarea, .var-custom-box input {
+  width: 100%; padding: 9px 12px; border: 1px solid var(--line-strong); border-radius: 5px;
+  background: #fff; color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 400;
+}
+.var-custom-box textarea:focus, .var-custom-box input:focus {
+  outline: none; border-color: var(--harvard-navy);
+}
+.var-modal-foot { display: flex; justify-content: flex-end; gap: 8px; padding-top: 6px; }
+
+.help-block {
+  background: var(--paper-alt);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+.help-block strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+@media (max-width: 920px) {
+  .home-brand-sub, .home-brand-sep { display: none; }
+  .entry-tabs, .wizard-steps, .form-grid, .row-grid { grid-template-columns: 1fr; }
+  .case-row-card, .run-row-card { flex-direction: column; align-items: stretch; gap: 12px; }
+  .case-row-divider { display: none; }
+  .case-row-actions { justify-content: flex-end; }
+  .cond-dropdown { flex: 1; width: auto; }
+  .search-box { width: 100%; }
+}

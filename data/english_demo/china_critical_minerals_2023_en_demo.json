@@ -1,0 +1,271 @@
+{
+  "schema_version": "2.0",
+  "case_id": "china_critical_minerals_2023_en_demo",
+  "title": "2023 China Export Controls on Gallium, Germanium & Graphite",
+  "tool_id": "entity_list",
+  "simulation_mode": "teaching_simulation",
+  "language": "en",
+  "jurisdiction_meta": {
+    "initiator_country_en": "Chinese",
+    "target_country_en": "foreign"
+  },
+  "initial_cutoff": "2023-07-03T23:59:59+08:00",
+  "cutoff_note": "On July 3, 2023, China MOFCOM and General Administration of Customs initiated export-licensing controls on gallium and germanium items on national-security grounds while internally weighing expansion to battery-grade graphite.",
+  "forbidden_spoilers": [
+    "2023-08-01",
+    "2023-10-20",
+    "2023-12-01",
+    "Notice No. 39",
+    "August 1 effective",
+    "December 1 graphite",
+    "December 2024 total ban"
+  ],
+  "products": [
+    {
+      "hts": "CN_GALLIUM_ITEMS",
+      "label": "Gallium Metal & Semiconductor Compounds",
+      "category": "official_fact",
+      "origin": "China",
+      "proposed_additional_rate_pct": 0
+    },
+    {
+      "hts": "CN_GERMANIUM_ITEMS",
+      "label": "Germanium Metal & Optical Substrates",
+      "category": "official_fact",
+      "origin": "China",
+      "proposed_additional_rate_pct": 0
+    },
+    {
+      "hts": "CN_GRAPHITE_ANODE",
+      "label": "High-Purity Graphite Anode Material",
+      "category": "official_fact",
+      "origin": "China",
+      "proposed_additional_rate_pct": 0
+    }
+  ],
+  "facts": [
+    {
+      "id": "EF01",
+      "category": "official_fact",
+      "public_date": "2023-07-03",
+      "label": "China MOFCOM & GAC Initiate Dual-Use Critical Mineral Licensing",
+      "text": "Under China Export Control Law, MOFCOM and the General Administration of Customs initiated confidential dual-use export licensing on gallium and germanium items requiring case-by-case end-user verification, while assessing whether high-purity battery graphite should also be added."
+    },
+    {
+      "id": "EF02",
+      "category": "official_fact",
+      "public_date": "2023-07-03",
+      "target_products": [
+        "CN_GALLIUM_ITEMS",
+        "CN_GERMANIUM_ITEMS",
+        "CN_GRAPHITE_ANODE"
+      ],
+      "label": "Global Refining Concentration and Domestic Exporter Tradeoffs",
+      "text": "China holds a commanding share of global refined gallium, germanium, and battery-grade graphite processing. Gallium and germanium underpin RF semiconductors, fiber optics, and infrared sensors, while graphite is essential for EV lithium-ion anodes. Prolonged license freezes risk overseas supply disruption, hurt Chinese smelters cash flow, and accelerate Western mineral reshoring."
+    },
+    {
+      "id": "EF03",
+      "category": "official_fact",
+      "public_date": "2023-07-03",
+      "label": "Licensing Regime vs. Outright Embargo Positioning",
+      "text": "Beijing emphasizes that licensing is not a blanket export ban and compliant civilian applications remain eligible for approval; EU, U.S., and Japanese trade ministries express sharp supply-security concerns and call for transparent licensing timelines."
+    }
+  ],
+  "settings": [
+    {
+      "id": "CN_MINERALS_EXP_SET",
+      "category": "teaching_setting",
+      "owner": "cn_minerals_exporters",
+      "label": "China Rare Metals & Graphite Exporters Assoc.",
+      "text": "Chinese gallium, germanium, and graphite refiners (export-dependent) warn that extended license delays will erode overseas contracts and accelerate foreign alternatives, preparing prompt applications for civilian export licenses."
+    },
+    {
+      "id": "CN_RES_SEC_SET",
+      "category": "teaching_setting",
+      "owner": "cn_resource_security_delegates",
+      "label": "Strategic Resource Security Delegates",
+      "text": "Chinese resource-security policy advocates push for rigorous end-use screening on gallium and germanium and proactive coverage of high-purity graphite as strategic leverage."
+    },
+    {
+      "id": "FOREIGN_ALLIES_SET",
+      "category": "teaching_setting",
+      "owner": "foreign_partners_coalition",
+      "label": "Foreign Trading Partners (EU/U.S./Japan)",
+      "text": "EU, U.S., and Japanese authorities urge predictable civilian licensing and warn that supply weaponization will trigger coordinated reshoring subsidies and WTO consultations."
+    }
+  ],
+  "actors": [
+    {
+      "id": "cn_minerals_exporters",
+      "label": "China Critical-Mineral Exporters Assoc.",
+      "camp": "interest_group",
+      "group_type": "export_dependent",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CN_MINERALS_EXP_SET"
+      ],
+      "product_scope": [
+        "CN_GALLIUM_ITEMS",
+        "CN_GERMANIUM_ITEMS",
+        "CN_GRAPHITE_ANODE"
+      ],
+      "allowed_skills": [
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "cn_resource_security_delegates",
+      "label": "Resource-Security Delegates",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CN_RES_SEC_SET"
+      ],
+      "product_scope": [
+        "CN_GALLIUM_ITEMS",
+        "CN_GERMANIUM_ITEMS",
+        "CN_GRAPHITE_ANODE"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "foreign_partners_coalition",
+      "label": "EU/U.S./Japan Partners (Target)",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "FOREIGN_ALLIES_SET"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "cn_dual_use_review",
+      "label": "China Dual-Use Control Review",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "CN_GALLIUM_ITEMS",
+        "CN_GERMANIUM_ITEMS",
+        "CN_GRAPHITE_ANODE"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "china_mofcom_gac",
+      "label": "China MOFCOM & GAC (Final Auth.)",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "CN_GALLIUM_ITEMS",
+        "CN_GERMANIUM_ITEMS",
+        "CN_GRAPHITE_ANODE"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "china_mofcom_gac",
+      "skill_code": "initiate_action",
+      "label": "MOFCOM & GAC initiate gallium, germanium, and graphite control review"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "cn_dual_use_review",
+      "skill_code": "review_recommendation",
+      "label": "Dual-Use Review conducts confidential assessment of mineral controls"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "china_mofcom_gac",
+      "skill_code": "final_decision",
+      "label": "MOFCOM & GAC issue export-licensing determination"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "foreign_partners_coalition",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "coordinated_allied_counter": "targeted_retaliation",
+        "exporter_revenue_focus": "bilateral_consult"
+      },
+      "label": "Trading partners response (supply talks vs. allied tech & mineral countermeasures)"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "cn_minerals_exporters",
+      "skill_code": "request_exemption",
+      "label": "Chinese mineral exporters submit civilian export-license applications"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "cn_resource_security_delegates",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "china_mofcom_gac"
+      ],
+      "label": "Resource-security delegates press for strict end-use and graphite screening"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "china_mofcom_gac",
+      "skill_code": "post_adjustment",
+      "label": "MOFCOM & GAC adjudicate civilian licenses and graphite expansion"
+    }
+  ],
+  "branch_after_index": 1,
+  "comparison_options": [
+    "coordinated_allied_counter",
+    "exporter_revenue_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "Baseline: Export licensing on gallium/germanium with selective civilian approvals",
+      "committee_instruction": "Establish dual-use export licensing on gallium and germanium while allowing verified civilian shipments and calibrating graphite scope.",
+      "foreign_instruction": "EU, U.S., and Japanese partners seek bilateral consultations on transparent civilian licensing."
+    },
+    "coordinated_allied_counter": {
+      "label": "Counterfactual (Allied Countermeasures): EU/U.S./Japan escalate tech curbs & reshoring subsidies",
+      "committee_instruction": "Reassess whether to enforce tighter controls across gallium, germanium, and graphite amid coordinated Western tech restrictions and reshoring subsidies.",
+      "foreign_instruction": "EU, U.S., and Japan announce coordinated high-tech export tightening, WTO challenges, and joint critical-mineral reshoring subsidies."
+    },
+    "exporter_revenue_focus": {
+      "label": "Counterfactual (Exporter Market-Share Weight): Safeguard Chinese refiners global contracts",
+      "committee_instruction": "Prioritize preventing long-term customer loss and preserving Chinese refining pricing power, favoring streamlined conditional civilian licenses.",
+      "foreign_instruction": "EU, U.S., and Japanese partners seek bilateral consultations on civilian licensing."
+    }
+  },
+  "history_file": "evaluation/china_critical_minerals_2023_en_historical_results.json"
+}

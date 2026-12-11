@@ -1,0 +1,359 @@
+{
+  "schema_version": "2.0",
+  "case_id": "uk_steel_safeguard_postbrexit_2021",
+  "title": "2021年英国脱欧后钢铁保障措施关税延展案",
+  "tool_id": "tariff_301",
+  "simulation_mode": "teaching_simulation",
+  "language": "zh",
+  "jurisdiction_meta": {
+    "initiator_country": "英国",
+    "target_country": "欧盟及土耳其/韩国钢材出口方",
+    "initiator_country_en": "UK",
+    "target_country_en": "EU and foreign"
+  },
+  "initial_cutoff": "2021-06-11T23:59:59+01:00",
+  "cutoff_note": "脱欧后英国独立贸易救济局（TRA）于2021年6月11日提交最终建议，主张仅延长10类钢材25%配额外保障关税而撤销其余9类（含部分热轧板卷与汽车用钢），引发英国钢铁业、威尔士议员与国际贸易部激烈博弈。",
+  "forbidden_spoilers": [
+    "2021-06-30",
+    "2022-06-29",
+    "6月30日延长10类与临时延长5类",
+    "2022年紧急修法绕过TRA"
+  ],
+  "products": [
+    {
+      "hts": "7208.10.00_UK",
+      "label": "热轧非合金钢卷与结构钢板",
+      "category": "official_fact",
+      "origin": "欧盟/土耳其/韩国",
+      "proposed_additional_rate_pct": 25
+    },
+    {
+      "hts": "7210.49.00_UK",
+      "label": "汽车及家电用镀层钢板（Cat 4）",
+      "category": "official_fact",
+      "origin": "欧盟/韩国/中国",
+      "proposed_additional_rate_pct": 25
+    },
+    {
+      "hts": "7214.20.00_UK",
+      "label": "建筑用螺纹钢与线材",
+      "category": "official_fact",
+      "origin": "欧盟/土耳其",
+      "proposed_additional_rate_pct": 25
+    }
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "category": "official_fact",
+      "public_date": "2021-06-11",
+      "label": "英国TRA提交脱欧后钢铁保障关税复审建议",
+      "text": "英国脱欧过渡期结束后独立运作的贸易救济局（TRA）完成对沿袭自欧盟的19类钢铁25%配额外保障关税复审，依据严格经济利益测算建议仅对建筑螺纹钢等10类延长3年，而撤销其余9类（涵盖部分热轧卷与镀层钢材），移交国际贸易部（DIT）决定。"
+    },
+    {
+      "id": "F02",
+      "category": "official_fact",
+      "public_date": "2021-06-11",
+      "target_products": [
+        "7208.10.00_UK",
+        "7210.49.00_UK",
+        "7214.20.00_UK"
+      ],
+      "label": "英国钢铁重镇生存压力与下游汽车建筑成本之争",
+      "text": "英国本土钢厂（塔尔伯特港、斯肯索普）警告欧盟即将延长自身钢铁保障关税，若英国单方面撤销对热轧钢和镀层钢的25%防线，全球过剩钢材将瞬间倾销涌入英国摧毁数万钢铁岗位；但英国汽车制造商协会（SMMT）和建筑承建商认为英国钢材供应本已偏紧，25%关税推高建筑与整车制造成本。"
+    },
+    {
+      "id": "F03",
+      "category": "official_fact",
+      "public_date": "2021-06-11",
+      "label": "WTO保障措施合规约束与欧盟/土耳其出口方交涉",
+      "text": "英国独立贸易政策面临首个重大WTO考验：欧盟、土耳其与韩国钢材出口方强调若英国违背TRA技术评估强行延长全部钢材关税，出口方将依据WTO规则提出补偿或再平衡反制。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "UK_STEEL_SET",
+      "category": "teaching_setting",
+      "owner": "uk_steel_assoc",
+      "label": "英国钢铁协会（UK Steel）设定",
+      "text": "英国本土钢铁制造协会（国内生产保护类）强烈反对撤销热轧卷与镀层钢保障关税，呼吁国际贸易部对全部关键钢材保留25%配额外保护以防贸易转移倾销。"
+    },
+    {
+      "id": "UK_SMMT_CONST_SET",
+      "category": "teaching_setting",
+      "owner": "uk_auto_construction_users",
+      "label": "英国汽车制造与建筑业用钢联盟（SMMT）设定",
+      "text": "英国汽车制造与建筑承包商联盟（进口投入依赖类）支持TRA撤销部分紧缺钢种的25%关税，呼吁降低英国制造业和基础设施钢材成本。"
+    },
+    {
+      "id": "UK_WALES_MPS_SET",
+      "category": "teaching_setting",
+      "owner": "uk_steel_constituency_mps",
+      "label": "威尔士及英格兰北部钢铁选区下院议员设定",
+      "text": "来自威尔士与约克郡钢铁重镇的跨党派下院议员强烈施压内阁推翻TRA撤销建议，保住英国主权钢铁产能与工人就业。"
+    },
+    {
+      "id": "UK_AUTO_MPS_SET",
+      "category": "teaching_setting",
+      "owner": "uk_midlands_auto_mps",
+      "label": "英格兰中部汽车与建筑选区议员设定",
+      "text": "来自中部汽车制造与商业选区的议员呼吁平衡本土炼钢与下游汽车/建筑企业成本，避免人为加剧钢材短缺。"
+    },
+    {
+      "id": "EU_TR_STEEL_SET",
+      "category": "teaching_setting",
+      "owner": "eu_turkey_steel_exporters",
+      "label": "海外钢材出口方（欧盟/土耳其/韩国）设定",
+      "text": "主要对英钢材出口国呼吁英国尊重TRA独立技术评估并恪守WTO保障规则，警告超范围延展将引发对等再平衡交涉。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "uk_steel_assoc",
+      "label": "英国钢铁协会（UK Steel）",
+      "camp": "interest_group",
+      "group_type": "domestic_protection",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "UK_STEEL_SET"
+      ],
+      "product_scope": [
+        "7208.10.00_UK",
+        "7210.49.00_UK",
+        "7214.20.00_UK"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "uk_auto_construction_users",
+      "label": "英国汽车与建筑用钢联盟（SMMT）",
+      "camp": "interest_group",
+      "group_type": "import_input",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "UK_SMMT_CONST_SET"
+      ],
+      "product_scope": [
+        "7208.10.00_UK",
+        "7210.49.00_UK"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "uk_steel_constituency_mps",
+      "label": "威尔士与北部钢铁选区下院议员",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "UK_WALES_MPS_SET"
+      ],
+      "product_scope": [
+        "7208.10.00_UK",
+        "7210.49.00_UK",
+        "7214.20.00_UK"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "uk_midlands_auto_mps",
+      "label": "英格兰中部汽车供应链议员",
+      "camp": "congress",
+      "congress_type": "supply_chain",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "UK_AUTO_MPS_SET"
+      ],
+      "product_scope": [
+        "7208.10.00_UK",
+        "7210.49.00_UK"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "eu_turkey_steel_exporters",
+      "label": "目标出口方（欧盟/土耳其/韩国）",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EU_TR_STEEL_SET"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "uk_tra",
+      "label": "英国贸易救济局（TRA）",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "7208.10.00_UK",
+        "7210.49.00_UK",
+        "7214.20.00_UK"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "uk_dit",
+      "label": "英国国际贸易部（DIT）",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "7208.10.00_UK",
+        "7210.49.00_UK",
+        "7214.20.00_UK"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "uk_dit",
+      "skill_code": "initiate_action",
+      "label": "英国国际贸易部接收TRA钢铁保障关税复审报告并征求反馈"
+    },
+    {
+      "stage": "01_initiate",
+      "actor_id": "eu_turkey_steel_exporters",
+      "skill_code": "public_rebuttal",
+      "label": "欧盟与土耳其等出口方呼吁撤除超期钢铁保障关税"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "uk_steel_assoc",
+      "skill_code": "submit_comment",
+      "label": "UK Steel警告撤税将引发全球钢材转移倾销摧毁本土钢厂"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "uk_auto_construction_users",
+      "skill_code": "submit_comment",
+      "label": "汽车与建筑业主张撤销紧缺热轧与镀层钢25%关税"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "uk_steel_assoc",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "uk_steel_constituency_mps"
+      ],
+      "label": "钢铁协会游说威尔士与北部议员施压内阁保留保护"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_turkey_steel_exporters",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "eu_turkey_rebalancing": "targeted_retaliation",
+        "downstream_steel_relief": "bilateral_consult"
+      },
+      "label": "海外出口方回应（WTO保障磋商 vs 威胁对英国出口实施再平衡报复）"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "uk_steel_constituency_mps",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "uk_dit",
+        "uk_tra",
+        "uk_steel_assoc"
+      ],
+      "label": "钢铁选区议员联名要求全品类延续保障关税"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "uk_midlands_auto_mps",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "uk_dit",
+        "uk_tra",
+        "uk_auto_construction_users"
+      ],
+      "label": "中部汽车选区议员呼吁为汽车用钢提供降税或配额扩容"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "uk_tra",
+      "skill_code": "review_recommendation",
+      "label": "TRA基于经济利益检验提交三类钢材逐项复审建议"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "uk_dit",
+      "skill_code": "final_decision",
+      "label": "英国国际贸易部作出脱欧后钢铁保障关税最终决定"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "uk_dit",
+      "skill_code": "post_adjustment",
+      "label": "国际贸易部就争议品类临时延期与后续复审权限作出调整"
+    }
+  ],
+  "branch_after_index": 5,
+  "comparison_options": [
+    "eu_turkey_rebalancing",
+    "downstream_steel_relief"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：保留建筑与核心钢材保护，同时对汽车紧缺品类审慎区分",
+      "committee_instruction": "依据英国经济利益检验（EIT）平衡本土炼钢产业防倾销风险与汽车/建筑下游供应安全。",
+      "foreign_instruction": "欧盟与土耳其等钢材出口方呼吁英国遵守WTO保障纪律并扩大免税配额。"
+    },
+    "eu_turkey_rebalancing": {
+      "label": "只改「外方回应」：欧盟与土耳其威胁对英国威士忌与机械征收WTO再平衡关税",
+      "committee_instruction": "在主要贸易伙伴威胁对英国出口商品征收WTO对等报复关税的压力下，重新评估是否严格遵循TRA收缩范围。",
+      "foreign_instruction": "欧盟与土耳其发出明确WTO再平衡警告，若英国超范围延长钢铁保障税将立即对英国威士忌、机械和汽车零部件加征对等关税。"
+    },
+    "downstream_steel_relief": {
+      "label": "只改「审查权重」：优先缓解英国汽车制造与基础设施建设钢材涨价",
+      "committee_instruction": "优先保护英国汽车与建筑业下游供应链免受25%关税成本冲击，倾向取消热轧和镀层钢附加税。",
+      "foreign_instruction": "欧盟与土耳其等钢材出口方呼吁扩大免税配额。"
+    }
+  },
+  "history_file": "evaluation/uk_steel_safeguard_postbrexit_2021_historical_results.json"
+}

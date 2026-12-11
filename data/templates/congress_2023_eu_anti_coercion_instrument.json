@@ -1,0 +1,271 @@
+{
+  "schema_version": "2.0",
+  "case_id": "eu_anti_coercion_instrument_2023",
+  "title": "2023年欧盟《反胁迫工具法案》（ACI）立法博弈",
+  "tool_id": "congress_bill",
+  "simulation_mode": "teaching_simulation",
+  "language": "zh",
+  "jurisdiction_meta": {
+    "initiator_country_en": "EU",
+    "target_country_en": "third-country",
+    "initiator_country": "欧盟",
+    "target_country": "域外贸易伙伴"
+  },
+  "initial_cutoff": "2023-06-06T23:59:59+02:00",
+  "cutoff_note": "欧洲议会国际贸易委员会（INTA）与欧盟理事会就欧盟“贸易火箭筒”——《反胁迫工具法案》（ACI）达成三方谈判协议文本，围绕理事会特定多数投票门槛、最后手段限制及服务/采购/知识产权反制权限展开最终立法审议。",
+  "forbidden_spoilers": [
+    "2023-10-03",
+    "2023-10-23",
+    "2023-11-22",
+    "2023-12-27",
+    "2023/2675",
+    "578票",
+    "12月27日正式生效"
+  ],
+  "products": [
+    {
+      "hts": "EU_ACI_TARIFF_QUOTA",
+      "label": "对域外经济胁迫的惩罚性关税与配额反制授权",
+      "category": "official_fact",
+      "origin": "第三国贸易对象",
+      "proposed_additional_rate_pct": 0
+    },
+    {
+      "hts": "EU_ACI_SERVICES_PROCUREMENT_IP",
+      "label": "公共采购排除、服务贸易、投资及知识产权限制授权",
+      "category": "official_fact",
+      "origin": "第三国贸易对象",
+      "proposed_additional_rate_pct": 0
+    }
+  ],
+  "facts": [
+    {
+      "id": "BF01",
+      "category": "official_fact",
+      "public_date": "2023-06-06",
+      "label": "欧洲议会与理事会审议《反胁迫工具法案》最终文本",
+      "text": "为应对近年来欧盟及成员国遭遇的域外单边关税威胁与经济施压，欧洲议会国际贸易委员会（INTA）与欧盟理事会正审议《反胁迫工具法案》（ACI）最终立法文本。法案拟授权欧盟在认定第三国实施经济胁迫且外交斡旋无效后，动用关税、配额、公共采购排除、服务贸易及知识产权限制等一揽子反制手段。"
+    },
+    {
+      "id": "BF02",
+      "category": "official_fact",
+      "public_date": "2023-06-06",
+      "target_products": [
+        "EU_ACI_TARIFF_QUOTA",
+        "EU_ACI_SERVICES_PROCUREMENT_IP"
+      ],
+      "label": "成员国权限博弈与“最后手段”豁免保障条款",
+      "text": "法国及战略自主派主张赋予欧委会更快速的反制触发权以增强威慑力；而德国工业联合会（BDI）及北欧自由贸易成员国担心工具被泛化为保护主义手段、引发域外大型市场报复，力主保留“经济胁迫须由欧盟理事会特定多数（QMV）认定”以及“仅作最后手段并须先经外交斡旋与评估欧洲企业受损”的法定豁免约束。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "EU_STRAT_AUTO_SET",
+      "category": "teaching_setting",
+      "owner": "eu_strategic_autonomy_coalition",
+      "label": "欧洲战略自主与工业主权联盟设定",
+      "text": "法国及欧洲本土战略制造产业联盟（国内生产保护类）力主快速通过强有力的ACI法案，赋予欧盟涵盖关税、公共采购与知识产权的全谱系反制威慑工具。"
+    },
+    {
+      "id": "EU_BDI_EXPORT_SET",
+      "category": "teaching_setting",
+      "owner": "eu_export_industry_bdi",
+      "label": "德国及欧洲出口工业协会（BDI）设定",
+      "text": "高度依赖全球市场的欧洲机械、化工与出口企业联合会（进口投入依赖类）不反对威慑原则，但强烈要求法案保留严格的理事会特定多数把关、外交前置与欧洲企业受损豁免保障条款。"
+    },
+    {
+      "id": "EP_INTA_SET",
+      "category": "teaching_setting",
+      "owner": "eu_parliament_inta",
+      "label": "欧洲议会国际贸易委员会（INTA）设定",
+      "text": "欧洲议会跨党派立法起草委员会致力于尽早完成ACI立法以补齐欧盟贸易防御短板，同时平衡战略威慑与WTO合规程序。"
+    },
+    {
+      "id": "FOREIGN_PARTNERS_ACI_SET",
+      "category": "teaching_setting",
+      "owner": "foreign_trading_partners",
+      "label": "主要域外贸易伙伴设定",
+      "text": "域外主要大国贸易伙伴警示欧盟切勿将单边“反胁迫”定义武器化，否则将破坏WTO多边争端机制并引发对等市场准入限制。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "eu_export_industry_bdi",
+      "label": "欧洲出口工业与德国BDI联盟",
+      "camp": "interest_group",
+      "group_type": "import_input",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EU_BDI_EXPORT_SET"
+      ],
+      "product_scope": [
+        "EU_ACI_TARIFF_QUOTA",
+        "EU_ACI_SERVICES_PROCUREMENT_IP"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "eu_strategic_autonomy_coalition",
+      "label": "欧洲战略自主工业联盟",
+      "camp": "interest_group",
+      "group_type": "domestic_protection",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EU_STRAT_AUTO_SET"
+      ],
+      "product_scope": [
+        "EU_ACI_TARIFF_QUOTA",
+        "EU_ACI_SERVICES_PROCUREMENT_IP"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "eu_parliament_inta",
+      "label": "欧洲议会国际贸易委员会（INTA）",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EP_INTA_SET"
+      ],
+      "product_scope": [
+        "EU_ACI_TARIFF_QUOTA",
+        "EU_ACI_SERVICES_PROCUREMENT_IP"
+      ],
+      "allowed_skills": [
+        "legislative_action",
+        "congressional_inquiry",
+        "congressional_letter"
+      ]
+    },
+    {
+      "id": "foreign_trading_partners",
+      "label": "域外主要贸易伙伴政府",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "FOREIGN_PARTNERS_ACI_SET"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "eu_council_commission",
+      "label": "欧盟理事会与欧委会执行端",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "review_committee",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "EU_ACI_TARIFF_QUOTA",
+        "EU_ACI_SERVICES_PROCUREMENT_IP"
+      ],
+      "allowed_skills": [
+        "review_recommendation",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "eu_parliament_inta",
+      "skill_code": "legislative_action",
+      "label": "欧洲议会INTA推进《反胁迫工具法案》最终立法草案"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_strategic_autonomy_coalition",
+      "skill_code": "submit_comment",
+      "label": "战略自主工业联盟主张保留强力关税与采购/IP反制工具"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_export_industry_bdi",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "eu_parliament_inta"
+      ],
+      "label": "欧洲出口工业游说议会明确理事会QMV与最后手段保障"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "foreign_trading_partners",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "public_rebuttal",
+        "foreign_preemptive_warning": "targeted_retaliation",
+        "export_safeguard_focus": "public_rebuttal"
+      },
+      "label": "域外伙伴回应（公开质疑单边化 vs 警告对等市场准入反制）"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_parliament_inta",
+      "skill_code": "legislative_action",
+      "label": "欧洲议会审议修订程序保障条款并推进全会表决"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "eu_council_commission",
+      "skill_code": "final_decision",
+      "label": "欧盟理事会与欧委会最终批准ACI条例并确立执行规则"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "eu_export_industry_bdi",
+      "skill_code": "request_exemption",
+      "label": "欧洲出口工业提请欧委会明确企业利益受损评估与豁免细则"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "eu_council_commission",
+      "skill_code": "post_adjustment",
+      "label": "欧委会发布ACI外交斡旋前置与企业受损豁免执行指引"
+    }
+  ],
+  "branch_after_index": 3,
+  "comparison_options": [
+    "foreign_preemptive_warning",
+    "export_safeguard_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：通过ACI全谱系反制立法 + 理事会特定多数与最后手段保障",
+      "committee_instruction": "在确立欧盟反经济胁迫强力威慑工具的同时，妥善嵌入理事会特定多数认定与外交前置机制。",
+      "foreign_instruction": "域外主要贸易伙伴公开质疑单边工具可能冲击WTO框架，但未发出直接报复威胁。"
+    },
+    "foreign_preemptive_warning": {
+      "label": "只改「外方回应」：域外大国明确警告若欧盟单边动用ACI将对等排除欧企采购",
+      "committee_instruction": "面对域外贸易伙伴发出的直接对等报复警告，权衡是强化强硬威慑条款还是收紧启动门槛。",
+      "foreign_instruction": "域外主要贸易伙伴发出强硬反制警告，称若欧盟单边动用ACI将立即对欧洲企业实施对等公共采购与市场准入限制。"
+    },
+    "export_safeguard_focus": {
+      "label": "只改「审查权重」：优先保护欧洲外向型工业免受连锁贸易冲突波及",
+      "committee_instruction": "优先回应德国与北欧出口企业关切，倾向修订增设更严格的豁免保障、经济影响评估与理事会否决机制。",
+      "foreign_instruction": "域外主要贸易伙伴公开质疑单边工具可能冲击WTO框架。"
+    }
+  },
+  "history_file": "evaluation/eu_anti_coercion_instrument_2023_historical_results.json"
+}

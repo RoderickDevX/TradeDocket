@@ -1,0 +1,269 @@
+[
+  {
+    "id": "S08_WL_OILSEED_ASSOC_TARGETED_LOBBY",
+    "drawer": "03_lobby_and_pressure",
+    "info_type": "定向游说与政治施压",
+    "speaker": "wl_oilseed_assoc",
+    "speaker_camp": "interest_group",
+    "step": 8,
+    "stage": "02_evaluate",
+    "skill_code": "targeted_lobby",
+    "visibility": "targeted_lobby",
+    "published": false,
+    "receivers": [
+      "parl_export_market"
+    ],
+    "evidence_ids": [
+      "AP_OILSEED",
+      "AF07",
+      "AF01",
+      "AF02",
+      "AF04"
+    ],
+    "summary": "本协会定向游说出口型议员，请其施压OFT在最终清单中剔除农产品反制风险敞口。",
+    "payload": {
+      "simulated": true,
+      "actor_id": "wl_oilseed_assoc",
+      "skill_code": "targeted_lobby",
+      "summary": "本协会定向游说出口型议员，请其施压OFT在最终清单中剔除农产品反制风险敞口。",
+      "rationale": "• 东海共和国第34号公告拟对西洲油料作物等农产品对等加征25%关税，本行业出口敞口直接暴露，须在最终清单定案前争取缓冲。\n• 拟议清单五税目均非农产品，但反制风险由本行业承担，出口型议员选区种植者与出口商利益高度重合。\n• 请议员以联名信或听证质询方式要求OFT评估反制对西洲联邦农业出口的连带损害，并纳入第72条审查记录。",
+      "evidence_ids": [
+        "AP_OILSEED",
+        "AF07",
+        "AF01",
+        "AF02",
+        "AF04"
+      ],
+      "uncertainties": [
+        "出口型议员团体的具体名单与联名意愿尚未确认",
+        "东海共和国反制清单最终范围与生效时间未定",
+        "OFT是否将农业出口连带损害纳入审查记录尚待观察"
+      ],
+      "policy_state_changed": false,
+      "receivers": [
+        "parl_export_market"
+      ]
+    }
+  },
+  {
+    "id": "S09_BAIHUI_RETAIL_TARGETED_LOBBY",
+    "drawer": "03_lobby_and_pressure",
+    "info_type": "定向游说与政治施压",
+    "speaker": "baihui_retail",
+    "speaker_camp": "interest_group",
+    "step": 9,
+    "stage": "02_evaluate",
+    "skill_code": "targeted_lobby",
+    "visibility": "targeted_lobby",
+    "published": false,
+    "receivers": [
+      "parl_supply_chain"
+    ],
+    "evidence_ids": [
+      "AP_BAIHUI",
+      "AF02",
+      "AF08",
+      "AF13",
+      "AF11",
+      "S04_BAIHUI_RETAIL_SUBMIT_COMMENT"
+    ],
+    "summary": "百汇零售定向游说供应链型议员，请其向OFT施压删除家用平板显示终端与自动温控调节器两税目。",
+    "payload": {
+      "simulated": true,
+      "actor_id": "baihui_retail",
+      "skill_code": "targeted_lobby",
+      "summary": "百汇零售定向游说供应链型议员，请其向OFT施压删除家用平板显示终端与自动温控调节器两税目。",
+      "rationale": "• 两税目均面向西洲联邦普通家庭零售，加税直接推高消费价格，与公告宣称的消费者冲击筛选原则相悖。\n• 家用平板显示终端非东海纲要核心前沿领域，关联薄弱；温控器本土及盟友有产能但短期切换难，税负将挤压本地零售运营与就业。\n• 请议员在公开听证前联名致函OFT，要求将两税目从拟议清单中删除。",
+      "evidence_ids": [
+        "AP_BAIHUI",
+        "AF02",
+        "AF08",
+        "AF13",
+        "AF11",
+        "S04_BAIHUI_RETAIL_SUBMIT_COMMENT"
+      ],
+      "uncertainties": [
+        "两税目替代来源国供应能力与切换周期缺乏量化评估",
+        "供应链型议员团体的具体联名意向与施压效果尚待确认"
+      ],
+      "policy_state_changed": false,
+      "product_requests": [
+        {
+          "hts": "TARIFF_ITEM_01",
+          "request": "delete"
+        },
+        {
+          "hts": "TARIFF_ITEM_04",
+          "request": "delete"
+        }
+      ],
+      "receivers": [
+        "parl_supply_chain"
+      ]
+    }
+  },
+  {
+    "id": "S11_PARL_EXPORT_MARKET_CONGRESSIONAL_LETTER",
+    "drawer": "03_lobby_and_pressure",
+    "info_type": "定向游说与政治施压",
+    "speaker": "parl_export_market",
+    "speaker_camp": "congress",
+    "step": 11,
+    "stage": "02_evaluate",
+    "skill_code": "congressional_letter",
+    "visibility": "congress_pressure",
+    "published": false,
+    "receivers": [
+      "oft",
+      "itrc",
+      "wl_oilseed_assoc"
+    ],
+    "evidence_ids": [
+      "AP_PARL_EXP",
+      "AF07",
+      "AF02",
+      "AF04",
+      "AF12",
+      "AF08",
+      "S08_WL_OILSEED_ASSOC_TARGETED_LOBBY"
+    ],
+    "summary": "本团体联名致函OFT与ITRC，要求评估反制对农业出口的连带损害，并审慎处理消费者敏感税目。",
+    "payload": {
+      "simulated": true,
+      "actor_id": "parl_export_market",
+      "skill_code": "congressional_letter",
+      "summary": "本团体联名致函OFT与ITRC，要求评估反制对农业出口的连带损害，并审慎处理消费者敏感税目。",
+      "rationale": "• 东海共和国第34号公告拟对西洲联邦油料作物等农产品对等加征25%关税，本团体选区农户与出口商直接承压，须在最终清单定案前争取缓冲。\n• 药品与家用终端等税目若保留，将推高西洲联邦国内患者与家庭消费成本，与公告宣称的消费者冲击筛选原则相悖。\n• 请OFT将农业出口连带损害纳入第72条审查记录，并在听证中安排出口型议员质询。",
+      "evidence_ids": [
+        "AP_PARL_EXP",
+        "AF07",
+        "AF02",
+        "AF04",
+        "AF12",
+        "AF08",
+        "S08_WL_OILSEED_ASSOC_TARGETED_LOBBY"
+      ],
+      "uncertainties": [
+        "联名信具体联署议员人数与名单尚未确认",
+        "东海共和国反制清单最终范围与生效时间未定",
+        "OFT是否将农业出口连带损害纳入审查记录尚待观察"
+      ],
+      "policy_state_changed": false,
+      "receivers": [
+        "oft",
+        "itrc",
+        "wl_oilseed_assoc"
+      ]
+    }
+  },
+  {
+    "id": "S12_PARL_SUPPLY_CHAIN_CONGRESSIONAL_LETTER",
+    "drawer": "03_lobby_and_pressure",
+    "info_type": "定向游说与政治施压",
+    "speaker": "parl_supply_chain",
+    "speaker_camp": "congress",
+    "step": 12,
+    "stage": "02_evaluate",
+    "skill_code": "congressional_letter",
+    "visibility": "congress_pressure",
+    "published": false,
+    "receivers": [
+      "oft",
+      "itrc",
+      "baihui_retail",
+      "kangrui_medical",
+      "wl_pharma_assoc"
+    ],
+    "evidence_ids": [
+      "AP_PARL_SUP",
+      "AF02",
+      "AF08",
+      "AF12",
+      "AF09",
+      "AF13",
+      "S04_BAIHUI_RETAIL_SUBMIT_COMMENT",
+      "S06_WL_PHARMA_ASSOC_SUBMIT_COMMENT",
+      "S09_BAIHUI_RETAIL_TARGETED_LOBBY"
+    ],
+    "summary": "联名致函OFT与ITRC，要求删除家用显示终端、降糖药、超声诊断仪三税目，温控器设豁免。",
+    "payload": {
+      "simulated": true,
+      "actor_id": "parl_supply_chain",
+      "skill_code": "congressional_letter",
+      "summary": "联名致函OFT与ITRC，要求删除家用显示终端、降糖药、超声诊断仪三税目，温控器设豁免。",
+      "rationale": "• 家用显示终端非东海纲要核心领域，本土无整机产能，加税直接推高普通家庭零售价。\n• 降糖药与超声仪属患者日常必需与医院采购，受FMDA审批约束短期难切换，税负转嫁患者与公共医疗预算。\n• 温控器兼具民用零售与下游装配中间件属性，建议设民用豁免或过渡期，避免误伤本土中小企业。",
+      "evidence_ids": [
+        "AP_PARL_SUP",
+        "AF02",
+        "AF08",
+        "AF12",
+        "AF09",
+        "AF13",
+        "S04_BAIHUI_RETAIL_SUBMIT_COMMENT",
+        "S06_WL_PHARMA_ASSOC_SUBMIT_COMMENT",
+        "S09_BAIHUI_RETAIL_TARGETED_LOBBY"
+      ],
+      "uncertainties": [
+        "三税目替代来源国供应能力与切换周期缺乏量化评估",
+        "温控器民用与工业用途的税则区分方案尚未明确"
+      ],
+      "policy_state_changed": false,
+      "receivers": [
+        "oft",
+        "itrc",
+        "baihui_retail",
+        "kangrui_medical",
+        "wl_pharma_assoc"
+      ]
+    }
+  },
+  {
+    "id": "S13_PARL_IMPORT_COMPETING_CONGRESSIONAL_LETTER",
+    "drawer": "03_lobby_and_pressure",
+    "info_type": "定向游说与政治施压",
+    "speaker": "parl_import_competing",
+    "speaker_camp": "congress",
+    "step": 13,
+    "stage": "02_evaluate",
+    "skill_code": "congressional_letter",
+    "visibility": "congress_pressure",
+    "published": false,
+    "receivers": [
+      "oft",
+      "itrc",
+      "wl_machine_assoc"
+    ],
+    "evidence_ids": [
+      "AP_PARL_IMP",
+      "AF10",
+      "AF13",
+      "AF02",
+      "S07_WL_MACHINE_ASSOC_SUBMIT_COMMENT"
+    ],
+    "summary": "联名致信OFT与ITRC，力挺保留数控车床与温控器税目，守住本土制造就业底线。",
+    "payload": {
+      "simulated": true,
+      "actor_id": "parl_import_competing",
+      "skill_code": "congressional_letter",
+      "summary": "联名致信OFT与ITRC，力挺保留数控车床与温控器税目，守住本土制造就业底线。",
+      "rationale": "• 选区就业与本土工业母机、自控仪表制造深度绑定，两税目直接对应东海纲要重点领域，加税可对冲不公平竞争。\n• 本土及北陆盟友具备供应能力，下游可切换来源，对国内消费者冲击可控，不构成不成比例损害。\n• 药品与家用终端非我核心关切，但须防止清单缩水削弱整体救济效力。",
+      "evidence_ids": [
+        "AP_PARL_IMP",
+        "AF10",
+        "AF13",
+        "AF02",
+        "S07_WL_MACHINE_ASSOC_SUBMIT_COMMENT"
+      ],
+      "uncertainties": [
+        "下游装配企业切换供应商的具体成本与周期尚缺量化数据",
+        "北陆盟友产能能否及时填补温控器缺口有待核实"
+      ],
+      "policy_state_changed": false,
+      "receivers": [
+        "oft",
+        "itrc",
+        "wl_machine_assoc"
+      ]
+    }
+  }
+]

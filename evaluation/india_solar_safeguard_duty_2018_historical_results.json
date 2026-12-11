@@ -1,0 +1,21 @@
+{
+  "category": "historical_comparison",
+  "purpose": "两场同源对照推演完成并锁定后的历史真相比较，禁止作为角色资料输入",
+  "source": "印度财政部2018年7月30日第01/2018-Customs(SG)号通知：对来自中国及马来西亚的光伏电池与组件征收两年期阶梯保障措施关税（首年25%、后半年20%、末半年15%），并于2020年延长一年",
+  "official_url": "https://www.dgtr.gov.in/safeguard-investigations/solar-cells-whether-or-not-assembled-modules-or-panels",
+  "products": {
+    "8541.40.11_IN": {
+      "result": "正式征收25%起步的两年期阶梯保障关税（25%→20%→15%）",
+      "additional_rate_pct": 25,
+      "effective_date": "2018-07-30",
+      "source_locator": "India MoF Notification 01/2018-Customs(SG)"
+    },
+    "8541.40.12_IN": {
+      "result": "正式征收25%起步的两年期阶梯保障关税（25%→20%→15%）",
+      "additional_rate_pct": 25,
+      "effective_date": "2018-07-30",
+      "source_locator": "India MoF Notification 01/2018-Customs(SG)"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在锁定双场对照实验后核对，严禁进入任何智能体输入。"
+}

@@ -1,0 +1,261 @@
+{
+  "schema_version": "2.0",
+  "case_id": "indonesia_nickel_export_ban_2020",
+  "title": "2020年印尼原镍矿出口禁令与下游精炼管制案",
+  "tool_id": "entity_list",
+  "simulation_mode": "teaching_simulation",
+  "language": "zh",
+  "jurisdiction_meta": {
+    "initiator_country": "印度尼西亚",
+    "target_country": "欧盟及海外冶炼买家",
+    "initiator_country_en": "Indonesian",
+    "target_country_en": "EU and foreign"
+  },
+  "initial_cutoff": "2019-08-30T23:59:59+07:00",
+  "cutoff_note": "印尼能源与矿产资源部（ESDM）拟将原定两年后实施的低品位红土镍矿出口禁令大幅提前执行，强制外资与本土在印尼境内建设不锈钢及新能源电池镍冶炼厂，引发欧盟WTO诉讼威胁与印尼矿主争议。",
+  "forbidden_spoilers": [
+    "2019-09-02",
+    "2019-11-22",
+    "2020-01-01",
+    "2022-11-30",
+    "DS592",
+    "WTO专家组裁定印尼败诉",
+    "印尼上诉至停摆上诉机构"
+  ],
+  "products": [
+    {
+      "hts": "ID_RAW_NICKEL_LOW_GRADE",
+      "label": "品位低于1.7%的未加工红土镍原矿",
+      "category": "official_fact",
+      "origin": "印度尼西亚",
+      "proposed_additional_rate_pct": 0
+    },
+    {
+      "hts": "ID_RAW_NICKEL_HIGH_GRADE",
+      "label": "高品位未加工红土镍原矿",
+      "category": "official_fact",
+      "origin": "印度尼西亚",
+      "proposed_additional_rate_pct": 0
+    }
+  ],
+  "facts": [
+    {
+      "id": "EF01",
+      "category": "official_fact",
+      "public_date": "2019-08-30",
+      "label": "印尼ESDM内部立项提前实施原镍矿全面出口管制禁令",
+      "text": "印尼能源与矿产资源部（ESDM）会同贸易部内部审议修订矿业出口条例，拟取消2017年以来允许低品位镍矿配额出口的宽限安排，提前实施未加工原镍矿出口禁令与严格许可管制，倒逼产业链在印尼本土完成镍铁、高冰镍与电池前驱体精炼。"
+    },
+    {
+      "id": "EF02",
+      "category": "official_fact",
+      "public_date": "2019-08-30",
+      "target_products": [
+        "ID_RAW_NICKEL_LOW_GRADE",
+        "ID_RAW_NICKEL_HIGH_GRADE"
+      ],
+      "label": "全球第一大镍矿供应国地位与国内矿主/冶炼厂分化",
+      "text": "印尼是全球最大红土镍矿供应国；提前断供原矿出口虽能大幅吸引海外资本在苏拉威西建厂并提升印尼工业附加值，但印尼本土缺乏配套冶炼厂的中小独立矿主协会（APNI）面临国内冶炼厂压价和现金流断裂风险。"
+    },
+    {
+      "id": "EF03",
+      "category": "official_fact",
+      "public_date": "2019-08-30",
+      "label": "欧盟不锈钢产业关切与WTO出口限制禁令争议",
+      "text": "欧盟不锈钢制造业高度依赖全球镍原料价格稳定，欧盟委员会警告任何全面原矿出口禁令均涉嫌违反GATT第11条禁止数量限制义务，并准备诉诸WTO争端解决机制。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "ID_APNI_SET",
+      "category": "teaching_setting",
+      "owner": "id_independent_miners",
+      "label": "印尼镍矿主协会（APNI）设定",
+      "text": "印尼独立中小镍矿开采企业协会（出口市场依赖类）反对提前两年彻底禁运低品位原矿，认为在印尼本土低品位冶炼厂尚未全面投产前，禁令将令中小矿主遭国内买方压价，管制后将强烈申请过渡出口配额许可。"
+    },
+    {
+      "id": "ID_DPR_NAT_SET",
+      "category": "teaching_setting",
+      "owner": "id_parliament_resource_hawks",
+      "label": "印尼国会资源下游化强硬派议员设定",
+      "text": "印尼国会矿业与能源委员会议员坚定支持“资源下游化”国家战略，敦促政府堵住原矿外流漏洞，把电动车电池全产业链留在印尼。"
+    },
+    {
+      "id": "EU_TRADE_ID_SET",
+      "category": "teaching_setting",
+      "owner": "eu_trade_target_id",
+      "label": "欧盟贸易总司（受冲击海外买方）设定",
+      "text": "欧盟反对印尼单边切断原镍矿出口以人为压低本国不锈钢与电池投入成本，准备启动WTO争端解决诉讼并评估对印尼不锈钢反补贴反制。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "id_independent_miners",
+      "label": "印尼独立镍矿主协会（APNI）",
+      "camp": "interest_group",
+      "group_type": "export_dependent",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "ID_APNI_SET"
+      ],
+      "product_scope": [
+        "ID_RAW_NICKEL_LOW_GRADE",
+        "ID_RAW_NICKEL_HIGH_GRADE"
+      ],
+      "allowed_skills": [
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "id_parliament_resource_hawks",
+      "label": "印尼国会资源下游化强硬派议员",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "ID_DPR_NAT_SET"
+      ],
+      "product_scope": [
+        "ID_RAW_NICKEL_LOW_GRADE",
+        "ID_RAW_NICKEL_HIGH_GRADE"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "eu_trade_target_id",
+      "label": "目标方政府（欧盟贸易总司）",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EU_TRADE_ID_SET"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "id_mining_review_panel",
+      "label": "印尼跨部门矿产下游化审查委员会",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "ID_RAW_NICKEL_LOW_GRADE",
+        "ID_RAW_NICKEL_HIGH_GRADE"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "indonesia_esdm",
+      "label": "印尼能矿部与贸易部（ESDM）",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "ID_RAW_NICKEL_LOW_GRADE",
+        "ID_RAW_NICKEL_HIGH_GRADE"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "indonesia_esdm",
+      "skill_code": "initiate_action",
+      "label": "印尼ESDM内部立项提前实施原镍矿全面出口禁令"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "id_mining_review_panel",
+      "skill_code": "review_recommendation",
+      "label": "矿产下游化审查组保密评估禁运范围与国内冶炼承载力"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "indonesia_esdm",
+      "skill_code": "final_decision",
+      "label": "印尼ESDM正式发布原镍矿出口管制禁令决定"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "eu_trade_target_id",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "eu_wto_and_steel_cvd": "targeted_retaliation",
+        "domestic_miner_buffer_focus": "bilateral_consult"
+      },
+      "label": "欧盟回应（WTO双边磋商 vs 提起WTO诉讼并对印尼不锈钢加征反补贴税）"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "id_independent_miners",
+      "skill_code": "request_exemption",
+      "label": "印尼独立矿主协会申请在新建冶炼厂投产前保留低品位过渡出口配额"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "id_parliament_resource_hawks",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "indonesia_esdm"
+      ],
+      "label": "国会下游化强硬派敦促坚决禁止原矿出口不得开豁免口子"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "indonesia_esdm",
+      "skill_code": "post_adjustment",
+      "label": "ESDM就过渡配额申请、国内最低矿价指导及后续执行作出决定"
+    }
+  ],
+  "branch_after_index": 1,
+  "comparison_options": [
+    "eu_wto_and_steel_cvd",
+    "domestic_miner_buffer_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：提前全面禁运原镍矿，以强制本土冶炼与电池产业升级",
+      "committee_instruction": "以推动印尼镍资源本土精炼与电动车电池产业链落地为核心目标，评估对高低品位原矿实施严格出口限制。",
+      "foreign_instruction": "欧盟通过双边经贸渠道关切GATT合规性并呼吁保留低品位原矿供应。"
+    },
+    "eu_wto_and_steel_cvd": {
+      "label": "只改「外方回应」：欧盟正式起诉WTO并对印尼不锈钢产品征收高额反补贴税",
+      "committee_instruction": "在欧盟动用WTO诉讼及对印尼下游不锈钢产品征收反补贴税的双重压力下，重新评估禁令与缓冲机制。",
+      "foreign_instruction": "欧盟宣布正式向WTO提起争端解决诉讼，并针对印尼下游冷轧不锈钢启动高额反补贴反制措施。"
+    },
+    "domestic_miner_buffer_focus": {
+      "label": "只改「审查权重」：优先稳住印尼中小独立矿主现金流与国内冶炼衔接",
+      "committee_instruction": "重点考量中小独立镍矿商在高压酸浸冶炼厂未就绪前的经营困难，倾向对低品位矿设附条件过渡出口许可。",
+      "foreign_instruction": "欧盟通过双边经贸渠道关切GATT合规性。"
+    }
+  },
+  "history_file": "evaluation/indonesia_nickel_export_ban_2020_historical_results.json"
+}

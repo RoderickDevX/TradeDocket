@@ -1,0 +1,17 @@
+{
+  "id": "6f1d3ac9-3e85-4f72-924c-e087d70c9860",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 5723,
+    "completion_tokens": 282,
+    "total_tokens": 6005,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 5723
+  },
+  "content": "{\"simulated\": true, \"actor_id\": \"congress_tech_and_rural\", \"skill_code\": \"congressional_letter\", \"summary\": \"Caucus urges BIS to grant a Temporary General License for rural legacy maintenance and calibrated case-by-case licensing for non-sensitive commercial chips.\", \"rationale\": \"• A TGL for deployed rural gear averts emergency-communications outages for small U.S. carriers lacking transition funding, without expanding sensitive capacity.\\n• Case-by-case licensing of non-sensitive commercial chips preserves the U.S. R&D revenue base while frontier EDA and core 5G chokepoints stay controlled.\\n• We back calibrated enforcement within the existing ERC framework rather than overriding it.\", \"evidence_ids\": [\"HP_CONG_PRAG\", \"HF02\", \"HF07\", \"HF08\", \"HF12\", \"S08_US_RURAL_CARRIERS_TARGETED_LOBBY\", \"S09_US_SEMI_INDUSTRY_TARGETED_LOBBY\"], \"uncertainties\": [\"Scope and duration of any TGL relief remain unconfirmed.\", \"Definition of non-sensitive chip variants eligible for case-by-case licensing is undefined.\"], \"policy_state_changed\": false, \"receivers\": [\"bis\", \"erc\", \"us_rural_carriers\", \"us_semi_industry\"]}",
+  "elapsed_seconds": 1.294
+}

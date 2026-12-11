@@ -1,0 +1,438 @@
+{
+  "schema_version": "2.0",
+  "case_id": "section301_2024_ev_battery",
+  "title": "2024年美国对华301关税四年期复审（电动车/电池/岸桥/医疗）",
+  "tool_id": "tariff_301",
+  "simulation_mode": "teaching_simulation",
+  "initial_cutoff": "2024-05-22T23:59:59-04:00",
+  "cutoff_note": "USTR发布301四年期复审拟议加税公告，拟对华电动汽车加征100%、车用锂电池及港口岸桥与医用丁腈手套加征25%关税，公开征求各方意见。",
+  "forbidden_spoilers": [
+    "2024-09-13",
+    "2024-09-27",
+    "9月13日",
+    "9月27日",
+    "50%在2025年",
+    "最终修改清单"
+  ],
+  "products": [
+    {
+      "hts": "8703.80.00",
+      "label": "纯电动汽车",
+      "category": "official_fact",
+      "origin": "中国",
+      "proposed_additional_rate_pct": 100
+    },
+    {
+      "hts": "8507.60.00",
+      "label": "车用动力锂离子电池",
+      "category": "official_fact",
+      "origin": "中国",
+      "proposed_additional_rate_pct": 25
+    },
+    {
+      "hts": "8426.19.00",
+      "label": "船岸集装箱起重机（岸桥）",
+      "category": "official_fact",
+      "origin": "中国",
+      "proposed_additional_rate_pct": 25
+    },
+    {
+      "hts": "4015.12.10",
+      "label": "医用一次性丁腈橡胶手套",
+      "category": "official_fact",
+      "origin": "中国",
+      "proposed_additional_rate_pct": 25
+    }
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "category": "official_fact",
+      "label": "四年期法定复审与拟议加税",
+      "public_date": "2024-05-14",
+      "text": "依据《1974年贸易法》301条款四年期法定复审报告，白宫指示USTR拟提高约180亿美元中国商品关税，包括将电动汽车关税由25%提至100%，车用锂电池由7.5%提至25%，港口岸桥由0%提至25%，医用橡胶手套由7.5%提至25%。当前处于拟议征求意见阶段，尚未正式实施。"
+    },
+    {
+      "id": "F02",
+      "category": "official_fact",
+      "label": "公众意见征集范围",
+      "public_date": "2024-05-22",
+      "text": "USTR在《联邦公报》公告就拟议加税幅度、生效日期及机械设备与医疗耗材排除程序公开征求公众意见，重点评估消除不公平技术转让行为的有效性以及对美国经济、供应链与消费者的影响。"
+    },
+    {
+      "id": "F03",
+      "category": "official_fact",
+      "label": "电动汽车与动力电池产业背景",
+      "public_date": "2024-05-14",
+      "target_products": [
+        "8703.80.00",
+        "8507.60.00"
+      ],
+      "text": "目前中国产纯电动汽车在美国市场存量占比极低，本土车企正依托《通胀削减法案》投资建设北美电动车与电池产能；车用锂电池正处于本土产能爬坡期，部分车企短期仍依赖跨境电池及材料供应。"
+    },
+    {
+      "id": "F04",
+      "category": "official_fact",
+      "label": "船岸集装箱起重机采购现状",
+      "public_date": "2024-05-22",
+      "target_products": [
+        "8426.19.00"
+      ],
+      "text": "美国港口大型船岸集装箱起重机高度依赖中国制造商，单台订购与交付周期长达18至36个月，且美国本土短期内尚无现成大规模整机替代产能，多家美国公共港口在公告前已签署采购合同。"
+    },
+    {
+      "id": "F05",
+      "category": "official_fact",
+      "label": "医用丁腈手套供应背景",
+      "public_date": "2024-05-22",
+      "target_products": [
+        "4015.12.10"
+      ],
+      "text": "美国医院与诊所大量消耗一次性医用橡胶手套，东南亚与美国本土均存在替代供应商，但完全切换认证与合同采购需要过渡时间，拟议方案初步设定2026年生效。"
+    },
+    {
+      "id": "F06",
+      "category": "official_fact",
+      "label": "中方公开立场与交涉",
+      "public_date": "2024-05-14",
+      "text": "中国商务部发表声明坚决反对美方泛化政治议题、进一步提高301关税，指出此举违背WTO裁决与双边共识，并表示将采取坚决措施捍卫自身权益。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "UAW_SETTING",
+      "category": "teaching_setting",
+      "owner": "uaw_alliance",
+      "label": "美国汽车工人联合会与本土制造设定",
+      "text": "美国汽车工人联合会与本土新能源制造联盟（国内生产保护类）强烈支持将电动车税率提至100%并保留电池25%关税，防止低价进口冲击北美新建工厂与汽车产业就业。"
+    },
+    {
+      "id": "PORTS_SETTING",
+      "category": "teaching_setting",
+      "owner": "us_ports_assoc",
+      "label": "美国港口协会设定",
+      "text": "美国港口协会（进口投入依赖类）反对对岸桥立即加征25%关税，指出美国本土缺乏现成替代产能，至少应对公告前已签合同给予明确豁免或延期，以免推高港口基建与海运物流成本。"
+    },
+    {
+      "id": "HEALTH_SETTING",
+      "category": "teaching_setting",
+      "owner": "us_health_dist",
+      "label": "美国医疗供应链与医院协会设定",
+      "text": "美国医疗分销商与医院采购协会（进口投入依赖类）关注医用手套加税推高医疗机构运营成本，要求保留足够缓冲过渡期并避免突然提前加税。"
+    },
+    {
+      "id": "CONG_AUTO_SETTING",
+      "category": "teaching_setting",
+      "owner": "congress_auto_state",
+      "label": "汽车制造州议员团体设定",
+      "text": "来自密歇根、俄亥俄等汽车与电池制造州的议员敦促USTR坚定维持电动车100%与电池25%关税，甚至呼吁加快医疗防护用品脱钩步伐。"
+    },
+    {
+      "id": "CONG_PORT_SETTING",
+      "category": "teaching_setting",
+      "owner": "congress_port_state",
+      "label": "沿海港口与贸易州议员团体设定",
+      "text": "来自东西海岸港口州的议员呼吁USTR在推进战略产业关税时，为港口已签约岸桥和医院必需品设立务实豁免条款。"
+    },
+    {
+      "id": "CHINA_2024_SETTING",
+      "category": "teaching_setting",
+      "owner": "china_gov",
+      "label": "中国政府设定",
+      "text": "中国政府反驳美方301四年期复审加税，同时权衡通过双边经贸沟通机制交涉与对美方大排量汽车、农产品或化工品采取反制措施。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "uaw_alliance",
+      "label": "美国汽车工人联合会与本土制造联盟",
+      "camp": "interest_group",
+      "group_type": "labor_employment",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "UAW_SETTING"
+      ],
+      "product_scope": [
+        "8703.80.00",
+        "8507.60.00"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "us_ports_assoc",
+      "label": "美国港口协会（AAPA）",
+      "camp": "interest_group",
+      "group_type": "import_input",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "PORTS_SETTING"
+      ],
+      "product_scope": [
+        "8426.19.00"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "us_health_dist",
+      "label": "美国医疗分销商与医院采购协会",
+      "camp": "interest_group",
+      "group_type": "import_input",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "HEALTH_SETTING"
+      ],
+      "product_scope": [
+        "4015.12.10"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "congress_auto_state",
+      "label": "汽车制造州进口竞争型议员团体",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CONG_AUTO_SETTING"
+      ],
+      "product_scope": [
+        "8703.80.00",
+        "8507.60.00",
+        "4015.12.10"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "congress_port_state",
+      "label": "沿海港口州供应链型议员团体",
+      "camp": "congress",
+      "congress_type": "supply_chain",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CONG_PORT_SETTING"
+      ],
+      "product_scope": [
+        "8426.19.00",
+        "4015.12.10"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "china_gov",
+      "label": "目标国政府（中国政府）",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CHINA_2024_SETTING"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "committee",
+      "label": "跨部门301复审委员会",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "8703.80.00",
+        "8507.60.00",
+        "8426.19.00",
+        "4015.12.10"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "ustr",
+      "label": "美国贸易代表办公室 USTR",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "8703.80.00",
+        "8507.60.00",
+        "8426.19.00",
+        "4015.12.10"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "ustr",
+      "skill_code": "initiate_action",
+      "label": "USTR发布301四年期复审拟议加税公告"
+    },
+    {
+      "stage": "01_initiate",
+      "actor_id": "china_gov",
+      "skill_code": "public_rebuttal",
+      "label": "中方发表公开反对声明"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "uaw_alliance",
+      "skill_code": "submit_comment",
+      "label": "汽车工会提交支持高关税意见"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "us_ports_assoc",
+      "skill_code": "submit_comment",
+      "label": "港口协会提交岸桥豁免与反对意见"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "us_health_dist",
+      "skill_code": "submit_comment",
+      "label": "医疗供应链协会提交手套成本与缓冲意见"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "us_ports_assoc",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "congress_port_state"
+      ],
+      "label": "港口协会游说沿海州议员争取合同豁免"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "china_gov",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "foreign_retaliation": "targeted_retaliation",
+        "domestic_cost_focus": "bilateral_consult"
+      },
+      "label": "目标国政府回应（磋商 vs 精准反制）"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "congress_auto_state",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "ustr",
+        "committee",
+        "uaw_alliance"
+      ],
+      "label": "汽车州议员致信要求维持从严加税"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "congress_port_state",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "ustr",
+        "committee",
+        "us_ports_assoc"
+      ],
+      "label": "港口州议员致信呼吁岸桥合同豁免"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "committee",
+      "skill_code": "review_question",
+      "label": "301复审委员会就替代产能与合同周期提问"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "us_ports_assoc",
+      "skill_code": "hearing_response",
+      "label": "港口协会答复委员会关于岸桥交付周期质询"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "committee",
+      "skill_code": "review_recommendation",
+      "label": "301复审委员会提交逐项综合建议"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "ustr",
+      "skill_code": "final_decision",
+      "label": "USTR作出301四年期复审最终拍板"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "us_ports_assoc",
+      "skill_code": "request_exemption",
+      "label": "港口协会为公告前已订岸桥申请个案豁免"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "ustr",
+      "skill_code": "post_adjustment",
+      "label": "USTR批复港口岸桥过渡排除规则"
+    }
+  ],
+  "branch_after_index": 6,
+  "comparison_options": [
+    "foreign_retaliation",
+    "domestic_cost_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：按拟议方案常态审查",
+      "committee_instruction": "逐项权衡战略产业保护目标、本土替代产能进度以及港口和医院的短期过渡成本，给出明确逐项建议。",
+      "foreign_instruction": "目标国政府以双边交涉与WTO框架磋商为主，暂缓立即大规模反制。"
+    },
+    "foreign_retaliation": {
+      "label": "只改「外方回应」：中方对大排量汽车与化工品发出精准反制信号",
+      "committee_instruction": "逐项权衡战略产业保护目标、本土替代产能进度以及外方对等反制的连锁压力。",
+      "foreign_instruction": "目标国政府明确释放对美方大排量汽车及化工农产品启动对等反制调查的信号。"
+    },
+    "domestic_cost_focus": {
+      "label": "只改「审查权重」：强化通胀与基础设施/医疗成本评估",
+      "committee_instruction": "重点评估港口基建延误、物流涨价与医疗机构耗材成本上升对国内通胀与公共服务的冲击。",
+      "foreign_instruction": "目标国政府以双边交涉与WTO框架磋商为主，暂缓立即大规模反制。"
+    }
+  },
+  "history_file": "evaluation/section301_2024_ev_battery_historical_results.json"
+}

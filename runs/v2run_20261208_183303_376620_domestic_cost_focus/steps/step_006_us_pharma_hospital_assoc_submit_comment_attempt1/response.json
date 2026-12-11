@@ -1,0 +1,17 @@
+{
+  "id": "d23dff8e-ff6d-4c8a-9b86-b0973e8ac574",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 6210,
+    "completion_tokens": 318,
+    "total_tokens": 6528,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 6210
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"us_pharma_hospital_assoc\",\n  \"skill_code\": \"submit_comment\",\n  \"summary\": \"We urge USTR to delete insulin (3004.31.00) and medical ultrasound (9018.12.00), citing disproportionate harm to U.S. hospitals, pharmacies, and patients.\",\n  \"rationale\": \"• Insulin is a life-sustaining daily drug for U.S. diabetic patients; the duty falls on U.S. importers of record and pressures patient affordability.\\n• Ultrasound switching requires FDA clearance and clinical validation lead times, so the tariff cannot promptly redirect sourcing and instead burdens U.S. hospital budgets.\\n• Section 304(b) expressly weighs disproportionate harm to U.S. interests, which both subheadings implicate.\",\n  \"evidence_ids\": [\n    \"P_PHARMA_HOSP\",\n    \"F02\",\n    \"F03\",\n    \"F09\",\n    \"F12\"\n  ],\n  \"uncertainties\": [\n    \"Whether USTR will retain, remove, or add these subheadings after comments and hearings.\",\n    \"The final additional rate and any product exclusions.\"\n  ],\n  \"policy_state_changed\": false,\n  \"product_requests\": [\n    {\n      \"hts\": \"3004.31.00\",\n      \"request\": \"delete\"\n    },\n    {\n      \"hts\": \"9018.12.00\",\n      \"request\": \"delete\"\n    }\n  ]\n}",
+  "elapsed_seconds": 2.201
+}

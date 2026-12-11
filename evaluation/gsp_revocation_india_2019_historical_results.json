@@ -1,0 +1,27 @@
+{
+  "category": "historical_comparison",
+  "purpose": "两场同源对照推演完成并锁定后的历史真相比较，禁止作为角色资料输入",
+  "source": "白宫 2019年5月31日第9902号总统公告（2019年6月5日正式取消印度GSP待遇；印度于6月16日对28项美国商品生效报复关税）",
+  "official_url": "https://www.federalregister.gov/documents/2019/06/05/2019-11929/to-modify-the-list-of-beneficiary-developing-countries-under-the-trade-act-of-1974",
+  "products": {
+    "8708.30.50": {
+      "result": "取消GSP零关税待遇，恢复正常最惠国关税税率",
+      "additional_rate_pct": 5,
+      "effective_date": "2019-06-05",
+      "source_locator": "Proclamation 9902"
+    },
+    "2933.99.79": {
+      "result": "取消GSP零关税待遇，恢复正常最惠国关税税率",
+      "additional_rate_pct": 6.5,
+      "effective_date": "2019-06-05",
+      "source_locator": "Proclamation 9902"
+    },
+    "7113.19.50": {
+      "result": "取消GSP零关税待遇，恢复正常最惠国关税税率",
+      "additional_rate_pct": 5.5,
+      "effective_date": "2019-06-05",
+      "source_locator": "Proclamation 9902"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在锁定双场对照实验后核对，严禁进入任何智能体输入。"
+}

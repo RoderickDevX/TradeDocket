@@ -1,0 +1,352 @@
+{
+  "schema_version": "2.0",
+  "case_id": "china_australia_tariffs_2020_en_demo",
+  "title": "2020 China Anti-Dumping & Countervailing Duties on Australian Barley & Wine",
+  "tool_id": "tariff_301",
+  "simulation_mode": "teaching_simulation",
+  "language": "en",
+  "jurisdiction_meta": {
+    "initiator_country_en": "Chinese",
+    "target_country_en": "Australian"
+  },
+  "initial_cutoff": "2020-05-10T23:59:59+08:00",
+  "cutoff_note": "On May 10, 2020, China MOFCOM issued pre-final disclosure findings proposing ~80% combined anti-dumping and countervailing duties on Australian barley, while domestic wineries pushed for parallel trade-remedy duties (~107%) on Australian bottled wine.",
+  "forbidden_spoilers": [
+    "2020-05-18",
+    "2020-05-19",
+    "2021-03-26",
+    "2023-08-05",
+    "2024-03-29",
+    "80.5%",
+    "73.6%",
+    "218.4%",
+    "116.2%",
+    "Announcement No. 14",
+    "lifted in August 2023"
+  ],
+  "products": [
+    {
+      "hts": "1003.90.00",
+      "label": "Australian Barley (Malting & Feed)",
+      "category": "official_fact",
+      "origin": "Australia",
+      "proposed_additional_rate_pct": 80
+    },
+    {
+      "hts": "2204.21.00",
+      "label": "Australian Bottled Wine (<=2L)",
+      "category": "official_fact",
+      "origin": "Australia",
+      "proposed_additional_rate_pct": 107
+    }
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "category": "official_fact",
+      "public_date": "2020-05-10",
+      "label": "China MOFCOM Pre-Final Barley Disclosure and Wine Remedy Petition",
+      "text": "Following an 18-month investigation initiated in November 2018, China MOFCOM Trade Remedy Bureau circulated pre-final disclosure finding dumping and subsidization of Australian barley causing injury to Chinese growers, proposing ~80% combined duties; concurrently, Chinese winery associations petitioned for ~107% anti-dumping duties on Australian bottled wine."
+    },
+    {
+      "id": "F02",
+      "category": "official_fact",
+      "public_date": "2020-05-10",
+      "target_products": [
+        "1003.90.00",
+        "2204.21.00"
+      ],
+      "label": "Domestic Brewing Substitution and Beverage Market Profile",
+      "text": "Australia is a leading supplier of malting barley to Chinese breweries, though France, Canada, Ukraine, and Argentina offer alternative grain sources requiring short-term recipe adjustments. For bottled wine, Chile, France, Italy, and domestic Ningxia/Yantai vineyards offer broad substitutes, while Chinese wine distributors face near-term inventory disruption."
+    },
+    {
+      "id": "F03",
+      "category": "official_fact",
+      "public_date": "2020-05-10",
+      "label": "Bilateral Friction and WTO Dispute Horizon",
+      "text": "Amid deteriorating bilateral relations, the Australian government rejects dumping and subsidy allegations as inconsistent with market-based farm pricing, seeking bilateral technical consultations while signaling readiness to file a WTO dispute if punitive tariffs are enacted."
+    }
+  ],
+  "settings": [
+    {
+      "id": "CN_AGRI_PROTECT_SET",
+      "category": "teaching_setting",
+      "owner": "cn_domestic_agri_wine",
+      "label": "China Grain Growers & Domestic Wineries Assoc.",
+      "text": "Domestic Chinese barley growers and local wineries (domestic protection) strongly back 80% and 107% duties to offset low-priced Australian imports and defend domestic farm incomes."
+    },
+    {
+      "id": "CN_BREW_IMPORT_SET",
+      "category": "teaching_setting",
+      "owner": "cn_brewers_importers",
+      "label": "China Brewers & Beverage Importers Alliance",
+      "text": "Chinese maltsters, breweries, and wine importers (import-input) warn that 80% barley tariffs raise domestic brewing costs and squeeze small hospitality distributors, urging tariff reductions or transition relief."
+    },
+    {
+      "id": "CN_AGRI_DEL_SET",
+      "category": "teaching_setting",
+      "owner": "cn_agri_province_delegates",
+      "label": "Agricultural Province Policy Delegates",
+      "text": "Delegates from China grain-producing and domestic wine regions press MOFCOM to enforce strict trade-remedy tariffs to protect local rural livelihoods."
+    },
+    {
+      "id": "CN_COASTAL_DEL_SET",
+      "category": "teaching_setting",
+      "owner": "cn_coastal_trade_delegates",
+      "label": "Coastal Trade & Supply-Chain Delegates",
+      "text": "Delegates from coastal ports and consumer hubs urge MOFCOM to weigh domestic beverage manufacturing costs and smooth supply diversification."
+    },
+    {
+      "id": "AU_DFAT_SET",
+      "category": "teaching_setting",
+      "owner": "australia_dfat",
+      "label": "Australia DFAT",
+      "text": "Australia challenges the trade-remedy findings, proposes technical verification talks, and prepares a formal WTO dispute panel request if high duties are imposed."
+    }
+  ],
+  "actors": [
+    {
+      "id": "cn_domestic_agri_wine",
+      "label": "China Barley & Domestic Wine Assoc.",
+      "camp": "interest_group",
+      "group_type": "domestic_protection",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CN_AGRI_PROTECT_SET"
+      ],
+      "product_scope": [
+        "1003.90.00",
+        "2204.21.00"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "cn_brewers_importers",
+      "label": "China Brewers & Importers Alliance",
+      "camp": "interest_group",
+      "group_type": "import_input",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CN_BREW_IMPORT_SET"
+      ],
+      "product_scope": [
+        "1003.90.00",
+        "2204.21.00"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "cn_agri_province_delegates",
+      "label": "Agri-Province Policy Delegates",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CN_AGRI_DEL_SET"
+      ],
+      "product_scope": [
+        "1003.90.00",
+        "2204.21.00"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "cn_coastal_trade_delegates",
+      "label": "Coastal Trade Hub Delegates",
+      "camp": "congress",
+      "congress_type": "supply_chain",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CN_COASTAL_DEL_SET"
+      ],
+      "product_scope": [
+        "1003.90.00",
+        "2204.21.00"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "australia_dfat",
+      "label": "Australia DFAT (Target Gov)",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "AU_DFAT_SET"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "cn_trade_remedy_panel",
+      "label": "MOFCOM Trade Remedy Panel",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "1003.90.00",
+        "2204.21.00"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "china_mofcom",
+      "label": "China MOFCOM (Final Authority)",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "1003.90.00",
+        "2204.21.00"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "china_mofcom",
+      "skill_code": "initiate_action",
+      "label": "MOFCOM issues pre-final barley disclosure and wine inquiry notice"
+    },
+    {
+      "stage": "01_initiate",
+      "actor_id": "australia_dfat",
+      "skill_code": "public_rebuttal",
+      "label": "Australia DFAT refutes dumping and subsidy findings"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "cn_domestic_agri_wine",
+      "skill_code": "submit_comment",
+      "label": "Chinese grain and wine producers urge strict trade-remedy duties"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "cn_brewers_importers",
+      "skill_code": "submit_comment",
+      "label": "Chinese brewers and wine importers warn of higher input costs"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "cn_brewers_importers",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "cn_coastal_trade_delegates"
+      ],
+      "label": "Brewers lobby coastal delegates for transition relief"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "australia_dfat",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "wto_and_counter_probe": "targeted_retaliation",
+        "domestic_brewer_cost_focus": "bilateral_consult"
+      },
+      "label": "Australia response (bilateral review talks vs. WTO panel & steel countermeasures)"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "cn_agri_province_delegates",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "china_mofcom",
+        "cn_trade_remedy_panel",
+        "cn_domestic_agri_wine"
+      ],
+      "label": "Agri-province delegates back robust protective duties"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "cn_coastal_trade_delegates",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "china_mofcom",
+        "cn_trade_remedy_panel",
+        "cn_brewers_importers"
+      ],
+      "label": "Coastal delegates urge balancing brewer costs and diversification"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "cn_trade_remedy_panel",
+      "skill_code": "review_recommendation",
+      "label": "Trade Remedy Panel submits item-level duty recommendations"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "china_mofcom",
+      "skill_code": "final_decision",
+      "label": "China MOFCOM issues final barley and wine tariff determination"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "china_mofcom",
+      "skill_code": "post_adjustment",
+      "label": "MOFCOM decides post-enactment review and adjustment posture"
+    }
+  ],
+  "branch_after_index": 5,
+  "comparison_options": [
+    "wto_and_counter_probe",
+    "domestic_brewer_cost_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "Baseline: Statutory anti-dumping/CVD enforcement with diversified third-country sourcing",
+      "committee_instruction": "Weigh dumping/subsidy injury findings alongside alternative non-Australian barley and wine supply availability to reach clear determinations.",
+      "foreign_instruction": "Australia DFAT requests bilateral technical consultations and data verification."
+    },
+    "wto_and_counter_probe": {
+      "label": "Counterfactual (WTO & Counter-Probes): Australia launches WTO panel & industrial steel duties",
+      "committee_instruction": "Evaluate tariff durability and review options amid Australian WTO litigation and reciprocal anti-dumping scrutiny on Chinese steel and wind towers.",
+      "foreign_instruction": "Australia announces formal WTO dispute proceedings and escalates anti-dumping measures against Chinese steel and wind-tower imports."
+    },
+    "domestic_brewer_cost_focus": {
+      "label": "Counterfactual (Domestic Brewer Cost Weight): Shield Chinese brewers & SME distributors",
+      "committee_instruction": "Prioritize limiting near-term input-cost spikes for Chinese breweries and small wine distributors, weighing rate cuts or conditional exemptions.",
+      "foreign_instruction": "Australia DFAT requests bilateral technical consultations."
+    }
+  },
+  "history_file": "evaluation/china_australia_tariffs_2020_en_historical_results.json"
+}

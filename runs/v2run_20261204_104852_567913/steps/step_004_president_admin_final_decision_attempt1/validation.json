@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "error": "[红线6_事实与主张及权限越界] 引用了当前角色无权读取或不存在的编号：S02_RETAIL_COALITION_TARGETED_LOBBY",
+  "redline": "红线6_事实与主张及权限越界",
+  "details": {
+    "citation": "S02_RETAIL_COALITION_TARGETED_LOBBY"
+  }
+}

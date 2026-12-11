@@ -1,0 +1,17 @@
+{
+  "id": "a71e41f9-f836-445a-bfbe-178c884a968e",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3585,
+    "completion_tokens": 302,
+    "total_tokens": 3887,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3585
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"retail_coalition\",\n  \"skill_code\": \"request_exemption\",\n  \"summary\": \"我们正式向行政部门提交两条供应链的宽限期与个案豁免申请，要求细则落地前不追溯执法。\",\n  \"rationale\": \"• 法案已签署但细则未出，美国进口商与零售端无法自证溯源，需宽限期避免断供与成本转嫁美国消费者。\\n• 光伏与纺织两条链的豁免申请聚焦可验证环节，配合行政细则的附条件豁免通道，争取个案许可。\\n• 申请不挑战禁令框架，只求程序性过渡安排，降低美国国内中小企业合规冲击。\",\n  \"evidence_ids\": [\n    \"RETAIL_SUPPLY_SETTING\",\n    \"BF01\",\n    \"S04_PRESIDENT_ADMIN_FINAL_DECISION\"\n  ],\n  \"uncertainties\": [\n    \"行政部门豁免受理窗口与举证标准尚未公布\",\n    \"宽限期具体长度与个案许可审批时限无官方口径\"\n  ],\n  \"policy_state_changed\": false,\n  \"product_requests\": [\n    {\n      \"hts\": \"TEXTILE_COTTON\",\n      \"request\": \"grace_period\"\n    },\n    {\n      \"hts\": \"SOLAR_POLYSILICON\",\n      \"request\": \"grace_period\"\n    }\n  ]\n}",
+  "elapsed_seconds": 2.085
+}

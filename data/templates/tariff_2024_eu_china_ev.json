@@ -1,0 +1,402 @@
+{
+  "schema_version": "2.0",
+  "case_id": "eu_china_ev_countervailing_2024",
+  "title": "2024年欧盟对华纯电动汽车反补贴关税案",
+  "tool_id": "tariff_301",
+  "simulation_mode": "teaching_simulation",
+  "language": "zh",
+  "jurisdiction_meta": {
+    "initiator_country_en": "EU",
+    "target_country_en": "Chinese",
+    "initiator_country": "欧盟",
+    "target_country": "中国"
+  },
+  "initial_cutoff": "2024-07-04T23:59:59+02:00",
+  "cutoff_note": "欧盟委员会于2024年7月4日公布对华纯电动汽车临时反补贴关税方案（在10%基础税率外拟按车企分别加征17.4%至37.6%），进入听证、成员国磋商与中欧价格承诺谈判阶段。",
+  "forbidden_spoilers": [
+    "2024-10-04",
+    "2024-10-29",
+    "2024-10-30",
+    "2024/2754",
+    "17.0%",
+    "18.8%",
+    "35.3%",
+    "10月4日投票",
+    "10月29日终裁",
+    "五年期最终反补贴税"
+  ],
+  "products": [
+    {
+      "hts": "8703.80.10_BYD",
+      "label": "比亚迪系中国产纯电动乘用车",
+      "category": "official_fact",
+      "origin": "中国",
+      "proposed_additional_rate_pct": 17
+    },
+    {
+      "hts": "8703.80.10_GEELY",
+      "label": "吉利系中国产纯电动乘用车",
+      "category": "official_fact",
+      "origin": "中国",
+      "proposed_additional_rate_pct": 20
+    },
+    {
+      "hts": "8703.80.10_SAIC",
+      "label": "上汽系及不配合抽样纯电动乘用车",
+      "category": "official_fact",
+      "origin": "中国",
+      "proposed_additional_rate_pct": 38
+    }
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "category": "official_fact",
+      "public_date": "2024-07-04",
+      "label": "欧委会发布临时反补贴关税裁定公告",
+      "text": "欧盟委员会依据欧盟反补贴基本条例发布临时裁定，认定中国纯电动汽车价值链存在不公平补贴，拟在现有10%最惠国关税之外分别加征约17%（比亚迪）、20%（吉利）及38%（上汽及未充分配合企业）的临时反补贴税，并征求利害关系方与成员国意见。"
+    },
+    {
+      "id": "F02",
+      "category": "official_fact",
+      "public_date": "2024-07-04",
+      "target_products": [
+        "8703.80.10_BYD",
+        "8703.80.10_GEELY",
+        "8703.80.10_SAIC"
+      ],
+      "label": "欧洲汽车产业分化与消费转型成本",
+      "text": "法国及南欧主流整车厂商担心低价中国电动车挤压本土中低端车型与欧洲电池投资；而德国豪华车企在华销量占比高且部分纯电车型在中国生产返销欧洲，担忧关税战与中方报复；欧洲消费者与经销商则依赖平价电动车完成2035年零排放转型。"
+    },
+    {
+      "id": "F03",
+      "category": "official_fact",
+      "public_date": "2024-07-04",
+      "label": "欧盟投票程序与价格承诺磋商通道",
+      "text": "欧盟最终关税需经成员国贸易防御委员会表决，只有特定多数成员国反对才能阻止欧委会方案；同时中欧双方可就最低进口价格承诺协议展开技术磋商，中方亦已对欧盟白兰地启动反倾销调查并评估猪肉、乳制品与大排量燃油车应对措施。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "EU_AUTO_PROTECT_SET",
+      "category": "teaching_setting",
+      "owner": "eu_auto_manufacturers",
+      "label": "欧洲本土整车与法意制造联盟设定",
+      "text": "法国及欧洲本土中低端整车制造联盟（国内生产保护类）支持维持高额反补贴关税以抵御中国电动车价格优势，防止欧洲工厂产能流失。"
+    },
+    {
+      "id": "GERMAN_VDA_SET",
+      "category": "teaching_setting",
+      "owner": "german_auto_vda",
+      "label": "德国汽车工业协会（VDA）设定",
+      "text": "德国头部车企与零部件出口协会（出口市场依赖类）强烈反对加征高额反补贴税，担忧中国对欧洲大排量燃油车及高端品牌反制，主张通过价格承诺谈判化解争端。"
+    },
+    {
+      "id": "EU_DEALERS_SET",
+      "category": "teaching_setting",
+      "owner": "eu_ev_dealers_consumers",
+      "label": "欧洲电动车进口经销商与消费者联盟设定",
+      "text": "欧洲汽车经销商与绿色出行消费团体（进口销售类）认为38%附加关税将显著抬高欧洲平价电动车售价、拖慢减排目标，呼吁取消或大幅下调税率。"
+    },
+    {
+      "id": "EP_HAWKS_SET",
+      "category": "teaching_setting",
+      "owner": "ep_trade_hawks",
+      "label": "欧洲议会产业自主强硬派议员设定",
+      "text": "来自法意等制造国的欧洲议会议员力挺欧委会果断实施反补贴税，认为这是维护欧洲工业主权与电池生态的关键防线。"
+    },
+    {
+      "id": "EP_AUTO_EXPORT_SET",
+      "category": "teaching_setting",
+      "owner": "ep_auto_export_meps",
+      "label": "德匈及汽车出口国欧洲议会议员设定",
+      "text": "来自德国、匈牙利及北欧自由贸易派的议员警示关税将伤害欧洲出口制造业、农产品及消费者，施压欧委会以谈判替代加税。"
+    },
+    {
+      "id": "CN_MOFCOM_SET",
+      "category": "teaching_setting",
+      "owner": "china_mofcom",
+      "label": "中国商务部设定",
+      "text": "中国政府反对欧盟单边保护主义裁定，愿就价格承诺与投资合作开展磋商，同时保留对欧盟白兰地、猪肉、乳制品及大排量汽车采取精准反制的权利。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "eu_auto_manufacturers",
+      "label": "法意及欧洲本土整车制造联盟",
+      "camp": "interest_group",
+      "group_type": "domestic_protection",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EU_AUTO_PROTECT_SET"
+      ],
+      "product_scope": [
+        "8703.80.10_BYD",
+        "8703.80.10_GEELY",
+        "8703.80.10_SAIC"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "german_auto_vda",
+      "label": "德国汽车工业协会（VDA）",
+      "camp": "interest_group",
+      "group_type": "export_dependent",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "GERMAN_VDA_SET"
+      ],
+      "product_scope": [
+        "8703.80.10_BYD",
+        "8703.80.10_GEELY",
+        "8703.80.10_SAIC"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "eu_ev_dealers_consumers",
+      "label": "欧洲电动车进口经销商联盟",
+      "camp": "interest_group",
+      "group_type": "import_sales",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EU_DEALERS_SET"
+      ],
+      "product_scope": [
+        "8703.80.10_BYD",
+        "8703.80.10_GEELY",
+        "8703.80.10_SAIC"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "ep_trade_hawks",
+      "label": "欧洲议会产业自主强硬派议员",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EP_HAWKS_SET"
+      ],
+      "product_scope": [
+        "8703.80.10_BYD",
+        "8703.80.10_GEELY",
+        "8703.80.10_SAIC"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "ep_auto_export_meps",
+      "label": "德匈及出口导向型欧洲议员",
+      "camp": "congress",
+      "congress_type": "export_market",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EP_AUTO_EXPORT_SET"
+      ],
+      "product_scope": [
+        "8703.80.10_BYD",
+        "8703.80.10_GEELY",
+        "8703.80.10_SAIC"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "china_mofcom",
+      "label": "目标国政府（中国商务部）",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CN_MOFCOM_SET"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "eu_trade_defense_cmte",
+      "label": "欧盟贸易防御审查委员会",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "8703.80.10_BYD",
+        "8703.80.10_GEELY",
+        "8703.80.10_SAIC"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "eu_commission",
+      "label": "欧盟委员会（DG Trade）",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "8703.80.10_BYD",
+        "8703.80.10_GEELY",
+        "8703.80.10_SAIC"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "eu_commission",
+      "skill_code": "initiate_action",
+      "label": "欧委会公布对华电动车临时反补贴关税方案"
+    },
+    {
+      "stage": "01_initiate",
+      "actor_id": "china_mofcom",
+      "skill_code": "public_rebuttal",
+      "label": "中国商务部驳斥欧盟反补贴初裁并警告损害产业链"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_auto_manufacturers",
+      "skill_code": "submit_comment",
+      "label": "欧洲本土整车联盟支持保留高额反补贴关税"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "german_auto_vda",
+      "skill_code": "submit_comment",
+      "label": "德国汽车工业协会反对加税并警示在华反制风险"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_ev_dealers_consumers",
+      "skill_code": "submit_comment",
+      "label": "欧洲电动车进口经销商警示推高绿色转型消费成本"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "german_auto_vda",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "ep_auto_export_meps"
+      ],
+      "label": "德企游说出口派欧洲议员力阻高额终裁关税"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "china_mofcom",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "agri_auto_retaliation": "targeted_retaliation",
+        "green_cost_focus": "bilateral_consult"
+      },
+      "label": "中方回应（价格承诺双边磋商 vs 精准反制白兰地/猪肉/大排量车）"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "ep_trade_hawks",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "eu_commission",
+        "eu_trade_defense_cmte",
+        "eu_auto_manufacturers"
+      ],
+      "label": "产业自主派欧洲议员联名施压欧委会坚持反补贴税"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "ep_auto_export_meps",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "eu_commission",
+        "eu_trade_defense_cmte",
+        "german_auto_vda"
+      ],
+      "label": "德匈出口派欧洲议员联名呼吁谈判替代关税"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_trade_defense_cmte",
+      "skill_code": "review_recommendation",
+      "label": "欧盟贸易防御委员会汇总成员国分歧与逐企税率建议"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "eu_commission",
+      "skill_code": "final_decision",
+      "label": "欧委会作出对华纯电动车反补贴关税最终裁决"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "eu_commission",
+      "skill_code": "post_adjustment",
+      "label": "欧委会围绕中欧价格承诺与个案审查决定后续调整"
+    }
+  ],
+  "branch_after_index": 6,
+  "comparison_options": [
+    "agri_auto_retaliation",
+    "green_cost_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：维持差异化反补贴税率并同步开放价格承诺磋商",
+      "committee_instruction": "依据各车企补贴核查幅度与配合程度评估差异化税率，同时关注成员国分歧与价格承诺可行性。",
+      "foreign_instruction": "中国商务部重点推进最低进口价格承诺双边技术磋商，暂未全面升级报复。"
+    },
+    "agri_auto_retaliation": {
+      "label": "只改「外方回应」：中方对欧盟白兰地、猪肉乳制品及大排量汽车发出精准反制",
+      "committee_instruction": "重点评估中方针对法西德等关键欧盟成员国农业与高端汽车的反制压力，重新权衡终裁力度。",
+      "foreign_instruction": "中国商务部发出明确精准反制信号，拟对欧盟白兰地、猪肉、乳制品及大排量燃油车实施对等反制。"
+    },
+    "green_cost_focus": {
+      "label": "只改「审查权重」：优先保障欧洲2035绿色转型与平价电动车供给",
+      "committee_instruction": "优先避免抬高欧洲消费者购车成本和损害德企在华产业链，倾向大幅调降税率或改用附条件价格承诺豁免。",
+      "foreign_instruction": "中国商务部重点推进最低进口价格承诺双边技术磋商。"
+    }
+  },
+  "history_file": "evaluation/eu_china_ev_countervailing_2024_historical_results.json"
+}

@@ -1,0 +1,21 @@
+{
+  "model": "deepseek-flash",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你正在参与《2019年实体清单与出口管制》多智能体推演（模式：teaching_simulation）。\n当前贸易制裁工具：工具 2：实体清单 / 出口管制类（BIS + ERC）；主导路径：行政保密主导（商务部 BIS + 跨部门委员会 ERC）。\n你的角色：美国商务部 BIS（id=bis，阵营=gov_decision，当前技能卡=发起立案/评估卡 [initiate_action]）。\n权限红线：本步你仅行使当前阶段程序性职责，没有最终拍板权，不得以己方名义宣称制裁已落地生效或直接变更最终清单。\n严格信息边界：只能引用本次传入的抽屉编号与自身设定；区分抽屉1（官方事实）与抽屉2-4（单方主张/游说/外方信号）；严禁凭空编造具体百分比、金额或人数；严禁提及截点之后的历史日期或结局。\n【表达风格要求】请像真实会议发言或高层简报一样干脆利落、通俗易懂：summary 严格控制在 1 句话（35–50 字以内），直接亮明立场和动作；rationale 控制在 120–150 字以内，用 2–3 条简短要点（每条以“• ”开头并用换行分隔）只写核心理由与增量信息，避免长段落公文堆砌；禁止把抽屉里的 F01–F10 原文逐条复述凑字数，禁止与 summary 重复说车轱辘话；所依据的编号统一填入 evidence_ids 数组即可，正文中不必机械罗列“依据F01……依据F02……”。\n注意主语国别：讨论美国国内中小企业和消费者受损时，主语必须是美国国内主体，切勿误写为中国小企业或中国消费者。"
+    },
+    {
+      "role": "user",
+      "content": "{\n  \"step\": 1,\n  \"total_steps\": 6,\n  \"stage\": \"01_initiate\",\n  \"stage_label\": \"01 发起制裁\",\n  \"stage_rule\": \"基于国家安全与外交情报内部立项，事前不公开预告。\",\n  \"task_label\": \"BIS内部安全立项评估\",\n  \"skill_card\": {\n    \"code\": \"initiate_action\",\n    \"label\": \"发起立案/评估卡\",\n    \"description\": \"公布调查公告、启动内部安全评估或发布拟议初步方案。\"\n  },\n  \"products\": [\n    {\n      \"hts\": \"SEMICONDUCTOR_EDA\",\n      \"label\": \"高端芯片设计与EDA软件工具\",\n      \"category\": \"official_fact\",\n      \"origin\": \"美国\",\n      \"proposed_additional_rate_pct\": 0\n    },\n    {\n      \"hts\": \"OPTICAL_TRANSCEIVER\",\n      \"label\": \"商用光通信模块组件\",\n      \"category\": \"official_fact\",\n      \"origin\": \"美国\",\n      \"proposed_additional_rate_pct\": 0\n    }\n  ],\n  \"actor_drawer_view\": {\n    \"simulation_mode\": \"teaching_simulation\",\n    \"initial_cutoff\": \"2019-05-15T23:59:59-04:00\",\n    \"actor_id\": \"bis\",\n    \"actor_camp\": \"gov_decision\",\n    \"own_settings\": [],\n    \"drawers\": {\n      \"01_official_facts\": [\n        {\n          \"id\": \"EF01\",\n          \"drawer\": \"01_official_facts\",\n          \"info_type\": \"官方事实\",\n          \"category\": \"official_fact\",\n          \"label\": \"出口管制立项背景\",\n          \"text\": \"商务部工业与安全局（BIS）基于国家安全与外交政策评估，内部审议将特定外国通信与科技实体列入《出口管理条例》（EAR）实体清单。\",\n          \"public_date\": \"2019-05-15\",\n          \"speaker\": \"official_source\",\n          \"step\": 0,\n          \"target_products\": []\n        },\n        {\n          \"id\": \"EF02\",\n          \"drawer\": \"01_official_facts\",\n          \"info_type\": \"官方事实\",\n          \"category\": \"official_fact\",\n          \"label\": \"程序规则特征\",\n          \"text\": \"实体清单不举行事前公开听证，跨部门最终用户审查委员会（ERC，含商务、国防、国务院、能源部）内部保密评估后公告即刻生效；后续美国供应商可申请临时通用许可或个案许可证。\",\n          \"public_date\": \"2019-05-15\",\n          \"speaker\": \"official_source\",\n          \"step\": 0,\n          \"target_products\": []\n        }\n      ],\n      \"02_public_record\": [],\n      \"03_lobby_and_pressure\": [],\n      \"04_foreign_signals\": [],\n      \"05_gov_internal\": []\n    },\n    \"own_memory\": [],\n    \"held_out_history_accessible\": false\n  },\n  \"expected_receivers\": [],\n  \"output_schema_example\": {\n    \"simulated\": true,\n    \"actor_id\": \"bis\",\n    \"skill_code\": \"initiate_action\",\n    \"summary\": \"1句话说清本步核心动作与立场（35-50字以内，说人话，不写公文长句）\",\n    \"rationale\": \"• 2-3条简短要点说明核心理由与利益关切（共120字以内，每条换行，禁止逐条背诵F01-F10原文或重复summary）\",\n    \"evidence_ids\": [\n      \"EF01\"\n    ],\n    \"uncertainties\": [\n      \"填写仍待核实的资料缺口（可为空数组）\"\n    ],\n    \"policy_state_changed\": false\n  },\n  \"field_rules\": [\n    \"必须输出合法 JSON 对象，字段与 output_schema_example 保持一致。\",\n    \"simulated 必须为 true，actor_id 必须为 \\\"bis\\\"，skill_code 必须为 \\\"initiate_action\\\"。\",\n    \"policy_state_changed 必须为 false。\",\n    \"evidence_ids 中每个编号必须真实出现在 actor_drawer_view 的 drawers 或 own_settings 中。\"\n  ]\n}"
+    }
+  ],
+  "max_tokens": 2800,
+  "temperature": 0.2,
+  "response_format": {
+    "type": "json_object"
+  },
+  "thinking": {
+    "type": "disabled"
+  }
+}

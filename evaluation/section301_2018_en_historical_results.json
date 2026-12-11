@@ -1,0 +1,35 @@
+{
+  "category": "historical_comparison",
+  "purpose": "Held-out historical ground truth for the 2018 U.S. Section 301 Tariff Review (EN Demo, 5 HTS items). Physically isolated in Drawer 6 and unlocked only after two SHA-256-paired branches complete and lock.",
+  "source": "USTR Press Release (June 15, 2018) and Federal Register Notice 83 FR 28710 (June 20, 2018), Annexes A, B, and C",
+  "official_url": "https://ustr.gov/sites/default/files/2018-13248.pdf",
+  "products": {
+    "8528.72.64": {
+      "result": "Removed from List 1 final tariffs",
+      "source_locator": "USTR June 15, 2018 statement; omitted from 83 FR 28710 Annex A and Annex C"
+    },
+    "3004.31.00": {
+      "result": "Removed from List 1 final tariffs",
+      "source_locator": "Proposed in 83 FR 14906; removed from both Annex A (818 items) and Annex C (284 items) in 83 FR 28710"
+    },
+    "9018.12.00": {
+      "result": "Retained on List 1 (+25% effective July 6, 2018)",
+      "additional_rate_pct": 25,
+      "effective_date": "2018-07-06",
+      "source_locator": "83 FR 28710 Annex A & Annex B"
+    },
+    "9032.10.00": {
+      "result": "Retained on List 1 (+25% effective July 6, 2018)",
+      "additional_rate_pct": 25,
+      "effective_date": "2018-07-06",
+      "source_locator": "83 FR 28710 Annex A & Annex B (Automatic thermostats)"
+    },
+    "8458.11.00": {
+      "result": "Retained on List 1 (+25% effective July 6, 2018)",
+      "additional_rate_pct": 25,
+      "effective_date": "2018-07-06",
+      "source_locator": "83 FR 28710 Annex A & Annex B"
+    }
+  },
+  "boundary": "Drawer 6 held-out outcomes are never exposed to any runtime agent and are unlocked solely for human researchers after paired runs lock."
+}

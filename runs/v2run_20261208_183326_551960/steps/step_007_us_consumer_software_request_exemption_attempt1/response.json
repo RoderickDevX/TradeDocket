@@ -1,0 +1,17 @@
+{
+  "id": "57b57950-01ee-4bf9-87f3-5b84b103bf3d",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4704,
+    "completion_tokens": 256,
+    "total_tokens": 4960,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 4704
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"us_consumer_software\",\n  \"skill_code\": \"request_exemption\",\n  \"summary\": \"We request a Temporary General License preserving consumer OS and app-ecosystem licensing for civilian devices.\",\n  \"rationale\": \"• Consumer OS and app ecosystems are mass-market civilian software, not military or core 5G gear, so broad restriction is disproportionate.\\n• A TGL for consumer updates and licensing protects U.S. software vendors' commercial revenue and ecosystem stability without expanding sensitive capacity.\\n• We seek procedural clarity through the ERC process rather than formal enactment claims.\",\n  \"evidence_ids\": [\n    \"HP_SOFTWARE\",\n    \"HF11\",\n    \"HF02\",\n    \"S03_BIS_FINAL_DECISION\"\n  ],\n  \"uncertainties\": [\n    \"Scope and duration of any Temporary General License relief remain unconfirmed.\",\n    \"Whether case-by-case licensing will cover ongoing consumer software updates is unclear.\"\n  ],\n  \"policy_state_changed\": false,\n  \"product_requests\": [\n    {\n      \"hts\": \"CONSUMER_OS_SOFTWARE\",\n      \"request\": \"license\"\n    }\n  ]\n}",
+  "elapsed_seconds": 1.921
+}

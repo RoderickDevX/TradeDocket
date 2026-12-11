@@ -1,0 +1,396 @@
+{
+  "schema_version": "2.0",
+  "case_id": "canada_china_ev_steel_surtax_2024",
+  "title": "2024年加拿大对华电动车与钢铝100%附加税案",
+  "tool_id": "tariff_301",
+  "simulation_mode": "teaching_simulation",
+  "language": "zh",
+  "jurisdiction_meta": {
+    "initiator_country": "加拿大",
+    "target_country": "中国",
+    "initiator_country_en": "Canadian",
+    "target_country_en": "Chinese"
+  },
+  "initial_cutoff": "2024-07-02T23:59:59-04:00",
+  "cutoff_note": "加拿大财政部于2024年7月2日依据《海关关税法》第53条启动为期30天的公众咨询，拟对原产中国的电动汽车加征最高100%附加税、对钢铝制品加征25%附加税，并评估电池与关键矿产跟进措施。",
+  "forbidden_spoilers": [
+    "2024-08-26",
+    "2024-10-01",
+    "2024-10-22",
+    "2024-09-03",
+    "8月26日宣布",
+    "10月1日生效",
+    "对加拿大油菜籽发起反倾销调查"
+  ],
+  "products": [
+    {
+      "hts": "8703.80.00_CA",
+      "label": "中国产纯电动及插电混动乘用车",
+      "category": "official_fact",
+      "origin": "中国",
+      "proposed_additional_rate_pct": 100
+    },
+    {
+      "hts": "7208.39.00_CA",
+      "label": "中国产钢铁轧材与结构钢制品",
+      "category": "official_fact",
+      "origin": "中国",
+      "proposed_additional_rate_pct": 25
+    },
+    {
+      "hts": "7606.12.00_CA",
+      "label": "中国产铝板带及挤压铝材",
+      "category": "official_fact",
+      "origin": "中国",
+      "proposed_additional_rate_pct": 25
+    }
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "category": "official_fact",
+      "public_date": "2024-07-02",
+      "label": "加拿大财政部启动第53条附加税30天公众咨询",
+      "text": "加拿大财政部发布公众咨询文件，指称中国在电动车、钢铁和铝产业链存在国家主导的产能过剩与补贴，拟援引《海关关税法》第53条对华电动车加征100%附加税、对钢铝制品加征25%附加税，与北美USMCA汽车供应链政策保持协同。"
+    },
+    {
+      "id": "F02",
+      "category": "official_fact",
+      "public_date": "2024-07-02",
+      "target_products": [
+        "8703.80.00_CA",
+        "7208.39.00_CA",
+        "7606.12.00_CA"
+      ],
+      "label": "安大略制造业诉求与草原省农业出口脆弱性",
+      "text": "安大略省与魁北克省正在投入数十亿加元建设北美电动车电池与整车工厂，高度依赖对美零关税出口通道；但西部草原省（萨省、阿省、曼省）油菜籽与海产出口高度依赖中国市场，而加拿大国内消费者亦担忧100%关税推高平价电动车门槛。"
+    },
+    {
+      "id": "F03",
+      "category": "official_fact",
+      "public_date": "2024-07-02",
+      "label": "USMCA复审压力与双边经贸平衡",
+      "text": "北美自由贸易协定（USMCA）即将进入联合复审周期，美国已宣布对华电动车征收100%关税；加拿大面临既要防止成为转口渠道影响美加边境畅通、又要避免触发中方对加拿大农产品精准反制的双重权衡。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "CA_UNIFOR_STEEL_SET",
+      "category": "teaching_setting",
+      "owner": "ca_auto_steel_coalition",
+      "label": "加拿大汽车工会（Unifor）与钢铁协会设定",
+      "text": "加拿大汽车工人工会与本土钢铁生产商协会（国内生产保护类）力主全面实施100%电动车与25%钢铝附加税，保护安省和魁省新能源工厂与工人岗位。"
+    },
+    {
+      "id": "CA_CANOLA_SET",
+      "category": "teaching_setting",
+      "owner": "ca_canola_agri_council",
+      "label": "加拿大油菜籽与农产品出口理事会设定",
+      "text": "加拿大西部油菜籽种植与出口理事会（出口市场依赖类）强烈警示单边100%附加税将招致中国对加拿大油菜籽和农产品实施毁灭性反制，呼吁审慎下调或谈判解决。"
+    },
+    {
+      "id": "CA_EV_DEALERS_SET",
+      "category": "teaching_setting",
+      "owner": "ca_ev_importers_climate",
+      "label": "加拿大电动车经销商与低碳出行联盟设定",
+      "text": "加拿大进口车商与清洁交通倡导团体（进口销售类）认为100%关税封死了平价电动车供应，推高加拿大普通家庭购车负担，主张降低税率或设配额豁免。"
+    },
+    {
+      "id": "CA_ONTARIO_MPS_SET",
+      "category": "teaching_setting",
+      "owner": "ca_ontario_mps",
+      "label": "安大略及魁北克制造选区国会议员设定",
+      "text": "来自安省和魁省汽车与铝业选区的联邦议员敦促财政部迅速与北美盟友对齐关税壁垒，保障USMCA通道安全。"
+    },
+    {
+      "id": "CA_PRAIRIE_MPS_SET",
+      "category": "teaching_setting",
+      "owner": "ca_prairie_mps",
+      "label": "西部草原农业省国会议员设定",
+      "text": "来自萨斯喀彻温与阿尔伯塔的国会议员要求联邦政府避免让西部农民为东部汽车保护政策买单，呼吁预留豁免与对华缓冲空间。"
+    },
+    {
+      "id": "CN_GOV_CA_SET",
+      "category": "teaching_setting",
+      "owner": "china_gov_ca",
+      "label": "中国政府设定",
+      "text": "中国政府批评加拿大盲目追随单边保护主义违背WTO非歧视原则，主张双边对话，同时准备对加拿大油菜籽及化工农产品采取对等反制。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "ca_auto_steel_coalition",
+      "label": "加拿大汽车工会与钢铁协会联盟",
+      "camp": "interest_group",
+      "group_type": "domestic_protection",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CA_UNIFOR_STEEL_SET"
+      ],
+      "product_scope": [
+        "8703.80.00_CA",
+        "7208.39.00_CA",
+        "7606.12.00_CA"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "ca_canola_agri_council",
+      "label": "加拿大油菜籽与农业出口理事会",
+      "camp": "interest_group",
+      "group_type": "export_dependent",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CA_CANOLA_SET"
+      ],
+      "product_scope": [
+        "8703.80.00_CA",
+        "7208.39.00_CA",
+        "7606.12.00_CA"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "ca_ev_importers_climate",
+      "label": "加拿大电动车经销商与消费联盟",
+      "camp": "interest_group",
+      "group_type": "import_sales",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CA_EV_DEALERS_SET"
+      ],
+      "product_scope": [
+        "8703.80.00_CA"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "ca_ontario_mps",
+      "label": "安大略与魁北克制造选区议员",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CA_ONTARIO_MPS_SET"
+      ],
+      "product_scope": [
+        "8703.80.00_CA",
+        "7208.39.00_CA",
+        "7606.12.00_CA"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "ca_prairie_mps",
+      "label": "西部草原农业出口选区议员",
+      "camp": "congress",
+      "congress_type": "export_market",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CA_PRAIRIE_MPS_SET"
+      ],
+      "product_scope": [
+        "8703.80.00_CA",
+        "7208.39.00_CA"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "china_gov_ca",
+      "label": "目标国政府（中国政府）",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CN_GOV_CA_SET"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "ca_interdept_panel",
+      "label": "加拿大财政与贸易跨部门审查组",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "8703.80.00_CA",
+        "7208.39.00_CA",
+        "7606.12.00_CA"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "canada_finance",
+      "label": "加拿大财政部（Dept. of Finance）",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "8703.80.00_CA",
+        "7208.39.00_CA",
+        "7606.12.00_CA"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "canada_finance",
+      "skill_code": "initiate_action",
+      "label": "加拿大财政部启动第53条对华电动车与钢铝附加税咨询"
+    },
+    {
+      "stage": "01_initiate",
+      "actor_id": "china_gov_ca",
+      "skill_code": "public_rebuttal",
+      "label": "中国政府驳斥加方单边高关税提议"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "ca_auto_steel_coalition",
+      "skill_code": "submit_comment",
+      "label": "加拿大汽车工会与钢协主张全面加征100%及25%附加税"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "ca_canola_agri_council",
+      "skill_code": "submit_comment",
+      "label": "加拿大油菜籽理事会警示农业出口遭对等反制风险"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "ca_ev_importers_climate",
+      "skill_code": "submit_comment",
+      "label": "电动车经销商反对100%关税抬高低碳出行门槛"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "ca_canola_agri_council",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "ca_prairie_mps"
+      ],
+      "label": "油菜籽协会游说西部草原议员反对一刀切高税率"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "china_gov_ca",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "canola_retaliation_signal": "targeted_retaliation",
+        "prairie_consumer_focus": "bilateral_consult"
+      },
+      "label": "中方回应（双边磋商 vs 发出对加油菜籽精准反制信号）"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "ca_ontario_mps",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "canada_finance",
+        "ca_interdept_panel",
+        "ca_auto_steel_coalition"
+      ],
+      "label": "安省与魁省议员敦促迅速对齐北美供应链保护"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "ca_prairie_mps",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "canada_finance",
+        "ca_interdept_panel",
+        "ca_canola_agri_council"
+      ],
+      "label": "草原省议员呼吁保护农业出口与设减免通道"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "ca_interdept_panel",
+      "skill_code": "review_recommendation",
+      "label": "跨部门审查组提交电动车与钢铝附加税逐项建议"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "canada_finance",
+      "skill_code": "final_decision",
+      "label": "加拿大财政部作出第53条附加税最终决定"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "canada_finance",
+      "skill_code": "post_adjustment",
+      "label": "财政部就本土无替代投入品减免（remission）流程作出安排"
+    }
+  ],
+  "branch_after_index": 6,
+  "comparison_options": [
+    "canola_retaliation_signal",
+    "prairie_consumer_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：对齐北美USMCA关税防线，同时对短缺投入品保留减免审查",
+      "committee_instruction": "综合评估北美汽车一体化通道安全、本土钢铝保护以及后续减免机制，作出清晰附加税判断。",
+      "foreign_instruction": "中国政府以公开抗议与双边外交交涉为主，呼吁维护自由贸易。"
+    },
+    "canola_retaliation_signal": {
+      "label": "只改「外方回应」：中方明确发出对加拿大油菜籽与化工产品精准反倾销反制信号",
+      "committee_instruction": "重点权衡西部草原省油菜籽出口面临的直接报复冲击与安省汽车产业诉求之间的地区政治张力。",
+      "foreign_instruction": "中国政府发出明确精准反制信号，警告若加方执意加征100%关税将立即对加拿大油菜籽和化工品启动反倾销调查。"
+    },
+    "prairie_consumer_focus": {
+      "label": "只改「审查权重」：优先控制加拿大居民电动车购车成本与农业出口稳定",
+      "committee_instruction": "优先避免抬高普通家庭零排放转型成本并保护西部农业出口，倾向显著下调附加税率或采用附条件配额豁免。",
+      "foreign_instruction": "中国政府以公开抗议与双边经贸磋商为主。"
+    }
+  },
+  "history_file": "evaluation/canada_china_ev_steel_surtax_2024_historical_results.json"
+}

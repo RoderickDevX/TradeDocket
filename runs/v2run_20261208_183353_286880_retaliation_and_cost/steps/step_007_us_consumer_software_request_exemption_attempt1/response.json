@@ -1,0 +1,17 @@
+{
+  "id": "04246ba6-1b76-4d86-aacc-57570068acf8",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4677,
+    "completion_tokens": 229,
+    "total_tokens": 4906,
+    "prompt_tokens_details": {
+      "cached_tokens": 2944
+    },
+    "prompt_cache_hit_tokens": 2944,
+    "prompt_cache_miss_tokens": 1733
+  },
+  "content": "{\"simulated\": true, \"actor_id\": \"us_consumer_software\", \"skill_code\": \"request_exemption\", \"summary\": \"We request a durable TGL exempting mass-market consumer OS and app-ecosystem licensing from presumption-of-denial treatment.\", \"rationale\": \"• Consumer OS and app ecosystems are civilian mass-market software, not core 5G network gear, so denial yields security benefit without proportional gain.\\n• A stable TGL preserves U.S. vendor revenue and update continuity for civilian laptops and handsets, avoiding collateral disruption to legitimate commercial reliance.\\n• We seek procedural clarity through the ERC/TGL channel rather than any change to the underlying listing.\", \"evidence_ids\": [\"HP_SOFTWARE\", \"HF11\", \"HF02\", \"HF01\"], \"uncertainties\": [\"TGL scope, duration, and renewal conditions for consumer software remain undefined pending BIS guidance.\"], \"policy_state_changed\": false, \"product_requests\": [{\"hts\": \"CONSUMER_OS_SOFTWARE\", \"request\": \"exempt\"}]}",
+  "elapsed_seconds": 2.046
+}

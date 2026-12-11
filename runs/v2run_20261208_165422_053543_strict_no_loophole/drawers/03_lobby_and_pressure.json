@@ -1,0 +1,45 @@
+[
+  {
+    "id": "S06_CONGRESS_TECH_HAWKS_CONGRESSIONAL_LETTER",
+    "drawer": "03_lobby_and_pressure",
+    "info_type": "定向游说与政治施压",
+    "speaker": "congress_tech_hawks",
+    "speaker_camp": "congress",
+    "step": 6,
+    "stage": "04_adjust",
+    "skill_code": "congressional_letter",
+    "visibility": "congress_pressure",
+    "published": false,
+    "receivers": [
+      "bis"
+    ],
+    "evidence_ids": [
+      "CONG_TECH_HAWK_2022",
+      "EF03",
+      "S03_BIS_FINAL_DECISION",
+      "S04_CHINA_GOV_TARGETED_RETALIATION"
+    ],
+    "summary": "致信BIS要求严审许可、堵住降配芯片与境外子公司绕道，并施压盟友同步。",
+    "payload": {
+      "simulated": true,
+      "actor_id": "congress_tech_hawks",
+      "skill_code": "congressional_letter",
+      "summary": "致信BIS要求严审许可、堵住降配芯片与境外子公司绕道，并施压盟友同步。",
+      "rationale": "• 设备端附盟友同步条件等于留后门，荷兰日本未跟进前应逐案严审，防止订单流向非美对手。\n• 高端GPU与EDA已推定拒绝，但须盯紧“降配版”和境外子公司绕道，避免算力变相流出。\n• 中方反制信号表明须以许可审查收紧回应，不能给外界松动预期。",
+      "evidence_ids": [
+        "CONG_TECH_HAWK_2022",
+        "EF03",
+        "S03_BIS_FINAL_DECISION",
+        "S04_CHINA_GOV_TARGETED_RETALIATION"
+      ],
+      "uncertainties": [
+        "BIS临时通用许可与个案许可的具体审查标准尚未公开",
+        "盟友同步管制的时间表与对等程度仍不明确"
+      ],
+      "policy_state_changed": false,
+      "receivers": [
+        "bis"
+      ]
+    }
+  }
+]

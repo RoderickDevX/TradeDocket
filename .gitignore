@@ -1,0 +1,25 @@
+# Environment & Secrets (NEVER commit real API keys)
+.env
+.env.*
+!.env.example
+
+# Python & Local Virtualenv
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# OS & SQLite temporary files
+.DS_Store
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Local development backups & legacy scratch directories
+records/
+saved_runs/
+data/custom_cases/
+界面版本备份/
+界面预览/
+界面验证/

@@ -1,0 +1,17 @@
+{
+  "id": "51375625-db55-4dba-9377-6b3a30075d9a",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 7603,
+    "completion_tokens": 288,
+    "total_tokens": 7891,
+    "prompt_tokens_details": {
+      "cached_tokens": 3712
+    },
+    "prompt_cache_hit_tokens": 3712,
+    "prompt_cache_miss_tokens": 3891
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"parl_import_competing\",\n  \"skill_code\": \"congressional_letter\",\n  \"summary\": \"联名致信OFT与ITRC，力挺保留数控车床与温控器税目，守住本土制造就业底线。\",\n  \"rationale\": \"• 选区就业与本土工业母机、自控仪表制造深度绑定，两税目直接对应东海纲要重点领域，加税可对冲不公平竞争。\\n• 本土及北陆盟友具备供应能力，下游可切换来源，对国内消费者冲击可控，不构成不成比例损害。\\n• 药品与家用终端非我核心关切，但须防止清单缩水削弱整体救济效力。\",\n  \"evidence_ids\": [\n    \"AP_PARL_IMP\",\n    \"AF10\",\n    \"AF13\",\n    \"AF02\",\n    \"S07_WL_MACHINE_ASSOC_SUBMIT_COMMENT\"\n  ],\n  \"uncertainties\": [\n    \"下游装配企业切换供应商的具体成本与周期尚缺量化数据\",\n    \"北陆盟友产能能否及时填补温控器缺口有待核实\"\n  ],\n  \"policy_state_changed\": false,\n  \"receivers\": [\n    \"oft\",\n    \"itrc\",\n    \"wl_machine_assoc\"\n  ]\n}",
+  "elapsed_seconds": 1.781
+}

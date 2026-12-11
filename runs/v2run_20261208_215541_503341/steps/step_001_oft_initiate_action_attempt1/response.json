@@ -1,0 +1,17 @@
+{
+  "id": "687dbb74-357b-433f-b79e-fe576630e847",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3912,
+    "completion_tokens": 270,
+    "total_tokens": 4182,
+    "prompt_tokens_details": {
+      "cached_tokens": 3712
+    },
+    "prompt_cache_hit_tokens": 3712,
+    "prompt_cache_miss_tokens": 200
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"oft\",\n  \"skill_code\": \"initiate_action\",\n  \"summary\": \"OFT正式立案并公布五税目拟议25%清单，即日启动公众意见与跨部门审查程序。\",\n  \"rationale\": \"• 立案系法定程序起点，最终清单与税率仍待听证与ITRC审查后由OFT依法决定，本步不预设结论。\\n• 清单筛选已按消费者冲击优先原则剔除高敏感品目，但药品与家用终端仍存国内损害争议，须在意见征集中重点核证。\\n• 目标国已预告对等反制，涉及西洲联邦农产品与航空器出口，需在评估中同步纳入。\",\n  \"evidence_ids\": [\n    \"AF01\",\n    \"AF02\",\n    \"AF04\",\n    \"AF06\",\n    \"AF07\",\n    \"AF12\"\n  ],\n  \"uncertainties\": [\n    \"各税目西洲联邦国内中小企业与消费者的具体成本影响数据尚未提交\",\n    \"替代来源国供应能力与切换周期缺乏量化评估\",\n    \"目标国反制清单最终范围与生效时间未定\"\n  ],\n  \"policy_state_changed\": false\n}",
+  "elapsed_seconds": 1.825
+}

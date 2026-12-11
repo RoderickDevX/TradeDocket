@@ -1,0 +1,274 @@
+{
+  "schema_version": "2.0",
+  "case_id": "japan_korea_semiconductor_export_2019",
+  "title": "2019年日本对韩半导体核心材料出口管制案",
+  "tool_id": "entity_list",
+  "simulation_mode": "teaching_simulation",
+  "language": "zh",
+  "jurisdiction_meta": {
+    "initiator_country_en": "Japanese",
+    "target_country_en": "South Korean",
+    "initiator_country": "日本",
+    "target_country": "韩国"
+  },
+  "initial_cutoff": "2019-07-01T23:59:59+09:00",
+  "cutoff_note": "日本经济产业省（METI）于2019年7月1日宣布拟对向韩国出口的光刻胶、高纯度氟化氢和氟聚酰亚胺取消综合许可、改行逐笔审批，并启动将韩国移出出口管制“白名单”的内部评估。",
+  "forbidden_spoilers": [
+    "2019-07-04",
+    "2019-08-02",
+    "2019-08-28",
+    "2023-03-16",
+    "8月2日内阁决议",
+    "8月28日移出白名单",
+    "2023年解除管制",
+    "首批EUV光刻胶获批"
+  ],
+  "products": [
+    {
+      "hts": "JP_EUV_PHOTORESIST",
+      "label": "极紫外（EUV）光刻胶",
+      "category": "official_fact",
+      "origin": "日本",
+      "proposed_additional_rate_pct": 0
+    },
+    {
+      "hts": "JP_HYDROGEN_FLUORIDE",
+      "label": "高纯度蚀刻气体氟化氢",
+      "category": "official_fact",
+      "origin": "日本",
+      "proposed_additional_rate_pct": 0
+    },
+    {
+      "hts": "JP_FLUORINATED_POLYIMIDE",
+      "label": "柔性OLED面板用氟聚酰亚胺",
+      "category": "official_fact",
+      "origin": "日本",
+      "proposed_additional_rate_pct": 0
+    }
+  ],
+  "facts": [
+    {
+      "id": "EF01",
+      "category": "official_fact",
+      "public_date": "2019-07-01",
+      "label": "日本METI启动对韩三项半导体材料出口管制收紧",
+      "text": "日本经济产业省（METI）发布审查公告，以日韩互信受损及出口管理协议机制未定期召开为由，拟对向韩国出口的极紫外光刻胶、高纯度氟化氢及氟聚酰亚胺取消一揽子综合许可，改为每份合同最长需90天逐笔审查，并评估将韩国移出出口管制优待“白名单”。"
+    },
+    {
+      "id": "EF02",
+      "category": "official_fact",
+      "public_date": "2019-07-01",
+      "target_products": [
+        "JP_EUV_PHOTORESIST",
+        "JP_HYDROGEN_FLUORIDE",
+        "JP_FLUORINATED_POLYIMIDE"
+      ],
+      "label": "日韩半导体材料高度相互依存结构",
+      "text": "日本化工企业在全球高纯度氟化氢、EUV光刻胶及氟聚酰亚胺市场占据主导份额；而韩国三星电子与SK海力士是日本化工材料商最大的单一海外客户群，高纯度氟化氢保质期极短且难以长期囤货，若长期断供既冲击韩企芯片量产，也将迫使韩企加速国产替代并导致日企永久失单。"
+    },
+    {
+      "id": "EF03",
+      "category": "official_fact",
+      "public_date": "2019-07-01",
+      "label": "双边政治摩擦与WTO多边规则争议",
+      "text": "日韩近期围绕二战劳工赔偿司法裁决出现严重外交摩擦；日本强调管制属于国家安全出口管理审查而非全面禁运，合规民用订单仍可申请个案许可；韩国则指责此举涉嫌违反WTO规则并损害全球芯片与手机供应链。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "JP_CHEM_SET",
+      "category": "teaching_setting",
+      "owner": "jp_chemical_suppliers",
+      "label": "日本精密半导体材料厂商联盟设定",
+      "text": "日本头部光刻胶与高纯度氟化氢制造商联盟（出口市场依赖类）担忧长期逐笔审批拖延将导致韩国大客户永久转向本土或欧洲替代供应商，管制实施后将迅速向METI申请合规民用出口许可。"
+    },
+    {
+      "id": "JP_DIET_HAWK_SET",
+      "category": "teaching_setting",
+      "owner": "jp_diet_security_hawks",
+      "label": "日本国会安保强硬派议员团体设定",
+      "text": "日本执政党安保与通商强硬派议员主张严审对韩军民两用敏感化工品流向、推进移出白名单，以展现外交与安全立场。"
+    },
+    {
+      "id": "KR_MOTIE_SET",
+      "category": "teaching_setting",
+      "owner": "korea_motie",
+      "label": "韩国产业通商资源部（MOTIE）设定",
+      "text": "韩国政府强烈反对日本单边收紧出口管制，准备启动WTO争端解决机制并评估将日本移出韩国白名单及推动材料供应链去日化。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "jp_chemical_suppliers",
+      "label": "日本半导体材料与精密化工协会",
+      "camp": "interest_group",
+      "group_type": "export_dependent",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "JP_CHEM_SET"
+      ],
+      "product_scope": [
+        "JP_EUV_PHOTORESIST",
+        "JP_HYDROGEN_FLUORIDE",
+        "JP_FLUORINATED_POLYIMIDE"
+      ],
+      "allowed_skills": [
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "jp_diet_security_hawks",
+      "label": "日本国会安保与通商强硬派议员",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "JP_DIET_HAWK_SET"
+      ],
+      "product_scope": [
+        "JP_EUV_PHOTORESIST",
+        "JP_HYDROGEN_FLUORIDE",
+        "JP_FLUORINATED_POLYIMIDE"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "korea_motie",
+      "label": "目标国政府（韩国MOTIE）",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "KR_MOTIE_SET"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "jp_export_review_panel",
+      "label": "日本跨省厅安全保障贸易审查组",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "JP_EUV_PHOTORESIST",
+        "JP_HYDROGEN_FLUORIDE",
+        "JP_FLUORINATED_POLYIMIDE"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "japan_meti",
+      "label": "日本经济产业省（METI）",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "JP_EUV_PHOTORESIST",
+        "JP_HYDROGEN_FLUORIDE",
+        "JP_FLUORINATED_POLYIMIDE"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "japan_meti",
+      "skill_code": "initiate_action",
+      "label": "METI内部启动对韩三项半导体材料管制收紧立项"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "jp_export_review_panel",
+      "skill_code": "review_recommendation",
+      "label": "跨省厅安保贸易审查组秘密评估管控清单与许可标准"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "japan_meti",
+      "skill_code": "final_decision",
+      "label": "METI公布三项材料逐笔许可管制及白名单审查决定"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "korea_motie",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "reciprocal_whitelist_retaliation": "targeted_retaliation",
+        "supplier_retention_focus": "bilateral_consult"
+      },
+      "label": "韩方回应（双边工作磋商 vs 对等移出白名单与去日化反制）"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "jp_chemical_suppliers",
+      "skill_code": "request_exemption",
+      "label": "日本化工材料商向METI提交合规民用订单个案出口许可申请"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "jp_diet_security_hawks",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "japan_meti"
+      ],
+      "label": "安保强硬派议员致信METI要求严核最终用途不得放松"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "japan_meti",
+      "skill_code": "post_adjustment",
+      "label": "METI逐案批复合规民用许可并评估后续管控节奏"
+    }
+  ],
+  "branch_after_index": 1,
+  "comparison_options": [
+    "reciprocal_whitelist_retaliation",
+    "supplier_retention_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：改行逐笔审批管制但保留合规民用个案许可通道",
+      "committee_instruction": "在落实敏感材料流向核查与取消综合许可的同时，允许最终用途清晰的民用芯片订单通过附条件个案许可维持贸易。",
+      "foreign_instruction": "韩国MOTIE以公开抗议与双边工作层级磋商为主，要求恢复原有出口优待。"
+    },
+    "reciprocal_whitelist_retaliation": {
+      "label": "只改「外方回应」：韩国对等移出白名单、启动WTO申诉并威胁终止军事情报协定",
+      "committee_instruction": "在韩方全面对等反制并宣布千亿级材料国产替代计划的背景下，重新评估严格管制与尽快核发许可的利弊。",
+      "foreign_instruction": "韩国政府宣布将日本移出韩国出口白名单、向WTO提起正式申诉，并警告重新审视双边安全合作。"
+    },
+    "supplier_retention_focus": {
+      "label": "只改「审查权重」：优先保护日本化工企业全球市场份额与客户黏性",
+      "committee_instruction": "高度重视日本氟化氢和光刻胶厂商失去韩国龙头客户的长期商业风险，倾向采取附条件许可而非全面严格封锁。",
+      "foreign_instruction": "韩国MOTIE以双边工作层级磋商和澄清最终用途为主。"
+    }
+  },
+  "history_file": "evaluation/japan_korea_semiconductor_export_2019_historical_results.json"
+}

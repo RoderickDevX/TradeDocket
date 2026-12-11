@@ -1,0 +1,18 @@
+{
+  "schema_version": "2.0",
+  "run_id": "v2run_20261204_172737_758360_retaliation_and_cost",
+  "case_id": "entity_list_export_control_demo",
+  "case_fingerprint": "77032b5707082248458b0b445e463c66a23c0c2907bfdf5affb457150b8b7354",
+  "tool_id": "entity_list",
+  "simulation_mode": "teaching_simulation",
+  "condition": "retaliation_and_cost",
+  "model_name": "deepseek-flash",
+  "locked": true,
+  "parent_run_id": "v2run_20261204_172726_537672",
+  "branch_point_sha256": "e520069e9c4d18b989bf792e62bb784254d44300f37f2059a15b5cc93f60cd14",
+  "created_at": "2026-12-04T17:27:37+08:00",
+  "updated_at": "2026-12-04T17:27:46+08:00",
+  "step_count": 6,
+  "runtime_status": "completed",
+  "locked_at": "2026-12-04T17:27:46+08:00"
+}

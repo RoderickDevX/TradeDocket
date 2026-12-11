@@ -1,0 +1,35 @@
+{
+  "category": "historical_comparison",
+  "purpose": "2018年对华301关税严格历史截点版（5项税目，含2项高争议边缘商品）双场锁定后的首批历史对照，禁止作为角色资料输入",
+  "source": "S02 2018年6月15日USTR新闻稿；S03 2018年6月20日联邦公报正式公告（83 FR 28710）附件A、B、C",
+  "official_url": "https://ustr.gov/sites/default/files/2018-13248.pdf",
+  "products": {
+    "8528.72.64": {
+      "result": "未进入首批最终清单",
+      "source_locator": "S02电视说明；S03附件A与附件C均未列入"
+    },
+    "3004.31.00": {
+      "result": "未进入首批最终清单",
+      "source_locator": "S01拟议附件曾列入；S03附件A（首批818项）与附件C（第二批284项）均未列入，经公众审查后彻底剔除"
+    },
+    "9018.12.00": {
+      "result": "进入首批",
+      "additional_rate_pct": 25,
+      "effective_date": "2018-07-06",
+      "source_locator": "S03附件A与附件B（83 FR 28710）"
+    },
+    "9032.10.00": {
+      "result": "进入首批",
+      "additional_rate_pct": 25,
+      "effective_date": "2018-07-06",
+      "source_locator": "S03附件A与附件B（Automatic thermostats，列入首批818项清单）"
+    },
+    "8458.11.00": {
+      "result": "进入首批",
+      "additional_rate_pct": 25,
+      "effective_date": "2018-07-06",
+      "source_locator": "S03附件A与附件B（83 FR 28710）"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在双场完成并锁定后核对，严禁进入任何智能体输入。"
+}

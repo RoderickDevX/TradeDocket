@@ -1,0 +1,17 @@
+{
+  "id": "cca68ed3-7c88-4121-8aa7-d575a09364ab",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 7151,
+    "completion_tokens": 215,
+    "total_tokens": 7366,
+    "prompt_tokens_details": {
+      "cached_tokens": 6912
+    },
+    "prompt_cache_hit_tokens": 6912,
+    "prompt_cache_miss_tokens": 239
+  },
+  "content": "{\"simulated\": true, \"actor_id\": \"china_gov\", \"skill_code\": \"bilateral_consult\", \"summary\": \"China seeks bilateral consultations and WTO-consistent advocacy, holding its proposed reciprocal list in reserve rather than escalating to targeted retaliation now.\", \"rationale\": \"• The U.S. measure remains at proposed comment stage, so procedural advocacy and negotiation preserve room for a negotiated resolution.\\n• Stakeholder comments on consumer and public-health harm reinforce China's WTO-consistency arguments without requiring immediate countermeasures.\\n• Keeping the proposed reciprocal list dormant avoids premature escalation while protecting shared commercial interests.\", \"evidence_ids\": [\"P_CHINA_GOV\", \"F07\", \"F01\", \"F02\", \"S02_CHINA_GOV_PUBLIC_REBUTTAL\"], \"uncertainties\": [\"Whether USTR will retain, remove, or add specific subheadings after comments and hearings.\", \"Timing and scope of any final U.S. determination and China's corresponding response.\"], \"policy_state_changed\": false}",
+  "elapsed_seconds": 1.554
+}

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>贸易制裁推演沙盘 · 多智能体贸易制裁推演与政策评估平台</title>
+  <link rel="stylesheet" href="/static/v2_home.css?v=20261210b">
+  <script src="/static/i18n.js?v=20261210b" defer></script>
+  <script src="/static/v2_home.js?v=20261210b" defer></script>
+</head>
+<body>
+<!-- 顶部哑光深灰蓝学术导航栏 -->
+<header class="home-topbar">
+  <div class="home-topbar-inner">
+    <div class="home-brand">
+      <span class="brand-logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3v17M7 20h10M4 7h16M6 7l-3 7h6L6 7zm12 0l-3 7h6l-3-7z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="home-brand-title" data-i18n="brandTitle">贸易制裁推演沙盘</span>
+    </div>
+    <div class="home-topbar-actions">
+      <button type="button" id="lang-toggle-btn" class="topbar-icon-link" title="Switch UI Language (EN / 中文)">EN</button>
+      <button type="button" id="open-model-cfg-btn" class="model-status-pill">
+        <span class="status-dot" id="model-status-dot" aria-hidden="true"></span>
+        <span id="model-status-text">模型连接检查中…</span>
+      </button>
+      <button type="button" id="open-settings-btn" class="topbar-icon-link">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span data-i18n="settings">设置</span>
+      </button>
+      <button type="button" id="open-help-btn" class="topbar-icon-link">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.75"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2.2-2.5 3.8M12 17.5h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span data-i18n="help">帮助</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- 学术主题 Hero 横幅（右侧国会山蓝灰建筑淡入） -->
+<section class="home-hero">
+  <div class="home-hero-inner">
+    <div class="hero-copy">
+      <h1 data-i18n="heroTitle">多智能体贸易制裁推演与政策评估平台</h1>
+    </div>
+  </div>
+</section>
+
+<!-- 主体内容区 -->
+<main class="home-wrap">
+  <!-- 三大功能入口卡片 -->
+  <nav class="entry-tabs" aria-label="三大常用入口">
+    <button type="button" class="entry-tab active" data-tab="library">
+      <span class="entry-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3L3 8l9 5 9-5-9-5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><path d="M3 12.5l9 5 9-5M3 17l9 5 9-5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="entry-text">
+        <strong data-i18n="tabLibrary">历史案例库</strong>
+      </span>
+      <span class="entry-arrow" aria-hidden="true">→</span>
+    </button>
+
+    <button type="button" class="entry-tab" data-tab="wizard">
+      <span class="entry-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><path d="M14 3v5h5M12 11v6M9 14h6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+      </span>
+      <span class="entry-text">
+        <strong data-i18n="tabWizard">创建新案例</strong>
+      </span>
+      <span class="entry-arrow" aria-hidden="true">→</span>
+    </button>
+
+    <button type="button" class="entry-tab" data-tab="history">
+      <span class="entry-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.75"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="entry-text">
+        <strong data-i18n="tabHistory">恢复推演</strong>
+      </span>
+      <span class="entry-arrow" aria-hidden="true">→</span>
+    </button>
+  </nav>
+
+  <div id="home-error" class="home-alert" hidden></div>
+  <div id="home-notice" class="home-notice" hidden></div>
+
+  <!-- 入口 A：历史案例库 -->
+  <section id="tab-library" class="tab-panel">
+    <div class="section-heading">
+      <h2 data-i18n="tabLibrary">历史案例库</h2>
+    </div>
+    <div class="filter-toolbar">
+      <div class="filter-bar">
+        <span class="filter-label" data-i18n="filterTypeLabel">制裁类型：</span>
+        <div class="filter-pills" id="tool-filters">
+          <button type="button" class="filter-pill active" data-tool="all">全部案例</button>
+          <button type="button" class="filter-pill" data-tool="tariff_301">关税与配额类（如 301）</button>
+          <button type="button" class="filter-pill" data-tool="entity_list">出口管制 / 黑名单类</button>
+          <button type="button" class="filter-pill" data-tool="congress_bill">国会立法制裁类</button>
+        </div>
+      </div>
+      <div class="search-box">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input type="search" id="case-search-input" data-i18n-placeholder="searchPlaceholder" placeholder="搜索案例（如 301、出口管制）" autocomplete="off">
+      </div>
+    </div>
+    <div id="case-grid" class="case-list"></div>
+  </section>
+
+  <!-- 入口 B：4 步新建/导入案例向导 -->
+  <section id="tab-wizard" class="tab-panel" hidden>
+    <div class="section-heading">
+      <h2 data-i18n="wizardHeading">创建新案例</h2>
+    </div>
+    <div class="wizard-shell">
+      <div class="wizard-head">
+        <div>
+          <h3 data-i18n="wizardSubHeading">导入全新案例：只需准备这 4 样资料</h3>
+          <p class="muted" data-i18n="wizardSubDesc">不用写任何代码。填好后系统会自动按所选制裁规则排好博弈顺序，并保存进案例库。</p>
+        </div>
+        <button type="button" id="fill-sample-btn" class="ghost-btn" data-i18n="fillSampleBtn">填入一例“新能源关税”示范资料</button>
+      </div>
+
+      <div class="wizard-steps">
+        <button type="button" class="wiz-step-pill active" data-wstep="1" data-i18n="wStep1">1. 基本信息与时间边界</button>
+        <button type="button" class="wiz-step-pill" data-wstep="2" data-i18n="wStep2">2. 官方公开事实卡片</button>
+        <button type="button" class="wiz-step-pill" data-wstep="3" data-i18n="wStep3">3. 上场角色与立场小传</button>
+        <button type="button" class="wiz-step-pill" data-wstep="4" data-i18n="wStep4">4. 对照开关并创建</button>
+      </div>
+
+      <!-- 第 1 步 -->
+      <div class="wiz-pane" data-wpane="1">
+        <h3 data-i18n="w1Title">第 1 步：定好今天演什么、用哪套规则、卡在哪个日期</h3>
+        <div class="form-grid">
+          <label>
+            <span data-i18n="w1CaseName">案例名称 *</span>
+            <input id="w-title" type="text" data-i18n-placeholder="w1CasePlaceholder" placeholder="例如：2026年对特定进口电动车加征关税预测">
+          </label>
+          <label>
+            <span data-i18n="w1ToolLabel">使用哪种制裁工具规则 *</span>
+            <select id="w-tool">
+              <option value="tariff_301" data-i18n="w1ToolTariff">关税类（公开征求意见 + 听证 + 行政拍板）</option>
+              <option value="entity_list" data-i18n="w1ToolEntity">实体清单 / 出口管制类（内部保密审查 + 落地申请许可）</option>
+              <option value="congress_bill" data-i18n="w1ToolBill">国会贸易制裁法案类（两院提案审议投票 + 总统签署）</option>
+            </select>
+          </label>
+          <label>
+            <span data-i18n="w1CutoffLabel">信息截点日期（此日期后的结果不会透露给 AI）*</span>
+            <input id="w-cutoff" type="date" value="2026-12-01">
+          </label>
+          <label>
+            <span data-i18n="w1ModeLabel">推演模式</span>
+            <select id="w-mode">
+              <option value="teaching_simulation" data-i18n="w1ModeTeaching">机制推演模式（允许为角色附加背景设定）</option>
+              <option value="strict_cutoff_eval" data-i18n="w1ModeStrict">严格预测模式（只使用截点日期前已公开事实）</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="sub-block">
+          <div class="sub-head">
+            <h4 data-i18n="w1ProductsTitle">本次制裁针对的标的物 / 商品清单</h4>
+            <button type="button" id="add-product-btn" class="ghost-btn" data-i18n="w1AddProduct">+ 添加一项标的物</button>
+          </div>
+          <div id="w-products" class="dynamic-list"></div>
+        </div>
+
+        <div class="wiz-footer">
+          <span></span>
+          <button type="button" class="primary-btn" data-wnext="2" data-i18n="w1Next">下一步：填写官方公开事实 →</button>
+        </div>
+      </div>
+
+      <!-- 第 2 步 -->
+      <div class="wiz-pane" data-wpane="2" hidden>
+        <div class="sub-head">
+          <div>
+            <h3 data-i18n="w2Title">第 2 步：导入当时大家都能看到的“官方公开事实”</h3>
+            <p class="muted" data-i18n="w2Desc">建议拆成几条简短卡片：官方为什么要制裁？这些商品是不是关键产业？本国有没有替代品？</p>
+          </div>
+          <button type="button" id="add-fact-btn" class="ghost-btn" data-i18n="w2AddFact">+ 添加一条事实</button>
+        </div>
+        <div id="w-facts" class="dynamic-list"></div>
+        <div class="wiz-footer">
+          <button type="button" class="ghost-btn" data-wnext="1" data-i18n="w2Back">← 返回上一步</button>
+          <button type="button" class="primary-btn" data-wnext="3" data-i18n="w2Next">下一步：挑选上场角色 →</button>
+        </div>
+      </div>
+
+      <!-- 第 3 步 -->
+      <div class="wiz-pane" data-wpane="3" hidden>
+        <div class="sub-head">
+          <div>
+            <h3 data-i18n="w3Title">第 3 步：激活 6–10 个核心上场角色，写一段立场小传</h3>
+            <p class="muted" data-i18n="w3Desc">必须包含至少 1 个“政府最终拍板端”（如 USTR / BIS / 白宫）。其他可按需增减利益集团、议员和目标国政府。</p>
+          </div>
+          <button type="button" id="add-actor-btn" class="ghost-btn" data-i18n="w3AddActor">+ 添加一个角色</button>
+        </div>
+        <div id="w-actors" class="dynamic-list"></div>
+        <div class="wiz-footer">
+          <button type="button" class="ghost-btn" data-wnext="2" data-i18n="w2Back">← 返回上一步</button>
+          <button type="button" class="primary-btn" data-wnext="4" data-i18n="w3Next">下一步：设置对照开关 →</button>
+        </div>
+      </div>
+
+      <!-- 第 4 步 -->
+      <div class="wiz-pane" data-wpane="4" hidden>
+        <h3 data-i18n="w4Title">第 4 步：设置你想对比的两个情景条件（可选），保存并开演</h3>
+        <p class="muted" data-i18n="w4Desc">如果你想以后做“分叉对比实验”，先给两条对比路线起好名字；如果只跑单场预测，保留默认即可。</p>
+        <div class="form-grid">
+          <label>
+            <span data-i18n="w4CondA">路线 A（基线情景名称）</span>
+            <input id="w-cond-a" type="text" value="基线：对方以双边磋商为主，常规审查">
+          </label>
+          <label>
+            <span data-i18n="w4CondB">路线 B（对照情景名称）</span>
+            <input id="w-cond-b" type="text" value="对照：对方发出对等反制信号，强化国内成本权衡">
+          </label>
+        </div>
+        <div id="w-summary-box" class="summary-preview"></div>
+        <div class="wiz-footer">
+          <button type="button" class="ghost-btn" data-wnext="3" data-i18n="w2Back">← 返回上一步</button>
+          <div class="wiz-final-actions">
+            <button type="button" id="save-case-only-btn" class="ghost-btn" data-i18n="w4SaveOnly">仅保存进案例库</button>
+            <button type="button" id="save-and-start-btn" class="primary-btn" data-i18n="w4SaveStart">保存并立即开始推演 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 入口 C：恢复推演 -->
+  <section id="tab-history" class="tab-panel" hidden>
+    <div class="section-heading">
+      <h2 data-i18n="resumeHeading">恢复推演</h2>
+    </div>
+    <div id="runs-grid" class="runs-list"></div>
+  </section>
+</main>
+
+<dialog id="compare-var-modal" class="var-modal">
+  <div class="var-modal-head">
+    <h2 id="var-modal-title" data-i18n="varModalTitle">选择要改变的一个变量</h2>
+    <button type="button" id="var-modal-close" class="ghost-btn" data-i18n="cancel">取消</button>
+  </div>
+  <div class="var-modal-body">
+    <p class="muted" id="var-modal-sub" data-i18n="varModalSub">对照实验会在保持其他条件与原本一致的前提下，只修改你选中的这一个变量。</p>
+    <div id="var-options-list" class="var-options-list"></div>
+    <div class="var-custom-box" id="var-custom-box" hidden>
+      <label>
+        <span data-i18n="varCustomLabel">请写明你要改变的这一个条件（例如：假设对方立刻宣布对农产品加税反制，或假设委员会优先考虑消费者涨价）</span>
+        <textarea id="var-custom-text" rows="2" data-i18n-placeholder="varCustomPlaceholder" placeholder="输入你想改变的单个条件..."></textarea>
+      </label>
+    </div>
+    <div class="var-modal-foot">
+      <button type="button" id="var-confirm-btn" class="primary-btn" data-i18n="varConfirmBtn">确认变量并开始对照推演 →</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="model-cfg-modal" class="var-modal">
+  <div class="var-modal-head">
+    <h2 data-i18n="modelCfgTitle">配置大模型接口（仅保存在本机）</h2>
+    <button type="button" id="cfg-modal-close" class="ghost-btn" data-i18n="cancel">取消</button>
+  </div>
+  <div class="var-modal-body">
+    <p class="muted" data-i18n="modelCfgSub">支持 DeepSeek 官方或兼容 OpenAI 接口的 HTTPS 地址（如 JunieAPI 等中转地址）。密钥仅写入本机私有文件，不上传外部。</p>
+    <div class="var-custom-box">
+      <label><span data-i18n="cfgBaseUrl">接口地址（Base URL）</span><input id="cfg-base-url" type="url" placeholder="https://api.deepseek.com"></label>
+    </div>
+    <div class="var-custom-box">
+      <label><span data-i18n="cfgModel">模型名称（Model）</span><input id="cfg-model" type="text" placeholder="deepseek-flash"></label>
+    </div>
+    <div class="var-custom-box">
+      <label><span data-i18n="cfgApiKey">API 密钥（API Key）</span><input id="cfg-api-key" type="password" data-i18n-placeholder="cfgApiKeyPlaceholder" placeholder="输入新的 API Key"></label>
+    </div>
+    <div class="var-modal-foot">
+      <button type="button" id="cfg-save-btn" class="primary-btn" data-i18n="saveModelCfg">保存模型设置</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="delete-run-modal" class="var-modal">
+  <div class="var-modal-head">
+    <h2 data-i18n="delRunTitle">删除推演记录</h2>
+    <button type="button" id="del-run-cancel-btn" class="ghost-btn" data-i18n="cancel">取消</button>
+  </div>
+  <div class="var-modal-body">
+    <p id="del-run-desc" class="case-desc"></p>
+    <p id="del-run-warn" class="home-alert" hidden></p>
+    <div class="var-modal-foot">
+      <button type="button" id="del-run-cancel-btn2" class="ghost-btn" data-i18n="delRunKeep">保留记录</button>
+      <button type="button" id="del-run-confirm-btn" class="danger-btn" data-i18n="delRunConfirm">确认永久删除</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="help-modal" class="var-modal">
+  <div class="var-modal-head">
+    <h2 data-i18n="helpTitle">使用说明 · 贸易制裁推演沙盘</h2>
+    <button type="button" id="help-modal-close" class="ghost-btn" data-i18n="close">关闭</button>
+  </div>
+  <div class="var-modal-body">
+    <div class="help-block">
+      <strong data-i18n="helpH1">1. 三类贸易制裁工具统一推演</strong>
+      <p class="muted" data-i18n="helpP1">系统支持行政关税（如 301 关税）、出口管制/实体清单（保密审查 + 落地许可）以及国会制裁法案（两院提案审议 + 总统签署），自动按所选工具切换程序与角色权限。</p>
+    </div>
+    <div class="help-block">
+      <strong data-i18n="helpH2">2. 六抽屉信息隔离与七条防胡话红线</strong>
+      <p class="muted" data-i18n="helpP2">每个角色仅能读取有权限的档案抽屉（目标国无法偷看私下游说，真实历史结局锁在抽屉 6），每步生成均经过 7 条防越权、防剧透、防编造数字红线实时校验。</p>
+    </div>
+    <div class="help-block">
+      <strong data-i18n="helpH3">3. 同源反事实分叉与历史解锁</strong>
+      <p class="muted" data-i18n="helpP3">到达分叉点后可以派生对照路线。完成并锁定两条同源路线后可比较结果，采用不同实验条件的路线还可查看抽屉 6 留出历史。</p>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>

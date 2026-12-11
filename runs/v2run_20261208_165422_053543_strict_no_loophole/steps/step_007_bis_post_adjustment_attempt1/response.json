@@ -1,0 +1,17 @@
+{
+  "id": "680fa63e-bf01-4a85-8111-3af124d2afed",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 5430,
+    "completion_tokens": 316,
+    "total_tokens": 5746,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 5430
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"bis\",\n  \"skill_code\": \"post_adjustment\",\n  \"summary\": \"驳回全面豁免，仅批盟友在华晶圆厂设备维护临时通用许可，其余逐案严审。\",\n  \"adjustment_action\": \"reject_exemption\",\n  \"trigger_re_evaluation\": false,\n  \"product_adjustments\": [\n    {\n      \"hts\": \"ADVANCED_AI_GPU\"\n    },\n    {\n      \"hts\": \"SEMI_FAB_EQUIPMENT\"\n    },\n    {\n      \"hts\": \"EDA_US_PERSONS\"\n    }\n  ],\n  \"rationale\": \"• 高端GPU与EDA维持最严推定拒绝，堵住降配版与境外子公司绕道，技术代差优先。\\n• 设备端仅对韩台在华晶圆厂批维护类临时通用许可，稳住盟友协同，不放开先进制程扩产。\\n• 个案许可逐案严审并附盟友同步条件，回应国会关切，防止订单流向非美对手。\",\n  \"evidence_ids\": [\n    \"EF02\",\n    \"EF03\",\n    \"S05_US_CHIP_EQUIPMENT_ALLIANCE_REQUEST_EXEMPTION\",\n    \"S06_CONGRESS_TECH_HAWKS_CONGRESSIONAL_LETTER\",\n    \"S03_BIS_FINAL_DECISION\"\n  ],\n  \"policy_state_changed\": true\n}",
+  "elapsed_seconds": 1.568
+}

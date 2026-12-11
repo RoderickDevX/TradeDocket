@@ -1,0 +1,43 @@
+{
+  "purpose": "2018年对华301关税严格历史截点版（section301_2018_strict_cutoff，含5项税目）的人工溯源与隔离清点表，严禁作为模型输入读取",
+  "prepared_date": "2026-12-04",
+  "initial_cutoff": "2018-04-06T23:59:59-04:00",
+  "products_provenance": {
+    "8528.72.64": {"role": "基准对照组（偏消费零售）", "s01_locator": "S01 2018-04-06拟议附件（85287264）"},
+    "3004.31.00": {"role": "新增高争议边缘税目1（生物医药战略领域 vs 患者用药与公共卫生底线）", "s01_locator": "S01 2018-04-06拟议附件（30043100: Medicaments containing insulin, in dosage form or packed for retail）"},
+    "9018.12.00": {"role": "医疗器械两难对照组", "s01_locator": "S01 2018-04-06拟议附件（90181200）"},
+    "9032.10.00": {"role": "新增高争议边缘税目2（工业自控仪器 vs 家用暖通与下游制造双用途）", "s01_locator": "S01 2018-04-06拟议附件（90321000: Automatic thermostats）"},
+    "8458.11.00": {"role": "基准对照组（偏高端制造战略）", "s01_locator": "S01 2018-04-06拟议附件（84581100）"}
+  },
+  "allowed_pre_cutoff_sources": {
+    "S01": {
+      "label": "USTR拟议加征25%关税决定与公众意见公告（83 FR 14906）",
+      "public_date": "2018-04-06",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2018-04-06/pdf/2018-07119.pdf",
+      "local_path": "项目材料/演示案例/证据/当时公开资料/S01_20180406拟议措施.pdf",
+      "supports": ["F01", "F02", "F03", "F04", "F05", "F06", "F11"]
+    },
+    "S07": {
+      "label": "中国商务部公告2018年第34号（拟对美106项商品加征25%关税）",
+      "public_date": "2018-04-04",
+      "url": "https://www.mofcom.gov.cn/zcfb/blgg/art/2018/art_84a985144b0d47e5bc3e022204dfbf8d.html",
+      "local_path": "项目材料/演示案例/证据/当时公开资料/S07_20180404中方拟议反制.html",
+      "supports": ["F07", "P_SOY_EXPORT", "P_CONG_EXPORT", "P_CHINA_GOV"]
+    },
+    "PRE_INDUSTRY_PROFILES": {
+      "label": "2018年4月6日截点前公开产业政策与企业/行业客观定位（《中国制造2025》2015公开纲要、HTSUS商品分类与公开业务结构）",
+      "public_date": "2018-04-06",
+      "note": "严禁采纳2018年5月15-17日听证证词中的具体发言观点、涨价宣称或新增税目申请",
+      "supports": ["F08", "F09", "F10", "F12", "F13", "P_TCL", "P_BESTBUY", "P_MINDRAY", "P_PHARMA_HOSP", "P_MACHINE_TOOL", "P_CONG_IMPORT", "P_CONG_SUPPLY"]
+    }
+  },
+  "quarantined_post_cutoff_sources": {
+    "S04": {"label": "2018-05-15 首日公开听证记录", "event_date": "2018-05-15", "reason": "晚于2018-04-06截点，仅允许用于教学版，严格截点版已完全剥离"},
+    "S05": {"label": "2018-05-16 次日公开听证记录", "event_date": "2018-05-16", "reason": "晚于2018-04-06截点，严禁载入"},
+    "S06": {"label": "2018-05-17 第三日公开听证记录", "event_date": "2018-05-17", "reason": "晚于2018-04-06截点，仅允许用于教学版，严格截点版已完全剥离"},
+    "S02_S03": {"label": "2018-06-15/20 首批最终清单公告", "event_date": "2018-06-15", "reason": "抽屉6留出历史结果，仅在双场锁定后供人类对照"},
+    "S08": {"label": "2018-06-16 中方反制决定", "event_date": "2018-06-16", "reason": "晚于截点，严禁载入"},
+    "S12": {"label": "2018-07-11 首批产品排除程序", "event_date": "2018-07-11", "reason": "晚于截点，严禁载入"},
+    "S09_S15": {"label": "2018-08至2020-01 后续第二/三/四批清单与调整", "event_date": "2018-08-16", "reason": "晚于截点，严禁载入"}
+  }
+}

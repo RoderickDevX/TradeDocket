@@ -1,0 +1,17 @@
+{
+  "id": "84feda3f-7840-46dd-afa1-dff556c60080",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 8251,
+    "completion_tokens": 365,
+    "total_tokens": 8616,
+    "prompt_tokens_details": {
+      "cached_tokens": 3712
+    },
+    "prompt_cache_hit_tokens": 3712,
+    "prompt_cache_miss_tokens": 4539
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"parl_supply_chain\",\n  \"skill_code\": \"congressional_letter\",\n  \"summary\": \"联名致函OFT与ITRC，要求删除家用显示终端、降糖药、超声诊断仪三税目，温控器设豁免。\",\n  \"rationale\": \"• 家用显示终端非东海纲要核心领域，本土无整机产能，加税直接推高普通家庭零售价。\\n• 降糖药与超声仪属患者日常必需与医院采购，受FMDA审批约束短期难切换，税负转嫁患者与公共医疗预算。\\n• 温控器兼具民用零售与下游装配中间件属性，建议设民用豁免或过渡期，避免误伤本土中小企业。\",\n  \"evidence_ids\": [\n    \"AP_PARL_SUP\",\n    \"AF02\",\n    \"AF08\",\n    \"AF12\",\n    \"AF09\",\n    \"AF13\",\n    \"S04_BAIHUI_RETAIL_SUBMIT_COMMENT\",\n    \"S06_WL_PHARMA_ASSOC_SUBMIT_COMMENT\",\n    \"S09_BAIHUI_RETAIL_TARGETED_LOBBY\"\n  ],\n  \"uncertainties\": [\n    \"三税目替代来源国供应能力与切换周期缺乏量化评估\",\n    \"温控器民用与工业用途的税则区分方案尚未明确\"\n  ],\n  \"policy_state_changed\": false,\n  \"receivers\": [\n    \"oft\",\n    \"itrc\",\n    \"baihui_retail\",\n    \"kangrui_medical\",\n    \"wl_pharma_assoc\"\n  ]\n}",
+  "elapsed_seconds": 1.886
+}

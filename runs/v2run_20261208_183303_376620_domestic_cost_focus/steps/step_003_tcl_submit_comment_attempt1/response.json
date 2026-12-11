@@ -1,0 +1,17 @@
+{
+  "id": "28c8ad61-4f89-461f-8f61-b85b209aea5f",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4702,
+    "completion_tokens": 252,
+    "total_tokens": 4954,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 4702
+  },
+  "content": "{\"simulated\": true, \"actor_id\": \"tcl\", \"skill_code\": \"submit_comment\", \"summary\": \"TCL urges USTR to remove flat-panel TVs (8528.72.64) from the proposed list, citing disproportionate harm to U.S. consumers and importers.\", \"rationale\": \"• Finished TV assembly is not a 'Made in China 2025' frontier sector, so the tariff is poorly targeted to the investigated practices.\\n• With negligible U.S. domestic TV assembly capacity, the 25% duty would fall on U.S. importers and households rather than alter Chinese conduct.\\n• Section 304(b) expressly weighs disproportionate harm to U.S. consumers and small businesses, which this subheading implicates.\", \"evidence_ids\": [\"P_TCL\", \"F02\", \"F03\", \"F08\"], \"uncertainties\": [\"Whether USTR will retain, remove, or add 8528.72.64 after comments and hearings.\", \"The final additional rate and any product exclusions.\"], \"policy_state_changed\": false, \"product_requests\": [{\"hts\": \"8528.72.64\", \"request\": \"delete\"}]}",
+  "elapsed_seconds": 1.408
+}

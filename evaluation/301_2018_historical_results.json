@@ -1,0 +1,12 @@
+{
+  "category": "historical_comparison",
+  "purpose": "两场推演完成并锁定后的首批历史比较，禁止作为角色资料输入",
+  "source": "S02 2018年6月15日USTR新闻稿；S03 2018年6月20日正式公告附件A、B",
+  "official_url": "https://ustr.gov/sites/default/files/2018-13248.pdf",
+  "products": {
+    "8528.72.64": {"result": "未进入首批最终清单", "source_locator": "S02电视说明；S03附件A"},
+    "9018.12.00": {"result": "进入首批", "additional_rate_pct": 25, "effective_date": "2018-07-06", "source_locator": "S03 PDF第8页及第33页"},
+    "8458.11.00": {"result": "进入首批", "additional_rate_pct": 25, "effective_date": "2018-07-06", "source_locator": "S03 PDF第6页及第16页"}
+  },
+  "boundary": "当前资料加载器不读取本文件；以后展示条件需在第五阶段实现。目录分开放置不构成对任意本地文件访问的安全隔离。"
+}

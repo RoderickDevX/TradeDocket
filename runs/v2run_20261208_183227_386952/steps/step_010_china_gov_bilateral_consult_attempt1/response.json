@@ -1,0 +1,17 @@
+{
+  "id": "5f840196-b106-4554-b58c-4d56deac43c6",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 7151,
+    "completion_tokens": 209,
+    "total_tokens": 7360,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 7151
+  },
+  "content": "{\"simulated\": true, \"actor_id\": \"china_gov\", \"skill_code\": \"bilateral_consult\", \"summary\": \"China seeks WTO-consistent bilateral consultations on the proposed U.S. tariffs while holding its announced reciprocal list in reserve.\", \"rationale\": \"• The U.S. measure remains at comment stage, so consultation preserves room for negotiated resolution before any final list.\\n• Stakeholder comments on consumer and patient harm reinforce our WTO-consistency arguments without requiring escalation.\\n• Keeping the announced reciprocal list as a reserve signal maintains leverage while avoiding premature retaliation.\", \"evidence_ids\": [\"P_CHINA_GOV\", \"F07\", \"F01\", \"F02\", \"S02_CHINA_GOV_PUBLIC_REBUTTAL\"], \"uncertainties\": [\"Whether USTR will retain, remove, or add specific subheadings after comments and hearings.\", \"Timing and scope of any final U.S. determination and China's corresponding response.\"], \"policy_state_changed\": false}",
+  "elapsed_seconds": 1.578
+}

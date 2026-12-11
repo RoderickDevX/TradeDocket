@@ -1,0 +1,17 @@
+{
+  "category": "historical_comparison",
+  "purpose": "两场同源对照推演完成并锁定后的历史真相比较，禁止作为角色资料输入",
+  "source": "美国《俄罗斯与摩尔多瓦杰克逊-瓦尼克废除及谢尔盖·马格尼茨基法治问责法案》（Public Law 112-208，2012年12月14日签署）",
+  "official_url": "https://www.congress.gov/bill/112th-congress/house-bill/6156",
+  "products": {
+    "US_RUSSIA_WTO_ACCESS": {
+      "result": "众院365-43、参院92-4高票通过并由总统于2012年12月14日签署生效，正式废除杰克逊-瓦尼克并授予俄PNTR",
+      "source_locator": "Public Law 112-208 Title I"
+    },
+    "TARGETED_SANCTIONS_CLAUSE": {
+      "result": "同步立法确立马格尼茨基金融冻结与签证禁令（保留国家安全豁免与涉密名单机制）；俄方于2012年12月底通过《季马·雅科夫列夫法》实施对等反制",
+      "source_locator": "Public Law 112-208 Title IV"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在锁定双场对照实验后核对，严禁进入任何智能体输入。"
+}

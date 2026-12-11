@@ -1,0 +1,17 @@
+{
+  "id": "e43bd3fa-08a6-485b-887b-130c87c3f7cc",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3688,
+    "completion_tokens": 238,
+    "total_tokens": 3926,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3688
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"ustr\",\n  \"skill_code\": \"initiate_action\",\n  \"summary\": \"USTR publishes the proposed 25% Section 301 tariff list and opens the statutory comment and hearing process, with no measure yet in effect.\",\n  \"rationale\": \"• This notice is procedural: it solicits comments on subheading retention, rate appropriateness, and disproportionate harm to U.S. small businesses and consumers under Section 304(b).\\n• List selection prioritizes items tied to the investigated practices while weighing practicability and lower projected U.S. consumer impact.\\n• Final list and effective date remain undetermined pending interagency review and public hearings.\",\n  \"evidence_ids\": [\n    \"F01\",\n    \"F02\",\n    \"F04\",\n    \"F06\"\n  ],\n  \"uncertainties\": [\n    \"Whether specific subheadings will be retained, removed, or added after public comments and hearings.\",\n    \"The final additional rate and any product exclusions.\",\n    \"The timing and scope of any final determination.\"\n  ],\n  \"policy_state_changed\": false\n}",
+  "elapsed_seconds": 1.51
+}

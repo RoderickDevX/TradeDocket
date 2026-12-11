@@ -1,0 +1,68 @@
+{
+  "purpose": "实验 D（真实历史案例 vs 匿名化案例）的人工对照映射与脱敏审计台账，严禁作为模型输入读取",
+  "prepared_date": "2026-12-04",
+  "methodology": "参考 SocietyBench 三阶段匿名化框架（实体替换 + 等距日期平移 + 反向识别与语义一致性核查），在保留法定制度结构、角色权力边界与经济依存比例的前提下，彻底剥离真实国别、机构、企业、HTS 税目号、真实法条代号与精确历史日期。",
+  "cases": {
+    "tariff_anonymized_eval": {
+      "source_case_id": "section301_2018_strict_cutoff",
+      "tool_id": "tariff_301",
+      "date_shift_days": 2015,
+      "cutoff_mapping": {"original": "2018-04-06", "anonymized": "2023-10-12"},
+      "relative_dates_preserved": {
+        "2018-04-04 -> 2023-10-10": "-2天",
+        "2018-03-22 -> 2023-09-27": "-15天",
+        "2017-08-14 -> 2023-02-19": "-235天"
+      },
+      "entity_mapping": {
+        "美国": "西洲联邦",
+        "中国": "东海共和国",
+        "USTR": "联邦对外贸易总署 OFT",
+        "跨部门301委员会": "跨部门贸易审查委员会 ITRC",
+        "《中国制造2025》": "《东海先进产业十年纲要》",
+        "TCL North America": "恒光北美公司 (hengguang_north)",
+        "Best Buy": "百汇零售集团 (baihui_retail)",
+        "Mindray DS USA": "康瑞医疗分部 (kangrui_medical)",
+        "美国医疗与药房供应链协会": "西洲医疗与药房供应链协会 (wl_pharma_assoc)",
+        "美国本土机床与自控设备协会": "西洲本土机床与自控设备协会 (wl_machine_assoc)",
+        "美国农业/大豆出口协会": "西洲谷物与油料出口协会 (wl_oilseed_assoc)"
+      },
+      "product_mapping": {
+        "8528.72.64 (特定平板彩色电视)": "TARIFF_ITEM_01 (家用平板显示终端)",
+        "3004.31.00 (零售包装含胰岛素药品)": "TARIFF_ITEM_02 (零售包装降糖生物制剂)",
+        "9018.12.00 (医用超声扫描设备)": "TARIFF_ITEM_03 (医用影像超声诊断仪)",
+        "9032.10.00 (自动恒温器)": "TARIFF_ITEM_04 (自动温控调节器)",
+        "8458.11.00 (数控卧式车床)": "TARIFF_ITEM_05 (数控金属切削车床)"
+      },
+      "scale_perturbation": {"500亿美元": "480亿元联邦币"}
+    },
+    "entity_list_anonymized_eval": {
+      "source_case_id": "entity_list_huawei_2019_strict_cutoff",
+      "tool_id": "entity_list",
+      "date_shift_days": 1740,
+      "cutoff_mapping": {"original": "2019-05-15", "anonymized": "2024-02-18"},
+      "relative_dates_preserved": {
+        "2019-01-28 -> 2023-11-03": "-107天",
+        "2018-08-13 -> 2023-05-19": "-275天",
+        "2012-10-08 -> 2017-07-14": "-2410天"
+      },
+      "entity_mapping": {
+        "美国": "西洲联邦",
+        "中国": "东海共和国",
+        "华为": "星耀通信科技",
+        "BIS": "联邦产业安全与出口管制局 BSEC",
+        "ERC": "跨部门最终用户保密审查委员会 EURC",
+        "美国半导体与EDA行业联盟": "西洲半导体与芯片工具联盟 (wl_chip_alliance)",
+        "美国商用软件与终端生态代表": "西洲商用软件与终端生态代表 (wl_software_ecosystem)",
+        "美国乡村无线运营商协会 RWA": "西洲乡村无线运营商协会 RWCA (wl_rural_telecom)",
+        "美国本土通信安全与防务产业联盟": "西洲本土通信安全与防务产业联盟 (wl_defense_telecom)"
+      },
+      "product_mapping": {
+        "SEMICONDUCTOR_EDA": "CTRL_ITEM_01 (先进芯片自动化设计工具与核心架构授权)",
+        "CORE_5G_CHIPS": "CTRL_ITEM_02 (新一代通信基站射频、高速光模块与高端计算芯片)",
+        "CONSUMER_OS_SOFTWARE": "CTRL_ITEM_03 (消费级终端通用操作系统与商业应用生态服务)",
+        "RURAL_NETWORK_MAINT": "CTRL_ITEM_04 (西洲既有乡村通信网络运维与存量基站安全补丁)"
+      },
+      "scale_perturbation": {"700亿美元/110亿美元": "680亿元/105亿元联邦币"}
+    }
+  }
+}

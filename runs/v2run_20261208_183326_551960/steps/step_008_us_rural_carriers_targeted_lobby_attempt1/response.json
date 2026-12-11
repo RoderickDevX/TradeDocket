@@ -1,0 +1,17 @@
+{
+  "id": "621c0c86-7570-45f7-90bb-af6f5f052d91",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 5289,
+    "completion_tokens": 251,
+    "total_tokens": 5540,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 5289
+  },
+  "content": "{\"simulated\": true, \"actor_id\": \"us_rural_carriers\", \"skill_code\": \"targeted_lobby\", \"summary\": \"RWA urges the Tech & Rural Caucus to back a Temporary General License for rural legacy maintenance before small carriers face service collapse.\", \"rationale\": \"• Case-by-case licensing timelines cannot meet immediate patch needs for small carriers lacking transition funding.\\n• Roughly 25% of RWA members run legacy gear; abrupt loss of security patches risks rural emergency-communications outages.\\n• Maintenance of deployed equipment does not expand sensitive capacity, so relief preserves security controls while averting domestic harm.\", \"evidence_ids\": [\"HP_RURAL\", \"HF08\", \"HF12\", \"HF02\", \"S05_US_RURAL_CARRIERS_REQUEST_EXEMPTION\"], \"uncertainties\": [\"Scope and duration of any TGL relief remain unconfirmed.\", \"Whether Caucus advocacy can accelerate BIS licensing timelines is unknown.\"], \"policy_state_changed\": false, \"product_requests\": [{\"hts\": \"RURAL_NETWORK_MAINT\", \"request\": \"exempt\"}], \"receivers\": [\"congress_tech_and_rural\"]}",
+  "elapsed_seconds": 1.408
+}

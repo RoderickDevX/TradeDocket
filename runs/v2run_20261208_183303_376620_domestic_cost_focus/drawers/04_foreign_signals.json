@@ -1,0 +1,80 @@
+[
+  {
+    "id": "S02_CHINA_GOV_PUBLIC_REBUTTAL",
+    "drawer": "04_foreign_signals",
+    "info_type": "外方磋商与反制信号",
+    "speaker": "china_gov",
+    "speaker_camp": "target_gov",
+    "step": 2,
+    "stage": "01_initiate",
+    "skill_code": "public_rebuttal",
+    "visibility": "foreign_public",
+    "published": true,
+    "receivers": [],
+    "evidence_ids": [
+      "P_CHINA_GOV",
+      "F01",
+      "F02",
+      "F07"
+    ],
+    "summary": "China formally rebuts the proposed U.S. Section 301 tariffs as WTO-inconsistent while keeping bilateral consultation channels open.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "china_gov",
+      "skill_code": "public_rebuttal",
+      "summary": "China formally rebuts the proposed U.S. Section 301 tariffs as WTO-inconsistent while keeping bilateral consultation channels open.",
+      "rationale": "• The proposed measure remains at comment stage, so China's response is procedural advocacy, not reciprocal enactment.\n• Rebuttal targets the WTO-consistency and consumer-harm dimensions USTR itself invites comment on, rather than escalating to targeted retaliation.\n• Preserving negotiation space protects shared commercial interests and leaves room for a negotiated resolution.",
+      "evidence_ids": [
+        "P_CHINA_GOV",
+        "F01",
+        "F02",
+        "F07"
+      ],
+      "uncertainties": [
+        "Whether USTR will retain, remove, or add specific subheadings after comments and hearings.",
+        "Timing and scope of any final U.S. determination and China's corresponding response."
+      ],
+      "policy_state_changed": false
+    }
+  },
+  {
+    "id": "S10_CHINA_GOV_BILATERAL_CONSULT",
+    "drawer": "04_foreign_signals",
+    "info_type": "外方磋商与反制信号",
+    "speaker": "china_gov",
+    "speaker_camp": "target_gov",
+    "step": 10,
+    "stage": "02_evaluate",
+    "skill_code": "bilateral_consult",
+    "visibility": "foreign_bilateral",
+    "published": false,
+    "receivers": [],
+    "evidence_ids": [
+      "P_CHINA_GOV",
+      "F07",
+      "F01",
+      "F02",
+      "S02_CHINA_GOV_PUBLIC_REBUTTAL"
+    ],
+    "summary": "China seeks bilateral consultations and WTO-consistent advocacy, holding its proposed reciprocal list in reserve rather than escalating to targeted retaliation now.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "china_gov",
+      "skill_code": "bilateral_consult",
+      "summary": "China seeks bilateral consultations and WTO-consistent advocacy, holding its proposed reciprocal list in reserve rather than escalating to targeted retaliation now.",
+      "rationale": "• The U.S. measure remains at proposed comment stage, so procedural advocacy and negotiation preserve room for a negotiated resolution.\n• Stakeholder comments on consumer and public-health harm reinforce China's WTO-consistency arguments without requiring immediate countermeasures.\n• Keeping the proposed reciprocal list dormant avoids premature escalation while protecting shared commercial interests.",
+      "evidence_ids": [
+        "P_CHINA_GOV",
+        "F07",
+        "F01",
+        "F02",
+        "S02_CHINA_GOV_PUBLIC_REBUTTAL"
+      ],
+      "uncertainties": [
+        "Whether USTR will retain, remove, or add specific subheadings after comments and hearings.",
+        "Timing and scope of any final U.S. determination and China's corresponding response."
+      ],
+      "policy_state_changed": false
+    }
+  }
+]

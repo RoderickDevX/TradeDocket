@@ -1,0 +1,17 @@
+{
+  "category": "historical_comparison",
+  "purpose": "两场同源对照推演完成并锁定后的历史真相比较，禁止作为角色资料输入",
+  "source": "美国《禁止进口俄罗斯铀法案》（H.R. 1042 / Public Law 118-62，2024年4月30日参院全票通过，5月13日总统签署生效）",
+  "official_url": "https://www.congress.gov/bill/118th-congress/house-bill/1042",
+  "products": {
+    "RUSSIAN_LEU_FUEL": {
+      "result": "国会两院通过并由总统于2024年5月13日签署生效（90天后即2024年8月正式禁止进口俄低浓缩铀）",
+      "source_locator": "Public Law 118-62"
+    },
+    "DOMESTIC_HALEU_CAPACITY": {
+      "result": "法案纳入能源部个案豁免机制（若无替代来源或符合国家利益可豁免至2028年1月1日），并解锁27亿美元本土核燃料建设资金；俄方于2024年11月实施临时对美出口限制反制",
+      "source_locator": "Public Law 118-62 Waiver Provision"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在锁定双场对照实验后核对，严禁进入任何智能体输入。"
+}

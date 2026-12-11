@@ -1,0 +1,357 @@
+{
+  "schema_version": "2.0",
+  "case_id": "uk_steel_safeguard_2021_en_demo",
+  "title": "2021 UK Post-Brexit Steel Safeguard Tariff Review",
+  "tool_id": "tariff_301",
+  "simulation_mode": "teaching_simulation",
+  "language": "en",
+  "jurisdiction_meta": {
+    "initiator_country_en": "UK",
+    "target_country_en": "EU and foreign"
+  },
+  "initial_cutoff": "2021-06-11T23:59:59+01:00",
+  "cutoff_note": "On June 11, 2021, the UK Trade Remedies Authority (TRA) recommended extending 25% out-of-quota steel safeguard duties on only 10 of 19 categories while revoking 9 others, sparking an intense post-Brexit clash between UK Steel, Welsh MPs, automakers, and DIT.",
+  "forbidden_spoilers": [
+    "2021-06-30",
+    "2022-06-29",
+    "one-year temporary extension for five categories",
+    "2022 legislative override"
+  ],
+  "products": [
+    {
+      "hts": "7208.10.00_UK",
+      "label": "Hot-Rolled Flat Steel Coils",
+      "category": "official_fact",
+      "origin": "EU / Turkey / South Korea",
+      "proposed_additional_rate_pct": 25
+    },
+    {
+      "hts": "7210.49.00_UK",
+      "label": "Metallic Coated Automotive Steel (Cat 4)",
+      "category": "official_fact",
+      "origin": "EU / South Korea / China",
+      "proposed_additional_rate_pct": 25
+    },
+    {
+      "hts": "7214.20.00_UK",
+      "label": "Construction Rebar & Wire Rod",
+      "category": "official_fact",
+      "origin": "EU / Turkey",
+      "proposed_additional_rate_pct": 25
+    }
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "category": "official_fact",
+      "public_date": "2021-06-11",
+      "label": "UK TRA Issues Post-Brexit Steel Safeguard Recommendation",
+      "text": "Operating independently after Brexit, the UK Trade Remedies Authority (TRA) reviewed 19 transitioned EU steel safeguard categories carrying 25% out-of-quota duties, recommending 3-year extensions on 10 categories (including rebar) while revoking 9 categories (including hot-rolled coil) under its statutory Economic Interest Test."
+    },
+    {
+      "id": "F02",
+      "category": "official_fact",
+      "public_date": "2021-06-11",
+      "target_products": [
+        "7208.10.00_UK",
+        "7210.49.00_UK",
+        "7214.20.00_UK"
+      ],
+      "label": "Steel-Town Survival vs. Auto and Construction Input Costs",
+      "text": "UK steelworks in Port Talbot and Scunthorpe warn that because the EU is extending its own safeguards, revoking UK duties on hot-rolled steel will divert global surplus steel straight into Britain. Conversely, UK automakers (SMMT) and builders warn that 25% duties worsen steel tightness and inflate construction and car-making costs."
+    },
+    {
+      "id": "F03",
+      "category": "official_fact",
+      "public_date": "2021-06-11",
+      "label": "WTO Safeguard Compliance and Foreign Exporter Warnings",
+      "text": "EU, Turkish, and South Korean exporters urge London to respect TRA technical findings and WTO Safeguards disciplines, signaling potential compensation or rebalancing claims if safeguards are over-extended."
+    }
+  ],
+  "settings": [
+    {
+      "id": "UK_STEEL_SET",
+      "category": "teaching_setting",
+      "owner": "uk_steel_assoc",
+      "label": "UK Steel Association",
+      "text": "Domestic UK steelmakers (domestic protection) oppose revoking hot-rolled and coated steel safeguards, pressing DIT to retain 25% protection against trade diversion."
+    },
+    {
+      "id": "UK_SMMT_CONST_SET",
+      "category": "teaching_setting",
+      "owner": "uk_auto_construction_users",
+      "label": "UK Auto & Construction Users (SMMT)",
+      "text": "UK automakers and builders (import-input) support removing 25% duties on tight flat-steel categories to lower domestic manufacturing costs."
+    },
+    {
+      "id": "UK_WALES_MPS_SET",
+      "category": "teaching_setting",
+      "owner": "uk_steel_constituency_mps",
+      "label": "Welsh & Northern Steel Constituency MPs",
+      "text": "Cross-party MPs from Welsh and Yorkshire steel towns urge ministers to defend sovereign steelmaking capacity and jobs."
+    },
+    {
+      "id": "UK_AUTO_MPS_SET",
+      "category": "teaching_setting",
+      "owner": "uk_midlands_auto_mps",
+      "label": "Midlands Automotive Supply-Chain MPs",
+      "text": "MPs from Midlands auto hubs urge balancing steel protection with downstream carmaker and infrastructure affordability."
+    },
+    {
+      "id": "EU_TR_STEEL_SET",
+      "category": "teaching_setting",
+      "owner": "eu_turkey_steel_exporters",
+      "label": "EU, Turkey & South Korea Exporters",
+      "text": "Foreign steel exporters press the UK to abide by TRA findings and WTO safeguard limits, warning of rebalancing claims if extended beyond evidence."
+    }
+  ],
+  "actors": [
+    {
+      "id": "uk_steel_assoc",
+      "label": "UK Steel Association",
+      "camp": "interest_group",
+      "group_type": "domestic_protection",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "UK_STEEL_SET"
+      ],
+      "product_scope": [
+        "7208.10.00_UK",
+        "7210.49.00_UK",
+        "7214.20.00_UK"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "uk_auto_construction_users",
+      "label": "UK Auto & Builders (SMMT)",
+      "camp": "interest_group",
+      "group_type": "import_input",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "UK_SMMT_CONST_SET"
+      ],
+      "product_scope": [
+        "7208.10.00_UK",
+        "7210.49.00_UK"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "uk_steel_constituency_mps",
+      "label": "Welsh & Northern Steel MPs",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "UK_WALES_MPS_SET"
+      ],
+      "product_scope": [
+        "7208.10.00_UK",
+        "7210.49.00_UK",
+        "7214.20.00_UK"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "uk_midlands_auto_mps",
+      "label": "Midlands Auto-Chain MPs",
+      "camp": "congress",
+      "congress_type": "supply_chain",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "UK_AUTO_MPS_SET"
+      ],
+      "product_scope": [
+        "7208.10.00_UK",
+        "7210.49.00_UK"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "eu_turkey_steel_exporters",
+      "label": "EU/Turkey/Korea (Target)",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EU_TR_STEEL_SET"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "uk_tra",
+      "label": "UK Trade Remedies Auth. (TRA)",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "7208.10.00_UK",
+        "7210.49.00_UK",
+        "7214.20.00_UK"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "uk_dit",
+      "label": "UK Dept. Intl. Trade (DIT)",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "7208.10.00_UK",
+        "7210.49.00_UK",
+        "7214.20.00_UK"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "uk_dit",
+      "skill_code": "initiate_action",
+      "label": "UK DIT publishes TRA steel safeguard review for ministerial decision"
+    },
+    {
+      "stage": "01_initiate",
+      "actor_id": "eu_turkey_steel_exporters",
+      "skill_code": "public_rebuttal",
+      "label": "Foreign exporters urge sunsetting post-Brexit steel duties"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "uk_steel_assoc",
+      "skill_code": "submit_comment",
+      "label": "UK Steel warns revoking duties triggers surge of diverted steel"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "uk_auto_construction_users",
+      "skill_code": "submit_comment",
+      "label": "SMMT and builders support revoking 25% duties on tight flat steel"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "uk_steel_assoc",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "uk_steel_constituency_mps"
+      ],
+      "label": "UK Steel lobbies Welsh and Northern MPs to press ministers"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_turkey_steel_exporters",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "eu_turkey_rebalancing": "targeted_retaliation",
+        "downstream_steel_relief": "bilateral_consult"
+      },
+      "label": "Exporters response (WTO consultations vs. UK whiskey & machinery retaliation)"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "uk_steel_constituency_mps",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "uk_dit",
+        "uk_tra",
+        "uk_steel_assoc"
+      ],
+      "label": "Steel-town MPs demand retaining 25% safeguards across categories"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "uk_midlands_auto_mps",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "uk_dit",
+        "uk_tra",
+        "uk_auto_construction_users"
+      ],
+      "label": "Midlands auto MPs urge expanded duty-free steel quotas"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "uk_tra",
+      "skill_code": "review_recommendation",
+      "label": "TRA submits Economic Interest Test recommendations per steel line"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "uk_dit",
+      "skill_code": "final_decision",
+      "label": "UK DIT issues final post-Brexit steel safeguard determination"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "uk_dit",
+      "skill_code": "post_adjustment",
+      "label": "UK DIT announces interim extension and review authority adjustments"
+    }
+  ],
+  "branch_after_index": 5,
+  "comparison_options": [
+    "eu_turkey_rebalancing",
+    "downstream_steel_relief"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "Baseline: Retain core steel safeguards while calibrating automotive flat-steel quotas",
+      "committee_instruction": "Apply the UK Economic Interest Test weighing domestic steel diversion risk against auto and construction input costs.",
+      "foreign_instruction": "EU and Turkish steel exporters request WTO consultations and expanded tariff-rate quotas."
+    },
+    "eu_turkey_rebalancing": {
+      "label": "Counterfactual (WTO Rebalancing): EU & Turkey threaten duties on UK whiskey & machinery",
+      "committee_instruction": "Weigh explicit EU and Turkish WTO rebalancing threats against UK exports when deciding whether to narrow safeguards.",
+      "foreign_instruction": "EU and Turkey warn of immediate WTO rebalancing tariffs on UK Scotch whiskey, machinery, and auto parts if safeguards exceed TRA scope."
+    },
+    "downstream_steel_relief": {
+      "label": "Counterfactual (Downstream Cost Weight): Relieve UK automakers & builders",
+      "committee_instruction": "Prioritize relieving UK automotive and construction steel shortages, favoring duty removal on hot-rolled and coated steel.",
+      "foreign_instruction": "EU and Turkish exporters request expanded tariff-rate quotas."
+    }
+  },
+  "history_file": "evaluation/uk_steel_safeguard_2021_en_historical_results.json"
+}

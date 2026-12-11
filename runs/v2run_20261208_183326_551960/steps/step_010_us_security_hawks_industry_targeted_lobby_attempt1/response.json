@@ -1,0 +1,17 @@
+{
+  "id": "53256688-acea-4403-891c-16b88e88304a",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4786,
+    "completion_tokens": 276,
+    "total_tokens": 5062,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 4786
+  },
+  "content": "{\"simulated\": true, \"actor_id\": \"us_security_hawks_industry\", \"skill_code\": \"targeted_lobby\", \"summary\": \"We urge the National-Security Caucus to back strict, loophole-free enforcement of the Entity List on core EDA and 5G chips.\", \"rationale\": \"• Presumption-of-denial on frontier EDA and 5G components is the decisive chokepoint; any carve-out erodes deterrence.\\n• We press Congress to resist broad TGL relief that would reopen sensitive supply channels under the guise of transition.\\n• Calibrated licensing for civilian OS and rural maintenance is acceptable; core network gear must stay tightly controlled.\", \"evidence_ids\": [\"HP_DEFENSE\", \"HF01\", \"HF02\", \"HF05\", \"HF09\", \"HF10\"], \"uncertainties\": [\"Scope of any Temporary General License relief remains unconfirmed.\", \"Whether the Caucus will prioritize enforcement over supplier revenue concerns.\"], \"policy_state_changed\": false, \"product_requests\": [{\"hts\": \"SEMICONDUCTOR_EDA\", \"request\": \"support_control\"}, {\"hts\": \"CORE_5G_CHIPS\", \"request\": \"support_control\"}], \"receivers\": [\"congress_national_security\"]}",
+  "elapsed_seconds": 1.493
+}

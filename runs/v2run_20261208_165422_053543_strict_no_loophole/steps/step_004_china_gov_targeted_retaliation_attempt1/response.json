@@ -1,0 +1,17 @@
+{
+  "id": "6352252f-a7c8-4bce-b8a0-c2800a20a7ab",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2449,
+    "completion_tokens": 248,
+    "total_tokens": 2697,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2449
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"china_gov\",\n  \"skill_code\": \"targeted_retaliation\",\n  \"summary\": \"中方宣布对关键半导体材料实施出口审查，并对涉限美企启动对等审查，同时保留WTO诉讼选项。\",\n  \"rationale\": \"• 美方新规落地后，中方须以对等反制信号回应，重点打击美方敏感产业以促其出口派施压。\\n• 关键材料与美企审查是精准工具，可放大美方内部分歧，同时避免全面升级。\\n• 保留WTO诉讼为多边施压留出空间，配合双边交涉磋商。\",\n  \"evidence_ids\": [\n    \"CHINA_2022_SETTING\",\n    \"EF02\",\n    \"EF03\"\n  ],\n  \"uncertainties\": [\n    \"关键材料出口审查的具体清单与实施时间尚未确定\",\n    \"美企审查的范围与法律依据需进一步评估\"\n  ],\n  \"policy_state_changed\": false,\n  \"retaliation_targets\": [\n    \"关键半导体材料\",\n    \"美方科技企业\"\n  ]\n}",
+  "elapsed_seconds": 1.746
+}

@@ -1,0 +1,27 @@
+{
+  "category": "historical_comparison",
+  "purpose": "Held-out ground truth unlocked only after paired branches are locked; never fed to agents.",
+  "source": "Mexico Official Gazette (DOF) Presidential Decree (Apr 22, 2024; effective Apr 23, 2024): 5%-50% temporary two-year MFN duties on 544 non-FTA items, paired with PROSEC sectoral exemptions for key automotive and electronics assembly inputs.",
+  "official_url": "https://www.dof.gob.mx/nota_detalle.php?codigo=5724207&fecha=22/04/2024",
+  "products": {
+    "7210.61.00_MX": {
+      "result": "Retained with 25%-35% two-year temporary duties plus targeted PROSEC auto-steel carveouts",
+      "additional_rate_pct": 35,
+      "effective_date": "2024-04-23",
+      "source_locator": "Mexico DOF Presidential Decree Apr 22, 2024"
+    },
+    "6403.99.00_MX": {
+      "result": "Retained with 35% two-year temporary duties protecting domestic footwear & textiles",
+      "additional_rate_pct": 35,
+      "effective_date": "2024-04-23",
+      "source_locator": "Mexico DOF Presidential Decree Apr 22, 2024"
+    },
+    "8504.40.00_MX": {
+      "result": "Retained at 25% alongside PROSEC sectoral relief for electronics assembly inputs",
+      "additional_rate_pct": 25,
+      "effective_date": "2024-04-23",
+      "source_locator": "Mexico DOF Presidential Decree Apr 22, 2024"
+    }
+  },
+  "boundary": "Held-out historical ground truth for post-lock human evaluation only; strictly sealed from agent inputs."
+}

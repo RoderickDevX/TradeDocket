@@ -1,0 +1,17 @@
+{
+  "id": "62c02153-e23e-4301-96fa-89316c57ed2d",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2394,
+    "completion_tokens": 505,
+    "total_tokens": 2899,
+    "prompt_tokens_details": {
+      "cached_tokens": 2176
+    },
+    "prompt_cache_hit_tokens": 2176,
+    "prompt_cache_miss_tokens": 218
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"president_admin\",\n  \"skill_code\": \"final_decision\",\n  \"summary\": \"签署法案生效，但以行政细则附条件豁免，强化溯源与举证宽限期。\",\n  \"product_decisions\": [\n    {\n      \"hts\": \"SOLAR_POLYSILICON\",\n      \"outcome\": \"amend_exemptions\",\n      \"rationale\": \"• 光伏供应链是法案核心目标，可反驳推定框架应保留以维持跨党派支持。\\n• 但溯源举证责任过重会误伤美国国内下游安装商，需在细则中设宽限期与合规豁免通道。\",\n      \"policy_effectiveness\": \"与调查目标高度关联，可反驳推定能有效阻断特定地区供应链绕道。\",\n      \"domestic_costs\": \"美国国内光伏安装与零售企业面临短期合规成本上升，宽限期可缓冲。\",\n      \"evidence_ids\": [\n        \"BF01\",\n        \"S01_CONGRESS_SPONSOR_LEGISLATIVE_ACTION\",\n        \"S03_CONGRESS_SPONSOR_LEGISLATIVE_ACTION\"\n      ],\n      \"remaining_gaps\": []\n    },\n    {\n      \"hts\": \"TEXTILE_COTTON\",\n      \"outcome\": \"amend_exemptions\",\n      \"rationale\": \"• 纺织上游原料溯源难度大，一刀切禁令易推高美国国内服装零售价格。\\n• 附条件豁免应聚焦可验证的供应链环节，避免全面冲击美国国内中小企业。\",\n      \"policy_effectiveness\": \"与调查目标关联度中等，需靠溯源细则精准锁定违规环节。\",\n      \"domestic_costs\": \"美国国内纺织服装中小企业与消费者面临成本传导压力，豁免程序可缓解。\",\n      \"evidence_ids\": [\n        \"BF01\",\n        \"S01_CONGRESS_SPONSOR_LEGISLATIVE_ACTION\",\n        \"S03_CONGRESS_SPONSOR_LEGISLATIVE_ACTION\"\n      ],\n      \"remaining_gaps\": []\n    }\n  ],\n  \"evidence_ids\": [\n    \"BF01\",\n    \"S01_CONGRESS_SPONSOR_LEGISLATIVE_ACTION\",\n    \"S03_CONGRESS_SPONSOR_LEGISLATIVE_ACTION\"\n  ],\n  \"policy_state_changed\": true\n}",
+  "elapsed_seconds": 2.529
+}

@@ -1,0 +1,21 @@
+{
+  "category": "historical_comparison",
+  "purpose": "Held-out ground truth unlocked only after paired branches are locked; never fed to agents.",
+  "source": "China MOFCOM Notices No. 14 & 15 (80.5% combined AD/CVD duties on Australian barley effective May 19, 2020; lifted Aug 2023) and Notice No. 6 (116.2%-218.4% AD duties on Australian bottled wine effective Mar 2021; lifted Mar 2024).",
+  "official_url": "https://www.mofcom.gov.cn/article/b/e/202005/20200502965976.shtml",
+  "products": {
+    "1003.90.00": {
+      "result": "Retained with 80.5% combined AD/CVD duties (later lifted Aug 2023)",
+      "additional_rate_pct": 81,
+      "effective_date": "2020-05-19",
+      "source_locator": "MOFCOM Notices No. 14 & 15 (2020)"
+    },
+    "2204.21.00": {
+      "result": "Retained with 116.2%-218.4% anti-dumping duties (later lifted Mar 2024)",
+      "additional_rate_pct": 167,
+      "effective_date": "2021-03-28",
+      "source_locator": "MOFCOM Notice No. 6 (2021)"
+    }
+  },
+  "boundary": "Held-out historical ground truth for post-lock human evaluation only; strictly sealed from agent inputs."
+}

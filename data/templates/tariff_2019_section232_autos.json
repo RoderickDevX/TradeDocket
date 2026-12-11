@@ -1,0 +1,313 @@
+{
+  "schema_version": "2.0",
+  "case_id": "section232_autos_2019",
+  "title": "2019年美国232条款进口汽车及零部件国安调查",
+  "tool_id": "tariff_301",
+  "simulation_mode": "teaching_simulation",
+  "initial_cutoff": "2019-02-17T23:59:59-05:00",
+  "cutoff_note": "商务部向白宫提交进口汽车232国安调查报告，拟议25%关税遭遇美国车企、经销商及日欧盟友空前反对。",
+  "forbidden_spoilers": [
+    "2019-05-17",
+    "2019-11-13",
+    "5月17日",
+    "推迟180天",
+    "最终未征收"
+  ],
+  "products": [
+    {
+      "hts": "8703.23.01",
+      "label": "进口乘用车整车（欧盟/日本等）",
+      "category": "official_fact",
+      "origin": "欧盟与日本等",
+      "proposed_additional_rate_pct": 25
+    },
+    {
+      "hts": "8708.99.81",
+      "label": "跨境汽车核心零部件与总成",
+      "category": "official_fact",
+      "origin": "全球供应链",
+      "proposed_additional_rate_pct": 25
+    }
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "category": "official_fact",
+      "label": "汽车232调查报告呈交总统",
+      "public_date": "2019-02-17",
+      "text": "美国商务部完成《1962年贸易扩展法》232条款进口汽车及汽车零部件国家安全调查并呈交白宫，依法总统须在90天内决定是否采取最高25%关税或谈判替代方案。目前尚未决定是否征税。"
+    },
+    {
+      "id": "F02",
+      "category": "official_fact",
+      "label": "美国本土汽车制造的高度跨境依存",
+      "public_date": "2019-02-17",
+      "target_products": [
+        "8703.23.01",
+        "8708.99.81"
+      ],
+      "text": "不仅欧洲和日本车企在美国南方多州建有大型整车组装厂，美国本土三大车企也在北美及全球采购大量发动机、变速箱和电子零部件，整车与零部件供应链深度交织。"
+    },
+    {
+      "id": "F03",
+      "category": "official_fact",
+      "label": "汽车零售与消费者支出权重",
+      "public_date": "2019-02-17",
+      "target_products": [
+        "8703.23.01"
+      ],
+      "text": "乘用车是美国家庭仅次于住房的第二大消费支出，全美数万家特许汽车经销商直接雇佣大量本土员工，若进口车与零部件普征25%关税将直接传导至新车和维修价格。"
+    },
+    {
+      "id": "F04",
+      "category": "official_fact",
+      "label": "欧盟与日本贸易谈判筹码",
+      "public_date": "2019-02-17",
+      "text": "欧盟和日本均为美国核心安全盟友，且正与美国开展双边贸易谈判；双方已明确警告，汽车关税将导致谈判破裂并招致覆盖数百亿美元美国出口的对等报复。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "UAW_232_SETTING",
+      "category": "teaching_setting",
+      "owner": "uaw_domestic",
+      "label": "汽车工人保护派立场设定",
+      "text": "部分本土汽车工会与制造保护派（国内生产保护类）主张通过关税筹码迫使海外车企扩大美国本土研发与装配份额、缩小汽车贸易逆差。"
+    },
+    {
+      "id": "AUTO_ALLIANCE_SETTING",
+      "category": "teaching_setting",
+      "owner": "auto_dealers_makers",
+      "label": "美国车企与全国汽车经销商协会设定",
+      "text": "美国汽车制造商联盟与全国汽车经销商协会（进口投入与销售类）罕见一致强烈反对232汽车关税，强调本土车企同样高度依赖进口零部件，加税将引发销量下滑和全美经销商裁员。"
+    },
+    {
+      "id": "CONG_SOUTH_SETTING",
+      "category": "teaching_setting",
+      "owner": "congress_auto_states",
+      "label": "跨党派汽车装配州与消费州议员设定",
+      "text": "来自南方外资车厂集聚州及全国多地的跨党派参议员联名反对把汽车列为国安威胁，甚至威胁推动国会立法收回总统232关税裁量权。"
+    },
+    {
+      "id": "EU_JP_SETTING",
+      "category": "teaching_setting",
+      "owner": "eu_japan_govs",
+      "label": "欧盟与日本政府设定",
+      "text": "欧盟与日本坚决反对232汽车关税，一方面提出以双边农业与工业品市场准入谈判换取豁免，另一方面备妥大规模对等报复清单。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "uaw_domestic",
+      "label": "本土汽车制造与贸易平衡倡导团体",
+      "camp": "interest_group",
+      "group_type": "domestic_protection",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "UAW_232_SETTING"
+      ],
+      "product_scope": [
+        "8703.23.01"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "auto_dealers_makers",
+      "label": "美国车企与全国汽车经销商联盟（AAM/NADA）",
+      "camp": "interest_group",
+      "group_type": "import_sales",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "AUTO_ALLIANCE_SETTING"
+      ],
+      "product_scope": [
+        "8703.23.01",
+        "8708.99.81"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "congress_auto_states",
+      "label": "跨党派汽车供应链与装配州议员团体",
+      "camp": "congress",
+      "congress_type": "supply_chain",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CONG_SOUTH_SETTING"
+      ],
+      "product_scope": [
+        "8703.23.01",
+        "8708.99.81"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "eu_japan_govs",
+      "label": "目标国政府（欧盟与日本）",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EU_JP_SETTING"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "nec_review",
+      "label": "白宫国家经济委员会与跨部门审查组",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "8703.23.01",
+        "8708.99.81"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "white_house_auto",
+      "label": "白宫与USTR最终决策端",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "8703.23.01",
+        "8708.99.81"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "white_house_auto",
+      "skill_code": "initiate_action",
+      "label": "白宫接收商务部232汽车调查报告启动90天审查"
+    },
+    {
+      "stage": "01_initiate",
+      "actor_id": "eu_japan_govs",
+      "skill_code": "public_rebuttal",
+      "label": "欧盟与日本公开反对将盟友汽车列为国安威胁"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "uaw_domestic",
+      "skill_code": "submit_comment",
+      "label": "本土制造派提交要求关税筹码意见"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "auto_dealers_makers",
+      "skill_code": "submit_comment",
+      "label": "美国车企与经销商联盟一致反对25%关税"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "auto_dealers_makers",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "congress_auto_states"
+      ],
+      "label": "汽车联盟游说跨党派参议员阻击关税"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_japan_govs",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "eu_jp_retaliation": "targeted_retaliation",
+        "trade_deficit_hawk": "bilateral_consult"
+      },
+      "label": "日欧政府回应（农业贸易谈判 vs 全面反制）"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "congress_auto_states",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "white_house_auto",
+        "nec_review",
+        "auto_dealers_makers"
+      ],
+      "label": "跨党派议员联名施压白宫放弃汽车关税"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "nec_review",
+      "skill_code": "review_recommendation",
+      "label": "跨部门审查组评估国内车价冲击与谈判替代路径"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "white_house_auto",
+      "skill_code": "final_decision",
+      "label": "白宫作出是否征收汽车关税或延缓谈判决定"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "white_house_auto",
+      "skill_code": "post_adjustment",
+      "label": "白宫依据双边贸易谈判进展作出后续处置"
+    }
+  ],
+  "branch_after_index": 5,
+  "comparison_options": [
+    "eu_jp_retaliation",
+    "trade_deficit_hawk"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：权衡车企一致性反对与日欧谈判换取市场准入",
+      "committee_instruction": "重点评估全行业（含美国本土车企与经销商）几乎一致反对的现实，以及以延缓关税换取日欧双边贸易协议的可行性。",
+      "foreign_instruction": "欧盟与日本提出通过加速双边农业与工业品贸易协定谈判换取美方暂缓汽车关税。"
+    },
+    "eu_jp_retaliation": {
+      "label": "只改「外方回应」：欧盟与日本拒绝谈判让步并亮出报复清单",
+      "committee_instruction": "在盟友强硬威胁报复且国内车企强烈反对的双重压力下权衡决策。",
+      "foreign_instruction": "欧盟与日本强硬警告将对美国农业、工业品及服务业实施对等报复，拒绝在关税威胁下作单方面让步。"
+    },
+    "trade_deficit_hawk": {
+      "label": "只改「审查权重」：白宫强硬派优先压减汽车贸易逆差",
+      "committee_instruction": "优先考虑以25%高关税作为极限施压杠杆，强迫欧日车企扩大美国本土生产并削减汽车贸易逆差。",
+      "foreign_instruction": "欧盟与日本提出通过双边贸易协定谈判换取美方暂缓汽车关税。"
+    }
+  },
+  "history_file": "evaluation/section232_autos_2019_historical_results.json"
+}

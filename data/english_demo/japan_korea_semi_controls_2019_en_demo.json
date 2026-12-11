@@ -1,0 +1,272 @@
+{
+  "schema_version": "2.0",
+  "case_id": "japan_korea_semi_controls_2019_en_demo",
+  "title": "2019 Japan Export Controls on South Korean Semiconductor Materials",
+  "tool_id": "entity_list",
+  "simulation_mode": "teaching_simulation",
+  "language": "en",
+  "jurisdiction_meta": {
+    "initiator_country_en": "Japanese",
+    "target_country_en": "South Korean"
+  },
+  "initial_cutoff": "2019-07-01T23:59:59+09:00",
+  "cutoff_note": "On July 1, 2019, Japan METI announced a shift from bulk licenses to case-by-case export licensing for EUV photoresist, hydrogen fluoride, and fluorinated polyimide shipped to South Korea, alongside a review to remove South Korea from Japan Whitelist.",
+  "forbidden_spoilers": [
+    "2019-07-04",
+    "2019-08-02",
+    "2019-08-28",
+    "2023-03-16",
+    "August 2 Cabinet",
+    "August 28 Whitelist",
+    "2023 restoration",
+    "first EUV permit approved"
+  ],
+  "products": [
+    {
+      "hts": "JP_EUV_PHOTORESIST",
+      "label": "EUV Photoresist",
+      "category": "official_fact",
+      "origin": "Japan",
+      "proposed_additional_rate_pct": 0
+    },
+    {
+      "hts": "JP_HYDROGEN_FLUORIDE",
+      "label": "High-Purity Hydrogen Fluoride",
+      "category": "official_fact",
+      "origin": "Japan",
+      "proposed_additional_rate_pct": 0
+    },
+    {
+      "hts": "JP_FLUORINATED_POLYIMIDE",
+      "label": "Fluorinated Polyimide (OLED)",
+      "category": "official_fact",
+      "origin": "Japan",
+      "proposed_additional_rate_pct": 0
+    }
+  ],
+  "facts": [
+    {
+      "id": "EF01",
+      "category": "official_fact",
+      "public_date": "2019-07-01",
+      "label": "Japan METI Initiates Export-Licensing Tightening on Three Materials",
+      "text": "Japan Ministry of Economy, Trade and Industry (METI) initiated confidential export-control tightening citing erosion of bilateral trust and lapsed export-control dialogues, proposing to replace comprehensive export licenses with individual contract reviews (up to 90 days) for EUV photoresist, high-purity hydrogen fluoride, and fluorinated polyimide exported to South Korea."
+    },
+    {
+      "id": "EF02",
+      "category": "official_fact",
+      "public_date": "2019-07-01",
+      "target_products": [
+        "JP_EUV_PHOTORESIST",
+        "JP_HYDROGEN_FLUORIDE",
+        "JP_FLUORINATED_POLYIMIDE"
+      ],
+      "label": "Bilateral Semiconductor Supply-Chain Interdependence",
+      "text": "Japanese specialty chemical firms command dominant global market shares in EUV photoresist, ultra-pure etching gas, and flexible display polyimide; South Korean chipmakers Samsung and SK Hynix are their largest overseas customers. Short shelf-life hydrogen fluoride cannot be stockpiled long-term, risking both Korean fab disruption and permanent customer loss for Japanese suppliers if approvals stall."
+    },
+    {
+      "id": "EF03",
+      "category": "official_fact",
+      "public_date": "2019-07-01",
+      "label": "Diplomatic Friction and WTO Compliance Debate",
+      "text": "Amid diplomatic tensions over wartime labor rulings, Tokyo frames the tightening as a national-security export-management review rather than an outright embargo, keeping individual commercial licenses legally possible; Seoul warns the move undermines WTO rules and global memory-chip supplies."
+    }
+  ],
+  "settings": [
+    {
+      "id": "JP_CHEM_SET",
+      "category": "teaching_setting",
+      "owner": "jp_chemical_suppliers",
+      "label": "Japan Specialty Semiconductor Chemical Assoc.",
+      "text": "Japanese chemical makers (export-dependent) warn that prolonged individual review delays will push Samsung and SK Hynix toward permanent local or European diversification, and prepare to apply immediately for civilian export licenses."
+    },
+    {
+      "id": "JP_DIET_HAWK_SET",
+      "category": "teaching_setting",
+      "owner": "jp_diet_security_hawks",
+      "label": "Japan Diet Security & Trade Hawks",
+      "text": "Security-focused Japanese lawmakers back strict end-use verification and Whitelist removal to reinforce export-control discipline."
+    },
+    {
+      "id": "KR_MOTIE_SET",
+      "category": "teaching_setting",
+      "owner": "korea_motie",
+      "label": "South Korea MOTIE",
+      "text": "South Korea condemns the unilateral licensing curbs, prepares a WTO dispute filing, and weighs reciprocal Whitelist removal and rapid domestic supply-chain diversification."
+    }
+  ],
+  "actors": [
+    {
+      "id": "jp_chemical_suppliers",
+      "label": "Japan Semiconductor Materials Assoc.",
+      "camp": "interest_group",
+      "group_type": "export_dependent",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "JP_CHEM_SET"
+      ],
+      "product_scope": [
+        "JP_EUV_PHOTORESIST",
+        "JP_HYDROGEN_FLUORIDE",
+        "JP_FLUORINATED_POLYIMIDE"
+      ],
+      "allowed_skills": [
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "jp_diet_security_hawks",
+      "label": "Japan Diet Security Caucus",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "JP_DIET_HAWK_SET"
+      ],
+      "product_scope": [
+        "JP_EUV_PHOTORESIST",
+        "JP_HYDROGEN_FLUORIDE",
+        "JP_FLUORINATED_POLYIMIDE"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "korea_motie",
+      "label": "South Korea MOTIE (Target Gov)",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "KR_MOTIE_SET"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "jp_export_review_panel",
+      "label": "Japan Interagency Export Review",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "JP_EUV_PHOTORESIST",
+        "JP_HYDROGEN_FLUORIDE",
+        "JP_FLUORINATED_POLYIMIDE"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "japan_meti",
+      "label": "Japan METI (Final Authority)",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "JP_EUV_PHOTORESIST",
+        "JP_HYDROGEN_FLUORIDE",
+        "JP_FLUORINATED_POLYIMIDE"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "japan_meti",
+      "skill_code": "initiate_action",
+      "label": "METI initiates confidential tightening on three semiconductor materials"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "jp_export_review_panel",
+      "skill_code": "review_recommendation",
+      "label": "Interagency Export Review assesses control scope and license rules"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "japan_meti",
+      "skill_code": "final_decision",
+      "label": "METI issues individual licensing controls and Whitelist determination"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "korea_motie",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "reciprocal_whitelist_retaliation": "targeted_retaliation",
+        "supplier_retention_focus": "bilateral_consult"
+      },
+      "label": "South Korea response (bilateral talks vs. reciprocal Whitelist & WTO retaliation)"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "jp_chemical_suppliers",
+      "skill_code": "request_exemption",
+      "label": "Japanese chemical makers file individual civilian export license requests"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "jp_diet_security_hawks",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "japan_meti"
+      ],
+      "label": "Diet security hawks urge METI to keep strict end-use verification"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "japan_meti",
+      "skill_code": "post_adjustment",
+      "label": "METI adjudicates individual civilian permits and review posture"
+    }
+  ],
+  "branch_after_index": 1,
+  "comparison_options": [
+    "reciprocal_whitelist_retaliation",
+    "supplier_retention_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "Baseline: Individual licensing controls with selective civilian permit approvals",
+      "committee_instruction": "Enforce individual export-control reviews for sensitive dual-use chemicals while allowing verified civilian semiconductor shipments via conditional licenses.",
+      "foreign_instruction": "South Korea MOTIE protests publicly and requests working-level bilateral consultations."
+    },
+    "reciprocal_whitelist_retaliation": {
+      "label": "Counterfactual (Reciprocal Retaliation): South Korea removes Japan from Whitelist & files WTO case",
+      "committee_instruction": "Re-evaluate strict restrictions against South Korea reciprocal Whitelist removal, WTO challenge, and accelerated material localization.",
+      "foreign_instruction": "South Korea announces reciprocal removal of Japan from its export whitelist, initiates WTO dispute proceedings, and threatens security-pact review."
+    },
+    "supplier_retention_focus": {
+      "label": "Counterfactual (Supplier Market-Share Weight): Protect Japanese chemical exports",
+      "committee_instruction": "Prioritize preventing Japanese chemical leaders from permanently losing Samsung and SK Hynix market share, favoring conditional licensing over broad denials.",
+      "foreign_instruction": "South Korea MOTIE prioritizes bilateral technical consultations and end-use assurances."
+    }
+  },
+  "history_file": "evaluation/japan_korea_semi_controls_2019_en_historical_results.json"
+}

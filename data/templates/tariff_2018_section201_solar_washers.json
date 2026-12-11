@@ -1,0 +1,402 @@
+{
+  "schema_version": "2.0",
+  "case_id": "section201_solar_washers_2018",
+  "title": "2018年美国201条款光伏电池与大型洗衣机保障措施",
+  "tool_id": "tariff_301",
+  "simulation_mode": "teaching_simulation",
+  "initial_cutoff": "2017-10-31T23:59:59-04:00",
+  "cutoff_note": "USITC完成201条款全球保障措施损害裁决并向总统提交救济建议，光伏安装商、家电巨头与本土制造商展开博弈。",
+  "forbidden_spoilers": [
+    "2018-01-22",
+    "2018-02-07",
+    "1月22日",
+    "2月7日",
+    "9693号公告",
+    "9694号公告",
+    "2.5吉瓦"
+  ],
+  "products": [
+    {
+      "hts": "8541.40.60",
+      "label": "晶硅光伏电池及光伏组件",
+      "category": "official_fact",
+      "origin": "全球主要出口国",
+      "proposed_additional_rate_pct": 30
+    },
+    {
+      "hts": "8450.20.00",
+      "label": "大型家用洗衣机整机",
+      "category": "official_fact",
+      "origin": "全球主要出口国",
+      "proposed_additional_rate_pct": 20
+    },
+    {
+      "hts": "8450.90.60",
+      "label": "大型洗衣机核心零部件",
+      "category": "official_fact",
+      "origin": "全球主要出口国",
+      "proposed_additional_rate_pct": 50
+    }
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "category": "official_fact",
+      "label": "USITC作出201条款严重损害裁定",
+      "public_date": "2017-10-31",
+      "text": "美国国际贸易委员会（USITC）依据《1974年贸易法》201条款裁定，进口晶硅光伏电池/组件及大型家用洗衣机激增对美国本土产业构成严重损害，向总统提交包含关税配额（TRQ）和阶梯关税（光伏最高30%-35%，洗衣机配额内20%、超配额50%）的救济建议。总统将在60天左右作最终决定。"
+    },
+    {
+      "id": "F02",
+      "category": "official_fact",
+      "label": "光伏产业链上下游结构差异",
+      "public_date": "2017-10-31",
+      "target_products": [
+        "8541.40.60"
+      ],
+      "text": "美国本土光伏电池与组件制造企业规模较小，部分已破产重组；但美国下游光伏电站开发、屋顶安装与工程服务业就业人数庞大，高度依赖性价比高的进口组件以维持装机增长。"
+    },
+    {
+      "id": "F03",
+      "category": "official_fact",
+      "label": "大型洗衣机产业与反规避背景",
+      "public_date": "2017-10-31",
+      "target_products": [
+        "8450.20.00",
+        "8450.90.60"
+      ],
+      "text": "此前美国对韩国、墨西哥和中国洗衣机采取反倾销措施后，跨国品牌将产能转移至泰国和越南继续向美出口；本土龙头惠而浦主张实施全球统一关税配额并封堵散件组装规避。"
+    },
+    {
+      "id": "F04",
+      "category": "official_fact",
+      "label": "主要出口国与美方盟友关切",
+      "public_date": "2017-10-31",
+      "text": "韩国、中国及东南亚国家为主要光伏与洗衣机供应国；三星和LG已宣布在南卡罗来纳和田纳西州兴建美国洗衣机工厂，呼吁在美工厂投产前勿对零部件与整机一刀切设障。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "SOLAR_MFG_SETTING",
+      "category": "teaching_setting",
+      "owner": "domestic_solar_whirlpool",
+      "label": "本土光伏与惠而浦申诉联盟设定",
+      "text": "Suniva、SolarWorld与惠而浦（国内生产保护类）强烈要求总统采取高于USITC折中方案的严厉全球关税与配额限制，防止海外低价产能转移规避并重建美国本土制造业。"
+    },
+    {
+      "id": "SEIA_SETTING",
+      "category": "teaching_setting",
+      "owner": "seia_installers",
+      "label": "美国太阳能产业协会设定",
+      "text": "美国太阳能产业协会（进口投入依赖类）代表下游光伏安装商与电力项目方，反对高额光伏关税，警告此举将推高清洁能源发电成本并威胁下游安装岗位。"
+    },
+    {
+      "id": "APPLIANCE_RETAIL_SETTING",
+      "category": "teaching_setting",
+      "owner": "appliance_importers",
+      "label": "家电进口商与跨国在美建厂联盟设定",
+      "text": "跨国洗衣机在美投资企业及家电零售协会（进口销售类）反对对整机及核心部件加征高关税，强调其已在美南方州建厂创造就业，应给予充足免税配额与零部件宽限。"
+    },
+    {
+      "id": "CONG_MFG_SETTING",
+      "category": "teaching_setting",
+      "owner": "congress_mfg_states",
+      "label": "中西部制造州议员团体设定",
+      "text": "来自俄亥俄、密歇根等惠而浦制造基地州的议员支持总统采取强硬201保障措施保护本土家电工人。"
+    },
+    {
+      "id": "CONG_CLEAN_SETTING",
+      "category": "teaching_setting",
+      "owner": "congress_solar_south",
+      "label": "清洁能源州与外资建厂州议员团体设定",
+      "text": "来自加州、亚利桑那等光伏大州及南卡、田纳西等新建家电厂州的议员呼吁总统采用温和配额方案，避免伤害清洁能源投资与本州新厂供应链。"
+    },
+    {
+      "id": "KR_CN_SETTING",
+      "category": "teaching_setting",
+      "owner": "export_govs",
+      "label": "韩国与中国政府设定",
+      "text": "韩国与中国政府反驳201保障措施符合WTO严格前提，警示将诉诸WTO争端解决机制并保留依据《保障措施协定》中止对美关税减让的权利。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "domestic_solar_whirlpool",
+      "label": "本土光伏申诉方与惠而浦制造联盟",
+      "camp": "interest_group",
+      "group_type": "domestic_protection",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "SOLAR_MFG_SETTING"
+      ],
+      "product_scope": [
+        "8541.40.60",
+        "8450.20.00",
+        "8450.90.60"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "seia_installers",
+      "label": "美国太阳能产业协会（SEIA）",
+      "camp": "interest_group",
+      "group_type": "import_input",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "SEIA_SETTING"
+      ],
+      "product_scope": [
+        "8541.40.60"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "appliance_importers",
+      "label": "家电进口商与在美建厂企业联盟",
+      "camp": "interest_group",
+      "group_type": "import_sales",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "APPLIANCE_RETAIL_SETTING"
+      ],
+      "product_scope": [
+        "8450.20.00",
+        "8450.90.60"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "congress_mfg_states",
+      "label": "中西部制造州进口竞争型议员团体",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CONG_MFG_SETTING"
+      ],
+      "product_scope": [
+        "8450.20.00",
+        "8450.90.60"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "congress_solar_south",
+      "label": "光伏大州与新建厂州供应链议员团体",
+      "camp": "congress",
+      "congress_type": "supply_chain",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CONG_CLEAN_SETTING"
+      ],
+      "product_scope": [
+        "8541.40.60",
+        "8450.90.60"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "export_govs",
+      "label": "主要出口国政府（韩国/中国）",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "KR_CN_SETTING"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "tpsc_review",
+      "label": "跨部门贸易政策委员会（TPSC）",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "8541.40.60",
+        "8450.20.00",
+        "8450.90.60"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "president_ustr",
+      "label": "白宫与USTR最终拍板端",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "8541.40.60",
+        "8450.20.00",
+        "8450.90.60"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "president_ustr",
+      "skill_code": "initiate_action",
+      "label": "USITC提交201救济建议并启动TPSC公开听证"
+    },
+    {
+      "stage": "01_initiate",
+      "actor_id": "export_govs",
+      "skill_code": "public_rebuttal",
+      "label": "主要出口国政府质疑201保障措施合法性"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "domestic_solar_whirlpool",
+      "skill_code": "submit_comment",
+      "label": "本土光伏与惠而浦联盟主张强硬高关税"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "seia_installers",
+      "skill_code": "submit_comment",
+      "label": "SEIA提交反对光伏高关税保护安装就业意见"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "appliance_importers",
+      "skill_code": "submit_comment",
+      "label": "家电进口商强调在美新建工厂零部件缓冲诉求"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "seia_installers",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "congress_solar_south"
+      ],
+      "label": "SEIA游说清洁能源州议员呼吁设置免税配额"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "export_govs",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "wto_rebalancing": "targeted_retaliation",
+        "clean_energy_cost_focus": "bilateral_consult"
+      },
+      "label": "出口国回应（双边磋商 vs WTO对等报复）"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "congress_mfg_states",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "president_ustr",
+        "tpsc_review",
+        "domestic_solar_whirlpool"
+      ],
+      "label": "制造州议员联名力挺保护本土洗衣机与光伏"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "congress_solar_south",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "president_ustr",
+        "tpsc_review",
+        "seia_installers"
+      ],
+      "label": "光伏与南方建厂州议员呼吁保留豁免与配额"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "tpsc_review",
+      "skill_code": "review_recommendation",
+      "label": "TPSC权衡上下游就业提交201救济建议"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "president_ustr",
+      "skill_code": "final_decision",
+      "label": "白宫公布201光伏与洗衣机最终保障措施"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "seia_installers",
+      "skill_code": "request_exemption",
+      "label": "太阳能产业协会申请双面光伏组件排除"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "president_ustr",
+      "skill_code": "post_adjustment",
+      "label": "USTR审批特定光伏技术产品排除申请"
+    }
+  ],
+  "branch_after_index": 6,
+  "comparison_options": [
+    "wto_rebalancing",
+    "clean_energy_cost_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：以关税配额折中平衡上下游利益",
+      "committee_instruction": "在保护美国本土制造与避免重创下游光伏安装和消费者家电价格之间寻找关税配额折中方案。",
+      "foreign_instruction": "出口国通过双边磋商和承诺扩大在美建厂投资争取配额与豁免空间。"
+    },
+    "wto_rebalancing": {
+      "label": "只改「外方回应」：中韩宣布启动WTO保障措施对等报复清单",
+      "committee_instruction": "评估出口国立即启动对等再平衡关税对美国农产品和工业品出口的连带损害。",
+      "foreign_instruction": "中韩明确通知WTO并发布针对美国农产品及化工品的对等关税报复清单。"
+    },
+    "clean_energy_cost_focus": {
+      "label": "只改「审查权重」：优先保障下游光伏安装就业与消费者价格稳定",
+      "committee_instruction": "重点比较上游本土制造岗位与下游光伏安装业、消费者家电涨价的净福利损益。",
+      "foreign_instruction": "出口国通过双边磋商和承诺扩大在美建厂投资争取配额与豁免空间。"
+    }
+  },
+  "history_file": "evaluation/section201_solar_washers_2018_historical_results.json"
+}

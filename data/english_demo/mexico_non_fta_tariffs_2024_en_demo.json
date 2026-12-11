@@ -1,0 +1,356 @@
+{
+  "schema_version": "2.0",
+  "case_id": "mexico_non_fta_tariffs_2024_en_demo",
+  "title": "2024 Mexico Temporary Tariffs on Non-FTA Steel & Industrial Imports",
+  "tool_id": "tariff_301",
+  "simulation_mode": "teaching_simulation",
+  "language": "en",
+  "jurisdiction_meta": {
+    "initiator_country_en": "Mexican",
+    "target_country_en": "non-FTA exporting"
+  },
+  "initial_cutoff": "2024-04-15T23:59:59-06:00",
+  "cutoff_note": "In mid-April 2024, Mexico Ministry of Economy (SE) drafted a Presidential Decree raising temporary MFN tariffs (5% to 50%) on 544 industrial items imported from non-FTA partners (China, India, Brazil, South Korea), pitting domestic steel/textile chambers against northern nearshoring exporters.",
+  "forbidden_spoilers": [
+    "2024-04-22",
+    "2024-04-23",
+    "April 22 DOF Decree",
+    "two-year duration",
+    "PROSEC carveout enacted"
+  ],
+  "products": [
+    {
+      "hts": "7210.61.00_MX",
+      "label": "Non-FTA Steel & Aluminum Shapes",
+      "category": "official_fact",
+      "origin": "China / India / Brazil / South Korea",
+      "proposed_additional_rate_pct": 35
+    },
+    {
+      "hts": "6403.99.00_MX",
+      "label": "Non-FTA Textiles, Apparel & Footwear",
+      "category": "official_fact",
+      "origin": "China / India",
+      "proposed_additional_rate_pct": 35
+    },
+    {
+      "hts": "8504.40.00_MX",
+      "label": "Non-FTA Plastics & Electrical Components",
+      "category": "official_fact",
+      "origin": "China / South Korea / India",
+      "proposed_additional_rate_pct": 25
+    }
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "category": "official_fact",
+      "public_date": "2024-04-15",
+      "label": "Mexico Ministry of Economy Drafts 544-Line Non-FTA Tariff Decree",
+      "text": "Within its WTO bound-rate ceilings, Mexico Ministry of Economy (SE) drafted a decree raising temporary MFN duties on non-FTA imports—including steel and aluminum (35%), textiles and footwear (35%), and electrical/plastic components (25%)—to bolster domestic producers and address USMCA transshipment concerns."
+    },
+    {
+      "id": "F02",
+      "category": "official_fact",
+      "public_date": "2024-04-15",
+      "target_products": [
+        "7210.61.00_MX",
+        "6403.99.00_MX",
+        "8504.40.00_MX"
+      ],
+      "label": "Domestic Steel/Footwear Chambers vs. Northern Nearshoring Exporters",
+      "text": "Mexico steel chamber (CANACERO) and Guanajuato footwear producers strongly endorse 35% protection against Asian and South American rivals. Conversely, northern maquiladora exporters (INDEX) depend on Asian specialty metals, plastics, and electrical inputs to serve North American nearshoring supply chains, demanding PROSEC duty exemptions."
+    },
+    {
+      "id": "F03",
+      "category": "official_fact",
+      "public_date": "2024-04-15",
+      "label": "WTO Bound-Rate Margin and Non-FTA Partner Consultations",
+      "text": "Because proposed rates stay within Mexico WTO bound ceilings, legal challenge risks are lower than unilateral punitive duties, yet China, South Korea, India, and Brazil warn tariffs disrupt their local Mexican factory supply chains and urge intermediate-input carveouts."
+    }
+  ],
+  "settings": [
+    {
+      "id": "MX_CANACERO_SET",
+      "category": "teaching_setting",
+      "owner": "mx_steel_textile_chambers",
+      "label": "Mexico Steel & Footwear Chambers (CANACERO)",
+      "text": "Domestic Mexican steel and footwear chambers (domestic protection) strongly back 35% temporary duties on non-FTA imports to protect local factories and USMCA integrity."
+    },
+    {
+      "id": "MX_INDEX_SET",
+      "category": "teaching_setting",
+      "owner": "mx_maquiladora_index",
+      "label": "Mexico Maquiladora Exporters (INDEX)",
+      "text": "Northern Mexican automotive and electronics assemblers (import-input) oppose duties on electrical components and specialty steel, requesting removals or broad PROSEC exemptions."
+    },
+    {
+      "id": "MX_IND_SENATORS_SET",
+      "category": "teaching_setting",
+      "owner": "mx_industrial_senators",
+      "label": "Mexican Industrial-State Senators",
+      "text": "Lawmakers from Nuevo Leon steel and Guanajuato footwear hubs press for swift enactment of 35% non-FTA protection."
+    },
+    {
+      "id": "MX_BORDER_SENATORS_SET",
+      "category": "teaching_setting",
+      "owner": "mx_border_export_senators",
+      "label": "Northern Border Nearshoring Senators",
+      "text": "Lawmakers from Juarez and Tijuana export hubs warn input tariffs could erode Mexico nearshoring appeal and urge PROSEC exemptions."
+    },
+    {
+      "id": "NON_FTA_PARTNERS_SET",
+      "category": "teaching_setting",
+      "owner": "non_fta_exporting_partners",
+      "label": "Non-FTA Partners (China/Korea/India/Brazil)",
+      "text": "Major non-FTA partners call on Mexico to safeguard intermediate supply chains for foreign-invested factories via bilateral dialogue and PROSEC relief."
+    }
+  ],
+  "actors": [
+    {
+      "id": "mx_steel_textile_chambers",
+      "label": "Mexico Steel/Textiles (CANACERO)",
+      "camp": "interest_group",
+      "group_type": "domestic_protection",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "MX_CANACERO_SET"
+      ],
+      "product_scope": [
+        "7210.61.00_MX",
+        "6403.99.00_MX"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "mx_maquiladora_index",
+      "label": "Mexico Maquiladoras (INDEX)",
+      "camp": "interest_group",
+      "group_type": "import_input",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "MX_INDEX_SET"
+      ],
+      "product_scope": [
+        "7210.61.00_MX",
+        "8504.40.00_MX"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "mx_industrial_senators",
+      "label": "Mexico Steel/Footwear Senators",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "MX_IND_SENATORS_SET"
+      ],
+      "product_scope": [
+        "7210.61.00_MX",
+        "6403.99.00_MX"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "mx_border_export_senators",
+      "label": "Mexico Border Export Senators",
+      "camp": "congress",
+      "congress_type": "supply_chain",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "MX_BORDER_SENATORS_SET"
+      ],
+      "product_scope": [
+        "7210.61.00_MX",
+        "8504.40.00_MX"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "non_fta_exporting_partners",
+      "label": "China/Korea/India/Brazil (Target)",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "NON_FTA_PARTNERS_SET"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "mx_foreign_trade_comm",
+      "label": "Mexico Foreign Trade Comm. (COCEX)",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "7210.61.00_MX",
+        "6403.99.00_MX",
+        "8504.40.00_MX"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "mexico_economia",
+      "label": "Mexico Ministry of Economy (SE)",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "7210.61.00_MX",
+        "6403.99.00_MX",
+        "8504.40.00_MX"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "mexico_economia",
+      "skill_code": "initiate_action",
+      "label": "Ministry of Economy circulates 544-line non-FTA tariff decree draft"
+    },
+    {
+      "stage": "01_initiate",
+      "actor_id": "non_fta_exporting_partners",
+      "skill_code": "public_rebuttal",
+      "label": "Non-FTA partners warn steep duties disrupt Mexican plant supply chains"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "mx_steel_textile_chambers",
+      "skill_code": "submit_comment",
+      "label": "CANACERO and footwear chambers endorse 35% non-FTA duties"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "mx_maquiladora_index",
+      "skill_code": "submit_comment",
+      "label": "INDEX warns input duties hurt northern nearshoring competitiveness"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "mx_maquiladora_index",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "mx_border_export_senators"
+      ],
+      "label": "INDEX lobbies border senators for PROSEC input exemptions"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "non_fta_exporting_partners",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "investment_pullback_warning": "targeted_retaliation",
+        "nearshoring_supply_focus": "bilateral_consult"
+      },
+      "label": "Non-FTA response (supply consultations vs. investment-pause retaliation)"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "mx_industrial_senators",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "mexico_economia",
+        "mx_foreign_trade_comm",
+        "mx_steel_textile_chambers"
+      ],
+      "label": "Industrial-state senators press for firm steel & footwear duties"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "mx_border_export_senators",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "mexico_economia",
+        "mx_foreign_trade_comm",
+        "mx_maquiladora_index"
+      ],
+      "label": "Border export senators urge conditional PROSEC component carveouts"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "mx_foreign_trade_comm",
+      "skill_code": "review_recommendation",
+      "label": "COCEX submits item-level tariff and PROSEC carveout recommendations"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "mexico_economia",
+      "skill_code": "final_decision",
+      "label": "Ministry of Economy enacts Presidential non-FTA tariff decree"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "mexico_economia",
+      "skill_code": "post_adjustment",
+      "label": "SE issues PROSEC sectoral duty-exemption refinements"
+    }
+  ],
+  "branch_after_index": 5,
+  "comparison_options": [
+    "investment_pullback_warning",
+    "nearshoring_supply_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "Baseline: Enact 25%-35% non-FTA industrial duties paired with PROSEC input buffers",
+      "committee_instruction": "Weigh domestic steel/footwear protection and USMCA anti-transshipment goals against northern maquiladora input needs.",
+      "foreign_instruction": "Non-FTA partners seek bilateral consultations and intermediate-input carveouts."
+    },
+    "investment_pullback_warning": {
+      "label": "Counterfactual (Investment Pullback): Partners warn of pausing Mexican factory FDI",
+      "committee_instruction": "Weigh warnings from Asian and South American investors of pausing greenfield Mexican factory investments and limiting agri imports.",
+      "foreign_instruction": "Non-FTA partners warn that blanket 35% duties will freeze new greenfield manufacturing investments in Mexico and restrict Mexican farm exports."
+    },
+    "nearshoring_supply_focus": {
+      "label": "Counterfactual (Nearshoring Efficiency Weight): Exempt critical assembly inputs",
+      "committee_instruction": "Prioritize preserving Mexico nearshoring supply-chain cost edge, favoring removals or conditional PROSEC exemptions on electrical components and specialty steel.",
+      "foreign_instruction": "Non-FTA partners seek bilateral consultations and intermediate-input carveouts."
+    }
+  },
+  "history_file": "evaluation/mexico_non_fta_tariffs_2024_en_historical_results.json"
+}

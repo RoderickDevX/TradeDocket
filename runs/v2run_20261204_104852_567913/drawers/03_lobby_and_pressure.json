@@ -1,0 +1,53 @@
+[
+  {
+    "id": "S02_RETAIL_COALITION_TARGETED_LOBBY",
+    "drawer": "03_lobby_and_pressure",
+    "info_type": "定向游说与政治施压",
+    "speaker": "retail_coalition",
+    "speaker_camp": "interest_group",
+    "step": 2,
+    "stage": "02_evaluate",
+    "skill_code": "targeted_lobby",
+    "visibility": "targeted_lobby",
+    "published": false,
+    "receivers": [
+      "congress_sponsor"
+    ],
+    "evidence_ids": [
+      "RETAIL_SUPPLY_SETTING",
+      "BF01",
+      "S01_CONGRESS_SPONSOR_LEGISLATIVE_ACTION"
+    ],
+    "summary": "我们找两院立场相近议员施压，要求在法案中写入溯源举证宽限期与合规豁免条款。",
+    "payload": {
+      "simulated": true,
+      "actor_id": "retail_coalition",
+      "skill_code": "targeted_lobby",
+      "summary": "我们找两院立场相近议员施压，要求在法案中写入溯源举证宽限期与合规豁免条款。",
+      "rationale": "• 可反驳推定若不留举证缓冲，美国进口商与零售端将被迫在无法自证时断供，成本直接转嫁美国消费者。\n• 宽限期与豁免程序是委员会阶段可谈的技术性条文，先锁定这两项，比整体反对法案更现实。\n• 请议员在审议中提出修正案，把合规过渡安排写进框架，避免清单落地后被动应对。",
+      "evidence_ids": [
+        "RETAIL_SUPPLY_SETTING",
+        "BF01",
+        "S01_CONGRESS_SPONSOR_LEGISLATIVE_ACTION"
+      ],
+      "uncertainties": [
+        "委员会具体排期与可争取的议员名单尚未确认",
+        "豁免标准与举证责任分配条文尚未成形，宽限期长度无官方口径"
+      ],
+      "policy_state_changed": false,
+      "product_requests": [
+        {
+          "hts": "TEXTILE_COTTON",
+          "request": "amend"
+        },
+        {
+          "hts": "SOLAR_POLYSILICON",
+          "request": "amend"
+        }
+      ],
+      "receivers": [
+        "congress_sponsor"
+      ]
+    }
+  }
+]

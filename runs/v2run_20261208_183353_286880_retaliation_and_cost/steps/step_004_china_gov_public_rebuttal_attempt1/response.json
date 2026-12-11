@@ -1,0 +1,17 @@
+{
+  "id": "e3ab146d-79a8-42fb-a1bd-545e4b29fe7b",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4141,
+    "completion_tokens": 186,
+    "total_tokens": 4327,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 4013
+  },
+  "content": "{\"simulated\": true, \"actor_id\": \"china_gov\", \"skill_code\": \"public_rebuttal\", \"summary\": \"China rejects the U.S. Entity List action as overbroad extraterritorial control and signals reciprocal countermeasures against foreign tech suppliers cutting off supply.\", \"rationale\": \"• The designation rests on confidential interagency review without pre-enactment hearing, undermining due process and legitimate commercial reliance.\\n• Extraterritorial reach over civilian items such as consumer software and rural maintenance exceeds any credible national-security rationale.\\n• China reserves reciprocal countermeasures against suppliers that sever supply, while keeping bilateral negotiation channels open.\", \"evidence_ids\": [\"HP_CHINA\", \"HF02\", \"HF11\", \"HF12\", \"HF07\"], \"uncertainties\": [\"Scope and timing of reciprocal countermeasures remain undetermined pending internal review.\"], \"policy_state_changed\": false}",
+  "elapsed_seconds": 1.775
+}

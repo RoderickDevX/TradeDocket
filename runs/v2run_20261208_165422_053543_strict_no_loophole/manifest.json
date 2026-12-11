@@ -1,0 +1,18 @@
+{
+  "schema_version": "2.0",
+  "run_id": "v2run_20261208_165422_053543_strict_no_loophole",
+  "case_id": "semiconductor_export_control_2022",
+  "case_fingerprint": "a05fee222f352644c4f993dc3fb092183d128127021df03b04e181e2d11d83ef",
+  "tool_id": "entity_list",
+  "simulation_mode": "teaching_simulation",
+  "condition": "strict_no_loophole",
+  "model_name": "deepseek-flash",
+  "locked": true,
+  "parent_run_id": "v2run_20261205_152203_998388",
+  "branch_point_sha256": "f7cc5534f530dc6273676f8c8aa62180a466de721b760c4e6d1dcfd2f25fd329",
+  "created_at": "2026-12-08T16:54:22+08:00",
+  "updated_at": "2026-12-08T16:55:06+08:00",
+  "step_count": 7,
+  "runtime_status": "completed",
+  "locked_at": "2026-12-08T16:55:06+08:00"
+}

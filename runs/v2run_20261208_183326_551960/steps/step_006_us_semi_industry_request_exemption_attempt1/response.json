@@ -1,0 +1,17 @@
+{
+  "id": "a4fc0b7d-d228-439e-acf7-0038a3c90151",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4760,
+    "completion_tokens": 251,
+    "total_tokens": 5011,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 4760
+  },
+  "content": "{\"simulated\": true, \"actor_id\": \"us_semi_industry\", \"skill_code\": \"request_exemption\", \"summary\": \"Coalition seeks case-by-case licenses for non-sensitive commercial chips to preserve U.S. R&D revenue without eroding core security controls.\", \"rationale\": \"• We accept the presumption-of-denial framework for frontier EDA and core 5G gear, but request licensing channels for non-sensitive commercial variants.\\n• Preserving supplier revenue sustains the R&D base that underpins U.S. technological leadership.\\n• A calibrated licensing path avoids ceding global market share while keeping sensitive chokepoints controlled.\", \"evidence_ids\": [\"HP_SEMI\", \"HF07\", \"HF09\", \"HF10\", \"HF02\"], \"uncertainties\": [\"Scope of non-sensitive chip variants eligible for case-by-case licensing remains undefined.\", \"Whether TGL relief will cover any semiconductor categories is unconfirmed.\"], \"policy_state_changed\": false, \"product_requests\": [{\"hts\": \"CORE_5G_CHIPS\", \"request\": \"license\"}, {\"hts\": \"SEMICONDUCTOR_EDA\", \"request\": \"license\"}]}",
+  "elapsed_seconds": 1.465
+}

@@ -1,0 +1,354 @@
+{
+  "schema_version": "2.0",
+  "case_id": "china_australia_barley_wine_2020",
+  "title": "2020年中国对澳大麦与葡萄酒双反关税案",
+  "tool_id": "tariff_301",
+  "simulation_mode": "teaching_simulation",
+  "language": "zh",
+  "jurisdiction_meta": {
+    "initiator_country_en": "Chinese",
+    "target_country_en": "Australian",
+    "initiator_country": "中国",
+    "target_country": "澳大利亚"
+  },
+  "initial_cutoff": "2020-05-10T23:59:59+08:00",
+  "cutoff_note": "中国商务部就原产于澳大利亚的进口大麦反倾销与反补贴调查发布终裁前事实披露，拟征收约80%综合双反税，同时国内葡萄酒产业针对澳产瓶装酒的贸易救济呼声升温。",
+  "forbidden_spoilers": [
+    "2020-05-18",
+    "2020-05-19",
+    "2021-03-26",
+    "2023-08-05",
+    "2024-03-29",
+    "80.5%",
+    "73.6%",
+    "218.4%",
+    "116.2%",
+    "第14号公告",
+    "2023年取消大麦双反"
+  ],
+  "products": [
+    {
+      "hts": "1003.90.00",
+      "label": "澳大利亚原产大麦（酿造与饲料用）",
+      "category": "official_fact",
+      "origin": "澳大利亚",
+      "proposed_additional_rate_pct": 80
+    },
+    {
+      "hts": "2204.21.00",
+      "label": "澳大利亚原产瓶装葡萄酒（2升及以下）",
+      "category": "official_fact",
+      "origin": "澳大利亚",
+      "proposed_additional_rate_pct": 107
+    }
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "category": "official_fact",
+      "public_date": "2020-05-10",
+      "label": "商务部发布对澳大麦双反终裁前披露与葡萄酒审查动议",
+      "text": "中国商务部贸易救济调查局自2018年11月立案以来完成对澳大利亚进口大麦的反倾销与反补贴调查并发布终裁前披露，认定存在倾销及补贴并造成国内产业实质损害，拟征收约80%综合双反关税；同期中国酒业协会反映澳产低价瓶装葡萄酒冲击本土酒庄，呼吁启动双反审查（拟议幅度约107%）。"
+    },
+    {
+      "id": "F02",
+      "category": "official_fact",
+      "public_date": "2020-05-10",
+      "target_products": [
+        "1003.90.00",
+        "2204.21.00"
+      ],
+      "label": "中国国内酿造原料替代与消费市场结构",
+      "text": "澳大利亚是中国啤酒酿造用麦芽大麦的重要供应国，同时法国、加拿大、乌克兰及阿根廷具备一定大麦替代供应能力但换源需重新适配工艺；在葡萄酒领域，智利、法国、意大利及中国宁夏/烟台产区可提供广泛替代，但国内高端酒类进口商与餐饮渠道短期面临库存与毛利压力。"
+    },
+    {
+      "id": "F03",
+      "category": "official_fact",
+      "public_date": "2020-05-10",
+      "label": "中澳经贸摩擦与WTO法律程序背景",
+      "text": "中澳双边外交与经贸关系趋紧，澳大利亚政府否认对其大麦与葡萄酒提供违背WTO义务的出口补贴，表示愿通过双边技术沟通澄清数据，但也警示若中方征收高额双反税将把案件诉诸WTO争端解决机制。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "CN_AGRI_PROTECT_SET",
+      "category": "teaching_setting",
+      "owner": "cn_domestic_agri_wine",
+      "label": "中国本土大麦种植与葡萄酒产区协会设定",
+      "text": "中国国内大麦产区及本土葡萄酒庄协会（国内生产保护类）强烈主张对澳低价倾销商品征收80%与107%高额双反关税，保护国内农业种植户与本土酒业健康发展。"
+    },
+    {
+      "id": "CN_BREW_IMPORT_SET",
+      "category": "teaching_setting",
+      "owner": "cn_brewers_importers",
+      "label": "中国啤酒酿造与进口酒商联盟设定",
+      "text": "中国大型麦芽加工厂、啤酒企业及葡萄酒进口分销商（进口投入依赖类）担忧80%大麦税率推高中国本土啤酒酿造原料成本并冲击国内中小餐饮酒商，呼吁下调税率或设过渡豁免。"
+    },
+    {
+      "id": "CN_AGRI_DEL_SET",
+      "category": "teaching_setting",
+      "owner": "cn_agri_province_delegates",
+      "label": "农业与产酒大省人大/行业代表设定",
+      "text": "来自西北与东北农业产区及本土葡萄酒产区的代表支持依法从严裁定双反关税，维护中国农民与本土品牌市场空间。"
+    },
+    {
+      "id": "CN_COASTAL_DEL_SET",
+      "category": "teaching_setting",
+      "owner": "cn_coastal_trade_delegates",
+      "label": "沿海口岸与消费贸易代表设定",
+      "text": "来自沿海港口与外贸消费大省的代表呼吁兼顾中国本土啤酒制造业成本与消费市场稳定，避免长期推高进口原材料成本。"
+    },
+    {
+      "id": "AU_DFAT_SET",
+      "category": "teaching_setting",
+      "owner": "australia_dfat",
+      "label": "澳大利亚外交贸易部（DFAT）设定",
+      "text": "澳大利亚政府反对中方双反裁定，强调澳方农业符合市场化定价，在寻求双边复核沟通的同时准备启动WTO专家组申诉。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "cn_domestic_agri_wine",
+      "label": "中国大麦与本土葡萄酒产业协会",
+      "camp": "interest_group",
+      "group_type": "domestic_protection",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CN_AGRI_PROTECT_SET"
+      ],
+      "product_scope": [
+        "1003.90.00",
+        "2204.21.00"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "cn_brewers_importers",
+      "label": "中国麦芽酿造与酒类进口商联盟",
+      "camp": "interest_group",
+      "group_type": "import_input",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CN_BREW_IMPORT_SET"
+      ],
+      "product_scope": [
+        "1003.90.00",
+        "2204.21.00"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "cn_agri_province_delegates",
+      "label": "农业与产酒大省政策代表团",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CN_AGRI_DEL_SET"
+      ],
+      "product_scope": [
+        "1003.90.00",
+        "2204.21.00"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "cn_coastal_trade_delegates",
+      "label": "沿海口岸与供应链代表团",
+      "camp": "congress",
+      "congress_type": "supply_chain",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CN_COASTAL_DEL_SET"
+      ],
+      "product_scope": [
+        "1003.90.00",
+        "2204.21.00"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "australia_dfat",
+      "label": "目标国政府（澳大利亚DFAT）",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "AU_DFAT_SET"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "cn_trade_remedy_panel",
+      "label": "贸易救济跨部门复核审查组",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "1003.90.00",
+        "2204.21.00"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "china_mofcom",
+      "label": "中国商务部（MOFCOM）",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "1003.90.00",
+        "2204.21.00"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "china_mofcom",
+      "skill_code": "initiate_action",
+      "label": "商务部发布对澳大麦双反披露并回应葡萄酒调查动议"
+    },
+    {
+      "stage": "01_initiate",
+      "actor_id": "australia_dfat",
+      "skill_code": "public_rebuttal",
+      "label": "澳大利亚DFAT公开否认倾销补贴指控"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "cn_domestic_agri_wine",
+      "skill_code": "submit_comment",
+      "label": "国内农业与葡萄酒协会主张依法征收高额双反税"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "cn_brewers_importers",
+      "skill_code": "submit_comment",
+      "label": "国内啤酒酿造与进口商呼吁关注原料成本与过渡期"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "cn_brewers_importers",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "cn_coastal_trade_delegates"
+      ],
+      "label": "酿造与酒商联盟向沿海贸易代表反映成本压力"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "australia_dfat",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "wto_and_counter_probe": "targeted_retaliation",
+        "domestic_brewer_cost_focus": "bilateral_consult"
+      },
+      "label": "澳方回应（双边技术磋商 vs WTO申诉与反倾销对等反制）"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "cn_agri_province_delegates",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "china_mofcom",
+        "cn_trade_remedy_panel",
+        "cn_domestic_agri_wine"
+      ],
+      "label": "农业与产酒大省代表联名支持从严实施双反措施"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "cn_coastal_trade_delegates",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "china_mofcom",
+        "cn_trade_remedy_panel",
+        "cn_brewers_importers"
+      ],
+      "label": "沿海口岸代表呼吁平衡下游加工成本与市场多元替代"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "cn_trade_remedy_panel",
+      "skill_code": "review_recommendation",
+      "label": "跨部门复核审查组提交大麦与葡萄酒双反裁定建议"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "china_mofcom",
+      "skill_code": "final_decision",
+      "label": "中国商务部作出对澳大麦及葡萄酒双反关税最终决定"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "china_mofcom",
+      "skill_code": "post_adjustment",
+      "label": "商务部就后续复审请求及替代进口情况作出调整安排"
+    }
+  ],
+  "branch_after_index": 5,
+  "comparison_options": [
+    "wto_and_counter_probe",
+    "domestic_brewer_cost_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：依法征收双反关税并依托多元海外替代来源平稳过渡",
+      "committee_instruction": "综合倾销补贴损害证据与国内法加等多元大麦/葡萄酒替代供应能力，作出清晰双反裁定。",
+      "foreign_instruction": "澳大利亚DFAT请求双边技术复核磋商并要求中方重新核算成本数据。"
+    },
+    "wto_and_counter_probe": {
+      "label": "只改「外方回应」：澳方立即启动WTO专家组申诉并对华钢材风塔加强反倾销反制",
+      "committee_instruction": "在澳方将争端诉诸WTO并强化对华工业品贸易救济反制的局势下权衡双反税率与复审空间。",
+      "foreign_instruction": "澳大利亚政府宣布将案件正式提交WTO争端解决机制，并扩大对中国钢材与风电塔筒的反倾销审查反制。"
+    },
+    "domestic_brewer_cost_focus": {
+      "label": "只改「审查权重」：优先控制国内啤酒原料成本与酒类中小进口商冲击",
+      "committee_instruction": "重点考量中国本土啤酒酿造企业短期换源成本及中小酒类分销商现金流压力，评估下调税率或附条件豁免。",
+      "foreign_instruction": "澳大利亚DFAT请求双边技术复核磋商。"
+    }
+  },
+  "history_file": "evaluation/china_australia_barley_wine_2020_historical_results.json"
+}

@@ -1,0 +1,295 @@
+[
+  {
+    "id": "S01_BIS_INITIATE_ACTION",
+    "drawer": "05_gov_internal",
+    "info_type": "政府内部审查或正式决定",
+    "speaker": "bis",
+    "speaker_camp": "gov_decision",
+    "step": 1,
+    "stage": "01_initiate",
+    "skill_code": "initiate_action",
+    "visibility": "gov_internal",
+    "published": false,
+    "receivers": [],
+    "evidence_ids": [
+      "HF01",
+      "HF02",
+      "HF06",
+      "HF04",
+      "HF08"
+    ],
+    "summary": "BIS opens a confidential Entity List case on Huawei, proposing licensing under a presumption of denial across sensitive 5G and EDA items.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "bis",
+      "skill_code": "initiate_action",
+      "summary": "BIS opens a confidential Entity List case on Huawei, proposing licensing under a presumption of denial across sensitive 5G and EDA items.",
+      "rationale": "• Reasonable cause rests on unsealed DOJ indictments and longstanding congressional telecom-security findings, satisfying 15 CFR 744.11 thresholds.\n• Confidential ERC review avoids pre-enactment notice; any addition would publish immediately with TGL and case-by-case licensing avenues.\n• Scope should be calibrated to protect national-security-sensitive items while flagging rural U.S. carrier maintenance and supplier exposure for later stages.",
+      "evidence_ids": [
+        "HF01",
+        "HF02",
+        "HF06",
+        "HF04",
+        "HF08"
+      ],
+      "uncertainties": [
+        "ERC majority-vote composition and timing not yet established.",
+        "Scope of TGL coverage for existing rural deployments unresolved.",
+        "No verified estimate of U.S. supplier revenue at risk beyond public 2018 disclosures."
+      ],
+      "policy_state_changed": false
+    }
+  },
+  {
+    "id": "S02_ERC_REVIEW_RECOMMENDATION",
+    "drawer": "05_gov_internal",
+    "info_type": "政府内部审查或正式决定",
+    "speaker": "erc",
+    "speaker_camp": "gov_decision",
+    "step": 2,
+    "stage": "02_evaluate",
+    "skill_code": "review_recommendation",
+    "visibility": "gov_internal",
+    "published": false,
+    "receivers": [],
+    "evidence_ids": [
+      "HF01",
+      "HF02",
+      "HF06",
+      "HF07",
+      "HF08",
+      "HF09",
+      "HF10",
+      "HF11",
+      "HF12"
+    ],
+    "summary": "ERC recommends listing core EDA and 5G chips, exempting consumer OS and rural maintenance via conditional licensing.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "erc",
+      "skill_code": "review_recommendation",
+      "summary": "ERC recommends listing core EDA and 5G chips, exempting consumer OS and rural maintenance via conditional licensing.",
+      "product_recommendations": [
+        {
+          "hts": "SEMICONDUCTOR_EDA",
+          "recommendation": "list_entity",
+          "rationale": "Advanced EDA and core IP underpin frontier 5G/AI design with near-monopoly U.S. leadership and minimal foreign alternatives, squarely within 744.11 national-security scope.",
+          "policy_effectiveness": "Directly restricts the most sensitive chokepoint technology, aligning with the statutory goal of denying adversarial frontier capability.",
+          "domestic_costs": "U.S. EDA firms lose a major global revenue stream, but near-monopoly position and R&D funding base limit substitutable alternatives.",
+          "evidence_ids": [
+            "HF01",
+            "HF09",
+            "HF06"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "CORE_5G_CHIPS",
+          "recommendation": "list_entity",
+          "rationale": "5G RF, optical, and server chips directly enable next-generation telecom infrastructure under core national-security scrutiny, satisfying reasonable-cause thresholds.",
+          "policy_effectiveness": "Targets sensitive infrastructure components while preserving the presumption-of-denial framework for core network gear.",
+          "domestic_costs": "Represents a major share of the $11 billion U.S. supplier revenue stream, imposing real but bounded costs on U.S. semiconductor firms.",
+          "evidence_ids": [
+            "HF01",
+            "HF10",
+            "HF07"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "CONSUMER_OS_SOFTWARE",
+          "recommendation": "conditional_license",
+          "rationale": "Mass-market civilian OS and app ecosystems are not military or core 5G gear; case-by-case licensing preserves controls without over-broad restriction.",
+          "policy_effectiveness": "Maintains EAR oversight while differentiating non-sensitive civilian software from frontier technology.",
+          "domestic_costs": "Avoids unnecessary disruption to U.S. software vendors' commercial revenue and consumer ecosystem stability.",
+          "evidence_ids": [
+            "HF01",
+            "HF11"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "RURAL_NETWORK_MAINT",
+          "recommendation": "conditional_license",
+          "rationale": "Security patches and transitional maintenance for already-deployed rural gear do not expand sensitive capacity; licensing protects roughly 25% of rural carriers from service collapse.",
+          "policy_effectiveness": "Preserves national-security controls while preventing rural emergency-communications outages, consistent with calibrated enforcement.",
+          "domestic_costs": "Prevents abrupt service failure for small rural U.S. carriers lacking transition funding, avoiding domestic harm.",
+          "evidence_ids": [
+            "HF01",
+            "HF12",
+            "HF08"
+          ],
+          "remaining_gaps": []
+        }
+      ],
+      "evidence_ids": [
+        "HF01",
+        "HF02",
+        "HF06",
+        "HF07",
+        "HF08",
+        "HF09",
+        "HF10",
+        "HF11",
+        "HF12"
+      ],
+      "policy_state_changed": false
+    }
+  },
+  {
+    "id": "S03_BIS_FINAL_DECISION",
+    "drawer": "05_gov_internal",
+    "info_type": "政府内部审查或正式决定",
+    "speaker": "bis",
+    "speaker_camp": "gov_decision",
+    "step": 3,
+    "stage": "03_decide",
+    "skill_code": "final_decision",
+    "visibility": "published_decision",
+    "published": true,
+    "receivers": [],
+    "evidence_ids": [
+      "HF01",
+      "HF02",
+      "HF06",
+      "HF07",
+      "HF08",
+      "HF09",
+      "HF10",
+      "HF11",
+      "HF12"
+    ],
+    "summary": "BIS lists Huawei for core EDA and 5G chips under presumption of denial, while conditionally licensing consumer OS and rural maintenance.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "bis",
+      "skill_code": "final_decision",
+      "summary": "BIS lists Huawei for core EDA and 5G chips under presumption of denial, while conditionally licensing consumer OS and rural maintenance.",
+      "product_decisions": [
+        {
+          "hts": "SEMICONDUCTOR_EDA",
+          "outcome": "list_entity",
+          "rationale": "Advanced EDA and core IP are the frontier chokepoint for 5G/AI chip design, with near-monopoly U.S. leadership and minimal foreign alternatives, squarely within 744.11 scope.",
+          "policy_effectiveness": "Directly denies adversarial frontier design capability, aligning with the statutory national-security objective.",
+          "domestic_costs": "U.S. EDA firms forgo a major global revenue stream, but their dominant position limits substitutable alternatives.",
+          "evidence_ids": [
+            "HF01",
+            "HF09",
+            "HF06"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "CORE_5G_CHIPS",
+          "outcome": "list_entity",
+          "rationale": "5G RF, optical, and server chips directly enable next-generation telecom infrastructure under core national-security scrutiny, satisfying reasonable-cause thresholds.",
+          "policy_effectiveness": "Targets sensitive infrastructure components while preserving the presumption-of-denial framework for core network gear.",
+          "domestic_costs": "Represents a major share of the $11 billion U.S. supplier revenue stream, imposing real but bounded costs on U.S. semiconductor firms.",
+          "evidence_ids": [
+            "HF01",
+            "HF10",
+            "HF07"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "CONSUMER_OS_SOFTWARE",
+          "outcome": "conditional_license",
+          "rationale": "Mass-market civilian OS and app ecosystems are not military or core 5G gear; case-by-case licensing preserves EAR oversight without over-broad restriction.",
+          "policy_effectiveness": "Maintains controls while differentiating non-sensitive civilian software from frontier technology.",
+          "domestic_costs": "Avoids unnecessary disruption to U.S. software vendors' commercial revenue and consumer ecosystem stability.",
+          "evidence_ids": [
+            "HF01",
+            "HF11"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "RURAL_NETWORK_MAINT",
+          "outcome": "conditional_license",
+          "rationale": "Security patches and transitional maintenance for already-deployed rural gear do not expand sensitive capacity; licensing protects roughly 25% of rural carriers from service collapse.",
+          "policy_effectiveness": "Preserves national-security controls while preventing rural emergency-communications outages, consistent with calibrated enforcement.",
+          "domestic_costs": "Prevents abrupt service failure for small rural U.S. carriers lacking transition funding, avoiding domestic harm.",
+          "evidence_ids": [
+            "HF01",
+            "HF12",
+            "HF08"
+          ],
+          "remaining_gaps": []
+        }
+      ],
+      "evidence_ids": [
+        "HF01",
+        "HF02",
+        "HF06",
+        "HF07",
+        "HF08",
+        "HF09",
+        "HF10",
+        "HF11",
+        "HF12"
+      ],
+      "policy_state_changed": true
+    }
+  },
+  {
+    "id": "S14_BIS_POST_ADJUSTMENT",
+    "drawer": "05_gov_internal",
+    "info_type": "政府内部审查或正式决定",
+    "speaker": "bis",
+    "speaker_camp": "gov_decision",
+    "step": 14,
+    "stage": "04_adjust",
+    "skill_code": "post_adjustment",
+    "visibility": "published_decision",
+    "published": true,
+    "receivers": [],
+    "evidence_ids": [
+      "HF02",
+      "HF08",
+      "HF11",
+      "HF12",
+      "HF09",
+      "HF10",
+      "HF01",
+      "HF07",
+      "S05_US_RURAL_CARRIERS_REQUEST_EXEMPTION",
+      "S07_US_CONSUMER_SOFTWARE_REQUEST_EXEMPTION",
+      "S12_CONGRESS_TECH_AND_RURAL_CONGRESSIONAL_LETTER",
+      "S13_CONGRESS_NATIONAL_SECURITY_CONGRESSIONAL_LETTER"
+    ],
+    "summary": "BIS grants TGL relief for rural legacy maintenance and consumer OS, while keeping strict presumption-of-denial on core EDA and 5G chips.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "bis",
+      "skill_code": "post_adjustment",
+      "summary": "BIS grants TGL relief for rural legacy maintenance and consumer OS, while keeping strict presumption-of-denial on core EDA and 5G chips.",
+      "adjustment_action": "approve_exemption",
+      "trigger_re_evaluation": false,
+      "product_adjustments": [
+        {
+          "hts": "RURAL_NETWORK_MAINT"
+        },
+        {
+          "hts": "CONSUMER_OS_SOFTWARE"
+        }
+      ],
+      "rationale": "• Rural maintenance and consumer OS are non-sensitive civilian categories already under conditional licensing; a TGL adds predictable relief without expanding sensitive capacity (HF12, HF11, HF08).\n• Frontier EDA and core 5G chips remain under strict presumption of denial, preserving the decisive chokepoint consistent with national-security caucus concerns (HF09, HF10, HF01).\n• Semiconductor coalition requests for broad licensing are declined at this stage; case-by-case channels already exist under the ERC framework (HF02, HF07).",
+      "evidence_ids": [
+        "HF02",
+        "HF08",
+        "HF11",
+        "HF12",
+        "HF09",
+        "HF10",
+        "HF01",
+        "HF07",
+        "S05_US_RURAL_CARRIERS_REQUEST_EXEMPTION",
+        "S07_US_CONSUMER_SOFTWARE_REQUEST_EXEMPTION",
+        "S12_CONGRESS_TECH_AND_RURAL_CONGRESSIONAL_LETTER",
+        "S13_CONGRESS_NATIONAL_SECURITY_CONGRESSIONAL_LETTER"
+      ],
+      "policy_state_changed": true
+    }
+  }
+]

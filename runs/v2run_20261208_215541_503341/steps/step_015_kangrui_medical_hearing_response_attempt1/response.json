@@ -1,0 +1,17 @@
+{
+  "id": "b7162170-813e-4ebf-89d3-c3bc262f8417",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 8988,
+    "completion_tokens": 321,
+    "total_tokens": 9309,
+    "prompt_tokens_details": {
+      "cached_tokens": 3712
+    },
+    "prompt_cache_hit_tokens": 3712,
+    "prompt_cache_miss_tokens": 5276
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"kangrui_medical\",\n  \"skill_code\": \"hearing_response\",\n  \"summary\": \"康瑞医疗答复委员会：超声诊断仪受FMDA认证与临床适配约束，短期无法切换供应，请删除该税目。\",\n  \"rationale\": \"• 本分部供应链涵盖东海制造环节，超声仪须经FMDA准入与临床适配，替代来源无法在审查周期内完成认证切换。\\n• 加税直接推高西洲联邦医院与诊所采购成本，转嫁患者与公共医疗预算，构成对国内医疗体系的不成比例损害。\\n• 已注意到委员会要求补交替代来源量化数据，本分部将配合提交切换周期与成本评估，但现有证据已足以支持删除该税目。\",\n  \"evidence_ids\": [\n    \"AP_KANGRUI\",\n    \"AF09\",\n    \"AF02\",\n    \"S05_KANGRUI_MEDICAL_SUBMIT_COMMENT\",\n    \"S14_ITRC_REVIEW_QUESTION\"\n  ],\n  \"uncertainties\": [\n    \"替代来源国供应能力与切换周期的量化评估数据尚未提交\",\n    \"拟议清单最终是否保留该税目尚待听证与ITRC审查\"\n  ],\n  \"policy_state_changed\": false,\n  \"product_requests\": [\n    {\n      \"hts\": \"TARIFF_ITEM_03\",\n      \"request\": \"delete\"\n    }\n  ]\n}",
+  "elapsed_seconds": 2.021
+}

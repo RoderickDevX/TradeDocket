@@ -1,0 +1,17 @@
+{
+  "id": "0b15f592-9549-4843-8445-f93e697b8864",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 9429,
+    "completion_tokens": 351,
+    "total_tokens": 9780,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 9173
+  },
+  "content": "{\"simulated\": true, \"actor_id\": \"bis\", \"skill_code\": \"post_adjustment\", \"summary\": \"BIS approves tiered TGLs and civilian carve-outs while keeping strict presumption-of-denial on frontier EDA.\", \"adjustment_action\": \"approve_exemption\", \"trigger_re_evaluation\": false, \"product_adjustments\": [{\"hts\": \"SEMICONDUCTOR_EDA\"}, {\"hts\": \"CORE_5G_CHIPS\"}, {\"hts\": \"CONSUMER_OS_SOFTWARE\"}, {\"hts\": \"RURAL_NETWORK_MAINT\"}], \"rationale\": \"• Grant a defined rural-maintenance TGL: patching deployed gear adds no sensitive capacity yet protects roughly 25% of rural U.S. carriers from outage (HF08, HF12).\\n• Tiered case-by-case licensing for non-sensitive 5G chips cushions documented U.S. supplier exposure while retaining denial for sensitive end-uses (HF07, HF10).\\n• Keep frontier EDA under strict denial; consumer OS carve-out limits collateral civilian harm (HF09, HF11).\", \"evidence_ids\": [\"HF02\", \"HF07\", \"HF08\", \"HF09\", \"HF10\", \"HF11\", \"HF12\", \"S05_US_RURAL_CARRIERS_REQUEST_EXEMPTION\", \"S06_US_SEMI_INDUSTRY_REQUEST_EXEMPTION\", \"S07_US_CONSUMER_SOFTWARE_REQUEST_EXEMPTION\", \"S12_CONGRESS_TECH_AND_RURAL_CONGRESSIONAL_LETTER\"], \"policy_state_changed\": true}",
+  "elapsed_seconds": 2.027
+}

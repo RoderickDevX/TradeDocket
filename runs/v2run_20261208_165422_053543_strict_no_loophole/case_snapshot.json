@@ -1,0 +1,263 @@
+{
+  "schema_version": "2.0",
+  "case_id": "semiconductor_export_control_2022",
+  "title": "2022年美国对华先进计算芯片与半导体设备出口管制（10·7新规）",
+  "tool_id": "entity_list",
+  "simulation_mode": "teaching_simulation",
+  "initial_cutoff": "2022-09-30T23:59:59-04:00",
+  "cutoff_note": "BIS拟推出覆盖高端AI算力芯片、先进制程制造设备及美籍人员支持的综合出口管制新规，美企与盟友晶圆厂面临断供与许可博弈。",
+  "forbidden_spoilers": [
+    "2022-10-07",
+    "10月7日",
+    "10·7新规正式发布",
+    "三星海力士一年豁免",
+    "2023年10月修订"
+  ],
+  "products": [
+    {
+      "hts": "ADVANCED_AI_GPU",
+      "label": "高端AI训练与高性能计算芯片",
+      "category": "official_fact",
+      "origin": "美国",
+      "proposed_additional_rate_pct": 0
+    },
+    {
+      "hts": "SEMI_FAB_EQUIPMENT",
+      "label": "先进制程半导体制造设备（逻辑/存储）",
+      "category": "official_fact",
+      "origin": "美国",
+      "proposed_additional_rate_pct": 0
+    },
+    {
+      "hts": "EDA_US_PERSONS",
+      "label": "芯片设计EDA软件与美籍技术人员支持",
+      "category": "official_fact",
+      "origin": "美国",
+      "proposed_additional_rate_pct": 0
+    }
+  ],
+  "facts": [
+    {
+      "id": "EF01",
+      "category": "official_fact",
+      "label": "出口管制综合新规内部立项",
+      "public_date": "2022-09-30",
+      "text": "美国商务部工业与安全局（BIS）协同国安委与国防部，正内部起草针对中国先进计算集成电路、超级计算最终用途及先进节点半导体制造设备的全面《出口管理条例》（EAR）临时最终规则，不设事前公开听证。"
+    },
+    {
+      "id": "EF02",
+      "category": "official_fact",
+      "label": "美国芯片与设备商营收依存结构",
+      "public_date": "2022-09-30",
+      "target_products": [
+        "ADVANCED_AI_GPU",
+        "SEMI_FAB_EQUIPMENT",
+        "EDA_US_PERSONS"
+      ],
+      "text": "中国大陆是美国高端GPU、刻蚀/沉积/量测设备及EDA软件的全球最大单一商业市场之一；同时韩国三星、SK海力士和台积电在华运营大型存储与成熟/先进晶圆厂，高度依赖美国设备维护。"
+    },
+    {
+      "id": "EF03",
+      "category": "official_fact",
+      "label": "盟友单边协同缺口",
+      "public_date": "2022-09-30",
+      "text": "荷兰（光刻机）和日本（涂胶显影与刻蚀设备）尚未与美方同步落地完全对等的出口管制法规；若美方单边收紧而盟友未跟进，部分设备订单可能流向非美竞争对手。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "SIA_2022_SETTING",
+      "category": "teaching_setting",
+      "owner": "us_chip_equipment_alliance",
+      "label": "美国半导体芯片与设备商联盟设定",
+      "text": "美国头部AI芯片与半导体设备商联盟（技术与知识产权权益类）强调商业营收是支撑美国下一代研发的核心来源，若全面切断在华销售与服务且无盟友协同，将削弱美企研发优势并加速海外替代，落地后将密集申请合规芯片与在华盟友晶圆厂许可。"
+    },
+    {
+      "id": "CONG_TECH_HAWK_2022",
+      "category": "teaching_setting",
+      "owner": "congress_tech_hawks",
+      "label": "国会科技安全强硬派议员团体设定",
+      "text": "国会两党对华科技安全强硬派议员敦促BIS严控算力与互联带宽阈值、堵住“降配版芯片”和境外子公司绕道，并施压盟友尽快同步管制。"
+    },
+    {
+      "id": "CHINA_2022_SETTING",
+      "category": "teaching_setting",
+      "owner": "china_gov",
+      "label": "中国政府设定",
+      "text": "中国政府坚决反对美方泛化国家安全概念、滥用出口管制措施破坏全球半导体产业链稳定，准备在WTO提起诉讼并评估对关键矿产及美企审查的反制工具。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "us_chip_equipment_alliance",
+      "label": "美国半导体芯片与设备商联盟（SIA）",
+      "camp": "interest_group",
+      "group_type": "tech_ip",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "SIA_2022_SETTING"
+      ],
+      "product_scope": [
+        "ADVANCED_AI_GPU",
+        "SEMI_FAB_EQUIPMENT",
+        "EDA_US_PERSONS"
+      ],
+      "allowed_skills": [
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "congress_tech_hawks",
+      "label": "国会科技安全强硬派议员团体",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CONG_TECH_HAWK_2022"
+      ],
+      "product_scope": [
+        "ADVANCED_AI_GPU",
+        "SEMI_FAB_EQUIPMENT"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "china_gov",
+      "label": "目标国政府（中国政府）",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CHINA_2022_SETTING"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "erc",
+      "label": "跨部门出口管制审查委员会（ERC）",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "ADVANCED_AI_GPU",
+        "SEMI_FAB_EQUIPMENT",
+        "EDA_US_PERSONS"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "bis",
+      "label": "美国商务部工业与安全局（BIS）",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "ADVANCED_AI_GPU",
+        "SEMI_FAB_EQUIPMENT",
+        "EDA_US_PERSONS"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "bis",
+      "skill_code": "initiate_action",
+      "label": "BIS内部启动先进计算与半导体设备管制立项"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "erc",
+      "skill_code": "review_recommendation",
+      "label": "ERC跨部门内部保密审查技术阈值与盟友影响"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "bis",
+      "skill_code": "final_decision",
+      "label": "BIS发布先进芯片与设备出口管制最终规则（即刻生效）"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "china_gov",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "allied_fab_waiver_focus": "bilateral_consult",
+        "strict_no_loophole": "targeted_retaliation"
+      },
+      "label": "中方回应（双边交涉磋商 vs 关键材料与审查反制）"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "us_chip_equipment_alliance",
+      "skill_code": "request_exemption",
+      "label": "美企与盟友在华晶圆厂密集申请临时通用许可与个案豁免"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "congress_tech_hawks",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "bis"
+      ],
+      "label": "国会强硬派致信BIS要求严审许可并堵住算力绕道"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "bis",
+      "skill_code": "post_adjustment",
+      "label": "BIS批复盟友晶圆厂过渡授权并评估后续规则收紧"
+    }
+  ],
+  "branch_after_index": 1,
+  "comparison_options": [
+    "allied_fab_waiver_focus",
+    "strict_no_loophole"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：小院高墙——严控先进节点同时对盟友在华晶圆厂设过渡缓冲",
+      "committee_instruction": "严格锁定先进AI芯片与先进制程设备国安目标，同时兼顾韩台盟友在华成熟与存储晶圆厂短期供应链稳定。",
+      "foreign_instruction": "目标国政府以公开反对声明和WTO法律交涉为主。"
+    },
+    "allied_fab_waiver_focus": {
+      "label": "只改「审查权重」：强化美企研发营收与盟友设备商同步风险考量",
+      "committee_instruction": "重点评估单边禁令在荷日尚未同步前导致美国芯片设备商丢单、削弱本土研发投入的风险，倾向设置分阶段许可缓冲。",
+      "foreign_instruction": "目标国政府以公开反对声明和双边磋商为主。"
+    },
+    "strict_no_loophole": {
+      "label": "只改「管制强度」：全面从严推定拒绝，不设宽泛盟友过渡许可",
+      "committee_instruction": "以绝对技术代差封锁为最高优先，对高端芯片、设备与美籍人员支持全部执行最严格推定拒绝标准。",
+      "foreign_instruction": "目标国政府发出对关键半导体材料与美方科技企业审查的对等反制信号。"
+    }
+  },
+  "history_file": "evaluation/semiconductor_export_control_2022_historical_results.json"
+}

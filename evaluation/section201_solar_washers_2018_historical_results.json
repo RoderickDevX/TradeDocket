@@ -1,0 +1,27 @@
+{
+  "category": "historical_comparison",
+  "purpose": "两场同源对照推演完成并锁定后的历史真相比较，禁止作为角色资料输入",
+  "source": "白宫 2018年1月22日第9693号（光伏）与第9694号（大型洗衣机）总统公告",
+  "official_url": "https://ustr.gov/about-us/policy-offices/press-office/fact-sheets/2018/january/president-trump-approves-relief-us",
+  "products": {
+    "8541.40.60": {
+      "result": "实施4年递减关税（首年30%，逐年降5%），并对进口光伏电池设每年2.5吉瓦免税配额；后续双面组件获阶段性排除",
+      "additional_rate_pct": 30,
+      "effective_date": "2018-02-07",
+      "source_locator": "Proclamation 9693"
+    },
+    "8450.20.00": {
+      "result": "实施3年关税配额（首年前120万台20%，超配额50%）",
+      "additional_rate_pct": 20,
+      "effective_date": "2018-02-07",
+      "source_locator": "Proclamation 9694"
+    },
+    "8450.90.60": {
+      "result": "实施零部件关税配额（首年前5万套免税，超配额50%）",
+      "additional_rate_pct": 50,
+      "effective_date": "2018-02-07",
+      "source_locator": "Proclamation 9694"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在锁定双场对照实验后核对，严禁进入任何智能体输入。"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "3179d0d7-14ba-4dd8-b291-dd5f12b34f3c",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4327,
+    "completion_tokens": 641,
+    "total_tokens": 4968,
+    "prompt_tokens_details": {
+      "cached_tokens": 384
+    },
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 3943
+  },
+  "content": "{\"simulated\": true, \"actor_id\": \"erc\", \"skill_code\": \"review_recommendation\", \"summary\": \"ERC recommends tiered listing: strict controls on EDA and core 5G chips, with TGL and civilian carve-outs for consumer OS and rural maintenance.\", \"product_recommendations\": [{\"hts\": \"SEMICONDUCTOR_EDA\", \"recommendation\": \"list_entity\", \"rationale\": \"Advanced EDA and core IP are near-monopoly U.S. capabilities with minimal foreign alternatives and high national-security sensitivity, warranting presumption-of-denial licensing.\", \"policy_effectiveness\": \"Directly constrains frontier 5G/AI chip design capacity, aligning with the 744.11 national-security rationale.\", \"domestic_costs\": \"U.S. EDA firms lose a major revenue stream, but near-monopoly leadership limits substitution risk.\", \"evidence_ids\": [\"HF09\", \"HF01\", \"HF06\"], \"remaining_gaps\": []}, {\"hts\": \"CORE_5G_CHIPS\", \"recommendation\": \"conditional_license\", \"rationale\": \"Core 5G infrastructure chips merit control, but they represent a major share of the $11 billion U.S. supplier exposure; tiered TGL preserves security while cushioning suppliers.\", \"policy_effectiveness\": \"Targets sensitive infrastructure while avoiding blanket denial that would erode U.S. supplier R&D funding.\", \"domestic_costs\": \"U.S. semiconductor suppliers face significant revenue loss absent tiered licensing relief.\", \"evidence_ids\": [\"HF10\", \"HF07\", \"HF02\"], \"remaining_gaps\": []}, {\"hts\": \"CONSUMER_OS_SOFTWARE\", \"recommendation\": \"conditional_license\", \"rationale\": \"Mass-market civilian OS and app ecosystems are not core 5G network gear; a civilian carve-out limits collateral harm while retaining EAR software controls.\", \"policy_effectiveness\": \"Keeps controls focused on national-security-sensitive items rather than general-purpose commercial software.\", \"domestic_costs\": \"Carve-out avoids unnecessary disruption to U.S. commercial software revenue and consumer ecosystems.\", \"evidence_ids\": [\"HF11\", \"HF01\"], \"remaining_gaps\": []}, {\"hts\": \"RURAL_NETWORK_MAINT\", \"recommendation\": \"conditional_license\", \"rationale\": \"Security patches and transitional maintenance do not expand sensitive capacity; a TGL protects roughly 25% of rural U.S. carriers from sudden service collapse.\", \"policy_effectiveness\": \"Preserves rural emergency communications without granting new sensitive capability.\", \"domestic_costs\": \"Without TGL, rural U.S. carriers risk outage and stranded legacy equipment.\", \"evidence_ids\": [\"HF12\", \"HF08\", \"HF02\"], \"remaining_gaps\": []}], \"evidence_ids\": [\"HF01\", \"HF02\", \"HF07\", \"HF08\", \"HF09\", \"HF10\", \"HF11\", \"HF12\"], \"policy_state_changed\": false}",
+  "elapsed_seconds": 3.531
+}

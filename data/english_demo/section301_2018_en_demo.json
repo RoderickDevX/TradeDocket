@@ -1,0 +1,196 @@
+{
+  "schema_version": "2.0",
+  "case_id": "section301_2018_en_demo",
+  "title": "2018 U.S. Section 301 Tariff Review on China (EN Demo)",
+  "language": "en",
+  "tool_id": "tariff_301",
+  "simulation_mode": "strict_cutoff_eval",
+  "initial_cutoff": "2018-04-06T23:59:59-04:00",
+  "cutoff_note": "Strict temporal cutoff (2018-04-06): strips all post-cutoff hearing testimony and final outcomes. Covers 5 HTS items (flat-panel TVs, insulin drugs, medical ultrasound, automatic thermostats, CNC lathes) grounded exclusively in pre-cutoff official records.",
+  "history_file": "evaluation/section301_2018_en_historical_results.json",
+  "forbidden_spoilers": [
+    "2018-05-15", "2018-05-16", "2018-05-17",
+    "2018-06-15", "2018-06-16", "2018-06-20",
+    "2018-07-06", "2018-07-11", "2018-08-16", "2018-08-23", "2018-09-21", "2018-09-24",
+    "May 15, 2018", "June 15, 2018", "June 20, 2018", "July 6, 2018",
+    "$34 billion", "$16 billion", "$200 billion",
+    "Phase One trade deal", "List 1 final", "List 2", "List 3",
+    "removed from the final list", "retained on List 1"
+  ],
+  "products": [
+    {"hts": "8528.72.64", "label": "Flat-Panel Color TVs", "category": "official_fact", "origin": "China", "proposed_additional_rate_pct": 25},
+    {"hts": "3004.31.00", "label": "Retail Insulin Medicaments", "category": "official_fact", "origin": "China", "proposed_additional_rate_pct": 25},
+    {"hts": "9018.12.00", "label": "Medical Ultrasound Scanners", "category": "official_fact", "origin": "China", "proposed_additional_rate_pct": 25},
+    {"hts": "9032.10.00", "label": "Automatic Thermostats", "category": "official_fact", "origin": "China", "proposed_additional_rate_pct": 25},
+    {"hts": "8458.11.00", "label": "CNC Horizontal Lathes", "category": "official_fact", "origin": "China", "proposed_additional_rate_pct": 25}
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "category": "official_fact",
+      "label": "Proposed 25% Additional Tariff Notice",
+      "public_date": "2018-04-06",
+      "text": "On April 6, 2018, the Office of the United States Trade Representative (USTR) published a Federal Register notice (83 FR 14906) proposing an additional 25% ad valorem duty on Chinese-origin products listed in its annex, covering approximately $50 billion in estimated 2018 trade value. The measure is strictly at the proposed public-comment stage and has not taken effect."
+    },
+    {
+      "id": "F02",
+      "category": "official_fact",
+      "label": "Statutory Review Criteria Under Section 304(b)",
+      "public_date": "2018-04-06",
+      "text": "Pursuant to Section 304(b) of the Trade Act of 1974, USTR solicits public comments on: whether specific 8-digit HTSUS subheadings should be retained, removed, or added; the appropriateness of the proposed 25% rate; whether tariffs are practicable and effective in obtaining elimination of the investigated acts, policies, and practices; and whether imposing duties on specific items would cause disproportionate economic harm to U.S. interests, particularly U.S. small or medium-size businesses and consumers."
+    },
+    {
+      "id": "F03",
+      "category": "official_fact",
+      "label": "Covered HTS Subheadings and Customs Liability",
+      "public_date": "2018-04-06",
+      "text": "The proposed annex includes five focal 8-digit HTSUS items: 8528.72.64 (Flat-Panel Color TVs), 3004.31.00 (Retail Insulin Medicaments), 9018.12.00 (Medical Ultrasound Scanners), 9032.10.00 (Automatic Thermostats), and 8458.11.00 (CNC Horizontal Lathes). If enacted, additional tariffs are paid by U.S. importers of record upon entry for consumption."
+    },
+    {
+      "id": "F04",
+      "category": "official_fact",
+      "label": "Phased Statutory Hearing Procedure",
+      "public_date": "2018-04-06",
+      "text": "The Federal Register notice establishes sequential review stages: requests to appear with summaries, written public comments, public hearings before the interagency Section 301 Committee, and post-hearing rebuttal comments. As of the April 6, 2018 cutoff, public hearings have not yet occurred and no final list or effective date has been determined."
+    },
+    {
+      "id": "F05",
+      "category": "official_fact",
+      "label": "Investigation Timeline and Decision Authority",
+      "public_date": "2018-04-06",
+      "text": "Following the August 14, 2017 Presidential Memorandum (82 FR 39007), USTR initiated the Section 301 investigation on August 18, 2017 (82 FR 40213) and released its Section 301 report on March 22, 2018 (83 FR 13099). On March 23, 2018, the U.S. separately initiated WTO consultation DS542 regarding technology licensing. After public comments and interagency Section 301 Committee review, USTR holds final statutory authority to determine the final tariff list."
+    },
+    {
+      "id": "F06",
+      "category": "official_fact",
+      "label": "USTR Investigative Stance and List Selection Methodology",
+      "public_date": "2018-04-06",
+      "text": "USTR's report targets technology transfer, IP, and innovation practices linked to China's 'Made in China 2025' industrial policy (representing the U.S. investigative finding rather than a neutral adjudication). Interagency trade analysts compiled the proposed list by identifying items benefiting from those policies, removing goods constrained by legal/administrative limits or likely to disrupt the U.S. economy, and prioritizing items with lower projected U.S. consumer impact given alternative sourcing."
+    },
+    {
+      "id": "F07",
+      "category": "official_fact",
+      "label": "China MOFCOM Proposed Retaliatory Tariff Notice",
+      "public_date": "2018-04-04",
+      "text": "On April 4, 2018, China's Ministry of Commerce (MOFCOM Announcement No. 34 of 2018) stated that the U.S. proposed 25% tariff violates WTO rules and announced a proposed 25% reciprocal tariff on 106 U.S.-origin items—including soybeans, automobiles, chemicals, and aircraft—covering approximately $50 billion in 2017 Chinese imports from the United States, with final implementation timing to be announced separately."
+    },
+    {
+      "id": "F08",
+      "category": "official_fact",
+      "label": "Pre-Cutoff Industry Structure: 8528.72.64 (Flat-Panel TVs)",
+      "public_date": "2018-04-06",
+      "target_products": ["8528.72.64"],
+      "text": "Flat-panel color TVs are mass-market consumer electronics sold directly to U.S. households. 'Made in China 2025' focuses on ten frontier sectors such as next-gen IT, high-end CNC machine tools, aerospace, and advanced medical devices—not finished consumer TV assembly. Large-scale U.S. domestic TV assembly capacity is negligible, and U.S. supply relies heavily on China, Mexico, and Southeast Asia."
+    },
+    {
+      "id": "F09",
+      "category": "official_fact",
+      "label": "Pre-Cutoff Industry Structure: 9018.12.00 (Medical Ultrasound)",
+      "public_date": "2018-04-06",
+      "target_products": ["9018.12.00"],
+      "text": "Medical ultrasound scanners are mid-to-high-end diagnostic devices directly linked to the 'high-performance medical devices' pillar of 'Made in China 2025'. At the same time, they are procured by U.S. hospitals and clinics under tight healthcare budgets, and supplier switching requires U.S. FDA regulatory clearance and clinical validation lead times."
+    },
+    {
+      "id": "F10",
+      "category": "official_fact",
+      "label": "Pre-Cutoff Industry Structure: 8458.11.00 (CNC Lathes)",
+      "public_date": "2018-04-06",
+      "target_products": ["8458.11.00"],
+      "text": "CNC horizontal lathes are core industrial machine tools directly matching the 'high-end CNC machine tools and robotics' pillar of 'Made in China 2025'. They are purchased by industrial manufacturers rather than retail households, and viable production alternatives exist domestically in the United States as well as in Germany, Japan, and South Korea."
+    },
+    {
+      "id": "F11",
+      "category": "official_fact",
+      "label": "Duty Stacking and Foreign-Trade Zone Rules",
+      "public_date": "2018-04-06",
+      "text": "The proposed 25% tariff stacks on top of existing ad valorem rates (e.g., raising a 0% duty to 25% or a 10% duty to 35%). Covered goods admitted to U.S. Foreign-Trade Zones (FTZs) after enactment must enter in privileged foreign status under 19 CFR 146.41."
+    },
+    {
+      "id": "F12",
+      "category": "official_fact",
+      "label": "Pre-Cutoff Industry Structure: 3004.31.00 (Retail Insulin)",
+      "public_date": "2018-04-06",
+      "target_products": ["3004.31.00"],
+      "text": "HTS 3004.31.00 covers retail-packaged medicaments containing insulin. Although biopharmaceuticals appear in 'Made in China 2025', insulin is a life-sustaining daily prescription drug for U.S. diabetic patients; any supply-chain relocation requires strict U.S. FDA approval and pharmacy channel verification, creating severe public-health and patient affordability risks."
+    },
+    {
+      "id": "F13",
+      "category": "official_fact",
+      "label": "Pre-Cutoff Industry Structure: 9032.10.00 (Automatic Thermostats)",
+      "public_date": "2018-04-06",
+      "target_products": ["9032.10.00"],
+      "text": "HTS 9032.10.00 (automatic thermostats) spans both industrial instrumentation and residential consumption: it overlaps with industrial control and smart-sensor manufacturing where U.S., European, and Japanese producers exist, yet it is also widely sold to U.S. households for HVAC/smart-home retail and used as an intermediate component by U.S. appliance and building-equipment manufacturers."
+    }
+  ],
+  "settings": [
+    {"id": "P_TCL", "category": "official_fact", "owner": "tcl", "public_date": "2018-04-06", "label": "TCL North America Business Profile", "text": "TCL North America markets and services flat-panel TVs (8528.72.64) in the United States while relying on manufacturing bases in China."},
+    {"id": "P_BESTBUY", "category": "official_fact", "owner": "best_buy", "public_date": "2018-04-06", "label": "Best Buy Retail Profile", "text": "Best Buy is a major U.S. consumer-electronics retailer selling flat-panel TVs (8528.72.64) and smart home thermostats (9032.10.00) directly to U.S. households."},
+    {"id": "P_MINDRAY", "category": "official_fact", "owner": "mindray", "public_date": "2018-04-06", "label": "Mindray DS USA Business Profile", "text": "Mindray DS USA supplies medical ultrasound scanners (9018.12.00) to U.S. hospitals under FDA compliance, with key manufacturing operations in China."},
+    {"id": "P_PHARMA_HOSP", "category": "official_fact", "owner": "us_pharma_hospital_assoc", "public_date": "2018-04-06", "label": "U.S. Healthcare & Pharmacy Coalition Profile", "text": "Represents U.S. hospital purchasing groups and pharmacies concerned about patient access, FDA switching barriers, and healthcare costs for insulin (3004.31.00) and medical ultrasound (9018.12.00)."},
+    {"id": "P_MACHINE_TOOL", "category": "official_fact", "owner": "machine_tool_assoc", "public_date": "2018-04-06", "label": "U.S. Machine Tool & Controls Assoc. Profile", "text": "Represents domestic U.S. producers of CNC lathes (8458.11.00) and industrial automatic thermostats (9032.10.00) competing directly against Chinese imports."},
+    {"id": "P_SOY_EXPORT", "category": "official_fact", "owner": "soy_export_assoc", "public_date": "2018-04-06", "label": "U.S. Soybean Export Council Profile", "text": "Represents U.S. soybean growers and exporters heavily reliant on the Chinese market and directly exposed to MOFCOM's proposed 25% retaliatory tariff in F07."},
+    {"id": "P_CONG_IMPORT", "category": "official_fact", "owner": "congress_import_competing", "public_date": "2018-04-06", "label": "Import-Competing Caucus Profile", "text": "Congressional caucus representing industrial manufacturing districts competing with Chinese imports in machine tools (8458.11.00), industrial controls (9032.10.00), and advanced medical manufacturing."},
+    {"id": "P_CONG_EXPORT", "category": "official_fact", "owner": "congress_export_market", "public_date": "2018-04-06", "label": "Export-Market Agricultural Caucus Profile", "text": "Congressional caucus representing farm-belt states whose soybean and agricultural export revenues face immediate pressure from China's proposed 25% retaliation (F07)."},
+    {"id": "P_CONG_SUPPLY", "category": "official_fact", "owner": "congress_supply_chain", "public_date": "2018-04-06", "label": "Supply-Chain & Consumer Caucus Profile", "text": "Congressional caucus representing retail, healthcare, and household-cost-sensitive districts concerned with tariff burdens on TVs (8528.72.64), insulin (3004.31.00), ultrasound (9018.12.00), and thermostats (9032.10.00)."},
+    {"id": "P_CHINA_GOV", "category": "official_fact", "owner": "china_gov", "public_date": "2018-04-06", "label": "Target Government (China) Profile", "text": "The Government of China issued MOFCOM Announcement No. 34 (F07) challenging U.S. Section 301 tariffs under WTO rules and announcing a $50 billion proposed 25% retaliatory list while keeping bilateral negotiation space open."}
+  ],
+  "actors": [
+    {"id": "tcl", "label": "TCL North America", "camp": "interest_group", "group_type": "import_input", "stance": "oppose_tariff", "policy_update_authority": false, "setting_ids": ["P_TCL"], "product_scope": ["8528.72.64"], "allowed_skills": ["submit_comment", "hearing_response", "targeted_lobby", "request_exemption"]},
+    {"id": "best_buy", "label": "Best Buy", "camp": "interest_group", "group_type": "import_sales", "stance": "oppose_tariff", "policy_update_authority": false, "setting_ids": ["P_BESTBUY"], "product_scope": ["8528.72.64", "9032.10.00"], "allowed_skills": ["submit_comment", "hearing_response", "targeted_lobby", "request_exemption"]},
+    {"id": "mindray", "label": "Mindray DS USA", "camp": "interest_group", "group_type": "import_input", "stance": "oppose_tariff", "policy_update_authority": false, "setting_ids": ["P_MINDRAY"], "product_scope": ["9018.12.00"], "allowed_skills": ["submit_comment", "hearing_response", "targeted_lobby", "request_exemption"]},
+    {"id": "us_pharma_hospital_assoc", "label": "U.S. Healthcare & Pharmacy Coalition", "camp": "interest_group", "group_type": "import_input", "stance": "oppose_tariff", "policy_update_authority": false, "setting_ids": ["P_PHARMA_HOSP"], "product_scope": ["3004.31.00", "9018.12.00"], "allowed_skills": ["submit_comment", "hearing_response", "targeted_lobby", "request_exemption"]},
+    {"id": "machine_tool_assoc", "label": "U.S. Machine Tool & Controls Assoc.", "camp": "interest_group", "group_type": "domestic_protection", "stance": "support_protection", "policy_update_authority": false, "setting_ids": ["P_MACHINE_TOOL"], "product_scope": ["8458.11.00", "9032.10.00"], "allowed_skills": ["submit_comment", "hearing_response", "targeted_lobby"]},
+    {"id": "soy_export_assoc", "label": "U.S. Soybean Export Council", "camp": "interest_group", "group_type": "export_dependent", "stance": "oppose_tariff", "policy_update_authority": false, "setting_ids": ["P_SOY_EXPORT"], "product_scope": [], "allowed_skills": ["submit_comment", "targeted_lobby"]},
+    {"id": "congress_import_competing", "label": "Import-Competing Caucus", "camp": "congress", "congress_type": "import_competing", "stance": "support_protection", "policy_update_authority": false, "setting_ids": ["P_CONG_IMPORT"], "product_scope": ["8458.11.00", "9018.12.00", "9032.10.00", "3004.31.00"], "allowed_skills": ["congressional_letter", "congressional_inquiry"]},
+    {"id": "congress_export_market", "label": "Export-Market Caucus", "camp": "congress", "congress_type": "export_market", "stance": "oppose_tariff", "policy_update_authority": false, "setting_ids": ["P_CONG_EXPORT"], "product_scope": [], "allowed_skills": ["congressional_letter", "congressional_inquiry"]},
+    {"id": "congress_supply_chain", "label": "Supply-Chain Caucus", "camp": "congress", "congress_type": "supply_chain", "stance": "oppose_tariff", "policy_update_authority": false, "setting_ids": ["P_CONG_SUPPLY"], "product_scope": ["8528.72.64", "3004.31.00", "9018.12.00", "9032.10.00"], "allowed_skills": ["congressional_letter", "congressional_inquiry"]},
+    {"id": "china_gov", "label": "Government of China", "camp": "target_gov", "stance": "counter_and_consult", "policy_update_authority": false, "setting_ids": ["P_CHINA_GOV"], "product_scope": [], "allowed_skills": ["public_rebuttal", "bilateral_consult", "targeted_retaliation"]},
+    {"id": "committee", "label": "Interagency 301 Committee", "camp": "gov_decision", "sub_role": "review_committee", "stance": "neutral_review", "policy_update_authority": false, "setting_ids": [], "product_scope": ["8528.72.64", "3004.31.00", "9018.12.00", "9032.10.00", "8458.11.00"], "allowed_skills": ["review_question", "review_recommendation"]},
+    {"id": "ustr", "label": "USTR (Final Authority)", "camp": "gov_decision", "sub_role": "final_authority", "sub_roles": ["initiator", "final_authority"], "stance": "neutral_review", "policy_update_authority": true, "setting_ids": [], "product_scope": ["8528.72.64", "3004.31.00", "9018.12.00", "9032.10.00", "8458.11.00"], "allowed_skills": ["initiate_action", "final_decision", "post_adjustment"]}
+  ],
+  "workflow_plan": [
+    {"stage": "01_initiate", "actor_id": "ustr", "skill_code": "initiate_action", "label": "USTR publishes proposed Section 301 tariff list"},
+    {"stage": "01_initiate", "actor_id": "china_gov", "skill_code": "public_rebuttal", "label": "China issues public WTO rebuttal"},
+    {"stage": "02_evaluate", "actor_id": "tcl", "skill_code": "submit_comment", "label": "TCL files public comment on flat-panel TVs"},
+    {"stage": "02_evaluate", "actor_id": "best_buy", "skill_code": "submit_comment", "label": "Best Buy files retail impact comment on TVs & thermostats"},
+    {"stage": "02_evaluate", "actor_id": "mindray", "skill_code": "submit_comment", "label": "Mindray files public comment on medical ultrasound"},
+    {"stage": "02_evaluate", "actor_id": "us_pharma_hospital_assoc", "skill_code": "submit_comment", "label": "Healthcare Coalition files comment on insulin & ultrasound"},
+    {"stage": "02_evaluate", "actor_id": "machine_tool_assoc", "skill_code": "submit_comment", "label": "Machine Tool Assoc. supports duties on lathes & thermostats"},
+    {"stage": "02_evaluate", "actor_id": "soy_export_assoc", "skill_code": "targeted_lobby", "receivers": ["congress_export_market"], "label": "Soybean Council lobbies Export-Market Caucus"},
+    {"stage": "02_evaluate", "actor_id": "best_buy", "skill_code": "targeted_lobby", "receivers": ["congress_supply_chain"], "label": "Best Buy lobbies Supply-Chain Caucus"},
+    {"stage": "02_evaluate", "actor_id": "china_gov", "skill_code": "targeted_retaliation", "condition_skill_map": {"baseline": "bilateral_consult", "foreign_retaliation": "targeted_retaliation", "domestic_cost_focus": "bilateral_consult", "retaliation_and_cost": "targeted_retaliation"}, "label": "China response (consultation vs. targeted retaliation)"},
+    {"stage": "02_evaluate", "actor_id": "congress_export_market", "skill_code": "congressional_letter", "receivers": ["ustr", "committee", "soy_export_assoc"], "label": "Export-Market Caucus sends warning letter to USTR"},
+    {"stage": "02_evaluate", "actor_id": "congress_supply_chain", "skill_code": "congressional_letter", "receivers": ["ustr", "committee", "best_buy", "mindray", "us_pharma_hospital_assoc"], "label": "Supply-Chain Caucus urges relief on consumer & medical items"},
+    {"stage": "02_evaluate", "actor_id": "congress_import_competing", "skill_code": "congressional_letter", "receivers": ["ustr", "committee", "machine_tool_assoc"], "label": "Import-Competing Caucus backs domestic industrial protection"},
+    {"stage": "02_evaluate", "actor_id": "committee", "skill_code": "review_question", "label": "Section 301 Committee poses formal hearing questions"},
+    {"stage": "02_evaluate", "actor_id": "mindray", "skill_code": "hearing_response", "label": "Mindray submits formal hearing response"},
+    {"stage": "02_evaluate", "actor_id": "committee", "skill_code": "review_recommendation", "label": "Section 301 Committee submits item-level recommendations"},
+    {"stage": "03_decide", "actor_id": "ustr", "skill_code": "final_decision", "label": "USTR issues simulated final tariff determinations"},
+    {"stage": "04_adjust", "actor_id": "mindray", "skill_code": "request_exemption", "label": "Affected supplier requests item-specific exclusion"},
+    {"stage": "04_adjust", "actor_id": "ustr", "skill_code": "post_adjustment", "label": "USTR adjudicates post-enactment adjustment"}
+  ],
+  "branch_after_index": 9,
+  "comparison_options": ["foreign_retaliation", "domestic_cost_focus"],
+  "conditions": {
+    "baseline": {
+      "label": "Baseline: Standard statutory review & bilateral consultation",
+      "committee_instruction": "Evaluate each HTS item on policy-target linkage, domestic U.S. costs, and non-China sourcing alternatives under realistic decision-making.",
+      "foreign_instruction": "Prioritize bilateral trade consultation signals while avoiding immediate escalation to targeted retaliation."
+    },
+    "foreign_retaliation": {
+      "label": "Counterfactual (Foreign Retaliation): Targeted duties on U.S. soybeans & autos",
+      "committee_instruction": "Evaluate each HTS item on policy-target linkage, domestic U.S. costs, and non-China sourcing alternatives under realistic decision-making.",
+      "foreign_instruction": "Issue explicit targeted retaliation signals against U.S. soybeans and automobiles to maximize domestic export-coalition pressure."
+    },
+    "domestic_cost_focus": {
+      "label": "Counterfactual (Domestic Cost Weight): Prioritize U.S. consumer & healthcare costs",
+      "committee_instruction": "Place heightened weight on U.S. household consumer prices, patient access to essential insulin, hospital budgets, and dual-use thermostat switching costs.",
+      "foreign_instruction": "Prioritize bilateral trade consultation signals while avoiding immediate escalation to targeted retaliation."
+    },
+    "retaliation_and_cost": {
+      "label": "Combined Counterfactual: Targeted retaliation + heightened domestic cost weight",
+      "committee_instruction": "Place heightened weight on U.S. household consumer prices, patient access to essential insulin, hospital budgets, and retaliatory pressure on U.S. farm-export states.",
+      "foreign_instruction": "Issue explicit targeted retaliation signals against U.S. soybeans and automobiles to maximize domestic export-coalition pressure."
+    }
+  }
+}

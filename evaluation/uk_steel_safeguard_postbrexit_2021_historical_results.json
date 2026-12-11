@@ -1,0 +1,27 @@
+{
+  "category": "historical_comparison",
+  "purpose": "两场同源对照推演完成并锁定后的历史真相比较，禁止作为角色资料输入",
+  "source": "英国国际贸易部2021年6月30日最终决定：批准对建筑螺纹钢等10类延长3年25%保障税，同时迫于钢铁选区政治压力对热轧/镀层等5类争议钢材采取1年临时延期并启动重新评估（最终2022年修法延长至2024年）",
+  "official_url": "https://www.gov.uk/government/news/uk-steel-industry-protected-by-extension-of-safeguard-measures",
+  "products": {
+    "7208.10.00_UK": {
+      "result": "未按TRA原议撤销，改为实施1年临时延期保障并复审（后进一步延至2024年）",
+      "additional_rate_pct": 25,
+      "effective_date": "2021-07-01",
+      "source_locator": "UK DIT 2021-06-30 Final Notice"
+    },
+    "7210.49.00_UK": {
+      "result": "保留并延长3年25%配额外保障关税（汽车镀层钢Cat 4）",
+      "additional_rate_pct": 25,
+      "effective_date": "2021-07-01",
+      "source_locator": "UK DIT 2021-06-30 Final Notice"
+    },
+    "7214.20.00_UK": {
+      "result": "保留并延长3年25%配额外保障关税（建筑螺纹钢）",
+      "additional_rate_pct": 25,
+      "effective_date": "2021-07-01",
+      "source_locator": "UK DIT 2021-06-30 Final Notice"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在锁定双场对照实验后核对，严禁进入任何智能体输入。"
+}

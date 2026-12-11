@@ -1,0 +1,17 @@
+{
+  "category": "historical_comparison",
+  "purpose": "两场同源对照推演完成并锁定后的历史真相比较，禁止作为角色资料输入",
+  "source": "美国商务部BIS 2020年5月15日及8月17日华为FDPR修订规则（FR Doc. 2020-10856 / 2020-18213）",
+  "official_url": "https://www.federalregister.gov/documents/2020/05/19/2020-10856/export-administration-regulations-amendments-to-general-prohibition-three-foreign-produced-direct",
+  "products": {
+    "CUSTOM_FOUNDRY_SOC": {
+      "result": "2020年5月15日纳入FDPR彻底切断海外先进代工，仅给予已在制晶圆120天交付缓冲期",
+      "source_locator": "BIS 2020-05-15 FDPR IFR"
+    },
+    "COMMERCIAL_OFF_SHELF_IC": {
+      "result": "5月规则初期留有缺口，随后于2020年8月17日二次升级FDPR将第三方商用现成芯片全面纳入管制（后续仅向非5G/4G/PC等部分部件发个案许可）",
+      "source_locator": "BIS 2020-08-17 Final Rule"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在锁定双场对照实验后核对，严禁进入任何智能体输入。"
+}

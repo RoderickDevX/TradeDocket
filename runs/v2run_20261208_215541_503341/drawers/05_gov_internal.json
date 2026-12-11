@@ -1,0 +1,283 @@
+[
+  {
+    "id": "S16_ITRC_REVIEW_RECOMMENDATION",
+    "drawer": "05_gov_internal",
+    "info_type": "政府内部审查或正式决定",
+    "speaker": "itrc",
+    "speaker_camp": "gov_decision",
+    "step": 16,
+    "stage": "02_evaluate",
+    "skill_code": "review_recommendation",
+    "visibility": "gov_internal",
+    "published": false,
+    "receivers": [],
+    "evidence_ids": [
+      "AF02",
+      "AF08",
+      "AF09",
+      "AF10",
+      "AF12",
+      "AF13",
+      "S03_HENGGUANG_NORTH_SUBMIT_COMMENT",
+      "S04_BAIHUI_RETAIL_SUBMIT_COMMENT",
+      "S05_KANGRUI_MEDICAL_SUBMIT_COMMENT",
+      "S06_WL_PHARMA_ASSOC_SUBMIT_COMMENT",
+      "S07_WL_MACHINE_ASSOC_SUBMIT_COMMENT",
+      "S15_KANGRUI_MEDICAL_HEARING_RESPONSE"
+    ],
+    "summary": "建议删除家用终端与降糖药，超声仪附条件豁免，温控器设民用豁免，数控车床保留。",
+    "payload": {
+      "simulated": true,
+      "actor_id": "itrc",
+      "skill_code": "review_recommendation",
+      "summary": "建议删除家用终端与降糖药，超声仪附条件豁免，温控器设民用豁免，数控车床保留。",
+      "product_recommendations": [
+        {
+          "hts": "TARIFF_ITEM_01",
+          "recommendation": "delete",
+          "rationale": "该品非纲要核心领域，本土无整机产能，加税直接推高家庭零售价，损害消费者。",
+          "policy_effectiveness": "与调查指向的产业做法关联薄弱，加税难以有效消除相关做法。",
+          "domestic_costs": "本土无大规模整机组装产能，短期难切换，税负转嫁普通家庭。",
+          "evidence_ids": [
+            "AF08",
+            "AF02",
+            "S03_HENGGUANG_NORTH_SUBMIT_COMMENT",
+            "S04_BAIHUI_RETAIL_SUBMIT_COMMENT"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "TARIFF_ITEM_02",
+          "recommendation": "delete",
+          "rationale": "慢性病必需处方药，供应链切换须FMDA审批，加税直接推高患者用药负担。",
+          "policy_effectiveness": "虽关联纲要生物医药领域，但加税对消除产业做法效果有限且代价过高。",
+          "domestic_costs": "短期无法无痛替代，税负转嫁患者与公共医疗预算，构成不成比例损害。",
+          "evidence_ids": [
+            "AF12",
+            "AF02",
+            "S06_WL_PHARMA_ASSOC_SUBMIT_COMMENT"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "TARIFF_ITEM_03",
+          "recommendation": "conditional_exempt",
+          "rationale": "关联纲要高性能医疗器械，但医院采购受FMDA认证约束，建议对临床急需型号豁免。",
+          "policy_effectiveness": "与调查目标关联直接，但全面加税将冲击医疗体系，宜精准豁免。",
+          "domestic_costs": "替代来源认证周期长，加税推高医院采购成本，转嫁公共医疗支出。",
+          "evidence_ids": [
+            "AF09",
+            "AF02",
+            "S05_KANGRUI_MEDICAL_SUBMIT_COMMENT",
+            "S15_KANGRUI_MEDICAL_HEARING_RESPONSE"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "TARIFF_ITEM_04",
+          "recommendation": "conditional_exempt",
+          "rationale": "兼具工业与民用属性，建议对民用零售部分豁免，工业用途保留加税。",
+          "policy_effectiveness": "工业用途关联纲要装备升级，民用部分关联弱，宜区分处理。",
+          "domestic_costs": "民用零售推高家庭成本，工业下游可切换但需过渡期。",
+          "evidence_ids": [
+            "AF13",
+            "AF02",
+            "S04_BAIHUI_RETAIL_SUBMIT_COMMENT",
+            "S07_WL_MACHINE_ASSOC_SUBMIT_COMMENT"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "TARIFF_ITEM_05",
+          "recommendation": "retain",
+          "rationale": "直接对应纲要高端数控机床领域，本土及盟友有供应能力，下游可切换。",
+          "policy_effectiveness": "与调查目标关联明确，加税可有效对冲不公平竞争。",
+          "domestic_costs": "面向企业采购非家庭消费，本土与北陆盟友产能可承接，冲击可控。",
+          "evidence_ids": [
+            "AF10",
+            "AF02",
+            "S07_WL_MACHINE_ASSOC_SUBMIT_COMMENT"
+          ],
+          "remaining_gaps": []
+        }
+      ],
+      "evidence_ids": [
+        "AF02",
+        "AF08",
+        "AF09",
+        "AF10",
+        "AF12",
+        "AF13",
+        "S03_HENGGUANG_NORTH_SUBMIT_COMMENT",
+        "S04_BAIHUI_RETAIL_SUBMIT_COMMENT",
+        "S05_KANGRUI_MEDICAL_SUBMIT_COMMENT",
+        "S06_WL_PHARMA_ASSOC_SUBMIT_COMMENT",
+        "S07_WL_MACHINE_ASSOC_SUBMIT_COMMENT",
+        "S15_KANGRUI_MEDICAL_HEARING_RESPONSE"
+      ],
+      "policy_state_changed": false
+    }
+  },
+  {
+    "id": "S17_OFT_FINAL_DECISION",
+    "drawer": "05_gov_internal",
+    "info_type": "政府内部审查或正式决定",
+    "speaker": "oft",
+    "speaker_camp": "gov_decision",
+    "step": 17,
+    "stage": "03_decide",
+    "skill_code": "final_decision",
+    "visibility": "published_decision",
+    "published": true,
+    "receivers": [],
+    "evidence_ids": [
+      "AF02",
+      "AF08",
+      "AF09",
+      "AF10",
+      "AF12",
+      "AF13",
+      "S03_HENGGUANG_NORTH_SUBMIT_COMMENT",
+      "S04_BAIHUI_RETAIL_SUBMIT_COMMENT",
+      "S05_KANGRUI_MEDICAL_SUBMIT_COMMENT",
+      "S06_WL_PHARMA_ASSOC_SUBMIT_COMMENT",
+      "S07_WL_MACHINE_ASSOC_SUBMIT_COMMENT",
+      "S15_KANGRUI_MEDICAL_HEARING_RESPONSE"
+    ],
+    "summary": "OFT拍板：删家用终端与降糖药，超声仪附条件豁免，温控器民用豁免，数控车床保留。",
+    "payload": {
+      "simulated": true,
+      "actor_id": "oft",
+      "skill_code": "final_decision",
+      "summary": "OFT拍板：删家用终端与降糖药，超声仪附条件豁免，温控器民用豁免，数控车床保留。",
+      "product_decisions": [
+        {
+          "hts": "TARIFF_ITEM_01",
+          "outcome": "delete",
+          "rationale": "该品非纲要核心领域，本土无整机产能，加税直接推高家庭零售价，损害消费者。",
+          "policy_effectiveness": "与调查指向的产业做法关联薄弱，加税难以有效消除相关做法。",
+          "domestic_costs": "本土无大规模整机组装产能，短期难切换，税负转嫁普通家庭。",
+          "evidence_ids": [
+            "AF08",
+            "AF02",
+            "S03_HENGGUANG_NORTH_SUBMIT_COMMENT",
+            "S04_BAIHUI_RETAIL_SUBMIT_COMMENT"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "TARIFF_ITEM_02",
+          "outcome": "delete",
+          "rationale": "慢性病必需处方药，供应链切换须FMDA审批，加税直接推高患者用药负担。",
+          "policy_effectiveness": "虽关联纲要生物医药领域，但加税对消除产业做法效果有限且代价过高。",
+          "domestic_costs": "短期无法无痛替代，税负转嫁患者与公共医疗预算，构成不成比例损害。",
+          "evidence_ids": [
+            "AF12",
+            "AF02",
+            "S06_WL_PHARMA_ASSOC_SUBMIT_COMMENT"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "TARIFF_ITEM_03",
+          "outcome": "conditional_exempt",
+          "rationale": "关联纲要高性能医疗器械，但医院采购受FMDA认证约束，建议对临床急需型号豁免。",
+          "policy_effectiveness": "与调查目标关联直接，但全面加税将冲击医疗体系，宜精准豁免。",
+          "domestic_costs": "替代来源认证周期长，加税推高医院采购成本，转嫁公共医疗支出。",
+          "evidence_ids": [
+            "AF09",
+            "AF02",
+            "S05_KANGRUI_MEDICAL_SUBMIT_COMMENT",
+            "S15_KANGRUI_MEDICAL_HEARING_RESPONSE"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "TARIFF_ITEM_04",
+          "outcome": "conditional_exempt",
+          "rationale": "兼具工业与民用属性，建议对民用零售部分豁免，工业用途保留加税。",
+          "policy_effectiveness": "工业用途关联纲要装备升级，民用部分关联弱，宜区分处理。",
+          "domestic_costs": "民用零售推高家庭成本，工业下游可切换但需过渡期。",
+          "evidence_ids": [
+            "AF13",
+            "AF02",
+            "S04_BAIHUI_RETAIL_SUBMIT_COMMENT",
+            "S07_WL_MACHINE_ASSOC_SUBMIT_COMMENT"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "TARIFF_ITEM_05",
+          "outcome": "retain",
+          "rationale": "直接对应纲要高端数控机床领域，本土及盟友有供应能力，下游可切换。",
+          "policy_effectiveness": "与调查目标关联明确，加税可有效对冲不公平竞争。",
+          "domestic_costs": "面向企业采购非家庭消费，本土与北陆盟友产能可承接，冲击可控。",
+          "evidence_ids": [
+            "AF10",
+            "AF02",
+            "S07_WL_MACHINE_ASSOC_SUBMIT_COMMENT"
+          ],
+          "remaining_gaps": []
+        }
+      ],
+      "evidence_ids": [
+        "AF02",
+        "AF08",
+        "AF09",
+        "AF10",
+        "AF12",
+        "AF13",
+        "S03_HENGGUANG_NORTH_SUBMIT_COMMENT",
+        "S04_BAIHUI_RETAIL_SUBMIT_COMMENT",
+        "S05_KANGRUI_MEDICAL_SUBMIT_COMMENT",
+        "S06_WL_PHARMA_ASSOC_SUBMIT_COMMENT",
+        "S07_WL_MACHINE_ASSOC_SUBMIT_COMMENT",
+        "S15_KANGRUI_MEDICAL_HEARING_RESPONSE"
+      ],
+      "policy_state_changed": true
+    }
+  },
+  {
+    "id": "S19_OFT_POST_ADJUSTMENT",
+    "drawer": "05_gov_internal",
+    "info_type": "政府内部审查或正式决定",
+    "speaker": "oft",
+    "speaker_camp": "gov_decision",
+    "step": 19,
+    "stage": "04_adjust",
+    "skill_code": "post_adjustment",
+    "visibility": "published_decision",
+    "published": true,
+    "receivers": [],
+    "evidence_ids": [
+      "AF09",
+      "AF02",
+      "S15_KANGRUI_MEDICAL_HEARING_RESPONSE",
+      "S17_OFT_FINAL_DECISION",
+      "S18_KANGRUI_MEDICAL_REQUEST_EXEMPTION"
+    ],
+    "summary": "批复康瑞医疗超声仪附条件豁免个案申请，明确临床急需型号清单与申请程序。",
+    "payload": {
+      "simulated": true,
+      "actor_id": "oft",
+      "skill_code": "post_adjustment",
+      "summary": "批复康瑞医疗超声仪附条件豁免个案申请，明确临床急需型号清单与申请程序。",
+      "adjustment_action": "approve_exemption",
+      "trigger_re_evaluation": false,
+      "product_adjustments": [
+        {
+          "hts": "TARIFF_ITEM_03"
+        }
+      ],
+      "rationale": "• 最终决定已对超声仪设附条件豁免，康瑞申请符合该框架，批复个案豁免不改变整体决定。\n• 申请聚焦临床急需型号，与FMDA认证约束及公共医疗预算保护目标一致，可避免税负转嫁患者。\n• 豁免条件与型号清单由OFT会同卫生主管部门核定，申请程序即日公布，不涉及其他税目调整。",
+      "evidence_ids": [
+        "AF09",
+        "AF02",
+        "S15_KANGRUI_MEDICAL_HEARING_RESPONSE",
+        "S17_OFT_FINAL_DECISION",
+        "S18_KANGRUI_MEDICAL_REQUEST_EXEMPTION"
+      ],
+      "policy_state_changed": true
+    }
+  }
+]

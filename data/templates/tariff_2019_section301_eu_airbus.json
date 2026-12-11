@@ -1,0 +1,396 @@
+{
+  "schema_version": "2.0",
+  "case_id": "section301_eu_airbus_2019",
+  "title": "2019年美欧空客补贴案301报复关税（空客-波音争端）",
+  "tool_id": "tariff_301",
+  "simulation_mode": "teaching_simulation",
+  "initial_cutoff": "2019-10-02T23:59:59-04:00",
+  "cutoff_note": "WTO仲裁授权美国就空客补贴案对75亿美元欧盟商品加税，美方酒类餐饮业、航空业与波音展开靶向关税博弈。",
+  "forbidden_spoilers": [
+    "2019-10-18",
+    "2020-03-18",
+    "2021-06-15",
+    "10月18日",
+    "15%飞机关税",
+    "五年休战"
+  ],
+  "products": [
+    {
+      "hts": "8802.40.00",
+      "label": "欧盟大型民用飞机",
+      "category": "official_fact",
+      "origin": "欧盟（法德西英）",
+      "proposed_additional_rate_pct": 10
+    },
+    {
+      "hts": "2208.30.30",
+      "label": "苏格兰单一麦芽威士忌",
+      "category": "official_fact",
+      "origin": "英国（欧盟成员）",
+      "proposed_additional_rate_pct": 25
+    },
+    {
+      "hts": "2204.21.50",
+      "label": "法国与欧洲静止葡萄酒及奶酪",
+      "category": "official_fact",
+      "origin": "法国与欧盟",
+      "proposed_additional_rate_pct": 25
+    }
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "category": "official_fact",
+      "label": "WTO仲裁裁决授权",
+      "public_date": "2019-10-02",
+      "text": "WTO仲裁员在历时15年的大型民用飞机补贴争端（DS316）中裁定，美国有权每年对最高约75亿美元的欧盟输美商品采取关税反制措施。USTR拟依据301条款公布最终报复清单与税率，尚未正式开征。"
+    },
+    {
+      "id": "F02",
+      "category": "official_fact",
+      "label": "跨部门交叉报复对象选择",
+      "public_date": "2019-10-02",
+      "target_products": [
+        "8802.40.00",
+        "2208.30.30",
+        "2204.21.50"
+      ],
+      "text": "拟议清单重点瞄准参与空客补贴的法国、德国、西班牙和英国，涵盖大型民用飞机（拟征10%）以及苏格兰威士忌、欧洲葡萄酒、奶酪、橄榄等农食酒类（拟征25%）。"
+    },
+    {
+      "id": "F03",
+      "category": "official_fact",
+      "label": "航空与餐饮行业成本传导",
+      "public_date": "2019-10-02",
+      "text": "美国多家航空公司已订购大量空客飞机用于国内航线运营；同时全美进口酒类分销商、餐馆与零售商指出，酒类和农食行业与航空补贴毫无关联，却将承担25%关税引发的直接成本冲击。"
+    },
+    {
+      "id": "F04",
+      "category": "official_fact",
+      "label": "欧盟波音反诉案背景",
+      "public_date": "2019-10-02",
+      "text": "欧盟在WTO针对美国补贴波音的平行诉讼（DS353）已进入裁决后期，欧盟委员会警告若美方执意加税，欧盟未来获WTO授权后将同样对美国飞机、农产品和烈酒实施对等报复。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "BOEING_SETTING",
+      "category": "teaching_setting",
+      "owner": "boeing_aerospace",
+      "label": "波音与美国航空制造联盟设定",
+      "text": "波音与美国航空制造业联盟（国内生产保护类）支持USTR充分利用WTO授权额度，迫使欧盟彻底取消对空客的启动援助补贴。"
+    },
+    {
+      "id": "WINE_SPIRITS_SETTING",
+      "category": "teaching_setting",
+      "owner": "us_wine_spirits",
+      "label": "美国蒸馏酒与葡萄酒进口餐饮联盟设定",
+      "text": "美国蒸馏酒委员会与葡萄酒餐饮零售联盟（进口销售类）强烈反对把无辜的威士忌、葡萄酒和餐饮业当作航空争端的“人质”，要求将酒类与农食移出清单。"
+    },
+    {
+      "id": "AIRLINES_SETTING",
+      "category": "teaching_setting",
+      "owner": "us_airlines_assoc",
+      "label": "美国航空公司协会设定",
+      "text": "美国部分空客机队运营商（进口投入依赖类）警告对大型民用飞机加税将推高美国航司购机成本与国内机票价格，呼吁将飞机税率控制在低位或豁免已签订单。"
+    },
+    {
+      "id": "CONG_AERO_SETTING",
+      "category": "teaching_setting",
+      "owner": "congress_aerospace",
+      "label": "航空制造州议员团体设定",
+      "text": "来自华盛顿州等航空制造重镇的议员支持严格执行WTO裁决，维护美国航空制造业公平竞争。"
+    },
+    {
+      "id": "CONG_HOSP_SETTING",
+      "category": "teaching_setting",
+      "owner": "congress_hospitality",
+      "label": "餐饮零售与出口酒业州议员团体设定",
+      "text": "来自餐饮零售大州和美国烈酒出口州的议员警告美欧酒类关税战将双输，呼吁尽快通过谈判解决补贴争端。"
+    },
+    {
+      "id": "EU_AIRBUS_SETTING",
+      "category": "teaching_setting",
+      "owner": "eu_commission",
+      "label": "欧盟委员会设定",
+      "text": "欧盟委员会呼吁美方暂缓实施关税并谈判达成航空补贴新纪律，同时强调若美方加税，欧盟将在波音案获批后对等报复。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "boeing_aerospace",
+      "label": "波音与美国航空制造联盟",
+      "camp": "interest_group",
+      "group_type": "domestic_protection",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "BOEING_SETTING"
+      ],
+      "product_scope": [
+        "8802.40.00"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "us_wine_spirits",
+      "label": "美国酒类进口商与餐饮零售联盟",
+      "camp": "interest_group",
+      "group_type": "import_sales",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "WINE_SPIRITS_SETTING"
+      ],
+      "product_scope": [
+        "2208.30.30",
+        "2204.21.50"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "us_airlines_assoc",
+      "label": "美国商业航空公司机队联盟",
+      "camp": "interest_group",
+      "group_type": "import_input",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "AIRLINES_SETTING"
+      ],
+      "product_scope": [
+        "8802.40.00"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "congress_aerospace",
+      "label": "航空产业州进口竞争型议员团体",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CONG_AERO_SETTING"
+      ],
+      "product_scope": [
+        "8802.40.00"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "congress_hospitality",
+      "label": "餐饮与出口酒业州议员团体",
+      "camp": "congress",
+      "congress_type": "supply_chain",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CONG_HOSP_SETTING"
+      ],
+      "product_scope": [
+        "2208.30.30",
+        "2204.21.50"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "eu_commission",
+      "label": "目标国政府（欧盟委员会）",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EU_AIRBUS_SETTING"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "committee",
+      "label": "跨部门301审查委员会",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "8802.40.00",
+        "2208.30.30",
+        "2204.21.50"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "ustr",
+      "label": "美国贸易代表办公室 USTR",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "8802.40.00",
+        "2208.30.30",
+        "2204.21.50"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "ustr",
+      "skill_code": "initiate_action",
+      "label": "USTR依据WTO授权公布75亿美元拟议反制清单"
+    },
+    {
+      "stage": "01_initiate",
+      "actor_id": "eu_commission",
+      "skill_code": "public_rebuttal",
+      "label": "欧盟警告跨大西洋关税战将两败俱伤"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "boeing_aerospace",
+      "skill_code": "submit_comment",
+      "label": "波音联盟提交支持对欧盟施压意见"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "us_wine_spirits",
+      "skill_code": "submit_comment",
+      "label": "酒类餐饮联盟强烈反对牵连酒类农食"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "us_airlines_assoc",
+      "skill_code": "submit_comment",
+      "label": "航司联盟反对推高民航机队采购成本"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "us_wine_spirits",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "congress_hospitality"
+      ],
+      "label": "酒类餐饮业游说议员呼吁移除酒类税目"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_commission",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "eu_boeing_counter": "targeted_retaliation",
+        "domestic_retail_focus": "bilateral_consult"
+      },
+      "label": "欧盟回应（提出补贴谈判 vs 预告波音案反制）"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "congress_aerospace",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "ustr",
+        "committee",
+        "boeing_aerospace"
+      ],
+      "label": "航空州议员呼吁充分行使WTO反制权"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "congress_hospitality",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "ustr",
+        "committee",
+        "us_wine_spirits"
+      ],
+      "label": "餐饮酒业州议员呼吁保护中小企业与餐馆"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "committee",
+      "skill_code": "review_recommendation",
+      "label": "301委员会权衡对欧施压效果与国内餐饮受损"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "ustr",
+      "skill_code": "final_decision",
+      "label": "USTR敲定空客案最终301报复清单与税率"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "us_wine_spirits",
+      "skill_code": "request_exemption",
+      "label": "酒类行业协会在轮换审查中申请移出清单"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "ustr",
+      "skill_code": "post_adjustment",
+      "label": "USTR作出后续清单轮换或谈判停火调整"
+    }
+  ],
+  "branch_after_index": 6,
+  "comparison_options": [
+    "eu_boeing_counter",
+    "domestic_retail_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：以适度税率执行WTO授权施压欧盟谈判",
+      "committee_instruction": "权衡对法德西英四国精准施压以迫使空客整改补贴的目标，以及对美国航司与餐饮零售业的间接成本。",
+      "foreign_instruction": "欧盟委员会呼吁开展双边航空补贴规则谈判，暂不升级单边报复。"
+    },
+    "eu_boeing_counter": {
+      "label": "只改「外方回应」：欧盟提前亮出波音案对等报复美国烈酒与农产品清单",
+      "committee_instruction": "评估欧盟平行报复对美国烈酒、波音飞机与农业出口造成的直接反噬。",
+      "foreign_instruction": "欧盟委员会强硬预告将在波音案中对美国波本威士忌、农机、飞机和坚果实施对等报复关税。"
+    },
+    "domestic_retail_focus": {
+      "label": "只改「审查权重」：优先避免牵连无辜美国餐馆与中小酒商",
+      "committee_instruction": "重点考量酒类与农食产品与航空补贴案缺乏直接产业关联，优先减轻美国国内餐馆、酒吧与航司负担。",
+      "foreign_instruction": "欧盟委员会呼吁开展双边航空补贴规则谈判，暂不升级单边报复。"
+    }
+  },
+  "history_file": "evaluation/section301_eu_airbus_2019_historical_results.json"
+}

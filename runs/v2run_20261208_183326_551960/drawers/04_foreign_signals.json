@@ -1,0 +1,78 @@
+[
+  {
+    "id": "S04_CHINA_GOV_PUBLIC_REBUTTAL",
+    "drawer": "04_foreign_signals",
+    "info_type": "外方磋商与反制信号",
+    "speaker": "china_gov",
+    "speaker_camp": "target_gov",
+    "step": 4,
+    "stage": "03_decide",
+    "skill_code": "public_rebuttal",
+    "visibility": "foreign_public",
+    "published": true,
+    "receivers": [],
+    "evidence_ids": [
+      "HP_CHINA",
+      "HF02",
+      "HF11",
+      "S03_BIS_FINAL_DECISION"
+    ],
+    "summary": "China firmly rejects the U.S. Entity List action as an overbroad extraterritorial abuse of national security and calls for bilateral consultation.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "china_gov",
+      "skill_code": "public_rebuttal",
+      "summary": "China firmly rejects the U.S. Entity List action as an overbroad extraterritorial abuse of national security and calls for bilateral consultation.",
+      "rationale": "• The designation rests on a confidential ERC process with no pre-enactment hearing, denying affected firms procedural fairness.\n• Extraterritorial controls on civilian EDA, 5G chips, and consumer software exceed legitimate security scope and disrupt global supply chains.\n• China prioritizes diplomatic and trade consultation channels over immediate sectoral retaliation.",
+      "evidence_ids": [
+        "HP_CHINA",
+        "HF02",
+        "HF11",
+        "S03_BIS_FINAL_DECISION"
+      ],
+      "uncertainties": [
+        "Scope of any Temporary General License relief remains unconfirmed.",
+        "Timing and format of bilateral consultation channels not yet established."
+      ],
+      "policy_state_changed": false
+    }
+  },
+  {
+    "id": "S11_CHINA_GOV_BILATERAL_CONSULT",
+    "drawer": "04_foreign_signals",
+    "info_type": "外方磋商与反制信号",
+    "speaker": "china_gov",
+    "speaker_camp": "target_gov",
+    "step": 11,
+    "stage": "04_adjust",
+    "skill_code": "bilateral_consult",
+    "visibility": "foreign_bilateral",
+    "published": false,
+    "receivers": [],
+    "evidence_ids": [
+      "HP_CHINA",
+      "HF02",
+      "S04_CHINA_GOV_PUBLIC_REBUTTAL",
+      "S03_BIS_FINAL_DECISION"
+    ],
+    "summary": "China opens bilateral diplomatic and trade consultation channels, pressing for procedural fairness and calibrated relief without immediate tech-sector retaliation.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "china_gov",
+      "skill_code": "bilateral_consult",
+      "summary": "China opens bilateral diplomatic and trade consultation channels, pressing for procedural fairness and calibrated relief without immediate tech-sector retaliation.",
+      "rationale": "• The confidential ERC process denied affected firms any pre-enactment hearing, so consultation should press for procedural transparency and TGL clarity.\n• Prioritizing dialogue preserves room to contest overbroad extraterritorial scope while avoiding escalation that could harden U.S. controls.\n• Reciprocal countermeasure signals remain held in reserve as leverage, not deployed.",
+      "evidence_ids": [
+        "HP_CHINA",
+        "HF02",
+        "S04_CHINA_GOV_PUBLIC_REBUTTAL",
+        "S03_BIS_FINAL_DECISION"
+      ],
+      "uncertainties": [
+        "Scope and timing of any Temporary General License relief remain unconfirmed.",
+        "Whether U.S. counterparts will engage bilaterally and in what format is not yet established."
+      ],
+      "policy_state_changed": false
+    }
+  }
+]

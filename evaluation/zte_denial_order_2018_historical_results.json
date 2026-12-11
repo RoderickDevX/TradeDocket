@@ -1,0 +1,17 @@
+{
+  "category": "historical_comparison",
+  "purpose": "两场同源对照推演完成并锁定后的历史真相比较，禁止作为角色资料输入",
+  "source": "美国商务部BIS 2018年4月16日激活7年拒绝令及2018年6月7日/7月13日替代和解协议（10亿美元罚款+4亿美元托管+改组董事会+10年合规监督）",
+  "official_url": "https://www.bis.doc.gov/index.php/documents/about-bis/newsroom/press-releases/2018",
+  "products": {
+    "MOBILE_SOC_RF": {
+      "result": "2018年4月16日立即激活7年拒绝令全面断供；经中美高层交涉后，7月13日缴清10亿美元罚款+4亿美元托管并改组管理层后解除拒绝令",
+      "source_locator": "BIS ZTE Denial Order & Superseding Settlement (2018)"
+    },
+    "TELECOM_OPTICS": {
+      "result": "同步被切断并致ZTE停摆近三月，2018年7月13日随严苛替代和解协议恢复供应（国会最终在NDAA中仍保留联邦政府采购禁令）",
+      "source_locator": "BIS ZTE Superseding Settlement & FY2019 NDAA § 889"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在锁定双场对照实验后核对，严禁进入任何智能体输入。"
+}

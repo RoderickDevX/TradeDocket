@@ -1,0 +1,17 @@
+{
+  "id": "e59bbca7-2d28-4954-bdb2-e4839ecdfe74",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 5666,
+    "completion_tokens": 267,
+    "total_tokens": 5933,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 5666
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"mindray\",\n  \"skill_code\": \"submit_comment\",\n  \"summary\": \"Mindray urges USTR to delete medical ultrasound scanners (9018.12.00), citing disproportionate harm to U.S. hospitals and no viable near-term sourcing shift.\",\n  \"rationale\": \"• U.S. hospitals and clinics buy under tight budgets; the duty falls on U.S. importers of record and passes through to patient-facing care costs.\\n• Supplier switching requires FDA clearance and clinical validation lead times, so the tariff cannot promptly redirect sourcing.\\n• Section 304(b) expressly weighs disproportionate harm to U.S. interests, which this subheading implicates.\",\n  \"evidence_ids\": [\n    \"P_MINDRAY\",\n    \"F02\",\n    \"F03\",\n    \"F09\"\n  ],\n  \"uncertainties\": [\n    \"Whether USTR will retain, remove, or add 9018.12.00 after comments and hearings.\",\n    \"The final additional rate and any product exclusions.\"\n  ],\n  \"policy_state_changed\": false,\n  \"product_requests\": [\n    {\n      \"hts\": \"9018.12.00\",\n      \"request\": \"delete\"\n    }\n  ]\n}",
+  "elapsed_seconds": 1.492
+}

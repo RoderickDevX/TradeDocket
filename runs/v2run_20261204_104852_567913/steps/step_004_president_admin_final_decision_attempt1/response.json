@@ -1,0 +1,17 @@
+{
+  "id": "ee69a7b0-e1bc-4be5-84f6-75213d0527d9",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2394,
+    "completion_tokens": 540,
+    "total_tokens": 2934,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2394
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"president_admin\",\n  \"skill_code\": \"final_decision\",\n  \"summary\": \"签署法案生效，但附条件豁免：光伏设溯源宽限期，纺织暂缓执行待细则。\",\n  \"product_decisions\": [\n    {\n      \"hts\": \"SOLAR_POLYSILICON\",\n      \"outcome\": \"amend_exemptions\",\n      \"rationale\": \"• 法案框架已获两院跨党派支持，签署可兑现供应链安全承诺。\\n• 溯源举证宽限期与合规豁免程序须写入行政细则，避免误伤已合规进口商。\",\n      \"policy_effectiveness\": \"可反驳推定禁令直接针对特定地区光伏供应链，与调查目标高度关联。\",\n      \"domestic_costs\": \"美国国内光伏安装商与消费者短期面临组件成本上升，宽限期可缓冲。\",\n      \"evidence_ids\": [\n        \"BF01\",\n        \"S01_CONGRESS_SPONSOR_LEGISLATIVE_ACTION\",\n        \"S03_CONGRESS_SPONSOR_LEGISLATIVE_ACTION\"\n      ],\n      \"remaining_gaps\": []\n    },\n    {\n      \"hts\": \"TEXTILE_COTTON\",\n      \"outcome\": \"needs_more_info\",\n      \"rationale\": \"• 纺织上游原料的溯源可行性尚未评估，仓促执行易冲击美国服装零售与消费者。\\n• 需先确认海关溯源技术能力与替代供应来源，再定执行细则。\",\n      \"policy_effectiveness\": \"纺织供应链与特定地区关联度待核实，暂缓可避免执法资源错配。\",\n      \"domestic_costs\": \"美国国内服装零售商与消费者对原料价格敏感，暂缓可避免短期涨价压力。\",\n      \"evidence_ids\": [\n        \"BF01\",\n        \"S02_RETAIL_COALITION_TARGETED_LOBBY\"\n      ],\n      \"remaining_gaps\": [\n        \"海关对棉花及纺织上游原料的溯源技术能力与执法成本评估缺失\",\n        \"美国国内纺织原料替代供应来源及价格影响缺乏定性结论\"\n      ]\n    }\n  ],\n  \"evidence_ids\": [\n    \"BF01\",\n    \"S01_CONGRESS_SPONSOR_LEGISLATIVE_ACTION\",\n    \"S02_RETAIL_COALITION_TARGETED_LOBBY\",\n    \"S03_CONGRESS_SPONSOR_LEGISLATIVE_ACTION\"\n  ],\n  \"policy_state_changed\": true\n}",
+  "elapsed_seconds": 3.218
+}

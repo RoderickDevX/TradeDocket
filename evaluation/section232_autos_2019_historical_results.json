@@ -1,0 +1,21 @@
+{
+  "category": "historical_comparison",
+  "purpose": "两场同源对照推演完成并锁定后的历史真相比较，禁止作为角色资料输入",
+  "source": "白宫 2019年5月17日第9888号总统公告（推迟180天并授权USTR与欧日谈判，到期后未征税）",
+  "official_url": "https://www.federalregister.gov/documents/2019/05/21/2019-10710/adjusting-imports-of-automobiles-and-automobile-parts-into-the-united-states",
+  "products": {
+    "8703.23.01": {
+      "result": "暂缓180天并与日欧谈判（达成美日第一阶段贸易协议），法定期限届满后未实际加征25%关税",
+      "additional_rate_pct": 0,
+      "effective_date": "2019-05-17",
+      "source_locator": "Proclamation 9888"
+    },
+    "8708.99.81": {
+      "result": "同步暂缓并最终未实施25%关税",
+      "additional_rate_pct": 0,
+      "effective_date": "2019-05-17",
+      "source_locator": "Proclamation 9888"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在锁定双场对照实验后核对，严禁进入任何智能体输入。"
+}

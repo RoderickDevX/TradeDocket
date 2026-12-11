@@ -1,0 +1,271 @@
+{
+  "schema_version": "2.0",
+  "case_id": "eu_cbam_carbon_tariff_2023",
+  "title": "2023年欧盟《碳边境调节机制法案》（CBAM）立法博弈",
+  "tool_id": "congress_bill",
+  "simulation_mode": "teaching_simulation",
+  "language": "zh",
+  "jurisdiction_meta": {
+    "initiator_country": "欧盟",
+    "target_country": "发展中及域外高碳出口国",
+    "initiator_country_en": "EU",
+    "target_country_en": "non-EU exporting"
+  },
+  "initial_cutoff": "2023-04-17T23:59:59+02:00",
+  "cutoff_note": "欧洲议会环境委员会（ENVI）与欧盟理事会进入全球首部法定碳边境关税——《碳边境调节机制法案》（CBAM）最终表决前夜，围绕钢铁铝材与水泥化肥的碳证书征收、免费配额退出节奏及出口退税豁免展开博弈。",
+  "forbidden_spoilers": [
+    "2023-04-18",
+    "2023-04-25",
+    "2023-05-10",
+    "2023-10-01",
+    "2023/956",
+    "487票通过",
+    "2026年1月1日正式收费"
+  ],
+  "products": [
+    {
+      "hts": "EU_CBAM_STEEL_ALUMINUM",
+      "label": "进口钢铁、铝材及金属下游制品碳边境调节证书",
+      "category": "official_fact",
+      "origin": "域外主要钢铝出口国",
+      "proposed_additional_rate_pct": 0
+    },
+    {
+      "hts": "EU_CBAM_CEMENT_FERTILIZER",
+      "label": "进口水泥、化肥、电力及氢能碳边境调节证书",
+      "category": "official_fact",
+      "origin": "域外高耗能出口国",
+      "proposed_additional_rate_pct": 0
+    }
+  ],
+  "facts": [
+    {
+      "id": "BF01",
+      "category": "official_fact",
+      "public_date": "2023-04-17",
+      "label": "全球首部碳边境关税法案进入欧洲议会与理事会最终表决",
+      "text": "欧盟作为“Fit for 55”绿色新政核心立法，拟通过《碳边境调节机制法案》（CBAM），要求对进入欧盟的钢铁、铝、水泥、化肥、电力与氢能核算隐含碳排放并购买与欧盟碳排放交易体系（ETS）挂钩的CBAM证书，以防止“碳泄漏”。"
+    },
+    {
+      "id": "BF02",
+      "category": "official_fact",
+      "public_date": "2023-04-17",
+      "target_products": [
+        "EU_CBAM_STEEL_ALUMINUM",
+        "EU_CBAM_CEMENT_FERTILIZER"
+      ],
+      "label": "欧盟下游成本担忧与BASIC发展中出口国绿色壁垒争议",
+      "text": "欧洲低碳钢铁企业支持CBAM拉平碳成本竞争环境，但欧洲机械装备与农业化肥用户担忧缺乏出口退税补偿与过度推高上游原料成本；印度、巴西、土耳其、南非及中国等主要出口国批评单边碳关税违背“共同但有区别的责任”原则并涉嫌构成绿色贸易保护主义。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "EU_GREEN_STEEL_SET",
+      "category": "teaching_setting",
+      "owner": "eu_green_industry_coalition",
+      "label": "欧洲低碳钢铝与气候产业联盟设定",
+      "text": "正在投入氢能炼钢与绿电铝冶炼的欧洲基础材料产业（国内生产保护类）强烈支持尽快通过CBAM并覆盖钢铝与水泥化肥，防止高碳进口品削弱欧盟减排投资。"
+    },
+    {
+      "id": "EU_DOWNSTREAM_AGRI_SET",
+      "category": "teaching_setting",
+      "owner": "eu_downstream_agri_users",
+      "label": "欧洲下游机械制造与农业化肥用户联盟设定",
+      "text": "欧洲机械工程出口商与农场化肥用户联盟（进口投入依赖类）主张为过渡期设置更充分的豁免报告期与出口退税修订条款，防止推高欧洲制造业与粮食成本。"
+    },
+    {
+      "id": "EP_ENVI_SET",
+      "category": "teaching_setting",
+      "owner": "eu_parliament_envi",
+      "label": "欧洲议会环境与气候委员会（ENVI）设定",
+      "text": "欧洲议会气候与环境委员会力推如期通过里程碑式CBAM立法，确立先报告过渡、再逐步挂钩ETS收费的制度框架。"
+    },
+    {
+      "id": "BASIC_EXPORTERS_SET",
+      "category": "teaching_setting",
+      "owner": "basic_exporting_bloc",
+      "label": "域外新兴出口国集团（印度/巴西/土耳其等）设定",
+      "text": "主要发展中工业出口国批评单边碳关税违反WTO非歧视及气候公平原则，要求承认出口国自身碳定价与豁免安排，否则不排除WTO申诉与对等绿色关税反制。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "eu_downstream_agri_users",
+      "label": "欧洲下游机械与农业化肥用户联盟",
+      "camp": "interest_group",
+      "group_type": "import_input",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EU_DOWNSTREAM_AGRI_SET"
+      ],
+      "product_scope": [
+        "EU_CBAM_STEEL_ALUMINUM",
+        "EU_CBAM_CEMENT_FERTILIZER"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "eu_green_industry_coalition",
+      "label": "欧洲低碳钢铝与绿色制造联盟",
+      "camp": "interest_group",
+      "group_type": "domestic_protection",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EU_GREEN_STEEL_SET"
+      ],
+      "product_scope": [
+        "EU_CBAM_STEEL_ALUMINUM",
+        "EU_CBAM_CEMENT_FERTILIZER"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "eu_parliament_envi",
+      "label": "欧洲议会环境与气候委员会（ENVI）",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EP_ENVI_SET"
+      ],
+      "product_scope": [
+        "EU_CBAM_STEEL_ALUMINUM",
+        "EU_CBAM_CEMENT_FERTILIZER"
+      ],
+      "allowed_skills": [
+        "legislative_action",
+        "congressional_inquiry",
+        "congressional_letter"
+      ]
+    },
+    {
+      "id": "basic_exporting_bloc",
+      "label": "域外出口国（印度/巴西/土耳其等）",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "BASIC_EXPORTERS_SET"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "eu_council_cbam",
+      "label": "欧盟理事会与欧委会气候执法端",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "review_committee",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "EU_CBAM_STEEL_ALUMINUM",
+        "EU_CBAM_CEMENT_FERTILIZER"
+      ],
+      "allowed_skills": [
+        "review_recommendation",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "eu_parliament_envi",
+      "skill_code": "legislative_action",
+      "label": "欧洲议会ENVI提交《碳边境调节机制法案》终审草案"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_green_industry_coalition",
+      "skill_code": "submit_comment",
+      "label": "欧洲低碳钢铝联盟支持通过CBAM防止碳泄漏"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_downstream_agri_users",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "eu_parliament_envi"
+      ],
+      "label": "下游机械与农业用户游说增设过渡豁免与出口成本缓冲"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "basic_exporting_bloc",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "public_rebuttal",
+        "basic_wto_counter_tariff": "targeted_retaliation",
+        "farm_industrial_cost_focus": "public_rebuttal"
+      },
+      "label": "域外出口国回应（气候公平质疑 vs 威胁WTO申诉与对等关税反制）"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_parliament_envi",
+      "skill_code": "legislative_action",
+      "label": "欧洲议会权衡过渡报告期与范围豁免并全会表决"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "eu_council_cbam",
+      "skill_code": "final_decision",
+      "label": "欧盟理事会正式批准CBAM条例并确立过渡与收费时间表"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "eu_downstream_agri_users",
+      "skill_code": "request_exemption",
+      "label": "下游与中小进口商申请过渡期简化碳核算与微额豁免"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "eu_council_cbam",
+      "skill_code": "post_adjustment",
+      "label": "欧委会发布CBAM过渡期默认排放值与豁免实施细则"
+    }
+  ],
+  "branch_after_index": 3,
+  "comparison_options": [
+    "basic_wto_counter_tariff",
+    "farm_industrial_cost_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：通过CBAM立法并设仅报告不收费的过渡缓冲期",
+      "committee_instruction": "在确保欧盟气候目标与防碳泄漏制度落地的原则下，设置过渡报告期与第三方碳价抵扣条款。",
+      "foreign_instruction": "印度、巴西等域外出口国公开批评绿色壁垒并要求互认本国碳减排机制。"
+    },
+    "basic_wto_counter_tariff": {
+      "label": "只改「外方回应」：发展中出口大国联合启动WTO申诉并对欧盟高端装备设对等反制",
+      "committee_instruction": "面对主要新兴经济体联合法律挑战与反制威胁，权衡是否放宽发展中国家碳价抵扣与豁免条款。",
+      "foreign_instruction": "发展中出口大国集团警告将联合向WTO起诉CBAM并对欧盟机械与化工出口征收对等边境税。"
+    },
+    "farm_industrial_cost_focus": {
+      "label": "只改「审查权重」：优先控制欧洲农场化肥成本与下游制造业出口竞争力",
+      "committee_instruction": "优先回应下游工业与农业对化肥和钢材涨价的担忧，倾向增设更宽裕的修订豁免条款。",
+      "foreign_instruction": "域外出口国公开批评绿色壁垒并要求互认本国碳价。"
+    }
+  },
+  "history_file": "evaluation/eu_cbam_carbon_tariff_2023_historical_results.json"
+}

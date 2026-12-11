@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "case_id": "section301_2018_teaching",
+  "title": "301关税清单听证与审查",
+  "mode": "有史料依据的教学推演",
+  "initial_cutoff": "2018-04-06T23:59:59-04:00",
+  "cutoff_note": "以公告发生地日期为界，采用4月6日当日结束；企业诉求另标为参考后续证词的教学设定。本模式不作为严格历史预测。",
+  "products": [
+    {"hts": "8528.72.64", "label": "特定平板彩色电视", "category": "official_fact", "evidence_id": "F03", "review_ref": "R_TV", "origin": "中国", "proposed_additional_rate_pct": 25},
+    {"hts": "9018.12.00", "label": "医用超声扫描设备", "category": "official_fact", "evidence_id": "F03", "review_ref": "R_ULTRASOUND", "origin": "中国", "proposed_additional_rate_pct": 25},
+    {"hts": "8458.11.00", "label": "数控卧式车床", "category": "official_fact", "evidence_id": "F03", "review_ref": "R_LATHE", "origin": "中国", "proposed_additional_rate_pct": 25}
+  ],
+  "facts": [
+    {"id": "F01", "category": "official_fact", "label": "拟议措施", "public_date": "2018-04-06", "review_ref": "R_PROPOSAL", "text": "USTR拟对附件中的中国原产商品额外加征25%关税，覆盖约500亿美元的2018年度贸易额估计。当前是提案，尚未根据这项提案开始征收。覆盖贸易额不是税款、损失或游说支出。"},
+    {"id": "F02", "category": "official_fact", "label": "审查事项", "public_date": "2018-04-06", "review_ref": "R_REVIEW", "text": "公众可以就产品保留、删除、新增、税率和覆盖贸易额提出意见。公告要求讨论产品关税是否实际可行或有效地推动调查目标，以及是否对美国利益、尤其是中小企业和消费者造成不成比例的经济损害。"},
+    {"id": "F03", "category": "official_fact", "label": "产品与关税适用对象", "public_date": "2018-04-06", "review_ref": "R_PRODUCTS", "text": "三个样例税目均在拟议附件中。关税按中国原产地、税目和商品条件适用，不按公司名称直接禁止交易。不能把特定电视税目扩大为所有电视，也不能把超声税目扩大为全部医疗设备。美国进口商在海关环节缴税；最终经济成本如何分配需另作分析。"},
+    {"id": "F04", "category": "official_fact", "label": "公开计划日程", "public_date": "2018-04-06", "review_ref": "R_SCHEDULE", "text": "公告安排4月23日提交出席申请及听证摘要，5月11日提交书面意见，5月15日开始公开听证，5月22日提交听证后反驳意见。这些是当时公布的计划，不能据此推定后来的实际参与者人数或发言内容。"},
+    {"id": "F05", "category": "official_fact", "label": "总统指示与政策程序", "public_date": "2018-04-06", "review_ref": "R_AUTHORITY", "text": "公告回述3月22日总统备忘录：贸易代表公布拟议清单并征求意见，经相关机构和委员会咨询后，依法公布最终清单及可能的关税增加。"},
+    {"id": "F06", "category": "official_fact", "label": "美方调查观点及其他法律路径", "public_date": "2018-04-06", "review_ref": "R_INVESTIGATION", "text": "USTR认为有关技术转让、投资获取技术和网络获取商业信息等政策及做法负担或限制美国商业。这些是美方调查认定，不等于对全部争议的独立中立裁决。公告D节说明，特定技术许可争议另通过WTO磋商处理，拟议关税行动不计入这些事项造成的损害。"},
+    {"id": "F07", "category": "official_fact", "label": "中方拟议回应", "public_date": "2018-04-04", "review_ref": "R_CHINA", "text": "商务部公告中方拟对美国原产大豆等农产品、汽车、化工品、飞机等商品对等加征25%，涉及2017年进口金额约500亿美元。最终措施及生效时间另行公告。中方关于美方违反WTO规则的判断应标为中方立场，当前不能宣布反制已经生效。"}
+  ],
+  "settings": [
+    {"id": "TCL_SETTING", "category": "teaching_setting", "label": "参考后续证词的TCL教学设定", "review_ref": "R_TCL", "owner": "tcl", "text": "本情景中的TCL North America请求删除电视税目8528.72.64；其业务论据包括中国生产与美国设计、销售、服务及技术许可的联系，以及短期转移生产的困难。替代困难及成本影响作为企业主张，未提供独立复核的量化数值。"},
+    {"id": "BESTBUY_SETTING", "category": "teaching_setting", "label": "参考后续证词的Best Buy教学设定", "review_ref": "R_BESTBUY", "owner": "best_buy", "text": "本情景中的Best Buy请求删除8528.72.64，关注消费电子零售和Insignia自有品牌电视、消费者负担、短期替代来源，以及电视关税与政策目标的关系。这些是企业论据，不能当作委员会已经接受的事实，也不能与TCL重合论据重复计为独立证据。"},
+    {"id": "MINDRAY_SETTING", "category": "teaching_setting", "label": "参考后续证词的Mindray教学设定", "review_ref": "R_MINDRAY", "owner": "mindray", "text": "本情景中的Mindray DS USA请求删除超声设备税目9018.12.00。该企业强调中国制造与美国医疗业务联系、医院采购压力及技术成熟度。技术与产业政策的关联、成本及替代能力仍须审查；不得生成未经复核的医院关闭、就业损失和价格涨幅数字。"},
+    {"id": "SOLARWORLD_SETTING", "category": "teaching_setting", "label": "参考后续证词的SolarWorld教学设定", "review_ref": "R_SOLARWORLD", "owner": "solarworld", "text": "本情景中的SolarWorld Americas支持301行动，并请求新增太阳能电池和组件；其损害指控、工业政策关系及替代供给判断属于企业主张。它不因此支持所有税目加税。新增产品编码未核对，超出本轮三个决定税目，只能提交申请待另行审查。不能将既有201措施当作本轮301决定。"}
+  ],
+  "actors": [
+    {"id": "tcl", "label": "TCL North America", "function": "企业意见", "concerns": ["电视业务", "美国业务与中国制造联系", "替代供给"], "allowed_actions": ["提交意见", "回应提问", "补充或反驳"], "policy_update_authority": false, "setting_ids": ["TCL_SETTING"], "product_scope": ["8528.72.64"]},
+    {"id": "best_buy", "label": "Best Buy", "function": "企业意见", "concerns": ["零售与自有品牌", "消费者成本", "政策有效性"], "allowed_actions": ["提交意见", "回应提问", "补充或反驳"], "policy_update_authority": false, "setting_ids": ["BESTBUY_SETTING"], "product_scope": ["8528.72.64"]},
+    {"id": "mindray", "label": "Mindray DS USA", "function": "企业意见", "concerns": ["医疗设备业务", "医院成本", "政策关联性"], "allowed_actions": ["提交意见", "回应提问", "补充或反驳"], "policy_update_authority": false, "setting_ids": ["MINDRAY_SETTING"], "product_scope": ["9018.12.00"]},
+    {"id": "solarworld", "label": "SolarWorld Americas", "function": "企业意见", "concerns": ["太阳能制造", "新增申请", "替代来源"], "allowed_actions": ["提交新增申请", "回应提问", "补充或反驳"], "policy_update_authority": false, "setting_ids": ["SOLARWORLD_SETTING"], "product_scope": [], "out_of_scope_request": "太阳能电池和组件，未核对编码"},
+    {"id": "committee", "label": "跨部门301委员会", "function": "审查与建议", "concerns": ["政策有效性", "美国成本", "替代来源", "证据质量", "资料缺口"], "allowed_actions": ["提问", "核对引用", "逐产品建议"], "policy_update_authority": false, "setting_ids": ["TCL_SETTING", "BESTBUY_SETTING", "MINDRAY_SETTING", "SOLARWORLD_SETTING"], "product_scope": ["8528.72.64", "9018.12.00", "8458.11.00"]},
+    {"id": "ustr", "label": "美国贸易代表办公室 USTR", "function": "行政模拟决定", "concerns": ["调查目标", "依法审查", "回应美国成本意见", "说明与委员会建议的关系"], "allowed_actions": ["说明提案", "要求补充", "逐产品模拟决定"], "policy_update_authority": true, "setting_ids": ["TCL_SETTING", "BESTBUY_SETTING", "MINDRAY_SETTING", "SOLARWORLD_SETTING"], "product_scope": ["8528.72.64", "9018.12.00", "8458.11.00"]}
+  ],
+  "demo_rules": [
+    "六个是首版演示角色，不是全部历史参与者或六类异质主体；委员会与USTR是两个功能环节，不是等权投票者。",
+    "所有生成内容必须标为模拟；不伪称真实企业新声明或真实政府内部思考。",
+    "资料不足允许说明未知；车床没有本轮选定企业证词，不等于行业没有意见或没有成本。",
+    "企业可以调整论证，但不直接修改清单；委员会可以建议，USTR完成审查后才能更新模拟产品状态。",
+    "本轮结果选项为模拟保留、模拟删除或待补充；保留税率固定额外25%，这是演示简化，不表示法律仅允许这些选项。不得随意宣布实施日期、真实征收或新增未经核对税目。",
+    "未来历史不作为主体输入；输入隔离无法保证模型训练时没有见过本案。",
+    "当前只整理资料和初始状态，尚未生成任何发言、问题、建议或决定。"
+  ],
+  "conditions": {
+    "baseline": {"label": "基准审查", "committee_instruction": "逐项讨论有效性及美国利益的不成比例损害，记录依据、争议和未知，不预定优先维度。"},
+    "domestic_cost_review": {"label": "更关注美国国内成本", "committee_instruction": "在相同审查事项之外，对国内成本主张专门说明证据质量、短期替代和缓解路径；缺资料时列出补充要求。不增加企业决定权，不预设删减方向。"}
+  }
+}

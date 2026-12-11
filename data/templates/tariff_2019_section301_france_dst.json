@@ -1,0 +1,353 @@
+{
+  "schema_version": "2.0",
+  "case_id": "section301_france_dst_2019",
+  "title": "2019年美国对法国数字服务税（DST）301关税调查",
+  "tool_id": "tariff_301",
+  "simulation_mode": "teaching_simulation",
+  "initial_cutoff": "2019-12-02T23:59:59-05:00",
+  "cutoff_note": "USTR认定法国3%数字服务税歧视美国科技企业，拟对24亿美元法国香槟、手袋、化妆品与奶酪加征最高100%关税。",
+  "forbidden_spoilers": [
+    "2020-07-10",
+    "2021-01-06",
+    "2021-10-21",
+    "推迟180天征收",
+    "25%手提包与化妆品",
+    "OECD支柱一协议"
+  ],
+  "products": [
+    {
+      "hts": "2204.10.00",
+      "label": "法国起泡酒与香槟",
+      "category": "official_fact",
+      "origin": "法国",
+      "proposed_additional_rate_pct": 100
+    },
+    {
+      "hts": "4202.21.90",
+      "label": "法国真皮手袋与皮具",
+      "category": "official_fact",
+      "origin": "法国",
+      "proposed_additional_rate_pct": 100
+    },
+    {
+      "hts": "3304.99.50",
+      "label": "法国化妆品与护肤品",
+      "category": "official_fact",
+      "origin": "法国",
+      "proposed_additional_rate_pct": 100
+    }
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "category": "official_fact",
+      "label": "USTR发布法国数字税301调查报告",
+      "public_date": "2019-12-02",
+      "text": "USTR公布针对法国3%数字服务税（DST）的301调查报告，认定该税以全球与在法营收门槛精准锁定美国大型互联网科技公司，构成不合理歧视与负担，拟对约24亿美元法国商品加征最高100%关税，并定于次年1月举行听证会。"
+    },
+    {
+      "id": "F02",
+      "category": "official_fact",
+      "label": "拟议加税商品结构与美国消费端影响",
+      "public_date": "2019-12-02",
+      "target_products": [
+        "2204.10.00",
+        "4202.21.90",
+        "3304.99.50"
+      ],
+      "text": "拟议清单覆盖法国标志性出口品：香槟起泡酒、高端真皮手袋及化妆品。美国百货零售商、美容专柜和餐饮分销商依赖相关品牌客流，而起泡酒与餐饮渠道中小企业对100%关税极为敏感。"
+    },
+    {
+      "id": "F03",
+      "category": "official_fact",
+      "label": "OECD多边数字税谈判进程",
+      "public_date": "2019-12-02",
+      "text": "经合组织（OECD）正在推进全球跨国企业数字征税权多边改革谈判；法国政府表示一旦OECD达成多边协议将撤回本国数字税，但要求美方不得以单边关税施压。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "TECH_COALITION_SETTING",
+      "category": "teaching_setting",
+      "owner": "us_tech_assoc",
+      "label": "美国互联网与科技行业协会设定",
+      "text": "美国大型互联网与数字贸易协会（技术与知识产权权益类）坚决反对法国及多国效仿开征单边数字服务税，支持USTR保持强有力关税威慑以推动OECD多边解决方案。"
+    },
+    {
+      "id": "LUXURY_RETAIL_SETTING",
+      "category": "teaching_setting",
+      "owner": "us_beauty_wine_retail",
+      "label": "美国化妆品百货与酒类进口商联盟设定",
+      "text": "美国零售商、美容分销与葡萄酒进口商联盟（进口销售类）反对以100%惩罚性关税波及香槟与零售专柜，主张通过多边税收谈判而非关税战解决科技税争端。"
+    },
+    {
+      "id": "CONG_TECH_SETTING",
+      "category": "teaching_setting",
+      "owner": "congress_tech_finance",
+      "label": "参院财政与科技州议员团体设定",
+      "text": "参议院财政委员会两党领袖批评法国数字税歧视美国创新企业，支持行政部门采取反制施压并阻止其他国家跟风。"
+    },
+    {
+      "id": "CONG_RETAIL_SETTING",
+      "category": "teaching_setting",
+      "owner": "congress_retail_states",
+      "label": "零售与餐饮州议员团体设定",
+      "text": "来自商业零售大州的议员呼吁USTR在保留谈判筹码的同时避免立即实施100%关税，防止重创美国本土分销商与餐馆。"
+    },
+    {
+      "id": "FRANCE_EU_SETTING",
+      "category": "teaching_setting",
+      "owner": "france_eu_gov",
+      "label": "法国与欧盟政府设定",
+      "text": "法国政府与欧盟表态坚持税收主权，提议在OECD框架内协商暂停征缴与退税机制，但警告若美方贸然征收100%关税，欧盟将统一强势回击。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "us_tech_assoc",
+      "label": "美国数字科技与信息产业协会",
+      "camp": "interest_group",
+      "group_type": "tech_ip",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "TECH_COALITION_SETTING"
+      ],
+      "product_scope": [
+        "4202.21.90",
+        "3304.99.50"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "us_beauty_wine_retail",
+      "label": "美国百货美容与香槟进口商联盟",
+      "camp": "interest_group",
+      "group_type": "import_sales",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "LUXURY_RETAIL_SETTING"
+      ],
+      "product_scope": [
+        "2204.10.00",
+        "4202.21.90",
+        "3304.99.50"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "congress_tech_finance",
+      "label": "科技产业与财税委员会议员团体",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CONG_TECH_SETTING"
+      ],
+      "product_scope": [
+        "4202.21.90",
+        "3304.99.50"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "congress_retail_states",
+      "label": "零售与餐饮供应链议员团体",
+      "camp": "congress",
+      "congress_type": "supply_chain",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CONG_RETAIL_SETTING"
+      ],
+      "product_scope": [
+        "2204.10.00",
+        "3304.99.50"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "france_eu_gov",
+      "label": "目标国政府（法国与欧盟）",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "FRANCE_EU_SETTING"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "committee",
+      "label": "跨部门301审查委员会",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "2204.10.00",
+        "4202.21.90",
+        "3304.99.50"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "ustr",
+      "label": "美国贸易代表办公室 USTR",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "2204.10.00",
+        "4202.21.90",
+        "3304.99.50"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "ustr",
+      "skill_code": "initiate_action",
+      "label": "USTR发布法国DST 301调查报告及100%拟议关税清单"
+    },
+    {
+      "stage": "01_initiate",
+      "actor_id": "france_eu_gov",
+      "skill_code": "public_rebuttal",
+      "label": "法国与欧盟驳斥美方单边关税威胁"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "us_tech_assoc",
+      "skill_code": "submit_comment",
+      "label": "科技协会支持对歧视性数字税保持反制威慑"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "us_beauty_wine_retail",
+      "skill_code": "submit_comment",
+      "label": "百货美容与酒类进口商反对100%关税"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "us_beauty_wine_retail",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "congress_retail_states"
+      ],
+      "label": "零售商游说议员要求将香槟与美妆移出或缓征"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "france_eu_gov",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "eu_hard_retaliation": "targeted_retaliation",
+        "oecd_truce_focus": "bilateral_consult"
+      },
+      "label": "法国与欧盟回应（OECD休战磋商 vs 欧盟统一反制）"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "congress_tech_finance",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "ustr",
+        "committee",
+        "us_tech_assoc"
+      ],
+      "label": "两党财税议员敦促遏制多国数字税蔓延"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "congress_retail_states",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "ustr",
+        "committee",
+        "us_beauty_wine_retail"
+      ],
+      "label": "零售州议员呼吁审慎控制税率与过渡期"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "committee",
+      "skill_code": "review_recommendation",
+      "label": "301委员会权衡反制威慑、OECD谈判与零售成本"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "ustr",
+      "skill_code": "final_decision",
+      "label": "USTR公布法国DST案关税决定与缓征安排"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "ustr",
+      "skill_code": "post_adjustment",
+      "label": "USTR随OECD多边税改谈判进展调整或暂停关税"
+    }
+  ],
+  "branch_after_index": 5,
+  "comparison_options": [
+    "eu_hard_retaliation",
+    "oecd_truce_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：以温和税率+延缓生效维持OECD谈判杠杆",
+      "committee_instruction": "权衡遏制各国效仿数字税的威慑力与避免伤害美国百货酒类分销商的现实成本，评估缩减清单或延缓生效方案。",
+      "foreign_instruction": "法国提出愿在OECD谈判期内暂缓实际征缴数字税，以换取美方推迟关税落地。"
+    },
+    "eu_hard_retaliation": {
+      "label": "只改「外方回应」：法国拒绝暂停征税且欧盟威胁统一强硬报复",
+      "committee_instruction": "在法方坚持即刻征缴且欧盟警告全面报复的紧张局势下权衡是否坚决落锤或降级冲突。",
+      "foreign_instruction": "法国拒绝暂停征收数字服务税，欧盟警告若美方加征100%关税将立即对美国科技与工业品启动统一反制。"
+    },
+    "oecd_truce_focus": {
+      "label": "只改「审查权重」：优先保全OECD多边税改框架与国内零售商",
+      "committee_instruction": "优先避免在OECD多边谈判关键期引发美欧关税升级，并重点保护美国香槟餐饮与美容零售就业。",
+      "foreign_instruction": "法国提出愿在OECD谈判期内暂缓实际征缴数字税，以换取美方推迟关税落地。"
+    }
+  },
+  "history_file": "evaluation/section301_france_dst_2019_historical_results.json"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "94aae965-76b3-464d-9ac0-73dafcdb86c1",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 7654,
+    "completion_tokens": 276,
+    "total_tokens": 7930,
+    "prompt_tokens_details": {
+      "cached_tokens": 3712
+    },
+    "prompt_cache_hit_tokens": 3712,
+    "prompt_cache_miss_tokens": 3942
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"eastsea_gov\",\n  \"skill_code\": \"bilateral_consult\",\n  \"summary\": \"东海共和国正式提议双边磋商，要求西洲联邦在听证前撤回药品与家用终端税目，反制清单暂缓生效。\",\n  \"rationale\": \"• 第34号公告已保留磋商空间，当前优先以磋商换取西洲联邦在听证阶段调整清单，避免全面升级。\\n• 降糖制剂与家用终端直接冲击西洲联邦患者与普通家庭，与其宣称的消费者冲击筛选原则矛盾，是磋商有力切入点。\\n• 数控车床与温控器涉及纲要重点领域，可作为对等让步筹码，换取西洲联邦删除高敏感税目。\",\n  \"evidence_ids\": [\n    \"AF07\",\n    \"AF12\",\n    \"AF08\",\n    \"AF10\",\n    \"AF13\",\n    \"S02_EASTSEA_GOV_PUBLIC_REBUTTAL\"\n  ],\n  \"uncertainties\": [\n    \"西洲联邦是否回应磋商渠道及时间安排尚未确认\",\n    \"最终清单调整幅度与反制清单生效时点仍待观察\"\n  ],\n  \"policy_state_changed\": false\n}",
+  "elapsed_seconds": 1.874
+}

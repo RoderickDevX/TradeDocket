@@ -1,0 +1,27 @@
+{
+  "category": "historical_comparison",
+  "purpose": "Held-out ground truth unlocked only after paired branches are locked; never fed to agents.",
+  "source": "UK DIT Final Decision (June 30, 2021): extended 25% safeguards for 3 years on 10 categories (including rebar and Cat 4 coated steel) and enacted a 1-year temporary extension on 5 disputed categories including hot-rolled coil pending review (later extended to 2024).",
+  "official_url": "https://www.gov.uk/government/news/uk-steel-industry-protected-by-extension-of-safeguard-measures",
+  "products": {
+    "7208.10.00_UK": {
+      "result": "Retained via 1-year interim extension overriding revocation (later extended to 2024)",
+      "additional_rate_pct": 25,
+      "effective_date": "2021-07-01",
+      "source_locator": "UK DIT June 30, 2021 Notice"
+    },
+    "7210.49.00_UK": {
+      "result": "Retained and extended 3 years at 25% out-of-quota safeguard duty",
+      "additional_rate_pct": 25,
+      "effective_date": "2021-07-01",
+      "source_locator": "UK DIT June 30, 2021 Notice"
+    },
+    "7214.20.00_UK": {
+      "result": "Retained and extended 3 years at 25% out-of-quota safeguard duty",
+      "additional_rate_pct": 25,
+      "effective_date": "2021-07-01",
+      "source_locator": "UK DIT June 30, 2021 Notice"
+    }
+  },
+  "boundary": "Held-out historical ground truth for post-lock human evaluation only; strictly sealed from agent inputs."
+}

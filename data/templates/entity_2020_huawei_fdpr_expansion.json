@@ -1,0 +1,245 @@
+{
+  "schema_version": "2.0",
+  "case_id": "huawei_fdpr_2020",
+  "title": "2020年美国扩大外国直接产品规则（FDPR）切断芯片代工",
+  "tool_id": "entity_list",
+  "simulation_mode": "teaching_simulation",
+  "initial_cutoff": "2020-05-14T23:59:59-04:00",
+  "cutoff_note": "2019年实体清单未能阻止海外晶圆厂继续为华为海思代工高端芯片，BIS内部评估修订长臂外国直接产品规则（FDPR）以彻底堵漏。",
+  "forbidden_spoilers": [
+    "2020-05-15",
+    "2020-08-17",
+    "5月15日",
+    "8月17日",
+    "120天在制晶圆缓冲期"
+  ],
+  "products": [
+    {
+      "hts": "CUSTOM_FOUNDRY_SOC",
+      "label": "使用美方EDA与设备海外代工的自研手机/基站SoC芯片",
+      "category": "official_fact",
+      "origin": "海外晶圆代工（含美技术）",
+      "proposed_additional_rate_pct": 0
+    },
+    {
+      "hts": "COMMERCIAL_OFF_SHELF_IC",
+      "label": "第三方商用现成（COTS）通信与存储芯片",
+      "category": "official_fact",
+      "origin": "美国及海外第三方",
+      "proposed_additional_rate_pct": 0
+    }
+  ],
+  "facts": [
+    {
+      "id": "EF01",
+      "category": "official_fact",
+      "label": "2019年实体清单后的海外代工缺口",
+      "public_date": "2020-05-14",
+      "text": "2019年将目标通信巨头列入实体清单后，由于现行EAR最低比例规则允许非美晶圆厂使用美国半导体设备在海外制造芯片而不触发美国管辖权，目标企业仍能通过海外先进代工厂量产高端5G与手机芯片。BIS与ERC正内部评估扩大外国直接产品规则（FDPR）。"
+    },
+    {
+      "id": "EF02",
+      "category": "official_fact",
+      "label": "长臂管辖对美国设备商的“去美化”反噬风险",
+      "public_date": "2020-05-14",
+      "target_products": [
+        "CUSTOM_FOUNDRY_SOC",
+        "COMMERCIAL_OFF_SHELF_IC"
+      ],
+      "text": "全球先进晶圆代工厂高度依赖美国EDA软件与晶圆制造设备，但美国半导体设备协会担忧，若单方面通过FDPR管辖全球非美芯片生产，可能促使海外晶圆厂加速建立“去美化”产线，并导致在产线流片中的海量晶圆报废损失。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "SEMI_FDPR_SETTING",
+      "category": "teaching_setting",
+      "owner": "us_semi_foundry_suppliers",
+      "label": "美国半导体设备与芯片商联盟设定",
+      "text": "美国半导体设备与商用芯片供应商（技术与知识产权权益类）担忧长臂FDPR会损害美企在全球晶圆厂的不可替代地位，要求至少对已在制晶圆给予缓冲交付期，并为非5G商用现成芯片保留许可通道。"
+    },
+    {
+      "id": "CONG_FDPR_HAWK_SETTING",
+      "category": "teaching_setting",
+      "owner": "congress_fdpr_hawks",
+      "label": "国会国安强硬派议员团体设定",
+      "text": "国会强硬派议员批评2019年实体清单存在巨大漏洞，要求BIS不仅封堵海思自研代工，更应连同第三方商用现成芯片一并纳入FDPR严格管控。"
+    },
+    {
+      "id": "CHINA_FDPR_SETTING",
+      "category": "teaching_setting",
+      "owner": "china_gov",
+      "label": "中国政府设定",
+      "text": "中国政府谴责美方动用域外长臂规则破坏全球科技分工，警示可能动用不可靠实体清单工具并加强关键技术自主可控。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "us_semi_foundry_suppliers",
+      "label": "美国半导体设备与芯片供应链联盟",
+      "camp": "interest_group",
+      "group_type": "tech_ip",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "SEMI_FDPR_SETTING"
+      ],
+      "product_scope": [
+        "CUSTOM_FOUNDRY_SOC",
+        "COMMERCIAL_OFF_SHELF_IC"
+      ],
+      "allowed_skills": [
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "congress_fdpr_hawks",
+      "label": "国会国安强硬派议员团体",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CONG_FDPR_HAWK_SETTING"
+      ],
+      "product_scope": [
+        "CUSTOM_FOUNDRY_SOC",
+        "COMMERCIAL_OFF_SHELF_IC"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "china_gov",
+      "label": "目标国政府（中国政府）",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CHINA_FDPR_SETTING"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "erc",
+      "label": "跨部门最终用户审查委员会（ERC）",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "CUSTOM_FOUNDRY_SOC",
+        "COMMERCIAL_OFF_SHELF_IC"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "bis",
+      "label": "美国商务部工业与安全局（BIS）",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "CUSTOM_FOUNDRY_SOC",
+        "COMMERCIAL_OFF_SHELF_IC"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "bis",
+      "skill_code": "initiate_action",
+      "label": "BIS内部启动修订外国直接产品规则（FDPR）立项"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "erc",
+      "skill_code": "review_recommendation",
+      "label": "ERC内部保密权衡海外代工堵漏与美企设备去美化风险"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "bis",
+      "skill_code": "final_decision",
+      "label": "BIS发布扩大版FDPR最终管制规则（立即生效）"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "china_gov",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "de_americanization_concern": "bilateral_consult",
+        "full_cots_lockdown": "targeted_retaliation"
+      },
+      "label": "中方回应（交涉维护产业链 vs 不可靠实体清单反制）"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "us_semi_foundry_suppliers",
+      "skill_code": "request_exemption",
+      "label": "芯片与设备供应商申请在制晶圆过渡期与非5G商用许可"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "congress_fdpr_hawks",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "bis"
+      ],
+      "label": "强硬派议员致信要求进一步覆盖第三方现成芯片"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "bis",
+      "skill_code": "post_adjustment",
+      "label": "BIS批复在制晶圆缓冲或二次升级FDPR堵住第三方漏洞"
+    }
+  ],
+  "branch_after_index": 1,
+  "comparison_options": [
+    "de_americanization_concern",
+    "full_cots_lockdown"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：先封堵自研芯片海外代工，留出在制晶圆过渡缓冲",
+      "committee_instruction": "优先切断使用美方EDA和设备代工的自研芯片通道，同时评估在制晶圆交付过渡期与商用现成芯片的区分对待。",
+      "foreign_instruction": "目标国政府公开抗议并呼吁维护全球半导体供应链开放。"
+    },
+    "de_americanization_concern": {
+      "label": "只改「审查权重」：高度担忧海外晶圆厂“去美化”与美企营收下滑",
+      "committee_instruction": "重点评估单边长臂规则加速海外客户去美化并削弱美国半导体设备全球支配地位的风险，倾向保留商用芯片许可窗口。",
+      "foreign_instruction": "目标国政府公开抗议并呼吁维护全球半导体供应链开放。"
+    },
+    "full_cots_lockdown": {
+      "label": "只改「管制强度」：一步到位连同第三方商用现成芯片全面纳入FDPR",
+      "committee_instruction": "以彻底切断一切含美技术芯片流入为目标，将自研代工与第三方商用现成芯片一并纳入最严FDPR管控。",
+      "foreign_instruction": "目标国政府强硬警告启动不可靠实体清单等对等反制措施。"
+    }
+  },
+  "history_file": "evaluation/huawei_fdpr_2020_historical_results.json"
+}

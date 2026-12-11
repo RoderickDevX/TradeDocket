@@ -1,0 +1,116 @@
+[
+  {
+    "id": "S01_CONGRESS_SPONSOR_LEGISLATIVE_ACTION",
+    "drawer": "02_public_record",
+    "info_type": "公开意见与听证记录",
+    "speaker": "congress_sponsor",
+    "speaker_camp": "congress",
+    "step": 1,
+    "stage": "01_initiate",
+    "skill_code": "legislative_action",
+    "visibility": "public",
+    "published": true,
+    "receivers": [],
+    "evidence_ids": [
+      "BF01"
+    ],
+    "summary": "两院跨党派议员今日正式提出针对特定光伏与纺织供应链的进口限制法案，进入委员会审议程序。",
+    "payload": {
+      "simulated": true,
+      "actor_id": "congress_sponsor",
+      "skill_code": "legislative_action",
+      "summary": "两院跨党派议员今日正式提出针对特定光伏与纺织供应链的进口限制法案，进入委员会审议程序。",
+      "rationale": "• 法案采用可反驳推定进口禁令，聚焦特定光伏多晶硅及纺织上游原料两条供应链，先立框架再定清单。\n• 跨党派联署可降低后续两院表决阻力，但委员会阶段仍需就举证责任与豁免程序细化条文。\n• 本步仅为提案与交付审议，制裁尚未生效，最终范围取决于后续修改与总统签署。",
+      "evidence_ids": [
+        "BF01"
+      ],
+      "uncertainties": [
+        "委员会具体排期与联署议员名单尚未确认",
+        "可反驳推定的举证责任分配与豁免标准待条文细化"
+      ],
+      "policy_state_changed": false
+    }
+  },
+  {
+    "id": "S03_CONGRESS_SPONSOR_LEGISLATIVE_ACTION",
+    "drawer": "02_public_record",
+    "info_type": "公开意见与听证记录",
+    "speaker": "congress_sponsor",
+    "speaker_camp": "congress",
+    "step": 3,
+    "stage": "02_evaluate",
+    "skill_code": "legislative_action",
+    "visibility": "public",
+    "published": true,
+    "receivers": [],
+    "evidence_ids": [
+      "BF01",
+      "S01_CONGRESS_SPONSOR_LEGISLATIVE_ACTION",
+      "S02_RETAIL_COALITION_TARGETED_LOBBY"
+    ],
+    "summary": "委员会启动审议，拟将溯源举证宽限期与合规豁免程序写入修正案，但保留可反驳推定框架。",
+    "payload": {
+      "simulated": true,
+      "actor_id": "congress_sponsor",
+      "skill_code": "legislative_action",
+      "summary": "委员会启动审议，拟将溯源举证宽限期与合规豁免程序写入修正案，但保留可反驳推定框架。",
+      "rationale": "• 零售联盟的诉求集中在技术性条文，宽限期与豁免程序可谈，不触动法案核心禁令框架。\n• 保留可反驳推定可维持跨党派联署基础，避免委员会阶段被贴上“放水”标签。\n• 豁免标准与举证责任分配仍待条文细化，本步只出修正案草案，不锁定最终清单。",
+      "evidence_ids": [
+        "BF01",
+        "S01_CONGRESS_SPONSOR_LEGISLATIVE_ACTION",
+        "S02_RETAIL_COALITION_TARGETED_LOBBY"
+      ],
+      "uncertainties": [
+        "宽限期具体长度与豁免举证标准尚无官方口径",
+        "委员会排期与可争取的修正案联署议员名单未确认"
+      ],
+      "policy_state_changed": false
+    }
+  },
+  {
+    "id": "S05_RETAIL_COALITION_REQUEST_EXEMPTION",
+    "drawer": "02_public_record",
+    "info_type": "公开意见与听证记录",
+    "speaker": "retail_coalition",
+    "speaker_camp": "interest_group",
+    "step": 5,
+    "stage": "04_adjust",
+    "skill_code": "request_exemption",
+    "visibility": "exemption_request",
+    "published": true,
+    "receivers": [],
+    "evidence_ids": [
+      "RETAIL_SUPPLY_SETTING",
+      "BF01",
+      "S04_PRESIDENT_ADMIN_FINAL_DECISION"
+    ],
+    "summary": "我们正式向行政部门提交两条供应链的宽限期与个案豁免申请，要求细则落地前不追溯执法。",
+    "payload": {
+      "simulated": true,
+      "actor_id": "retail_coalition",
+      "skill_code": "request_exemption",
+      "summary": "我们正式向行政部门提交两条供应链的宽限期与个案豁免申请，要求细则落地前不追溯执法。",
+      "rationale": "• 法案已签署但细则未出，美国进口商与零售端无法自证溯源，需宽限期避免断供与成本转嫁美国消费者。\n• 光伏与纺织两条链的豁免申请聚焦可验证环节，配合行政细则的附条件豁免通道，争取个案许可。\n• 申请不挑战禁令框架，只求程序性过渡安排，降低美国国内中小企业合规冲击。",
+      "evidence_ids": [
+        "RETAIL_SUPPLY_SETTING",
+        "BF01",
+        "S04_PRESIDENT_ADMIN_FINAL_DECISION"
+      ],
+      "uncertainties": [
+        "行政部门豁免受理窗口与举证标准尚未公布",
+        "宽限期具体长度与个案许可审批时限无官方口径"
+      ],
+      "policy_state_changed": false,
+      "product_requests": [
+        {
+          "hts": "TEXTILE_COTTON",
+          "request": "grace_period"
+        },
+        {
+          "hts": "SOLAR_POLYSILICON",
+          "request": "grace_period"
+        }
+      ]
+    }
+  }
+]

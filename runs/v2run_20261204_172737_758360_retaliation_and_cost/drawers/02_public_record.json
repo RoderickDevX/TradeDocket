@@ -1,0 +1,48 @@
+[
+  {
+    "id": "S04_US_SEMI_SUPPLIER_REQUEST_EXEMPTION",
+    "drawer": "02_public_record",
+    "info_type": "公开意见与听证记录",
+    "speaker": "us_semi_supplier",
+    "speaker_camp": "interest_group",
+    "step": 4,
+    "stage": "04_adjust",
+    "skill_code": "request_exemption",
+    "visibility": "exemption_request",
+    "published": false,
+    "receivers": [],
+    "evidence_ids": [
+      "US_SEMI_SETTING",
+      "EF02",
+      "S03_BIS_FINAL_DECISION"
+    ],
+    "summary": "我方就EDA与光模块同步申请临时通用许可，争取缓冲期保住全球订单。",
+    "payload": {
+      "simulated": true,
+      "actor_id": "us_semi_supplier",
+      "skill_code": "request_exemption",
+      "summary": "我方就EDA与光模块同步申请临时通用许可，争取缓冲期保住全球订单。",
+      "rationale": "• EDA一刀切断供将迫使客户转向海外非美替代品，美企研发营收受损且份额难以追回。\n• 光模块已获附条件临时许可，我方申请将其转为通用许可并明确非敏感商用流向的合规路径。\n• 请求ERC在逐案审查中优先处理存量合同，避免美国供应商在缓冲期内被动违约。",
+      "evidence_ids": [
+        "US_SEMI_SETTING",
+        "EF02",
+        "S03_BIS_FINAL_DECISION"
+      ],
+      "uncertainties": [
+        "临时通用许可的适用范围与有效期尚未明确",
+        "存量合同是否纳入许可优先处理清单待确认"
+      ],
+      "policy_state_changed": false,
+      "product_requests": [
+        {
+          "hts": "SEMICONDUCTOR_EDA",
+          "request": "license"
+        },
+        {
+          "hts": "OPTICAL_TRANSCEIVER",
+          "request": "grace_period"
+        }
+      ]
+    }
+  }
+]

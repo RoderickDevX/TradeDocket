@@ -1,0 +1,27 @@
+{
+  "category": "historical_comparison",
+  "purpose": "两场同源对照推演完成并锁定后的历史真相比较，禁止作为角色资料输入",
+  "source": "欧盟委员会实施条例 (EU) 2024/2754（2024年10月29日公布，10月30日起征收为期5年的最终反补贴关税，同时保留价格承诺磋商）",
+  "official_url": "https://eur-lex.europa.eu/eli/reg_impl/2024/2754/oj",
+  "products": {
+    "8703.80.10_BYD": {
+      "result": "最终裁定征收17.0%反补贴关税（叠加10%基础税率）",
+      "additional_rate_pct": 17,
+      "effective_date": "2024-10-30",
+      "source_locator": "Commission Implementing Regulation (EU) 2024/2754"
+    },
+    "8703.80.10_GEELY": {
+      "result": "最终裁定征收18.8%反补贴关税（叠加10%基础税率）",
+      "additional_rate_pct": 19,
+      "effective_date": "2024-10-30",
+      "source_locator": "Commission Implementing Regulation (EU) 2024/2754"
+    },
+    "8703.80.10_SAIC": {
+      "result": "最终裁定征收35.3%反补贴关税（叠加10%基础税率）",
+      "additional_rate_pct": 35,
+      "effective_date": "2024-10-30",
+      "source_locator": "Commission Implementing Regulation (EU) 2024/2754"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在锁定双场对照实验后核对，严禁进入任何智能体输入。"
+}

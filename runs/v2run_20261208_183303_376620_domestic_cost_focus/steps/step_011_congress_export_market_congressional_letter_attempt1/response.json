@@ -1,0 +1,17 @@
+{
+  "id": "9ab8218e-bb1c-49c2-9c4b-b948e801e736",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 7595,
+    "completion_tokens": 221,
+    "total_tokens": 7816,
+    "prompt_tokens_details": {
+      "cached_tokens": 7424
+    },
+    "prompt_cache_hit_tokens": 7424,
+    "prompt_cache_miss_tokens": 171
+  },
+  "content": "{\"simulated\": true, \"actor_id\": \"congress_export_market\", \"skill_code\": \"congressional_letter\", \"summary\": \"We urge USTR to calibrate the proposed list to avoid triggering soybean retaliation while preserving the Section 301 process.\", \"rationale\": \"• MOFCOM's proposed 25% tariff on U.S. soybeans (F07) directly threatens farm-belt export revenue, so list design must weigh escalation risk.\\n• We advocate targeted subheading choices and a negotiated channel rather than blanket escalation.\\n• This is procedural advocacy only; no tariff is enacted or effective.\", \"evidence_ids\": [\"P_CONG_EXPORT\", \"F07\", \"F02\", \"F04\"], \"uncertainties\": [\"Whether USTR will adjust the proposed list or rate in response to retaliation risk.\", \"Timing and scope of any final U.S. determination and China's corresponding response.\"], \"policy_state_changed\": false, \"receivers\": [\"ustr\", \"committee\", \"soy_export_assoc\"]}",
+  "elapsed_seconds": 1.476
+}

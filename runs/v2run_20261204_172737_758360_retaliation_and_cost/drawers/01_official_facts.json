@@ -1,0 +1,26 @@
+[
+  {
+    "id": "EF01",
+    "drawer": "01_official_facts",
+    "info_type": "官方事实",
+    "category": "official_fact",
+    "label": "出口管制立项背景",
+    "text": "商务部工业与安全局（BIS）基于国家安全与外交政策评估，内部审议将特定外国通信与科技实体列入《出口管理条例》（EAR）实体清单。",
+    "public_date": "2019-05-15",
+    "speaker": "official_source",
+    "step": 0,
+    "target_products": []
+  },
+  {
+    "id": "EF02",
+    "drawer": "01_official_facts",
+    "info_type": "官方事实",
+    "category": "official_fact",
+    "label": "程序规则特征",
+    "text": "实体清单不举行事前公开听证，跨部门最终用户审查委员会（ERC，含商务、国防、国务院、能源部）内部保密评估后公告即刻生效；后续美国供应商可申请临时通用许可或个案许可证。",
+    "public_date": "2019-05-15",
+    "speaker": "official_source",
+    "step": 0,
+    "target_products": []
+  }
+]

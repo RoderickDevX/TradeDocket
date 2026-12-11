@@ -1,0 +1,242 @@
+{
+  "schema_version": "2.0",
+  "case_id": "zte_denial_order_2018",
+  "title": "2018年中兴通讯拒绝令与出口管制危机",
+  "tool_id": "entity_list",
+  "simulation_mode": "teaching_simulation",
+  "initial_cutoff": "2018-04-14T23:59:59-04:00",
+  "cutoff_note": "商务部BIS查明中兴通讯未按2017年和解协议处分涉事员工并作虚假陈述，内部决定是否立即激活为期7年的出口拒绝令。",
+  "forbidden_spoilers": [
+    "2018-04-16",
+    "2018-06-07",
+    "2018-07-13",
+    "4月16日",
+    "10亿美元罚款",
+    "4亿美元托管",
+    "7月13日解除"
+  ],
+  "products": [
+    {
+      "hts": "MOBILE_SOC_RF",
+      "label": "智能手机基带处理器与射频芯片组件",
+      "category": "official_fact",
+      "origin": "美国",
+      "proposed_additional_rate_pct": 0
+    },
+    {
+      "hts": "TELECOM_OPTICS",
+      "label": "光通信核心芯片与基站电信元件",
+      "category": "official_fact",
+      "origin": "美国",
+      "proposed_additional_rate_pct": 0
+    }
+  ],
+  "facts": [
+    {
+      "id": "EF01",
+      "category": "official_fact",
+      "label": "2017年和解协议与虚假陈述调查",
+      "public_date": "2018-04-14",
+      "text": "中兴通讯（ZTE）曾因向伊朗与朝鲜违规转出口美国技术于2017年3月与美方达成和解，接受高额罚款并附带一项暂缓执行的7年出口拒绝令（Denial Order）。BIS执法部门现查明ZTE在纪律处分与奖金扣发问题上向美方提交了不实陈述，正内部决策是否立即激活拒绝令。"
+    },
+    {
+      "id": "EF02",
+      "category": "official_fact",
+      "label": "中美供应链双向冲击与中美经贸谈判背景",
+      "public_date": "2018-04-14",
+      "target_products": [
+        "MOBILE_SOC_RF",
+        "TELECOM_OPTICS"
+      ],
+      "text": "ZTE高度依赖美国基带芯片、射频器件、操作系统与光模块；一旦激活拒绝令，ZTE主要业务恐立即陷入停摆，同时多家高度依赖其订单的美国光器件与芯片供应商股价和营收也将遭受直接打击。此时中美正就301贸易争端准备高层磋商。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "US_OPTICS_CHIP_SETTING",
+      "category": "teaching_setting",
+      "owner": "us_telecom_suppliers",
+      "label": "美国芯片与光通信供应商协会设定",
+      "text": "美国基带芯片与光器件供应商（技术与知识产权权益类）担忧一纸拒绝令导致对华大客户瞬间休克、自身损失数亿美元订单，在禁令落地后呼吁以高额罚款与严格驻点合规监管替代永久断供。"
+    },
+    {
+      "id": "CONG_ZTE_HAWK_SETTING",
+      "category": "teaching_setting",
+      "owner": "congress_zte_hawks",
+      "label": "国会两党国安强硬派议员团体设定",
+      "text": "国会两党参众议员坚持出口管制执法不可沦为贸易谈判筹码，强烈反对行政部门以罚款和解方式撤销对ZTE的拒绝令，甚至威胁在《国防授权法案》（NDAA）中立法恢复制裁。"
+    },
+    {
+      "id": "CHINA_ZTE_SETTING",
+      "category": "teaching_setting",
+      "owner": "china_gov",
+      "label": "中国政府设定",
+      "text": "中国政府高度关注该案，通过最高层双边经贸磋商渠道交涉，要求美方公正妥善处理、避免摧毁拥有数万员工的大型通信企业，否则将严重影响双边经贸谈判氛围。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "us_telecom_suppliers",
+      "label": "美国芯片与光通信元件供应商联盟",
+      "camp": "interest_group",
+      "group_type": "tech_ip",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "US_OPTICS_CHIP_SETTING"
+      ],
+      "product_scope": [
+        "MOBILE_SOC_RF",
+        "TELECOM_OPTICS"
+      ],
+      "allowed_skills": [
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "congress_zte_hawks",
+      "label": "国会两党国安强硬派议员团体",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CONG_ZTE_HAWK_SETTING"
+      ],
+      "product_scope": [
+        "MOBILE_SOC_RF",
+        "TELECOM_OPTICS"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "china_gov",
+      "label": "目标国政府（中国政府）",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CHINA_ZTE_SETTING"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "erc",
+      "label": "BIS出口执法与跨部门审查委员会（ERC）",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "MOBILE_SOC_RF",
+        "TELECOM_OPTICS"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "bis",
+      "label": "美国商务部BIS与白宫决策层",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "MOBILE_SOC_RF",
+        "TELECOM_OPTICS"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "bis",
+      "skill_code": "initiate_action",
+      "label": "BIS内部启动ZTE违约激活7年拒绝令审查"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "erc",
+      "skill_code": "review_recommendation",
+      "label": "BIS执法团队与ERC保密评估激活拒绝令的执法必要性"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "bis",
+      "skill_code": "final_decision",
+      "label": "BIS正式激活对ZTE的7年出口拒绝令（即刻生效）"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "china_gov",
+      "skill_code": "bilateral_consult",
+      "label": "中方通过高层经贸渠道就ZTE危机展开紧急磋商"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "us_telecom_suppliers",
+      "skill_code": "request_exemption",
+      "label": "美方光通信与芯片供应商请求临时授权或合规和解替代断供"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "congress_zte_hawks",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "bis"
+      ],
+      "label": "国会两党强硬派致信白宫坚决反对放松拒绝令"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "bis",
+      "skill_code": "post_adjustment",
+      "label": "商务部与白宫权衡重罚合规和解或维持永久拒绝令"
+    }
+  ],
+  "branch_after_index": 1,
+  "comparison_options": [
+    "high_level_deal_override",
+    "strict_enforcement_no_deal"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：先严格激活拒绝令，再评估以严苛重罚+管理层改组换取解除",
+      "committee_instruction": "先维护出口管制执法严肃性激活拒绝令，后续综合考量美国供应商受损与中美高层谈判换取创纪录罚款及美方合规官驻点。",
+      "foreign_instruction": "中方通过高层外交与经贸磋商呼吁美方以罚款与整改取代彻底封杀。"
+    },
+    "high_level_deal_override": {
+      "label": "只改「审查权重」：以贸易谈判大局和美企订单优先，直接寻求附条件许可",
+      "committee_instruction": "优先避免引发美国光通信与芯片供应商剧烈震荡及中美贸易谈判破裂，倾向采用高额罚款与附条件许可替代全面停供。",
+      "foreign_instruction": "中方通过高层外交与经贸磋商提出配合整改与扩大采购换取宽大处理。"
+    },
+    "strict_enforcement_no_deal": {
+      "label": "只改「管制强度」：坚决响应国会强硬派，绝不接受任何罚款和解解除令",
+      "committee_instruction": "坚持出口管制法律执法绝对独立于贸易谈判，全面维持7年拒绝令且驳回任何豁免或替代和解方案。",
+      "foreign_instruction": "中方发出强硬反对声明并警示中美经贸磋商陷入全面僵局。"
+    }
+  },
+  "history_file": "evaluation/zte_denial_order_2018_historical_results.json"
+}

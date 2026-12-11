@@ -1,0 +1,27 @@
+{
+  "category": "historical_comparison",
+  "purpose": "两场同源对照推演完成并锁定后的历史真相比较，禁止作为角色资料输入",
+  "source": "USTR 2019年10月2日空客案最终清单公告（2019年10月18日生效；2021年6月美欧达成5年暂停征收协议）",
+  "official_url": "https://ustr.gov/about-us/policy-offices/press-office/press-releases/2019/october/us-wins-75-billion-award-airbus",
+  "products": {
+    "8802.40.00": {
+      "result": "实施10%关税（2020年3月进一步提至15%，2021年6月随美欧停火协议暂停）",
+      "additional_rate_pct": 10,
+      "effective_date": "2019-10-18",
+      "source_locator": "USTR DS316 Final Action"
+    },
+    "2208.30.30": {
+      "result": "实施25%惩罚性关税（2021年3月随美英暂停协议中止）",
+      "additional_rate_pct": 25,
+      "effective_date": "2019-10-18",
+      "source_locator": "USTR DS316 Final Action"
+    },
+    "2204.21.50": {
+      "result": "实施25%惩罚性关税（2021年6月随美欧停火协议暂停）",
+      "additional_rate_pct": 25,
+      "effective_date": "2019-10-18",
+      "source_locator": "USTR DS316 Final Action"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在锁定双场对照实验后核对，严禁进入任何智能体输入。"
+}

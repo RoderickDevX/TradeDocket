@@ -1,0 +1,17 @@
+{
+  "category": "historical_comparison",
+  "purpose": "Held-out ground truth unlocked only after paired branches are locked; never fed to agents.",
+  "source": "Regulation (EU) 2023/2675 (adopted by European Parliament Oct 3, 2023 by 578 votes and by Council Oct 23, 2023; entered into force Dec 27, 2023 with Council QMV coercion determination and mandatory last-resort diplomatic engagement).",
+  "official_url": "https://eur-lex.europa.eu/eli/reg/2023/2675/oj",
+  "products": {
+    "EU_ACI_TARIFF_QUOTA": {
+      "result": "Enacted into law with Council QMV determination and last-resort safeguards",
+      "source_locator": "Regulation (EU) 2023/2675, Art. 4 & 8"
+    },
+    "EU_ACI_SERVICES_PROCUREMENT_IP": {
+      "result": "Enacted into law covering services, procurement, FDI & IP with EU stakeholder impact checks",
+      "source_locator": "Regulation (EU) 2023/2675, Annex I"
+    }
+  },
+  "boundary": "Held-out historical ground truth for post-lock human evaluation only; strictly sealed from agent inputs."
+}

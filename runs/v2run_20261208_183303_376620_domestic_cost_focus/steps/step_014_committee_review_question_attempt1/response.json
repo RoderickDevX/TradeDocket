@@ -1,0 +1,17 @@
+{
+  "id": "e4ceefd9-598e-4fb6-a193-6aaf7255b981",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 9002,
+    "completion_tokens": 242,
+    "total_tokens": 9244,
+    "prompt_tokens_details": {
+      "cached_tokens": 6272
+    },
+    "prompt_cache_hit_tokens": 6272,
+    "prompt_cache_miss_tokens": 2730
+  },
+  "content": "{\"simulated\": true, \"actor_id\": \"committee\", \"skill_code\": \"review_question\", \"summary\": \"The Committee poses formal hearing questions on subheading retention, rate appropriateness, and disproportionate harm to U.S. consumers, hospitals, and small businesses.\", \"rationale\": \"• Commenters diverge sharply: consumer and medical goods draw deletion requests, while industrial inputs draw retention support, so the record must be tested on practicability and effectiveness.\\n• Questions should probe whether FDA clearance and clinical-validation lead times block prompt sourcing shifts for insulin and ultrasound.\\n• We seek clarity on how duty pass-through to U.S. importers of record affects households versus industrial buyers.\", \"evidence_ids\": [\"F02\", \"F04\", \"F09\", \"F12\", \"F13\", \"S06_US_PHARMA_HOSPITAL_ASSOC_SUBMIT_COMMENT\", \"S07_MACHINE_TOOL_ASSOC_SUBMIT_COMMENT\"], \"uncertainties\": [\"Whether specific subheadings will be retained, removed, or added after hearings.\", \"The final additional rate and any product exclusions.\"], \"policy_state_changed\": false}",
+  "elapsed_seconds": 1.957
+}

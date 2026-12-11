@@ -1,0 +1,17 @@
+{
+  "id": "dc60d532-2c9b-4725-9e06-f819911156c3",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3085,
+    "completion_tokens": 357,
+    "total_tokens": 3442,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3085
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"us_chip_equipment_alliance\",\n  \"skill_code\": \"request_exemption\",\n  \"summary\": \"我方即日向BIS提交设备与GPU个案许可及在华盟友晶圆厂临时通用许可申请，要求明确合规通道。\",\n  \"rationale\": \"• 设备端已附盟友同步条件，若许可通道不畅，订单将流向未跟进的非美竞争对手，美企研发营收双失。\\n• 韩台在华晶圆厂依赖美设备维护，断供将伤及盟友协同基础，需临时通用许可稳住生态。\\n• 中方已启动对等审查，我方须以合规申请争取缓冲，避免业务与人员支持全面停摆。\",\n  \"evidence_ids\": [\n    \"SIA_2022_SETTING\",\n    \"EF02\",\n    \"EF03\",\n    \"S03_BIS_FINAL_DECISION\",\n    \"S04_CHINA_GOV_TARGETED_RETALIATION\"\n  ],\n  \"uncertainties\": [\n    \"临时通用许可的适用范围与审批时限尚未明确\",\n    \"盟友晶圆厂在华厂区的具体许可口径待BIS澄清\"\n  ],\n  \"policy_state_changed\": false,\n  \"product_requests\": [\n    {\n      \"hts\": \"ADVANCED_AI_GPU\",\n      \"request\": \"license\"\n    },\n    {\n      \"hts\": \"SEMI_FAB_EQUIPMENT\",\n      \"request\": \"grace_period\"\n    },\n    {\n      \"hts\": \"EDA_US_PERSONS\",\n      \"request\": \"license\"\n    }\n  ]\n}",
+  "elapsed_seconds": 1.871
+}

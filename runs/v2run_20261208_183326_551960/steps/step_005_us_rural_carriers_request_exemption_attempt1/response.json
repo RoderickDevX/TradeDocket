@@ -1,0 +1,17 @@
+{
+  "id": "7d0ed162-ec7b-4ad6-b765-92a5f58eb7f5",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4712,
+    "completion_tokens": 271,
+    "total_tokens": 4983,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 4712
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"us_rural_carriers\",\n  \"skill_code\": \"request_exemption\",\n  \"summary\": \"RWA requests a Temporary General License for rural legacy network maintenance to prevent service collapse for small U.S. carriers.\",\n  \"rationale\": \"• BIS already conditionally licenses rural maintenance, but a TGL would give small carriers predictable, immediate relief rather than case-by-case delay.\\n• Roughly 25% of RWA members operate legacy gear; abrupt loss of security patches risks rural emergency-communications outages.\\n• Maintenance and patches for deployed equipment do not expand sensitive capacity, so relief preserves security controls while avoiding domestic harm.\",\n  \"evidence_ids\": [\n    \"HP_RURAL\",\n    \"HF08\",\n    \"HF12\",\n    \"HF02\",\n    \"S03_BIS_FINAL_DECISION\"\n  ],\n  \"uncertainties\": [\n    \"Scope and duration of any TGL relief remain unconfirmed.\",\n    \"Whether case-by-case licensing timelines can meet rural carriers' immediate patch needs.\"\n  ],\n  \"policy_state_changed\": false,\n  \"product_requests\": [\n    {\n      \"hts\": \"RURAL_NETWORK_MAINT\",\n      \"request\": \"license\"\n    }\n  ]\n}",
+  "elapsed_seconds": 1.482
+}

@@ -1,0 +1,259 @@
+{
+  "branch_point_sha256": "f7cc5534f530dc6273676f8c8aa62180a466de721b760c4e6d1dcfd2f25fd329",
+  "parent_run_id": "v2run_20261205_152203_998388",
+  "next_index": 1,
+  "stage": "02_evaluate",
+  "state": {
+    "schema_version": "2.0",
+    "run_id": "v2run_20261205_152203_998388",
+    "case_id": "semiconductor_export_control_2022",
+    "case_fingerprint": "a05fee222f352644c4f993dc3fb092183d128127021df03b04e181e2d11d83ef",
+    "tool_id": "entity_list",
+    "simulation_mode": "teaching_simulation",
+    "condition": "baseline",
+    "custom_variable_note": "",
+    "scenario_timing": "after_branch",
+    "model_name": "deepseek-flash",
+    "stage": "02_evaluate",
+    "stage_label": "02 评估与权衡",
+    "next_index": 1,
+    "total_steps": 7,
+    "runtime_status": "paused",
+    "current_actor": null,
+    "model_calls": 1,
+    "locked": false,
+    "parent_run_id": null,
+    "branch_point_sha256": null,
+    "products": {
+      "ADVANCED_AI_GPU": {
+        "label": "高端AI训练与高性能计算芯片",
+        "status": "proposed",
+        "additional_rate_pct": 0,
+        "committee_recommendation": null,
+        "final_decision": null,
+        "effective_date": null,
+        "collecting_duty": false
+      },
+      "SEMI_FAB_EQUIPMENT": {
+        "label": "先进制程半导体制造设备（逻辑/存储）",
+        "status": "proposed",
+        "additional_rate_pct": 0,
+        "committee_recommendation": null,
+        "final_decision": null,
+        "effective_date": null,
+        "collecting_duty": false
+      },
+      "EDA_US_PERSONS": {
+        "label": "芯片设计EDA软件与美籍技术人员支持",
+        "status": "proposed",
+        "additional_rate_pct": 0,
+        "committee_recommendation": null,
+        "final_decision": null,
+        "effective_date": null,
+        "collecting_duty": false
+      }
+    },
+    "actor_memories": {
+      "us_chip_equipment_alliance": [],
+      "congress_tech_hawks": [],
+      "china_gov": [],
+      "erc": [],
+      "bis": [
+        {
+          "step": 1,
+          "stage": "01_initiate",
+          "skill_code": "initiate_action",
+          "entry_id": "S01_BIS_INITIATE_ACTION",
+          "summary": "BIS内部启动先进计算芯片、半导体设备及EDA对华出口管制立案，不预告不听证。"
+        }
+      ]
+    },
+    "action_log": [
+      {
+        "step": 1,
+        "stage": "01_initiate",
+        "actor_id": "bis",
+        "skill_code": "initiate_action",
+        "entry_id": "S01_BIS_INITIATE_ACTION",
+        "drawer": "05_gov_internal",
+        "summary": "BIS内部启动先进计算芯片、半导体设备及EDA对华出口管制立案，不预告不听证。"
+      }
+    ],
+    "errors": [],
+    "attempts": {
+      "0": 1
+    },
+    "drawers": {
+      "01_official_facts": [
+        {
+          "id": "EF01",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "出口管制综合新规内部立项",
+          "text": "美国商务部工业与安全局（BIS）协同国安委与国防部，正内部起草针对中国先进计算集成电路、超级计算最终用途及先进节点半导体制造设备的全面《出口管理条例》（EAR）临时最终规则，不设事前公开听证。",
+          "public_date": "2022-09-30",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": []
+        },
+        {
+          "id": "EF02",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "美国芯片与设备商营收依存结构",
+          "text": "中国大陆是美国高端GPU、刻蚀/沉积/量测设备及EDA软件的全球最大单一商业市场之一；同时韩国三星、SK海力士和台积电在华运营大型存储与成熟/先进晶圆厂，高度依赖美国设备维护。",
+          "public_date": "2022-09-30",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": [
+            "ADVANCED_AI_GPU",
+            "SEMI_FAB_EQUIPMENT",
+            "EDA_US_PERSONS"
+          ]
+        },
+        {
+          "id": "EF03",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "盟友单边协同缺口",
+          "text": "荷兰（光刻机）和日本（涂胶显影与刻蚀设备）尚未与美方同步落地完全对等的出口管制法规；若美方单边收紧而盟友未跟进，部分设备订单可能流向非美竞争对手。",
+          "public_date": "2022-09-30",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": []
+        }
+      ],
+      "02_public_record": [],
+      "03_lobby_and_pressure": [],
+      "04_foreign_signals": [],
+      "05_gov_internal": [
+        {
+          "id": "S01_BIS_INITIATE_ACTION",
+          "drawer": "05_gov_internal",
+          "info_type": "政府内部审查或正式决定",
+          "speaker": "bis",
+          "speaker_camp": "gov_decision",
+          "step": 1,
+          "stage": "01_initiate",
+          "skill_code": "initiate_action",
+          "visibility": "gov_internal",
+          "published": false,
+          "receivers": [],
+          "evidence_ids": [
+            "EF01",
+            "EF02",
+            "EF03"
+          ],
+          "summary": "BIS内部启动先进计算芯片、半导体设备及EDA对华出口管制立案，不预告不听证。",
+          "payload": {
+            "simulated": true,
+            "actor_id": "bis",
+            "skill_code": "initiate_action",
+            "summary": "BIS内部启动先进计算芯片、半导体设备及EDA对华出口管制立案，不预告不听证。",
+            "rationale": "• 国安委与国防部已协同，需抢在盟友动作前锁定EAR临时最终规则框架。\n• 美企营收高度依赖中国市场，单边收紧须预留评估窗口以测算外溢成本。\n• 荷兰日本尚未同步，立案阶段先内部评估，避免过早暴露底牌。",
+            "evidence_ids": [
+              "EF01",
+              "EF02",
+              "EF03"
+            ],
+            "uncertainties": [
+              "盟友荷兰、日本同步管制的时间表与覆盖范围尚不明确",
+              "美企在华营收敞口的具体量化数据待补"
+            ],
+            "policy_state_changed": false
+          }
+        }
+      ]
+    },
+    "re_evaluation_triggered": false
+  },
+  "drawers": {
+    "01_official_facts": [
+      {
+        "id": "EF01",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "出口管制综合新规内部立项",
+        "text": "美国商务部工业与安全局（BIS）协同国安委与国防部，正内部起草针对中国先进计算集成电路、超级计算最终用途及先进节点半导体制造设备的全面《出口管理条例》（EAR）临时最终规则，不设事前公开听证。",
+        "public_date": "2022-09-30",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": []
+      },
+      {
+        "id": "EF02",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "美国芯片与设备商营收依存结构",
+        "text": "中国大陆是美国高端GPU、刻蚀/沉积/量测设备及EDA软件的全球最大单一商业市场之一；同时韩国三星、SK海力士和台积电在华运营大型存储与成熟/先进晶圆厂，高度依赖美国设备维护。",
+        "public_date": "2022-09-30",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": [
+          "ADVANCED_AI_GPU",
+          "SEMI_FAB_EQUIPMENT",
+          "EDA_US_PERSONS"
+        ]
+      },
+      {
+        "id": "EF03",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "盟友单边协同缺口",
+        "text": "荷兰（光刻机）和日本（涂胶显影与刻蚀设备）尚未与美方同步落地完全对等的出口管制法规；若美方单边收紧而盟友未跟进，部分设备订单可能流向非美竞争对手。",
+        "public_date": "2022-09-30",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": []
+      }
+    ],
+    "02_public_record": [],
+    "03_lobby_and_pressure": [],
+    "04_foreign_signals": [],
+    "05_gov_internal": [
+      {
+        "id": "S01_BIS_INITIATE_ACTION",
+        "drawer": "05_gov_internal",
+        "info_type": "政府内部审查或正式决定",
+        "speaker": "bis",
+        "speaker_camp": "gov_decision",
+        "step": 1,
+        "stage": "01_initiate",
+        "skill_code": "initiate_action",
+        "visibility": "gov_internal",
+        "published": false,
+        "receivers": [],
+        "evidence_ids": [
+          "EF01",
+          "EF02",
+          "EF03"
+        ],
+        "summary": "BIS内部启动先进计算芯片、半导体设备及EDA对华出口管制立案，不预告不听证。",
+        "payload": {
+          "simulated": true,
+          "actor_id": "bis",
+          "skill_code": "initiate_action",
+          "summary": "BIS内部启动先进计算芯片、半导体设备及EDA对华出口管制立案，不预告不听证。",
+          "rationale": "• 国安委与国防部已协同，需抢在盟友动作前锁定EAR临时最终规则框架。\n• 美企营收高度依赖中国市场，单边收紧须预留评估窗口以测算外溢成本。\n• 荷兰日本尚未同步，立案阶段先内部评估，避免过早暴露底牌。",
+          "evidence_ids": [
+            "EF01",
+            "EF02",
+            "EF03"
+          ],
+          "uncertainties": [
+            "盟友荷兰、日本同步管制的时间表与覆盖范围尚不明确",
+            "美企在华营收敞口的具体量化数据待补"
+          ],
+          "policy_state_changed": false
+        }
+      }
+    ]
+  },
+  "created_at": "2026-12-08T16:54:14+08:00"
+}

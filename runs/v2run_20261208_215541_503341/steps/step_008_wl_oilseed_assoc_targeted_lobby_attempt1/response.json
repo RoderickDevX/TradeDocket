@@ -1,0 +1,17 @@
+{
+  "id": "0b77ea60-2bb7-4366-9e1a-b0688fdb509e",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 7582,
+    "completion_tokens": 310,
+    "total_tokens": 7892,
+    "prompt_tokens_details": {
+      "cached_tokens": 3712
+    },
+    "prompt_cache_hit_tokens": 3712,
+    "prompt_cache_miss_tokens": 3870
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"wl_oilseed_assoc\",\n  \"skill_code\": \"targeted_lobby\",\n  \"summary\": \"本协会定向游说出口型议员，请其施压OFT在最终清单中剔除农产品反制风险敞口。\",\n  \"rationale\": \"• 东海共和国第34号公告拟对西洲油料作物等农产品对等加征25%关税，本行业出口敞口直接暴露，须在最终清单定案前争取缓冲。\\n• 拟议清单五税目均非农产品，但反制风险由本行业承担，出口型议员选区种植者与出口商利益高度重合。\\n• 请议员以联名信或听证质询方式要求OFT评估反制对西洲联邦农业出口的连带损害，并纳入第72条审查记录。\",\n  \"evidence_ids\": [\n    \"AP_OILSEED\",\n    \"AF07\",\n    \"AF01\",\n    \"AF02\",\n    \"AF04\"\n  ],\n  \"uncertainties\": [\n    \"出口型议员团体的具体名单与联名意愿尚未确认\",\n    \"东海共和国反制清单最终范围与生效时间未定\",\n    \"OFT是否将农业出口连带损害纳入审查记录尚待观察\"\n  ],\n  \"policy_state_changed\": false,\n  \"receivers\": [\n    \"parl_export_market\"\n  ]\n}",
+  "elapsed_seconds": 2.7
+}

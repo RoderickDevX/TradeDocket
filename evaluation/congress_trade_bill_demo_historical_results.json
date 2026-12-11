@@ -1,0 +1,18 @@
+{
+  "category": "historical_comparison",
+  "purpose": "国会特定供应链贸易制裁法案（简化示范样例·对应2021年UFLPA立法进程）双场同源对照完成并锁定后的历史结果比较，禁止作为角色资料输入",
+  "source": "美国国会公法 Public Law 117-78（2021-12-23总统签署生效，2022-06-21正式实施）及CBP/DHS执法战略指引",
+  "official_url": "https://www.congress.gov/bill/117th-congress/house-bill/6256/text",
+  "effective_date": "2022-06-21",
+  "products": {
+    "SOLAR_POLYSILICON": {
+      "result": "国会两院高票通过并于2021-12-23由总统签署（Pub. L. 117-78）；将硅基产品/多晶硅列为重点执法领域，设180天过渡期至2022-06-21生效，进口商须提交“明确且令人信服的证据”方可豁免通关",
+      "source_locator": "Public Law 117-78 Sec. 2-3；DHS/FLETF Enforcement Strategy（2022-06-17）"
+    },
+    "TEXTILE_COTTON": {
+      "result": "国会两院通过并签署生效（Pub. L. 117-78）；将棉花及下游纺织服装列为重点执法领域，未设宽泛行业豁免，仅保留180天实施准备期与CBP个案溯源举证通道",
+      "source_locator": "Public Law 117-78 Sec. 2-3；CBP Operational Guidance for Importers（2022-06-13）"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在双场完成并锁定后核对，严禁进入任何智能体输入。"
+}

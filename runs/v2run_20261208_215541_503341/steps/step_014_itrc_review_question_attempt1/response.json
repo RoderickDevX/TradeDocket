@@ -1,0 +1,17 @@
+{
+  "id": "37d19e0e-d0c2-4bb8-9deb-362a34295d06",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 9655,
+    "completion_tokens": 362,
+    "total_tokens": 10017,
+    "prompt_tokens_details": {
+      "cached_tokens": 3584
+    },
+    "prompt_cache_hit_tokens": 3584,
+    "prompt_cache_miss_tokens": 6071
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"itrc\",\n  \"skill_code\": \"review_question\",\n  \"summary\": \"要求各方补交替代来源量化数据，并追问药品与家用终端税目是否违背消费者冲击筛选原则。\",\n  \"rationale\": \"• 恒光、百汇、康瑞及医药协会均称短期难切换供应，但均未提交替代来源国产能与切换周期的量化证据，无法核证“不成比例损害”主张。\\n• 机械协会力挺保留温控器，却未回应下游装配企业切换成本与北陆盟友产能填补缺口的具体数据，需追问真实成本。\\n• 药品与家用终端直接触及患者与家庭消费，与OFT宣称的消费者冲击筛选原则存在张力，须请OFT说明筛选依据。\",\n  \"evidence_ids\": [\n    \"AF02\",\n    \"AF06\",\n    \"AF08\",\n    \"AF12\",\n    \"AF13\",\n    \"S03_HENGGUANG_NORTH_SUBMIT_COMMENT\",\n    \"S04_BAIHUI_RETAIL_SUBMIT_COMMENT\",\n    \"S06_WL_PHARMA_ASSOC_SUBMIT_COMMENT\",\n    \"S07_WL_MACHINE_ASSOC_SUBMIT_COMMENT\"\n  ],\n  \"uncertainties\": [\n    \"各税目替代来源国供应能力与切换周期的量化评估数据尚未提交\",\n    \"温控器民用与工业用途的税则区分方案及下游切换成本尚缺具体数据\",\n    \"OFT对药品与家用终端税目保留的消费者冲击评估依据未公开\"\n  ],\n  \"policy_state_changed\": false\n}",
+  "elapsed_seconds": 2.384
+}

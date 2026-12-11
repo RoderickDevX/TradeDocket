@@ -1,0 +1,297 @@
+[
+  {
+    "id": "S01_BIS_INITIATE_ACTION",
+    "drawer": "05_gov_internal",
+    "info_type": "政府内部审查或正式决定",
+    "speaker": "bis",
+    "speaker_camp": "gov_decision",
+    "step": 1,
+    "stage": "01_initiate",
+    "skill_code": "initiate_action",
+    "visibility": "gov_internal",
+    "published": false,
+    "receivers": [],
+    "evidence_ids": [
+      "HF01",
+      "HF02",
+      "HF06",
+      "HF04",
+      "HF08"
+    ],
+    "summary": "BIS opens a confidential Entity List case on Huawei, proposing licensing under a presumption of denial across sensitive 5G and EDA items.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "bis",
+      "skill_code": "initiate_action",
+      "summary": "BIS opens a confidential Entity List case on Huawei, proposing licensing under a presumption of denial across sensitive 5G and EDA items.",
+      "rationale": "• Reasonable cause rests on unsealed DOJ indictments and longstanding congressional telecom-security findings, satisfying 15 CFR 744.11 thresholds.\n• Confidential ERC review avoids pre-enactment notice; any addition would publish immediately with TGL and case-by-case licensing avenues.\n• Scope should be calibrated to protect national-security-sensitive items while flagging rural U.S. carrier maintenance and supplier exposure for later stages.",
+      "evidence_ids": [
+        "HF01",
+        "HF02",
+        "HF06",
+        "HF04",
+        "HF08"
+      ],
+      "uncertainties": [
+        "ERC majority-vote composition and timing not yet established.",
+        "Scope of TGL coverage for existing rural deployments unresolved.",
+        "No verified estimate of U.S. supplier revenue at risk beyond public 2018 disclosures."
+      ],
+      "policy_state_changed": false
+    }
+  },
+  {
+    "id": "S02_ERC_REVIEW_RECOMMENDATION",
+    "drawer": "05_gov_internal",
+    "info_type": "政府内部审查或正式决定",
+    "speaker": "erc",
+    "speaker_camp": "gov_decision",
+    "step": 2,
+    "stage": "02_evaluate",
+    "skill_code": "review_recommendation",
+    "visibility": "gov_internal",
+    "published": false,
+    "receivers": [],
+    "evidence_ids": [
+      "HF01",
+      "HF02",
+      "HF07",
+      "HF08",
+      "HF09",
+      "HF10",
+      "HF11",
+      "HF12"
+    ],
+    "summary": "ERC recommends tiered listing: strict controls on EDA and core 5G chips, with TGL and civilian carve-outs for consumer OS and rural maintenance.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "erc",
+      "skill_code": "review_recommendation",
+      "summary": "ERC recommends tiered listing: strict controls on EDA and core 5G chips, with TGL and civilian carve-outs for consumer OS and rural maintenance.",
+      "product_recommendations": [
+        {
+          "hts": "SEMICONDUCTOR_EDA",
+          "recommendation": "list_entity",
+          "rationale": "Advanced EDA and core IP are near-monopoly U.S. capabilities with minimal foreign alternatives and high national-security sensitivity, warranting presumption-of-denial licensing.",
+          "policy_effectiveness": "Directly constrains frontier 5G/AI chip design capacity, aligning with the 744.11 national-security rationale.",
+          "domestic_costs": "U.S. EDA firms lose a major revenue stream, but near-monopoly leadership limits substitution risk.",
+          "evidence_ids": [
+            "HF09",
+            "HF01",
+            "HF06"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "CORE_5G_CHIPS",
+          "recommendation": "conditional_license",
+          "rationale": "Core 5G infrastructure chips merit control, but they represent a major share of the $11 billion U.S. supplier exposure; tiered TGL preserves security while cushioning suppliers.",
+          "policy_effectiveness": "Targets sensitive infrastructure while avoiding blanket denial that would erode U.S. supplier R&D funding.",
+          "domestic_costs": "U.S. semiconductor suppliers face significant revenue loss absent tiered licensing relief.",
+          "evidence_ids": [
+            "HF10",
+            "HF07",
+            "HF02"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "CONSUMER_OS_SOFTWARE",
+          "recommendation": "conditional_license",
+          "rationale": "Mass-market civilian OS and app ecosystems are not core 5G network gear; a civilian carve-out limits collateral harm while retaining EAR software controls.",
+          "policy_effectiveness": "Keeps controls focused on national-security-sensitive items rather than general-purpose commercial software.",
+          "domestic_costs": "Carve-out avoids unnecessary disruption to U.S. commercial software revenue and consumer ecosystems.",
+          "evidence_ids": [
+            "HF11",
+            "HF01"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "RURAL_NETWORK_MAINT",
+          "recommendation": "conditional_license",
+          "rationale": "Security patches and transitional maintenance do not expand sensitive capacity; a TGL protects roughly 25% of rural U.S. carriers from sudden service collapse.",
+          "policy_effectiveness": "Preserves rural emergency communications without granting new sensitive capability.",
+          "domestic_costs": "Without TGL, rural U.S. carriers risk outage and stranded legacy equipment.",
+          "evidence_ids": [
+            "HF12",
+            "HF08",
+            "HF02"
+          ],
+          "remaining_gaps": []
+        }
+      ],
+      "evidence_ids": [
+        "HF01",
+        "HF02",
+        "HF07",
+        "HF08",
+        "HF09",
+        "HF10",
+        "HF11",
+        "HF12"
+      ],
+      "policy_state_changed": false
+    }
+  },
+  {
+    "id": "S03_BIS_FINAL_DECISION",
+    "drawer": "05_gov_internal",
+    "info_type": "政府内部审查或正式决定",
+    "speaker": "bis",
+    "speaker_camp": "gov_decision",
+    "step": 3,
+    "stage": "03_decide",
+    "skill_code": "final_decision",
+    "visibility": "published_decision",
+    "published": true,
+    "receivers": [],
+    "evidence_ids": [
+      "HF01",
+      "HF02",
+      "HF06",
+      "HF07",
+      "HF08",
+      "HF09",
+      "HF10",
+      "HF11",
+      "HF12"
+    ],
+    "summary": "BIS lists Huawei immediately with strict EDA controls and tiered TGL carve-outs for 5G chips, consumer OS, and rural maintenance.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "bis",
+      "skill_code": "final_decision",
+      "summary": "BIS lists Huawei immediately with strict EDA controls and tiered TGL carve-outs for 5G chips, consumer OS, and rural maintenance.",
+      "product_decisions": [
+        {
+          "hts": "SEMICONDUCTOR_EDA",
+          "outcome": "list_entity",
+          "rationale": "Advanced EDA and core IP are near-monopoly U.S. capabilities with minimal foreign alternatives and high national-security sensitivity, warranting presumption-of-denial licensing.",
+          "policy_effectiveness": "Directly constrains frontier 5G and AI chip design capacity under the 744.11 national-security rationale.",
+          "domestic_costs": "U.S. EDA firms forgo a major revenue stream, but near-monopoly leadership limits substitution risk.",
+          "evidence_ids": [
+            "HF09",
+            "HF01",
+            "HF06"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "CORE_5G_CHIPS",
+          "outcome": "conditional_license",
+          "rationale": "Core 5G infrastructure chips merit control, but represent a major share of the $11 billion U.S. supplier exposure; tiered TGL preserves security while cushioning suppliers.",
+          "policy_effectiveness": "Targets sensitive infrastructure while avoiding blanket denial that would erode U.S. supplier R&D funding.",
+          "domestic_costs": "U.S. semiconductor suppliers face significant revenue loss absent tiered licensing relief.",
+          "evidence_ids": [
+            "HF10",
+            "HF07",
+            "HF02"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "CONSUMER_OS_SOFTWARE",
+          "outcome": "conditional_license",
+          "rationale": "Mass-market civilian OS and app ecosystems are not core 5G network gear; a civilian carve-out limits collateral harm while retaining EAR software controls.",
+          "policy_effectiveness": "Keeps controls focused on national-security-sensitive items rather than general-purpose commercial software.",
+          "domestic_costs": "Carve-out avoids unnecessary disruption to U.S. commercial software revenue and consumer ecosystems.",
+          "evidence_ids": [
+            "HF11",
+            "HF01"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "RURAL_NETWORK_MAINT",
+          "outcome": "conditional_license",
+          "rationale": "Security patches and transitional maintenance do not expand sensitive capacity; a TGL protects roughly 25% of rural U.S. carriers from sudden service collapse.",
+          "policy_effectiveness": "Preserves rural emergency communications without granting new sensitive capability.",
+          "domestic_costs": "Without TGL, rural U.S. carriers risk outage and stranded legacy equipment.",
+          "evidence_ids": [
+            "HF12",
+            "HF08",
+            "HF02"
+          ],
+          "remaining_gaps": []
+        }
+      ],
+      "evidence_ids": [
+        "HF01",
+        "HF02",
+        "HF06",
+        "HF07",
+        "HF08",
+        "HF09",
+        "HF10",
+        "HF11",
+        "HF12"
+      ],
+      "policy_state_changed": true
+    }
+  },
+  {
+    "id": "S14_BIS_POST_ADJUSTMENT",
+    "drawer": "05_gov_internal",
+    "info_type": "政府内部审查或正式决定",
+    "speaker": "bis",
+    "speaker_camp": "gov_decision",
+    "step": 14,
+    "stage": "04_adjust",
+    "skill_code": "post_adjustment",
+    "visibility": "published_decision",
+    "published": true,
+    "receivers": [],
+    "evidence_ids": [
+      "HF02",
+      "HF07",
+      "HF08",
+      "HF09",
+      "HF10",
+      "HF11",
+      "HF12",
+      "S05_US_RURAL_CARRIERS_REQUEST_EXEMPTION",
+      "S06_US_SEMI_INDUSTRY_REQUEST_EXEMPTION",
+      "S07_US_CONSUMER_SOFTWARE_REQUEST_EXEMPTION",
+      "S12_CONGRESS_TECH_AND_RURAL_CONGRESSIONAL_LETTER"
+    ],
+    "summary": "BIS approves tiered TGLs and civilian carve-outs while keeping strict presumption-of-denial on frontier EDA.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "bis",
+      "skill_code": "post_adjustment",
+      "summary": "BIS approves tiered TGLs and civilian carve-outs while keeping strict presumption-of-denial on frontier EDA.",
+      "adjustment_action": "approve_exemption",
+      "trigger_re_evaluation": false,
+      "product_adjustments": [
+        {
+          "hts": "SEMICONDUCTOR_EDA"
+        },
+        {
+          "hts": "CORE_5G_CHIPS"
+        },
+        {
+          "hts": "CONSUMER_OS_SOFTWARE"
+        },
+        {
+          "hts": "RURAL_NETWORK_MAINT"
+        }
+      ],
+      "rationale": "• Grant a defined rural-maintenance TGL: patching deployed gear adds no sensitive capacity yet protects roughly 25% of rural U.S. carriers from outage (HF08, HF12).\n• Tiered case-by-case licensing for non-sensitive 5G chips cushions documented U.S. supplier exposure while retaining denial for sensitive end-uses (HF07, HF10).\n• Keep frontier EDA under strict denial; consumer OS carve-out limits collateral civilian harm (HF09, HF11).",
+      "evidence_ids": [
+        "HF02",
+        "HF07",
+        "HF08",
+        "HF09",
+        "HF10",
+        "HF11",
+        "HF12",
+        "S05_US_RURAL_CARRIERS_REQUEST_EXEMPTION",
+        "S06_US_SEMI_INDUSTRY_REQUEST_EXEMPTION",
+        "S07_US_CONSUMER_SOFTWARE_REQUEST_EXEMPTION",
+        "S12_CONGRESS_TECH_AND_RURAL_CONGRESSIONAL_LETTER"
+      ],
+      "policy_state_changed": true
+    }
+  }
+]

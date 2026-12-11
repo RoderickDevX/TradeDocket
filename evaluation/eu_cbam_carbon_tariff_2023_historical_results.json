@@ -1,0 +1,17 @@
+{
+  "category": "historical_comparison",
+  "purpose": "两场同源对照推演完成并锁定后的历史真相比较，禁止作为角色资料输入",
+  "source": "欧盟条例 (EU) 2023/956（欧洲议会2023年4月18日以487票通过、理事会4月25日批准；2023年10月1日启动仅报告不收费过渡期，2026年1月1日起逐步随ETS免费配额退出正式征收碳证书费用）",
+  "official_url": "https://eur-lex.europa.eu/eli/reg/2023/956/oj",
+  "products": {
+    "EU_CBAM_STEEL_ALUMINUM": {
+      "result": "立法通过并签署生效，2023年10月进入过渡报告期、2026年起分阶段收费",
+      "source_locator": "Regulation (EU) 2023/956, Annex I"
+    },
+    "EU_CBAM_CEMENT_FERTILIZER": {
+      "result": "立法通过并签署生效，覆盖水泥/化肥/电力/氢能并附小额豁免与过渡报告细则",
+      "source_locator": "Regulation (EU) 2023/956, Art. 2 & Annex I"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在锁定双场对照实验后核对，严禁进入任何智能体输入。"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "e9b9763e-f347-4ba5-8a5b-f4be7994e3ba",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 5219,
+    "completion_tokens": 285,
+    "total_tokens": 5504,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 5219
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"congress_national_security\",\n  \"skill_code\": \"congressional_letter\",\n  \"summary\": \"National-Security Caucus urges BIS to deny broad TGL relief and keep strict presumption-of-denial on core EDA and 5G chips.\",\n  \"rationale\": \"• Frontier EDA and 5G components are the decisive chokepoint; broad transition licenses would reopen sensitive channels and erode deterrence.\\n• Calibrated case-by-case licensing for civilian OS and rural maintenance is acceptable, but core network gear must stay tightly controlled.\\n• Caucus presses for loophole-free enforcement consistent with prior telecom and procurement restrictions.\",\n  \"evidence_ids\": [\n    \"HP_CONG_SEC\",\n    \"HF01\",\n    \"HF02\",\n    \"HF05\",\n    \"HF09\",\n    \"HF10\",\n    \"S10_US_SECURITY_HAWKS_INDUSTRY_TARGETED_LOBBY\"\n  ],\n  \"uncertainties\": [\n    \"Scope of any Temporary General License relief remains unconfirmed.\",\n    \"Whether supplier revenue concerns will dilute strict enforcement on core components.\"\n  ],\n  \"policy_state_changed\": false,\n  \"receivers\": [\n    \"bis\",\n    \"erc\",\n    \"us_security_hawks_industry\"\n  ]\n}",
+  "elapsed_seconds": 2.202
+}

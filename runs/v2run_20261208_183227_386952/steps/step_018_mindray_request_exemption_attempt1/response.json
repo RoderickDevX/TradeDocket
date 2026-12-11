@@ -1,0 +1,17 @@
+{
+  "id": "c4faa396-3451-45df-a015-dc0d057ce82c",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 10314,
+    "completion_tokens": 255,
+    "total_tokens": 10569,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 10314
+  },
+  "content": "{\"simulated\": true, \"actor_id\": \"mindray\", \"skill_code\": \"request_exemption\", \"summary\": \"Mindray requests a product-specific exclusion for medical ultrasound scanners (9018.12.00) to shield U.S. hospitals from disproportionate cost.\", \"rationale\": \"• The duty is borne by U.S. importers of record and passes through to U.S. hospital and clinic budgets already under tight cost pressure.\\n• FDA clearance and clinical validation lead times prevent prompt sourcing redirection, so an exclusion avoids harm without weakening the investigated-practice remedy.\\n• Section 304(b) expressly weighs disproportionate harm to U.S. interests, which this subheading implicates.\", \"evidence_ids\": [\"P_MINDRAY\", \"F02\", \"F03\", \"F09\", \"S15_MINDRAY_HEARING_RESPONSE\"], \"uncertainties\": [\"Whether USTR will grant an item-specific exclusion for 9018.12.00 or set conditions and duration.\", \"The final additional rate and scope of any exclusion granted.\"], \"policy_state_changed\": false, \"product_requests\": [{\"hts\": \"9018.12.00\", \"request\": \"exempt\"}]}",
+  "elapsed_seconds": 2.056
+}

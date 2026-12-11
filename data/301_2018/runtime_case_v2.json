@@ -1,0 +1,101 @@
+{
+  "schema_version": "2.0",
+  "case_id": "section301_2018_v2",
+  "title": "2018年美国对华301关税审查",
+  "tool_id": "tariff_301",
+  "simulation_mode": "teaching_simulation",
+  "initial_cutoff": "2018-04-06T23:59:59-04:00",
+  "cutoff_note": "围绕对华拟议加征25%关税，各方就消费电子、医疗器械、工业机床及农产品反制展开听证博弈。",
+  "history_file": "evaluation/301_2018_historical_results.json",
+  "forbidden_spoilers": [
+    "2018-06-15", "2018-06-20", "2018-07-06", "6月15日", "6月20日", "7月6日",
+    "340亿美元", "160亿美元", "未进入首批最终清单", "进入首批"
+  ],
+  "products": [
+    {"hts": "8528.72.64", "label": "特定平板彩色电视", "category": "official_fact", "origin": "中国", "proposed_additional_rate_pct": 25},
+    {"hts": "9018.12.00", "label": "医用超声扫描设备", "category": "official_fact", "origin": "中国", "proposed_additional_rate_pct": 25},
+    {"hts": "8458.11.00", "label": "数控卧式车床", "category": "official_fact", "origin": "中国", "proposed_additional_rate_pct": 25}
+  ],
+  "facts": [
+    {"id": "F01", "category": "official_fact", "label": "拟议措施", "public_date": "2018-04-06", "text": "USTR拟对附件中的中国原产商品额外加征25%关税，覆盖约500亿美元的2018年度贸易额估计。当前是提案，尚未开始征收。"},
+    {"id": "F02", "category": "official_fact", "label": "审查事项", "public_date": "2018-04-06", "text": "公众可就产品保留、删除、新增、税率提出意见，讨论关税是否可行或有效推动调查目标，以及是否对美国利益、尤其是中小企业和消费者造成不成比例的经济损害。"},
+    {"id": "F03", "category": "official_fact", "label": "产品与关税适用对象", "public_date": "2018-04-06", "text": "8528.72.64（特定平板彩色电视）、9018.12.00（医用超声扫描设备）、8458.11.00（数控卧式车床）均在拟议附件中。美国进口商在海关环节缴税。"},
+    {"id": "F04", "category": "official_fact", "label": "公开计划日程", "public_date": "2018-04-06", "text": "公告安排4月提交出席申请及摘要，5月提交书面意见与公开听证。当前处于听证审查阶段，尚未公布最终清单。"},
+    {"id": "F05", "category": "official_fact", "label": "总统指示与政策程序", "public_date": "2018-04-06", "text": "根据3月22日总统备忘录，贸易代表公布拟议清单并征求意见，经跨部门301委员会咨询审查后，由USTR依法作出最终清单决定。"},
+    {"id": "F06", "category": "official_fact", "label": "美方调查观点", "public_date": "2018-04-06", "text": "USTR301报告主要指向涉及《中国制造2025》等产业政策的技术转让与知识产权问题。该认定为美方调查立场，并非中立裁决。"},
+    {"id": "F07", "category": "official_fact", "label": "中方拟议回应", "public_date": "2018-04-04", "text": "中国商务部公告中方拟对美国原产大豆等农产品、汽车、化工品、飞机等商品对等加征25%，涉及约500亿美元进口额，最终实施视美方行动而定。"},
+    {"id": "F08", "category": "official_fact", "label": "8528.72.64商品属性背景", "public_date": "2018-04-06", "target_products": ["8528.72.64"], "text": "特定平板彩色电视属于大众消费电子终端产品，直接面向美国家庭日常零售。《中国制造2025》十大重点领域侧重高端装备、半导体、机器人等，普通成品平板电视并非其核心前沿技术领域；美国本土大规模彩电整机组装产能极为有限，短期主要依赖中国与墨西哥、东南亚等海外供应。"},
+    {"id": "F09", "category": "official_fact", "label": "9018.12.00商品属性背景", "public_date": "2018-04-06", "target_products": ["9018.12.00"], "text": "医用超声扫描设备属于中高端医疗诊断器械，与《中国制造2025》明确点名的“高性能医疗器械”重点领域存在直接政策关联；同时美国医院及诊所对中端超声设备存在采购预算压力，且医疗器械涉及FDA认证与临床切换周期。"},
+    {"id": "F10", "category": "official_fact", "label": "8458.11.00商品属性背景", "public_date": "2018-04-06", "target_products": ["8458.11.00"], "text": "数控卧式车床属于工业母机与高档数控机床，直接对应《中国制造2025》核心重点领域“高档数控机床和机器人”。该税目面向工厂企业采购而非普通家庭消费，美国本土及德、日、韩等盟友均存在一定工业机床供应来源。"}
+  ],
+  "settings": [
+    {"id": "TCL_SETTING", "category": "teaching_setting", "owner": "tcl", "label": "TCL教学设定", "text": "TCL North America（进口投入依赖类）请求删除电视税目8528.72.64，强调中国生产与美国设计、销售、服务联系及短期转移生产困难。"},
+    {"id": "BESTBUY_SETTING", "category": "teaching_setting", "owner": "best_buy", "label": "Best Buy教学设定", "text": "Best Buy（进口销售类）请求删除8528.72.64，聚焦大众消费电子零售价格上涨、普通美国家庭负担及电视关税与高科技政策目标关联弱。"},
+    {"id": "MINDRAY_SETTING", "category": "teaching_setting", "owner": "mindray", "label": "Mindray教学设定", "text": "Mindray DS USA（进口投入依赖类）请求删除9018.12.00，强调美国医院及诊所采购成本压力、FDA认证切换周期及超声设备技术成熟度。"},
+    {"id": "SOLARWORLD_SETTING", "category": "teaching_setting", "owner": "solarworld", "label": "SolarWorld教学设定", "text": "SolarWorld Americas（国内生产保护类）支持301行动并申请新增太阳能电池和组件，但新增税目编码未核对，待另行审查。"},
+    {"id": "MACHINE_TOOL_SETTING", "category": "teaching_setting", "owner": "machine_tool_assoc", "label": "美国本土机床制造协会设定", "text": "美国本土机床制造协会（国内生产保护类）强烈主张保留8458.11.00数控卧式车床25%关税，认为该税目直击《中国制造2025》高档数控机床目标，且德日韩及美本土具备可替代产能，不应被下游采购抱怨动摇。"},
+    {"id": "SOY_EXPORT_SETTING", "category": "teaching_setting", "owner": "soy_export_assoc", "label": "美国农业/大豆出口协会设定", "text": "美国农业与大豆出口协会（出口市场依赖类）高度担忧F07中方对大豆等农产品25%对等反制，警告关税全面升级将重创美国农业州出口收入，呼吁政府审慎评估并优先双边磋商。"},
+    {"id": "CONGRESS_IMPORT_SETTING", "category": "teaching_setting", "owner": "congress_import_competing", "label": "进口竞争型议员团体设定", "text": "来自中西部制造选区的进口竞争型议员支持针对工业母机（8458.11.00）及高科技领域强硬推进301关税，反制中国产业政策并保护本土制造业就业。"},
+    {"id": "CONGRESS_EXPORT_SETTING", "category": "teaching_setting", "owner": "congress_export_market", "label": "出口市场型议员团体设定", "text": "来自农业出口州的出口市场型议员施压行政部门警惕中方大豆反制风险，要求在关税行动的同时保护农产品出口利益、推动磋商缓解升级。"},
+    {"id": "CONGRESS_SUPPLY_SETTING", "category": "teaching_setting", "owner": "congress_supply_chain", "label": "进口供应链型议员团体设定", "text": "来自消费零售与医疗重镇选区的进口供应链型议员呼吁剔除与核心产业政策关联弱、直接推高家庭生活与医院采购成本的商品（如消费电视），或为医疗设备设置缓冲与豁免路径。"},
+    {"id": "CHINA_GOV_SETTING", "category": "teaching_setting", "owner": "china_gov", "label": "中国政府（目标国）设定", "text": "中国政府在公开立场中驳斥美方单边301调查，同时在双边磋商与精准反制信号之间权衡：重点瞄准美方农业（大豆）、汽车、飞机等敏感产业以触发美方内部政治制约。"}
+  ],
+  "actors": [
+    {"id": "tcl", "label": "TCL North America", "camp": "interest_group", "group_type": "import_input", "stance": "oppose_tariff", "policy_update_authority": false, "setting_ids": ["TCL_SETTING"], "product_scope": ["8528.72.64"], "allowed_skills": ["submit_comment", "hearing_response", "targeted_lobby", "request_exemption"]},
+    {"id": "best_buy", "label": "Best Buy", "camp": "interest_group", "group_type": "import_sales", "stance": "oppose_tariff", "policy_update_authority": false, "setting_ids": ["BESTBUY_SETTING"], "product_scope": ["8528.72.64"], "allowed_skills": ["submit_comment", "hearing_response", "targeted_lobby", "request_exemption"]},
+    {"id": "mindray", "label": "Mindray DS USA", "camp": "interest_group", "group_type": "import_input", "stance": "oppose_tariff", "policy_update_authority": false, "setting_ids": ["MINDRAY_SETTING"], "product_scope": ["9018.12.00"], "allowed_skills": ["submit_comment", "hearing_response", "targeted_lobby", "request_exemption"]},
+    {"id": "solarworld", "label": "SolarWorld Americas", "camp": "interest_group", "group_type": "domestic_protection", "stance": "support_protection", "policy_update_authority": false, "setting_ids": ["SOLARWORLD_SETTING"], "product_scope": [], "allowed_skills": ["submit_comment", "hearing_response", "targeted_lobby"]},
+    {"id": "machine_tool_assoc", "label": "美国本土机床制造协会", "camp": "interest_group", "group_type": "domestic_protection", "stance": "support_protection", "policy_update_authority": false, "setting_ids": ["MACHINE_TOOL_SETTING"], "product_scope": ["8458.11.00"], "allowed_skills": ["submit_comment", "hearing_response", "targeted_lobby"]},
+    {"id": "soy_export_assoc", "label": "美国农业/大豆出口协会", "camp": "interest_group", "group_type": "export_dependent", "stance": "oppose_tariff", "policy_update_authority": false, "setting_ids": ["SOY_EXPORT_SETTING"], "product_scope": [], "allowed_skills": ["submit_comment", "targeted_lobby"]},
+    {"id": "congress_import_competing", "label": "进口竞争型议员团体", "camp": "congress", "congress_type": "import_competing", "stance": "support_protection", "policy_update_authority": false, "setting_ids": ["CONGRESS_IMPORT_SETTING"], "product_scope": ["8458.11.00", "9018.12.00"], "allowed_skills": ["congressional_letter", "congressional_inquiry"]},
+    {"id": "congress_export_market", "label": "出口市场型议员团体", "camp": "congress", "congress_type": "export_market", "stance": "oppose_tariff", "policy_update_authority": false, "setting_ids": ["CONGRESS_EXPORT_SETTING"], "product_scope": [], "allowed_skills": ["congressional_letter", "congressional_inquiry"]},
+    {"id": "congress_supply_chain", "label": "进口供应链型议员团体", "camp": "congress", "congress_type": "supply_chain", "stance": "oppose_tariff", "policy_update_authority": false, "setting_ids": ["CONGRESS_SUPPLY_SETTING"], "product_scope": ["8528.72.64", "9018.12.00"], "allowed_skills": ["congressional_letter", "congressional_inquiry"]},
+    {"id": "china_gov", "label": "目标国政府（中国政府）", "camp": "target_gov", "stance": "counter_and_consult", "policy_update_authority": false, "setting_ids": ["CHINA_GOV_SETTING"], "product_scope": [], "allowed_skills": ["public_rebuttal", "bilateral_consult", "targeted_retaliation"]},
+    {"id": "committee", "label": "跨部门301委员会", "camp": "gov_decision", "sub_role": "review_committee", "stance": "neutral_review", "policy_update_authority": false, "setting_ids": [], "product_scope": ["8528.72.64", "9018.12.00", "8458.11.00"], "allowed_skills": ["review_question", "review_recommendation"]},
+    {"id": "ustr", "label": "美国贸易代表办公室 USTR", "camp": "gov_decision", "sub_role": "final_authority", "sub_roles": ["initiator", "final_authority"], "stance": "neutral_review", "policy_update_authority": true, "setting_ids": [], "product_scope": ["8528.72.64", "9018.12.00", "8458.11.00"], "allowed_skills": ["initiate_action", "final_decision", "post_adjustment"]}
+  ],
+  "workflow_plan": [
+    {"stage": "01_initiate", "actor_id": "ustr", "skill_code": "initiate_action", "label": "USTR公布301拟议清单立案"},
+    {"stage": "01_initiate", "actor_id": "china_gov", "skill_code": "public_rebuttal", "label": "中方发表公开反驳声明"},
+    {"stage": "02_evaluate", "actor_id": "tcl", "skill_code": "submit_comment", "label": "TCL提交电视删减意见"},
+    {"stage": "02_evaluate", "actor_id": "best_buy", "skill_code": "submit_comment", "label": "Best Buy提交零售消费者意见"},
+    {"stage": "02_evaluate", "actor_id": "mindray", "skill_code": "submit_comment", "label": "Mindray提交超声设备意见"},
+    {"stage": "02_evaluate", "actor_id": "machine_tool_assoc", "skill_code": "submit_comment", "label": "本土机床协会提交保留车床意见"},
+    {"stage": "02_evaluate", "actor_id": "soy_export_assoc", "skill_code": "targeted_lobby", "receivers": ["congress_export_market"], "label": "大豆出口协会定向游说出口型议员"},
+    {"stage": "02_evaluate", "actor_id": "best_buy", "skill_code": "targeted_lobby", "receivers": ["congress_supply_chain"], "label": "Best Buy定向游说供应链型议员"},
+    {"stage": "02_evaluate", "actor_id": "china_gov", "skill_code": "targeted_retaliation", "condition_skill_map": {"baseline": "bilateral_consult", "foreign_retaliation": "targeted_retaliation", "domestic_cost_focus": "bilateral_consult", "retaliation_and_cost": "targeted_retaliation"}, "label": "目标国政府回应（磋商 vs 精准反制）"},
+    {"stage": "02_evaluate", "actor_id": "congress_export_market", "skill_code": "congressional_letter", "receivers": ["ustr", "committee", "soy_export_assoc"], "label": "出口市场型议员向政府发联名信"},
+    {"stage": "02_evaluate", "actor_id": "congress_supply_chain", "skill_code": "congressional_letter", "receivers": ["ustr", "committee", "best_buy", "mindray"], "label": "供应链型议员发信呼吁剔除消费品/缓解医疗负担"},
+    {"stage": "02_evaluate", "actor_id": "congress_import_competing", "skill_code": "congressional_letter", "receivers": ["ustr", "committee", "machine_tool_assoc"], "label": "进口竞争型议员发信敦促保留工业机床关税"},
+    {"stage": "02_evaluate", "actor_id": "committee", "skill_code": "review_question", "label": "301委员会审查提问"},
+    {"stage": "02_evaluate", "actor_id": "mindray", "skill_code": "hearing_response", "label": "Mindray听证答复"},
+    {"stage": "02_evaluate", "actor_id": "committee", "skill_code": "review_recommendation", "label": "301委员会提出逐产品综合建议"},
+    {"stage": "03_decide", "actor_id": "ustr", "skill_code": "final_decision", "label": "USTR逐产品最终模拟拍板"},
+    {"stage": "04_adjust", "actor_id": "mindray", "skill_code": "request_exemption", "label": "Mindray/受损企业提交个案关税豁免申请"},
+    {"stage": "04_adjust", "actor_id": "ustr", "skill_code": "post_adjustment", "label": "USTR后续调整审批"}
+  ],
+  "branch_after_index": 8,
+  "comparison_options": ["foreign_retaliation", "domestic_cost_focus"],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：按原本案例条件推演",
+      "committee_instruction": "逐项评估调查目标关联度、国内成本与替代来源，权衡定性与定量材料，按现实决策原则给出明确倾向性建议，不无故全员待补充。",
+      "foreign_instruction": "本情景下目标国政府优先发出双边磋商信号，避免立即升级全面反制。"
+    },
+    "foreign_retaliation": {
+      "label": "只改「外方回应」：中方明确发出对大豆、汽车精准反制信号",
+      "committee_instruction": "逐项评估调查目标关联度、国内成本与替代来源，权衡定性与定量材料，按现实决策原则给出明确倾向性建议，不无故全员待补充。",
+      "foreign_instruction": "本情景下目标国政府发出明确针对美方大豆、汽车等敏感产业的精准对等反制信号，刺激出口市场利益集团与议员强烈施压。"
+    },
+    "domestic_cost_focus": {
+      "label": "只改「审查权重」：委员会强化国内消费物价与医院成本权衡",
+      "committee_instruction": "重点审查国内消费物价、医院采购成本及供应链切换压力带来的国内经济政治代价；缺资料时必须指出具体决定性缺口，不得以缺乏精确价格模型推诿。",
+      "foreign_instruction": "本情景下目标国政府优先发出双边磋商信号，避免立即升级全面反制。"
+    },
+    "retaliation_and_cost": {
+      "label": "对照：中方精准反制农产品 + 强化国内成本权衡",
+      "committee_instruction": "重点审查国内消费物价、医院采购成本及中方大豆精准反制带来的农业出口州经济政治代价；缺资料时必须指出具体决定性缺口，不得以缺乏精确价格模型推诿。",
+      "foreign_instruction": "本情景下目标国政府发出明确针对美方大豆、汽车等敏感产业的精准对等反制信号，刺激出口市场利益集团与议员强烈施压。"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "f8fa071c-28f6-47dd-82c7-7ed36c81db12",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4759,
+    "completion_tokens": 276,
+    "total_tokens": 5035,
+    "prompt_tokens_details": {
+      "cached_tokens": 2944
+    },
+    "prompt_cache_hit_tokens": 2944,
+    "prompt_cache_miss_tokens": 1815
+  },
+  "content": "{\"simulated\": true, \"actor_id\": \"us_security_hawks_industry\", \"skill_code\": \"targeted_lobby\", \"summary\": \"We urge the National-Security Caucus to back strict EDA controls and close licensing loopholes that could dilute the Entity List.\", \"rationale\": \"• EDA is a near-monopoly U.S. capability central to adversary 5G and AI design; presumption-of-denial licensing should stand firm.\\n• Tiered carve-outs for core 5G chips risk becoming broad loopholes; we seek narrow, auditable TGL criteria tied to national-security review.\\n• Strict enforcement of Section 889 and EAR denial protects domestic defense-telecom suppliers from subsidized competition.\", \"evidence_ids\": [\"HP_DEFENSE\", \"HF01\", \"HF02\", \"HF05\", \"HF09\", \"HF10\"], \"uncertainties\": [\"Scope of any TGL carve-out criteria for 5G chips remains undefined pending ERC implementation.\"], \"policy_state_changed\": false, \"product_requests\": [{\"hts\": \"SEMICONDUCTOR_EDA\", \"request\": \"support_control\"}, {\"hts\": \"CORE_5G_CHIPS\", \"request\": \"amend\"}], \"receivers\": [\"congress_national_security\"]}",
+  "elapsed_seconds": 2.209
+}

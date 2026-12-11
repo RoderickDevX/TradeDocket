@@ -1,0 +1,17 @@
+{
+  "id": "e1d1cef3-fc92-49a9-86b7-3284032c9aa4",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2153,
+    "completion_tokens": 284,
+    "total_tokens": 2437,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152
+    },
+    "prompt_cache_hit_tokens": 1152,
+    "prompt_cache_miss_tokens": 1001
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"us_semi_supplier\",\n  \"skill_code\": \"request_exemption\",\n  \"summary\": \"我方就EDA与光模块同步申请临时通用许可，争取缓冲期保住全球订单。\",\n  \"rationale\": \"• EDA一刀切断供将迫使客户转向海外非美替代品，美企研发营收受损且份额难以追回。\\n• 光模块已获附条件临时许可，我方申请将其转为通用许可并明确非敏感商用流向的合规路径。\\n• 请求ERC在逐案审查中优先处理存量合同，避免美国供应商在缓冲期内被动违约。\",\n  \"evidence_ids\": [\n    \"US_SEMI_SETTING\",\n    \"EF02\",\n    \"S03_BIS_FINAL_DECISION\"\n  ],\n  \"uncertainties\": [\n    \"临时通用许可的适用范围与有效期尚未明确\",\n    \"存量合同是否纳入许可优先处理清单待确认\"\n  ],\n  \"policy_state_changed\": false,\n  \"product_requests\": [\n    {\n      \"hts\": \"SEMICONDUCTOR_EDA\",\n      \"request\": \"license\"\n    },\n    {\n      \"hts\": \"OPTICAL_TRANSCEIVER\",\n      \"request\": \"grace_period\"\n    }\n  ]\n}",
+  "elapsed_seconds": 2.266
+}

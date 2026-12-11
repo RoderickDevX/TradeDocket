@@ -1,0 +1,17 @@
+{
+  "id": "138e85c6-e202-4559-a939-1202a0854d90",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4691,
+    "completion_tokens": 282,
+    "total_tokens": 4973,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 4691
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"china_gov\",\n  \"skill_code\": \"targeted_retaliation\",\n  \"summary\": \"China signals calibrated reciprocal countermeasures against U.S. semiconductor and commercial software suppliers that sever supply, while keeping negotiation channels open.\",\n  \"rationale\": \"• The confidential ERC process and extraterritorial reach over civilian items (consumer OS, rural maintenance) lack due-process legitimacy, justifying proportionate reciprocal signaling.\\n• Targeting U.S. semiconductor and software firms exploits their documented revenue dependence on the Chinese market, creating domestic commercial pressure to narrow the controls.\\n• Retaliation remains a signaling instrument, not formal enactment, preserving room for bilateral consultation.\",\n  \"evidence_ids\": [\n    \"HP_CHINA\",\n    \"HF02\",\n    \"HF07\",\n    \"HF11\",\n    \"HF12\",\n    \"S04_CHINA_GOV_PUBLIC_REBUTTAL\"\n  ],\n  \"uncertainties\": [\n    \"Scope, timing, and legal form of reciprocal countermeasures remain undetermined pending internal review.\",\n    \"Magnitude of U.S. supplier exposure to Chinese countermeasures is not quantified in visible inputs.\"\n  ],\n  \"policy_state_changed\": false,\n  \"retaliation_targets\": [\n    \"U.S. semiconductor suppliers\",\n    \"U.S. commercial software firms\"\n  ]\n}",
+  "elapsed_seconds": 1.659
+}

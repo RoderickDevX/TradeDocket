@@ -1,0 +1,17 @@
+{
+  "id": "1eed6e2f-bb29-489f-b1d2-b0f5961c18ad",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1206,
+    "completion_tokens": 214,
+    "total_tokens": 1420,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1206
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"congress_sponsor\",\n  \"skill_code\": \"legislative_action\",\n  \"summary\": \"两院跨党派议员今日正式提出针对特定光伏与纺织供应链的进口限制法案，进入委员会审议程序。\",\n  \"rationale\": \"• 法案采用可反驳推定进口禁令，聚焦特定光伏多晶硅及纺织上游原料两条供应链，先立框架再定清单。\\n• 跨党派联署可降低后续两院表决阻力，但委员会阶段仍需就举证责任与豁免程序细化条文。\\n• 本步仅为提案与交付审议，制裁尚未生效，最终范围取决于后续修改与总统签署。\",\n  \"evidence_ids\": [\n    \"BF01\"\n  ],\n  \"uncertainties\": [\n    \"委员会具体排期与联署议员名单尚未确认\",\n    \"可反驳推定的举证责任分配与豁免标准待条文细化\"\n  ],\n  \"policy_state_changed\": false\n}",
+  "elapsed_seconds": 1.531
+}

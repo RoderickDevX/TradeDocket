@@ -1,0 +1,412 @@
+{
+  "schema_version": "2.0",
+  "case_id": "section232_steel_aluminum_2018",
+  "title": "2018年美国232条款钢铝国家安全关税",
+  "tool_id": "tariff_301",
+  "simulation_mode": "teaching_simulation",
+  "initial_cutoff": "2018-02-16T23:59:59-05:00",
+  "cutoff_note": "商务部公布232条款钢铝国安调查报告并建议全面加税，引发下游车企、饮料罐业及欧美盟友激烈博弈。",
+  "forbidden_spoilers": [
+    "2018-03-08",
+    "2018-03-23",
+    "2018-06-01",
+    "3月8日",
+    "3月23日",
+    "6月1日",
+    "9704号公告",
+    "9705号公告"
+  ],
+  "products": [
+    {
+      "hts": "7208.39.00",
+      "label": "热轧碳钢及合金钢板材",
+      "category": "official_fact",
+      "origin": "全球主要出口国",
+      "proposed_additional_rate_pct": 25
+    },
+    {
+      "hts": "7219.33.00",
+      "label": "特种冷轧不锈钢板材",
+      "category": "official_fact",
+      "origin": "全球主要出口国",
+      "proposed_additional_rate_pct": 25
+    },
+    {
+      "hts": "7601.10.00",
+      "label": "未锻轧原铝及铝坯料",
+      "category": "official_fact",
+      "origin": "全球主要出口国",
+      "proposed_additional_rate_pct": 10
+    }
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "category": "official_fact",
+      "label": "商务部232调查报告发布",
+      "public_date": "2018-02-16",
+      "text": "美国商务部依据《1962年贸易扩展法》232条款公布钢铁和铝进口国家安全调查报告，认定进口钢铝削弱本土产能利用率，建议总统采取全球统一关税（钢铁至少24%、铝至少7.7%）或国别配额方案。目前总统尚未正式签署公告。"
+    },
+    {
+      "id": "F02",
+      "category": "official_fact",
+      "label": "钢铝进口来源与盟友比重",
+      "public_date": "2018-02-16",
+      "text": "美国进口钢铁和原铝的最大来源地并非单一对手国，加拿大、欧盟、巴西、韩国、墨西哥等安全与贸易盟友占美国钢铝进口的绝大多数份额。"
+    },
+    {
+      "id": "F03",
+      "category": "official_fact",
+      "label": "热轧钢与特种不锈钢供应结构",
+      "public_date": "2018-02-16",
+      "target_products": [
+        "7208.39.00",
+        "7219.33.00"
+      ],
+      "text": "普通碳钢板材在美国本土拥有较多电炉与高炉闲置产能；但部分高规格特种不锈钢及精密合金材长期依赖欧洲和日本钢厂，美国本土难以在短期内足量稳定供应。"
+    },
+    {
+      "id": "F04",
+      "category": "official_fact",
+      "label": "原铝冶炼产能与下游消费",
+      "public_date": "2018-02-16",
+      "target_products": [
+        "7601.10.00"
+      ],
+      "text": "美国本土原铝冶炼厂数量近年大幅缩减，本土原铝产量远低于饮料罐、航空和汽车轻量化产业的总需求，高度依赖加拿大水电低成本原铝进口。"
+    },
+    {
+      "id": "F05",
+      "category": "official_fact",
+      "label": "盟友与贸易伙伴反制预警",
+      "public_date": "2018-02-16",
+      "text": "欧盟与加拿大官员公开表示，若美方以国家安全为由对盟友钢铝加税，将迅速依据WTO保障措施规则对美国威士忌、摩托车、农产品等标志性出口商品实施对等再平衡关税。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "AISI_SETTING",
+      "category": "teaching_setting",
+      "owner": "us_steel_assoc",
+      "label": "美国钢铁制造商协会设定",
+      "text": "美国钢铁制造商协会（国内生产保护类）强烈支持全面加征25%钢铁关税且不应设宽泛国别豁免，以将美国本土钢厂产能利用率恢复至80%以上并维护国防工业基础。"
+    },
+    {
+      "id": "AUTO_CAN_SETTING",
+      "category": "teaching_setting",
+      "owner": "downstream_metal_users",
+      "label": "汽车与饮料罐下游用钢用铝联盟设定",
+      "text": "美国汽车政策委员会与饮料罐协会（进口投入依赖类）警告全面加征25%钢税和10%铝税将推高整车制造成本与食品饮料包装售价，且美国下游用钢就业人数远超上游炼钢业。"
+    },
+    {
+      "id": "BOURBON_SETTING",
+      "category": "teaching_setting",
+      "owner": "us_distillers_farm",
+      "label": "美国威士忌与农产品出口协会设定",
+      "text": "美国蒸馏酒与农产品出口协会（出口市场依赖类）高度担忧欧盟和加拿大对肯塔基波本威士忌、摩托车及农产品实施精准报复，呼吁对盟友予以豁免。"
+    },
+    {
+      "id": "CONG_STEEL_SETTING",
+      "category": "teaching_setting",
+      "owner": "congress_steel_caucus",
+      "label": "钢铁产区议员团体设定",
+      "text": "来自宾夕法尼亚、俄亥俄、印第安纳等钢铁产区的议员团体力挺232国安关税，反对给主要出口国留下绕道转口漏洞。"
+    },
+    {
+      "id": "CONG_FARM_AUTO_SETTING",
+      "category": "teaching_setting",
+      "owner": "congress_export_users",
+      "label": "农业与制造业出口州议员团体设定",
+      "text": "来自农业出口州与汽车制造州的议员联名提醒白宫警惕盟友报复与下游涨价，敦促建立透明的产品排除与盟友豁免机制。"
+    },
+    {
+      "id": "EU_CA_SETTING",
+      "category": "teaching_setting",
+      "owner": "allied_govs",
+      "label": "欧盟与加拿大政府设定",
+      "text": "欧盟与加拿大政府驳斥盟友钢铝威胁美国国安的说法，要求无条件永久豁免，同时备妥针对美国波本威士忌、摩托车和农产品的对等报复清单。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "us_steel_assoc",
+      "label": "美国钢铁制造商协会（AISI）",
+      "camp": "interest_group",
+      "group_type": "domestic_protection",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "AISI_SETTING"
+      ],
+      "product_scope": [
+        "7208.39.00",
+        "7219.33.00"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "downstream_metal_users",
+      "label": "美国汽车与饮料罐下游用钢用铝联盟",
+      "camp": "interest_group",
+      "group_type": "import_input",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "AUTO_CAN_SETTING"
+      ],
+      "product_scope": [
+        "7208.39.00",
+        "7219.33.00",
+        "7601.10.00"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "us_distillers_farm",
+      "label": "美国威士忌与农产品出口协会",
+      "camp": "interest_group",
+      "group_type": "export_dependent",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "BOURBON_SETTING"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "submit_comment",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "congress_steel_caucus",
+      "label": "钢铁产区进口竞争型议员团体",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CONG_STEEL_SETTING"
+      ],
+      "product_scope": [
+        "7208.39.00",
+        "7219.33.00"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "congress_export_users",
+      "label": "农业与制造业州出口/供应链议员团体",
+      "camp": "congress",
+      "congress_type": "export_market",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CONG_FARM_AUTO_SETTING"
+      ],
+      "product_scope": [
+        "7219.33.00",
+        "7601.10.00"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "allied_govs",
+      "label": "受波及贸易伙伴政府（欧盟/加拿大）",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EU_CA_SETTING"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "commerce_232_team",
+      "label": "商务部与国防部232跨部门审查小组",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "7208.39.00",
+        "7219.33.00",
+        "7601.10.00"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "white_house_trade",
+      "label": "白宫与总统贸易决策团队",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "7208.39.00",
+        "7219.33.00",
+        "7601.10.00"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "white_house_trade",
+      "skill_code": "initiate_action",
+      "label": "商务部232钢铝报告呈交白宫启动决策"
+    },
+    {
+      "stage": "01_initiate",
+      "actor_id": "allied_govs",
+      "skill_code": "public_rebuttal",
+      "label": "欧盟与加拿大发表声明反对国安理由"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "us_steel_assoc",
+      "skill_code": "submit_comment",
+      "label": "钢铁协会提交全面25%关税支持意见"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "downstream_metal_users",
+      "skill_code": "submit_comment",
+      "label": "下游车企与饮料罐联盟提交成本冲击意见"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "us_distillers_farm",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "congress_export_users"
+      ],
+      "label": "出口协会游说国会警惕盟友报复"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "allied_govs",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "ally_retaliation": "targeted_retaliation",
+        "downstream_cost_focus": "bilateral_consult"
+      },
+      "label": "盟友政府回应（豁免谈判 vs 报复清单）"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "congress_steel_caucus",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "white_house_trade",
+        "commerce_232_team",
+        "us_steel_assoc"
+      ],
+      "label": "钢铁州议员致信支持全面加税"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "congress_export_users",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "white_house_trade",
+        "commerce_232_team",
+        "downstream_metal_users"
+      ],
+      "label": "出口与下游州议员呼吁豁免盟友与特种材"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "commerce_232_team",
+      "skill_code": "review_question",
+      "label": "跨部门审查小组追问本土特种钢与原铝产能缺口"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "downstream_metal_users",
+      "skill_code": "hearing_response",
+      "label": "下游联盟答复特种不锈钢与原铝替代瓶颈"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "commerce_232_team",
+      "skill_code": "review_recommendation",
+      "label": "跨部门审查小组提交国安与豁免平衡建议"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "white_house_trade",
+      "skill_code": "final_decision",
+      "label": "白宫作出232钢铝关税最终拍板"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "downstream_metal_users",
+      "skill_code": "request_exemption",
+      "label": "下游企业就本土缺货特种钢材申请排除"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "white_house_trade",
+      "skill_code": "post_adjustment",
+      "label": "商务部与白宫批复产品排除与国别配额安排"
+    }
+  ],
+  "branch_after_index": 5,
+  "comparison_options": [
+    "ally_retaliation",
+    "downstream_cost_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：以国安产能恢复与盟友磋商并重",
+      "committee_instruction": "权衡国防基础产能利用率目标、本土特种材与原铝供应缺口以及盟友关系，给出逐项明确建议。",
+      "foreign_instruction": "欧盟与加拿大优先寻求双边磋商与自愿出口限制或国别豁免，暂缓宣布报复清单。"
+    },
+    "ally_retaliation": {
+      "label": "只改「外方回应」：欧盟与加拿大亮出威士忌/摩托车/农产品反制清单",
+      "committee_instruction": "权衡国防产能目标与盟友精准报复对美国关键选区出口造成的政治经济反噬。",
+      "foreign_instruction": "欧盟与加拿大公开针对美国波本威士忌、摩托车、橙汁与农产品的精准对等报复清单，强硬施压豁免。"
+    },
+    "downstream_cost_focus": {
+      "label": "只改「审查权重」：强化下游汽车与包装制造业成本评估",
+      "committee_instruction": "重点评估25%钢税与10%铝税对下游汽车制造、饮料包装及特种不锈钢供应断链的国内成本冲击。",
+      "foreign_instruction": "欧盟与加拿大优先寻求双边磋商与国别豁免，暂缓宣布报复清单。"
+    }
+  },
+  "history_file": "evaluation/section232_steel_aluminum_2018_historical_results.json"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "c9aac84f-4cfb-4458-b282-28ffa6334690",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 14686,
+    "completion_tokens": 274,
+    "total_tokens": 14960,
+    "prompt_tokens_details": {
+      "cached_tokens": 3712
+    },
+    "prompt_cache_hit_tokens": 3712,
+    "prompt_cache_miss_tokens": 10974
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"oft\",\n  \"skill_code\": \"post_adjustment\",\n  \"summary\": \"批复康瑞医疗超声仪附条件豁免个案申请，明确临床急需型号清单与申请程序。\",\n  \"adjustment_action\": \"approve_exemption\",\n  \"trigger_re_evaluation\": false,\n  \"product_adjustments\": [\n    {\n      \"hts\": \"TARIFF_ITEM_03\"\n    }\n  ],\n  \"rationale\": \"• 最终决定已对超声仪设附条件豁免，康瑞申请符合该框架，批复个案豁免不改变整体决定。\\n• 申请聚焦临床急需型号，与FMDA认证约束及公共医疗预算保护目标一致，可避免税负转嫁患者。\\n• 豁免条件与型号清单由OFT会同卫生主管部门核定，申请程序即日公布，不涉及其他税目调整。\",\n  \"evidence_ids\": [\n    \"AF09\",\n    \"AF02\",\n    \"S15_KANGRUI_MEDICAL_HEARING_RESPONSE\",\n    \"S17_OFT_FINAL_DECISION\",\n    \"S18_KANGRUI_MEDICAL_REQUEST_EXEMPTION\"\n  ],\n  \"policy_state_changed\": true\n}",
+  "elapsed_seconds": 1.534
+}

@@ -1,0 +1,17 @@
+{
+  "category": "historical_comparison",
+  "purpose": "Held-out ground truth unlocked only after paired branches are locked; never fed to agents.",
+  "source": "Indonesia ESDM Regulation No. 11/2019 (effective Jan 1, 2020): banned all unprocessed nickel ore exports without interim export exemptions, instead introducing domestic benchmark pricing (HPM); EU filed WTO DS592 and won the panel ruling in Nov 2022, which Indonesia appealed.",
+  "official_url": "https://www.wto.org/english/tratop_e/dispu_e/cases_e/ds592_e.htm",
+  "products": {
+    "ID_RAW_NICKEL_LOW_GRADE": {
+      "result": "Strictly banned from export effective Jan 1, 2020 (no export quota exemption granted)",
+      "source_locator": "ESDM Regulation No. 11/2019 & WTO DS592"
+    },
+    "ID_RAW_NICKEL_HIGH_GRADE": {
+      "result": "Strictly banned from raw export; domestic smelting mandatory",
+      "source_locator": "ESDM Regulation No. 11/2019 & WTO DS592"
+    }
+  },
+  "boundary": "Held-out historical ground truth for post-lock human evaluation only; strictly sealed from agent inputs."
+}

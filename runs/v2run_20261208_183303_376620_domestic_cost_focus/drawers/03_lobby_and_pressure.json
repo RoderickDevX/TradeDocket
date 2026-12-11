@@ -1,0 +1,257 @@
+[
+  {
+    "id": "S08_SOY_EXPORT_ASSOC_TARGETED_LOBBY",
+    "drawer": "03_lobby_and_pressure",
+    "info_type": "定向游说与政治施压",
+    "speaker": "soy_export_assoc",
+    "speaker_camp": "interest_group",
+    "step": 8,
+    "stage": "02_evaluate",
+    "skill_code": "targeted_lobby",
+    "visibility": "targeted_lobby",
+    "published": false,
+    "receivers": [
+      "congress_export_market"
+    ],
+    "evidence_ids": [
+      "P_SOY_EXPORT",
+      "F07",
+      "F02",
+      "F04"
+    ],
+    "summary": "We urge the Export-Market Caucus to press USTR for a calibrated approach that avoids triggering soybean retaliation while keeping the Section 301 process intact.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "soy_export_assoc",
+      "skill_code": "targeted_lobby",
+      "summary": "We urge the Export-Market Caucus to press USTR for a calibrated approach that avoids triggering soybean retaliation while keeping the Section 301 process intact.",
+      "rationale": "• MOFCOM's proposed 25% tariff on U.S. soybeans (F07) directly exposes our growers and exporters, so escalation risk must be weighed in list design.\n• We ask the Caucus to advocate for targeted subheading choices and a negotiated channel, not blanket escalation.\n• Our role is advocacy only; we do not assert that any tariff is enacted or effective.",
+      "evidence_ids": [
+        "P_SOY_EXPORT",
+        "F07",
+        "F02",
+        "F04"
+      ],
+      "uncertainties": [
+        "Whether USTR will adjust the proposed list or rate in response to retaliation risk.",
+        "Timing and scope of any final U.S. determination and China's corresponding response."
+      ],
+      "policy_state_changed": false,
+      "receivers": [
+        "congress_export_market"
+      ]
+    }
+  },
+  {
+    "id": "S09_BEST_BUY_TARGETED_LOBBY",
+    "drawer": "03_lobby_and_pressure",
+    "info_type": "定向游说与政治施压",
+    "speaker": "best_buy",
+    "speaker_camp": "interest_group",
+    "step": 9,
+    "stage": "02_evaluate",
+    "skill_code": "targeted_lobby",
+    "visibility": "targeted_lobby",
+    "published": false,
+    "receivers": [
+      "congress_supply_chain"
+    ],
+    "evidence_ids": [
+      "P_BESTBUY",
+      "F02",
+      "F03",
+      "F08",
+      "F13"
+    ],
+    "summary": "Best Buy asks the Supply-Chain Caucus to back deleting flat-panel TVs and thermostats from the proposed list to shield U.S. households.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "best_buy",
+      "skill_code": "targeted_lobby",
+      "summary": "Best Buy asks the Supply-Chain Caucus to back deleting flat-panel TVs and thermostats from the proposed list to shield U.S. households.",
+      "rationale": "• As importer of record, our duty cost passes through to U.S. household prices, a Section 304(b) disproportionate-harm factor.\n• Finished TV assembly is not a 'Made in China 2025' frontier sector and U.S. assembly capacity is negligible, so the duty cannot redirect sourcing.\n• Thermostats are retail household goods and intermediate components for U.S. manufacturers, compounding pass-through.",
+      "evidence_ids": [
+        "P_BESTBUY",
+        "F02",
+        "F03",
+        "F08",
+        "F13"
+      ],
+      "uncertainties": [
+        "Whether USTR will retain, remove, or add these subheadings after comments and hearings.",
+        "The final additional rate and any product exclusions."
+      ],
+      "policy_state_changed": false,
+      "product_requests": [
+        {
+          "hts": "8528.72.64",
+          "request": "delete"
+        },
+        {
+          "hts": "9032.10.00",
+          "request": "delete"
+        }
+      ],
+      "receivers": [
+        "congress_supply_chain"
+      ]
+    }
+  },
+  {
+    "id": "S11_CONGRESS_EXPORT_MARKET_CONGRESSIONAL_LETTER",
+    "drawer": "03_lobby_and_pressure",
+    "info_type": "定向游说与政治施压",
+    "speaker": "congress_export_market",
+    "speaker_camp": "congress",
+    "step": 11,
+    "stage": "02_evaluate",
+    "skill_code": "congressional_letter",
+    "visibility": "congress_pressure",
+    "published": false,
+    "receivers": [
+      "ustr",
+      "committee",
+      "soy_export_assoc"
+    ],
+    "evidence_ids": [
+      "P_CONG_EXPORT",
+      "F07",
+      "F02",
+      "F04"
+    ],
+    "summary": "We urge USTR to calibrate the proposed list to avoid triggering soybean retaliation while preserving the Section 301 process.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "congress_export_market",
+      "skill_code": "congressional_letter",
+      "summary": "We urge USTR to calibrate the proposed list to avoid triggering soybean retaliation while preserving the Section 301 process.",
+      "rationale": "• MOFCOM's proposed 25% tariff on U.S. soybeans (F07) directly threatens farm-belt export revenue, so list design must weigh escalation risk.\n• We advocate targeted subheading choices and a negotiated channel rather than blanket escalation.\n• This is procedural advocacy only; no tariff is enacted or effective.",
+      "evidence_ids": [
+        "P_CONG_EXPORT",
+        "F07",
+        "F02",
+        "F04"
+      ],
+      "uncertainties": [
+        "Whether USTR will adjust the proposed list or rate in response to retaliation risk.",
+        "Timing and scope of any final U.S. determination and China's corresponding response."
+      ],
+      "policy_state_changed": false,
+      "receivers": [
+        "ustr",
+        "committee",
+        "soy_export_assoc"
+      ]
+    }
+  },
+  {
+    "id": "S12_CONGRESS_SUPPLY_CHAIN_CONGRESSIONAL_LETTER",
+    "drawer": "03_lobby_and_pressure",
+    "info_type": "定向游说与政治施压",
+    "speaker": "congress_supply_chain",
+    "speaker_camp": "congress",
+    "step": 12,
+    "stage": "02_evaluate",
+    "skill_code": "congressional_letter",
+    "visibility": "congress_pressure",
+    "published": false,
+    "receivers": [
+      "ustr",
+      "committee",
+      "best_buy",
+      "mindray",
+      "us_pharma_hospital_assoc"
+    ],
+    "evidence_ids": [
+      "P_CONG_SUPPLY",
+      "F02",
+      "F03",
+      "F08",
+      "F09",
+      "F12",
+      "F13",
+      "S09_BEST_BUY_TARGETED_LOBBY",
+      "S06_US_PHARMA_HOSPITAL_ASSOC_SUBMIT_COMMENT"
+    ],
+    "summary": "We urge USTR to weigh removing TVs, insulin, ultrasound, and thermostats from the proposed list given disproportionate U.S. consumer and patient harm.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "congress_supply_chain",
+      "skill_code": "congressional_letter",
+      "summary": "We urge USTR to weigh removing TVs, insulin, ultrasound, and thermostats from the proposed list given disproportionate U.S. consumer and patient harm.",
+      "rationale": "• Section 304(b) expressly invites comment on disproportionate harm to U.S. consumers and small businesses; these four subheadings concentrate that risk in household budgets, hospitals, and pharmacies.\n• TVs and thermostats lack viable near-term domestic substitution, while insulin and ultrasound face FDA clearance and clinical-validation lead times that block prompt sourcing shifts.\n• We take no position on CNC lathes, where viable U.S. and allied alternatives exist.",
+      "evidence_ids": [
+        "P_CONG_SUPPLY",
+        "F02",
+        "F03",
+        "F08",
+        "F09",
+        "F12",
+        "F13",
+        "S09_BEST_BUY_TARGETED_LOBBY",
+        "S06_US_PHARMA_HOSPITAL_ASSOC_SUBMIT_COMMENT"
+      ],
+      "uncertainties": [
+        "Whether USTR will retain, remove, or add these subheadings after comments and hearings.",
+        "The final additional rate and any product exclusions."
+      ],
+      "policy_state_changed": false,
+      "receivers": [
+        "ustr",
+        "committee",
+        "best_buy",
+        "mindray",
+        "us_pharma_hospital_assoc"
+      ]
+    }
+  },
+  {
+    "id": "S13_CONGRESS_IMPORT_COMPETING_CONGRESSIONAL_LETTER",
+    "drawer": "03_lobby_and_pressure",
+    "info_type": "定向游说与政治施压",
+    "speaker": "congress_import_competing",
+    "speaker_camp": "congress",
+    "step": 13,
+    "stage": "02_evaluate",
+    "skill_code": "congressional_letter",
+    "visibility": "congress_pressure",
+    "published": false,
+    "receivers": [
+      "ustr",
+      "committee",
+      "machine_tool_assoc"
+    ],
+    "evidence_ids": [
+      "P_CONG_IMPORT",
+      "F02",
+      "F10",
+      "F13",
+      "S07_MACHINE_TOOL_ASSOC_SUBMIT_COMMENT"
+    ],
+    "summary": "We urge USTR to retain the proposed 25% duty on CNC lathes and thermostats to protect import-competing U.S. manufacturers.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "congress_import_competing",
+      "skill_code": "congressional_letter",
+      "summary": "We urge USTR to retain the proposed 25% duty on CNC lathes and thermostats to protect import-competing U.S. manufacturers.",
+      "rationale": "• CNC lathes and industrial controls map directly to the investigated industrial-policy practices, and viable U.S., German, Japanese, and South Korean alternatives let the duty redirect sourcing without household harm.\n• Retaining these subheadings supports domestic machine-tool and control capacity in our districts while the comment record weighs retail pass-through concerns.\n• We ask the Committee to distinguish these industrial inputs from consumer and medical goods when shaping the final list.",
+      "evidence_ids": [
+        "P_CONG_IMPORT",
+        "F02",
+        "F10",
+        "F13",
+        "S07_MACHINE_TOOL_ASSOC_SUBMIT_COMMENT"
+      ],
+      "uncertainties": [
+        "Whether USTR will retain, remove, or add these subheadings after comments and hearings.",
+        "The final additional rate and any product exclusions."
+      ],
+      "policy_state_changed": false,
+      "receivers": [
+        "ustr",
+        "committee",
+        "machine_tool_assoc"
+      ]
+    }
+  }
+]

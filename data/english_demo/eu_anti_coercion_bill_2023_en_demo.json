@@ -1,0 +1,269 @@
+{
+  "schema_version": "2.0",
+  "case_id": "eu_anti_coercion_bill_2023_en_demo",
+  "title": "2023 EU Anti-Coercion Instrument (ACI) Regulation",
+  "tool_id": "congress_bill",
+  "simulation_mode": "teaching_simulation",
+  "language": "en",
+  "jurisdiction_meta": {
+    "initiator_country_en": "EU",
+    "target_country_en": "third-country"
+  },
+  "initial_cutoff": "2023-06-06T23:59:59+02:00",
+  "cutoff_note": "On June 6, 2023, the European Parliament INTA Committee and Council presidency finalized trilogue negotiations on the EU Anti-Coercion Instrument (ACI), entering final legislative adoption debates over Council QMV voting thresholds, last-resort safeguards, and services/procurement/IP retaliation powers.",
+  "forbidden_spoilers": [
+    "2023-10-03",
+    "2023-10-23",
+    "2023-11-22",
+    "2023-12-27",
+    "2023/2675",
+    "578 votes",
+    "entered into force December 27"
+  ],
+  "products": [
+    {
+      "hts": "EU_ACI_TARIFF_QUOTA",
+      "label": "Retaliatory Tariffs & Quota Powers",
+      "category": "official_fact",
+      "origin": "Third-Country Targets",
+      "proposed_additional_rate_pct": 0
+    },
+    {
+      "hts": "EU_ACI_SERVICES_PROCUREMENT_IP",
+      "label": "Services, Procurement & IP Remedies",
+      "category": "official_fact",
+      "origin": "Third-Country Targets",
+      "proposed_additional_rate_pct": 0
+    }
+  ],
+  "facts": [
+    {
+      "id": "BF01",
+      "category": "official_fact",
+      "public_date": "2023-06-06",
+      "label": "EU Parliament and Council Finalize ACI Legislative Text",
+      "text": "Designed to deter third-country economic coercion against the EU or its Member States, the draft Anti-Coercion Instrument empowers the bloc—after diplomatic engagement fails—to deploy tariffs, quotas, public-procurement exclusions, and services, investment, and intellectual-property restrictions."
+    },
+    {
+      "id": "BF02",
+      "category": "official_fact",
+      "public_date": "2023-06-06",
+      "target_products": [
+        "EU_ACI_TARIFF_QUOTA",
+        "EU_ACI_SERVICES_PROCUREMENT_IP"
+      ],
+      "label": "Governance Thresholds and Last-Resort Safeguard Debate",
+      "text": "France and strategic-autonomy advocates seek swift Commission response authority for credible deterrence; German export industry (BDI) and Nordic free-trade states warn against protectionist drift and foreign retaliation, insisting that Council qualified-majority voting (QMV), mandatory diplomatic outreach, and EU business-harm assessments govern any deployment."
+    }
+  ],
+  "settings": [
+    {
+      "id": "EU_STRAT_AUTO_SET",
+      "category": "teaching_setting",
+      "owner": "eu_strategic_autonomy_coalition",
+      "label": "EU Strategic Autonomy Industrial Coalition",
+      "text": "European strategic-industry advocates (domestic protection) press for rapid enactment of robust ACI tariff, procurement, and IP retaliation powers to deter foreign coercion."
+    },
+    {
+      "id": "EU_BDI_EXPORT_SET",
+      "category": "teaching_setting",
+      "owner": "eu_export_industry_bdi",
+      "label": "European Export Industry & BDI Alliance",
+      "text": "Export-oriented European manufacturers (import-input) accept deterrence in principle but lobby intensely for strict Council QMV oversight, last-resort limits, and European business-harm exemption clauses."
+    },
+    {
+      "id": "EP_INTA_SET",
+      "category": "teaching_setting",
+      "owner": "eu_parliament_inta",
+      "label": "European Parliament INTA Committee",
+      "text": "Cross-party trade lawmakers in the European Parliament push to enact the ACI swiftly while balancing strong deterrence with WTO-compliant procedural safeguards."
+    },
+    {
+      "id": "FOREIGN_PARTNERS_ACI_SET",
+      "category": "teaching_setting",
+      "owner": "foreign_trading_partners",
+      "label": "Major Third-Country Trading Partners",
+      "text": "Major non-EU trading partners caution Brussels against unilateral coercion determinations outside the WTO, warning of reciprocal market-access restrictions if misused."
+    }
+  ],
+  "actors": [
+    {
+      "id": "eu_export_industry_bdi",
+      "label": "EU Export Industry Assoc. (BDI)",
+      "camp": "interest_group",
+      "group_type": "import_input",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EU_BDI_EXPORT_SET"
+      ],
+      "product_scope": [
+        "EU_ACI_TARIFF_QUOTA",
+        "EU_ACI_SERVICES_PROCUREMENT_IP"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "eu_strategic_autonomy_coalition",
+      "label": "EU Strategic Autonomy Coalition",
+      "camp": "interest_group",
+      "group_type": "domestic_protection",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EU_STRAT_AUTO_SET"
+      ],
+      "product_scope": [
+        "EU_ACI_TARIFF_QUOTA",
+        "EU_ACI_SERVICES_PROCUREMENT_IP"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "eu_parliament_inta",
+      "label": "EU Parliament (INTA Committee)",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EP_INTA_SET"
+      ],
+      "product_scope": [
+        "EU_ACI_TARIFF_QUOTA",
+        "EU_ACI_SERVICES_PROCUREMENT_IP"
+      ],
+      "allowed_skills": [
+        "legislative_action",
+        "congressional_inquiry",
+        "congressional_letter"
+      ]
+    },
+    {
+      "id": "foreign_trading_partners",
+      "label": "Third-Country Partners (Target)",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "FOREIGN_PARTNERS_ACI_SET"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "eu_council_commission",
+      "label": "EU Council & Commission (Final Auth.)",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "review_committee",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "EU_ACI_TARIFF_QUOTA",
+        "EU_ACI_SERVICES_PROCUREMENT_IP"
+      ],
+      "allowed_skills": [
+        "review_recommendation",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "eu_parliament_inta",
+      "skill_code": "legislative_action",
+      "label": "EP INTA advances final Anti-Coercion Instrument legislative draft"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_strategic_autonomy_coalition",
+      "skill_code": "submit_comment",
+      "label": "Strategic autonomy coalition backs full tariff, procurement & IP powers"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_export_industry_bdi",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "eu_parliament_inta"
+      ],
+      "label": "EU export industry lobbies INTA for Council QMV and last-resort limits"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "foreign_trading_partners",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "public_rebuttal",
+        "foreign_preemptive_warning": "targeted_retaliation",
+        "export_safeguard_focus": "public_rebuttal"
+      },
+      "label": "Third-country response (WTO skepticism vs. reciprocal market-access warning)"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_parliament_inta",
+      "skill_code": "legislative_action",
+      "label": "European Parliament debates safeguard amendments and votes on ACI"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "eu_council_commission",
+      "skill_code": "final_decision",
+      "label": "Council & Commission enact ACI regulation and governance rules"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "eu_export_industry_bdi",
+      "skill_code": "request_exemption",
+      "label": "EU exporters request stakeholder-harm screening and exemption guidance"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "eu_council_commission",
+      "skill_code": "post_adjustment",
+      "label": "Commission issues ACI diplomatic-outreach and impact-assessment guidelines"
+    }
+  ],
+  "branch_after_index": 3,
+  "comparison_options": [
+    "foreign_preemptive_warning",
+    "export_safeguard_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "Baseline: Enact full ACI deterrence toolkit with Council QMV & last-resort safeguards",
+      "committee_instruction": "Enact credible EU anti-coercion powers spanning tariffs, services, procurement, and IP while embedding Council QMV determination and diplomatic-outreach safeguards.",
+      "foreign_instruction": "Third-country partners question unilateral enforcement outside WTO dispute settlement without threatening immediate retaliation."
+    },
+    "foreign_preemptive_warning": {
+      "label": "Counterfactual (Reciprocal Warning): Partners warn of immediate procurement retaliation",
+      "committee_instruction": "Weigh explicit third-country threats of reciprocal procurement and market-access retaliation when calibrating ACI triggers and safeguards.",
+      "foreign_instruction": "Major trading partners warn they will immediately impose reciprocal procurement and market-access exclusions on European firms if the EU invokes ACI unilaterally."
+    },
+    "export_safeguard_focus": {
+      "label": "Counterfactual (Export Safeguard Weight): Tighten business-harm exemptions & QMV checks",
+      "committee_instruction": "Prioritize German and Nordic exporter concerns by strengthening amendment safeguards, mandatory economic-harm exemptions, and strict Council oversight.",
+      "foreign_instruction": "Third-country partners question unilateral enforcement outside WTO dispute settlement."
+    }
+  },
+  "history_file": "evaluation/eu_anti_coercion_bill_2023_en_historical_results.json"
+}

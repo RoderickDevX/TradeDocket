@@ -1,0 +1,17 @@
+{
+  "id": "13fabb47-0a08-404a-8dde-9768b08c1f84",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 10446,
+    "completion_tokens": 285,
+    "total_tokens": 10731,
+    "prompt_tokens_details": {
+      "cached_tokens": 6272
+    },
+    "prompt_cache_hit_tokens": 6272,
+    "prompt_cache_miss_tokens": 4174
+  },
+  "content": "{\"simulated\": true, \"actor_id\": \"mindray\", \"skill_code\": \"request_exemption\", \"summary\": \"Mindray requests an item-specific exclusion for medical ultrasound scanners (9018.12.00), citing disproportionate harm to U.S. hospitals and blocked near-term sourcing shifts.\", \"rationale\": \"• FDA clearance and clinical-validation lead times prevent any prompt sourcing shift, so the duty cannot effectively redirect conduct while it burdens U.S. hospital budgets.\\n• Section 304(b) expressly weighs disproportionate harm to U.S. interests; ultrasound concentrates that risk in patient-facing care costs borne by U.S. importers of record.\\n• We align with allied medical and congressional commenters and take no position on industrial subheadings.\", \"evidence_ids\": [\"P_MINDRAY\", \"F02\", \"F03\", \"F09\", \"S15_MINDRAY_HEARING_RESPONSE\", \"S06_US_PHARMA_HOSPITAL_ASSOC_SUBMIT_COMMENT\"], \"uncertainties\": [\"Whether USTR will grant an item-specific exclusion for 9018.12.00 in any final determination.\", \"The final additional rate and the scope of any product exclusions.\"], \"policy_state_changed\": false, \"product_requests\": [{\"hts\": \"9018.12.00\", \"request\": \"exempt\"}]}",
+  "elapsed_seconds": 2.024
+}

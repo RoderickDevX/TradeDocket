@@ -1,0 +1,18 @@
+{
+  "schema_version": "2.0",
+  "run_id": "v2run_20261208_215541_503341",
+  "case_id": "tariff_anonymized_eval",
+  "case_fingerprint": "fbc1aaba9932a2ae177ae603ef49f05d53d220b3c172d9bb26b08e4112b2b643",
+  "tool_id": "tariff_301",
+  "simulation_mode": "strict_cutoff_eval",
+  "condition": "baseline",
+  "model_name": "deepseek-flash",
+  "locked": true,
+  "parent_run_id": null,
+  "branch_point_sha256": "e445750828b8ad7c79ef3a8e04222cd65255d6deece1b3c3d32e8b5f6e8becb2",
+  "created_at": "2026-12-08T21:55:41+08:00",
+  "updated_at": "2026-12-08T21:57:16+08:00",
+  "step_count": 19,
+  "runtime_status": "completed",
+  "locked_at": "2026-12-08T21:57:16+08:00"
+}

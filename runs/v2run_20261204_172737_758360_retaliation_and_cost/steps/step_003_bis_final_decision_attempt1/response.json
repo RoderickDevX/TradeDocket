@@ -1,0 +1,17 @@
+{
+  "id": "93531bb4-5b44-4419-8b7a-b4691fe0fabd",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2704,
+    "completion_tokens": 379,
+    "total_tokens": 3083,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 2448
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"bis\",\n  \"skill_code\": \"final_decision\",\n  \"summary\": \"拍板：EDA从严列入清单立即生效，光模块附条件临时许可缓冲，兼顾安全与美企份额。\",\n  \"product_decisions\": [\n    {\n      \"hts\": \"SEMICONDUCTOR_EDA\",\n      \"outcome\": \"list_entity\",\n      \"rationale\": \"EDA与国家安全目标关联最紧，从严管控可卡住目标实体高端设计能力；美企份额流失风险由后续个案许可缓冲。\",\n      \"policy_effectiveness\": \"直接限制目标实体获取高端芯片设计工具，与立项安全目标高度契合。\",\n      \"domestic_costs\": \"美国EDA供应商短期营收承压，但替代来源有限，份额流失可控。\",\n      \"evidence_ids\": [\n        \"EF01\",\n        \"EF02\"\n      ],\n      \"remaining_gaps\": []\n    },\n    {\n      \"hts\": \"OPTICAL_TRANSCEIVER\",\n      \"outcome\": \"conditional_license\",\n      \"rationale\": \"商用光模块属非敏感部件，一刀切将致美供应商丢失全球份额；设临时通用许可缓冲，逐案审查敏感终端用途。\",\n      \"policy_effectiveness\": \"对敏感用途保留管控，对商用非敏感流向放行，精准度更高。\",\n      \"domestic_costs\": \"避免美国供应商因断供丢失全球份额，缓冲期内可调整供应链。\",\n      \"evidence_ids\": [\n        \"EF01\",\n        \"EF02\"\n      ],\n      \"remaining_gaps\": []\n    }\n  ],\n  \"evidence_ids\": [\n    \"EF01\",\n    \"EF02\"\n  ],\n  \"policy_state_changed\": true\n}",
+  "elapsed_seconds": 1.406
+}

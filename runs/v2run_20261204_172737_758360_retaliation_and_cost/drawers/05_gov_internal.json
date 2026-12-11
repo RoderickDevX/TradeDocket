@@ -1,0 +1,190 @@
+[
+  {
+    "id": "S01_BIS_INITIATE_ACTION",
+    "drawer": "05_gov_internal",
+    "info_type": "政府内部审查或正式决定",
+    "speaker": "bis",
+    "speaker_camp": "gov_decision",
+    "step": 1,
+    "stage": "01_initiate",
+    "skill_code": "initiate_action",
+    "visibility": "gov_internal",
+    "published": false,
+    "receivers": [],
+    "evidence_ids": [
+      "EF01",
+      "EF02"
+    ],
+    "summary": "BIS启动内部安全评估，拟将特定外国通信与科技实体列入实体清单，程序保密、不预告。",
+    "payload": {
+      "simulated": true,
+      "actor_id": "bis",
+      "skill_code": "initiate_action",
+      "summary": "BIS启动内部安全评估，拟将特定外国通信与科技实体列入实体清单，程序保密、不预告。",
+      "rationale": "• 基于国家安全与外交政策评估，先内部立项、不公开预告，避免打草惊蛇。\n• 走ERC跨部门保密审查路径，公告即刻生效，保留后续许可与临时通用许可弹性。\n• 本步仅启动评估，最终清单与生效不由BIS单方拍板。",
+      "evidence_ids": [
+        "EF01",
+        "EF02"
+      ],
+      "uncertainties": [
+        "具体拟列实体名单与产品范围尚未在抽屉中明确",
+        "ERC跨部门意见与最终审查时间表待核实"
+      ],
+      "policy_state_changed": false
+    }
+  },
+  {
+    "id": "S02_ERC_REVIEW_RECOMMENDATION",
+    "drawer": "05_gov_internal",
+    "info_type": "政府内部审查或正式决定",
+    "speaker": "erc",
+    "speaker_camp": "gov_decision",
+    "step": 2,
+    "stage": "02_evaluate",
+    "skill_code": "review_recommendation",
+    "visibility": "gov_internal",
+    "published": false,
+    "receivers": [],
+    "evidence_ids": [
+      "EF01",
+      "EF02"
+    ],
+    "summary": "建议EDA从严列入清单，光模块附条件临时许可，兼顾安全与美企份额。",
+    "payload": {
+      "simulated": true,
+      "actor_id": "erc",
+      "skill_code": "review_recommendation",
+      "summary": "建议EDA从严列入清单，光模块附条件临时许可，兼顾安全与美企份额。",
+      "product_recommendations": [
+        {
+          "hts": "SEMICONDUCTOR_EDA",
+          "recommendation": "list_entity",
+          "rationale": "EDA属高端设计工具，与国家安全目标关联最紧，应从严管控；美企全球份额流失风险可通过后续个案许可缓冲。",
+          "policy_effectiveness": "直接卡住目标实体高端芯片设计能力，与立项安全目标高度契合。",
+          "domestic_costs": "美国EDA供应商短期营收承压，但替代来源有限，份额流失可控。",
+          "evidence_ids": [
+            "EF01",
+            "EF02"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "OPTICAL_TRANSCEIVER",
+          "recommendation": "conditional_license",
+          "rationale": "商用光模块属非敏感部件，一刀切将致美供应商份额流失；建议设临时通用许可缓冲，逐案审查敏感终端用途。",
+          "policy_effectiveness": "对敏感用途保留管控，对商用非敏感流向放行，精准度更高。",
+          "domestic_costs": "避免美国供应商因断供丢失全球份额，缓冲期内可调整供应链。",
+          "evidence_ids": [
+            "EF01",
+            "EF02"
+          ],
+          "remaining_gaps": []
+        }
+      ],
+      "evidence_ids": [
+        "EF01",
+        "EF02"
+      ],
+      "policy_state_changed": false
+    }
+  },
+  {
+    "id": "S03_BIS_FINAL_DECISION",
+    "drawer": "05_gov_internal",
+    "info_type": "政府内部审查或正式决定",
+    "speaker": "bis",
+    "speaker_camp": "gov_decision",
+    "step": 3,
+    "stage": "03_decide",
+    "skill_code": "final_decision",
+    "visibility": "published_decision",
+    "published": true,
+    "receivers": [],
+    "evidence_ids": [
+      "EF01",
+      "EF02"
+    ],
+    "summary": "拍板：EDA从严列入清单立即生效，光模块附条件临时许可缓冲，兼顾安全与美企份额。",
+    "payload": {
+      "simulated": true,
+      "actor_id": "bis",
+      "skill_code": "final_decision",
+      "summary": "拍板：EDA从严列入清单立即生效，光模块附条件临时许可缓冲，兼顾安全与美企份额。",
+      "product_decisions": [
+        {
+          "hts": "SEMICONDUCTOR_EDA",
+          "outcome": "list_entity",
+          "rationale": "EDA与国家安全目标关联最紧，从严管控可卡住目标实体高端设计能力；美企份额流失风险由后续个案许可缓冲。",
+          "policy_effectiveness": "直接限制目标实体获取高端芯片设计工具，与立项安全目标高度契合。",
+          "domestic_costs": "美国EDA供应商短期营收承压，但替代来源有限，份额流失可控。",
+          "evidence_ids": [
+            "EF01",
+            "EF02"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "hts": "OPTICAL_TRANSCEIVER",
+          "outcome": "conditional_license",
+          "rationale": "商用光模块属非敏感部件，一刀切将致美供应商丢失全球份额；设临时通用许可缓冲，逐案审查敏感终端用途。",
+          "policy_effectiveness": "对敏感用途保留管控，对商用非敏感流向放行，精准度更高。",
+          "domestic_costs": "避免美国供应商因断供丢失全球份额，缓冲期内可调整供应链。",
+          "evidence_ids": [
+            "EF01",
+            "EF02"
+          ],
+          "remaining_gaps": []
+        }
+      ],
+      "evidence_ids": [
+        "EF01",
+        "EF02"
+      ],
+      "policy_state_changed": true
+    }
+  },
+  {
+    "id": "S06_BIS_POST_ADJUSTMENT",
+    "drawer": "05_gov_internal",
+    "info_type": "政府内部审查或正式决定",
+    "speaker": "bis",
+    "speaker_camp": "gov_decision",
+    "step": 6,
+    "stage": "04_adjust",
+    "skill_code": "post_adjustment",
+    "visibility": "published_decision",
+    "published": true,
+    "receivers": [],
+    "evidence_ids": [
+      "EF02",
+      "S03_BIS_FINAL_DECISION",
+      "S04_US_SEMI_SUPPLIER_REQUEST_EXEMPTION",
+      "S05_CONGRESS_IMPORT_COMPETING_CONGRESSIONAL_LETTER"
+    ],
+    "summary": "批复光模块临时通用许可并收紧最终用户核查，EDA个案许可逐案严审不设通用豁免。",
+    "payload": {
+      "simulated": true,
+      "actor_id": "bis",
+      "skill_code": "post_adjustment",
+      "summary": "批复光模块临时通用许可并收紧最终用户核查，EDA个案许可逐案严审不设通用豁免。",
+      "adjustment_action": "approve_exemption",
+      "trigger_re_evaluation": false,
+      "product_adjustments": [
+        {
+          "hts": "SEMICONDUCTOR_EDA"
+        },
+        {
+          "hts": "OPTICAL_TRANSCEIVER"
+        }
+      ],
+      "rationale": "• 光模块属非敏感商用件，批临时通用许可可保住美国供应商存量合同与全球份额，避免缓冲期内被动违约。\n• 采纳国会关切，许可附加最终用户与最终用途核查条款，堵住经境外子公司转口绕道。\n• EDA与安全目标关联最紧，仅逐案审批个案许可，不开放通用豁免，防止管控被稀释。",
+      "evidence_ids": [
+        "EF02",
+        "S03_BIS_FINAL_DECISION",
+        "S04_US_SEMI_SUPPLIER_REQUEST_EXEMPTION",
+        "S05_CONGRESS_IMPORT_COMPETING_CONGRESSIONAL_LETTER"
+      ],
+      "policy_state_changed": true
+    }
+  }
+]

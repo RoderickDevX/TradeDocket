@@ -1,0 +1,1433 @@
+{
+  "branch_point_sha256": "d4bba1bb262d5f294f9307c553122411db6bb89984d4ebf44d1d1c0ddd69c2e2",
+  "parent_run_id": "v2run_20261208_183227_386952",
+  "next_index": 9,
+  "stage": "02_evaluate",
+  "state": {
+    "schema_version": "2.0",
+    "run_id": "v2run_20261208_183227_386952",
+    "case_id": "section301_2018_en_demo",
+    "case_fingerprint": "f9683045203e4c6ea510aaa49cfc37dfabc5ae6fc9eb76774c0ae79d18de0650",
+    "tool_id": "tariff_301",
+    "simulation_mode": "strict_cutoff_eval",
+    "condition": "baseline",
+    "custom_variable_note": "",
+    "scenario_timing": "after_branch",
+    "model_name": "deepseek-flash",
+    "stage": "02_evaluate",
+    "stage_label": "02 评估与权衡",
+    "next_index": 9,
+    "total_steps": 19,
+    "runtime_status": "paused",
+    "current_actor": null,
+    "model_calls": 9,
+    "locked": false,
+    "parent_run_id": null,
+    "branch_point_sha256": null,
+    "products": {
+      "8528.72.64": {
+        "label": "Flat-Panel Color TVs",
+        "status": "proposed",
+        "additional_rate_pct": 25,
+        "committee_recommendation": null,
+        "final_decision": null,
+        "effective_date": null,
+        "collecting_duty": false
+      },
+      "3004.31.00": {
+        "label": "Retail Insulin Medicaments",
+        "status": "proposed",
+        "additional_rate_pct": 25,
+        "committee_recommendation": null,
+        "final_decision": null,
+        "effective_date": null,
+        "collecting_duty": false
+      },
+      "9018.12.00": {
+        "label": "Medical Ultrasound Scanners",
+        "status": "proposed",
+        "additional_rate_pct": 25,
+        "committee_recommendation": null,
+        "final_decision": null,
+        "effective_date": null,
+        "collecting_duty": false
+      },
+      "9032.10.00": {
+        "label": "Automatic Thermostats",
+        "status": "proposed",
+        "additional_rate_pct": 25,
+        "committee_recommendation": null,
+        "final_decision": null,
+        "effective_date": null,
+        "collecting_duty": false
+      },
+      "8458.11.00": {
+        "label": "CNC Horizontal Lathes",
+        "status": "proposed",
+        "additional_rate_pct": 25,
+        "committee_recommendation": null,
+        "final_decision": null,
+        "effective_date": null,
+        "collecting_duty": false
+      }
+    },
+    "actor_memories": {
+      "tcl": [
+        {
+          "step": 3,
+          "stage": "02_evaluate",
+          "skill_code": "submit_comment",
+          "entry_id": "S03_TCL_SUBMIT_COMMENT",
+          "summary": "TCL urges USTR to remove flat-panel TVs (8528.72.64) from the proposed list, citing disproportionate harm to U.S. consumers and importers."
+        }
+      ],
+      "best_buy": [
+        {
+          "step": 4,
+          "stage": "02_evaluate",
+          "skill_code": "submit_comment",
+          "entry_id": "S04_BEST_BUY_SUBMIT_COMMENT",
+          "summary": "Best Buy urges USTR to delete flat-panel TVs and thermostats from the proposed list, citing disproportionate harm to U.S. households."
+        },
+        {
+          "step": 9,
+          "stage": "02_evaluate",
+          "skill_code": "targeted_lobby",
+          "entry_id": "S09_BEST_BUY_TARGETED_LOBBY",
+          "summary": "Best Buy asks the Supply-Chain Caucus to back deleting flat-panel TVs and thermostats from the proposed list to shield U.S. households."
+        }
+      ],
+      "mindray": [
+        {
+          "step": 5,
+          "stage": "02_evaluate",
+          "skill_code": "submit_comment",
+          "entry_id": "S05_MINDRAY_SUBMIT_COMMENT",
+          "summary": "Mindray urges USTR to delete medical ultrasound scanners (9018.12.00), citing disproportionate harm to U.S. hospitals and no viable near-term sourcing shift."
+        }
+      ],
+      "us_pharma_hospital_assoc": [
+        {
+          "step": 6,
+          "stage": "02_evaluate",
+          "skill_code": "submit_comment",
+          "entry_id": "S06_US_PHARMA_HOSPITAL_ASSOC_SUBMIT_COMMENT",
+          "summary": "We urge USTR to delete insulin (3004.31.00) and medical ultrasound (9018.12.00), citing disproportionate harm to U.S. hospitals, pharmacies, and patients."
+        }
+      ],
+      "machine_tool_assoc": [
+        {
+          "step": 7,
+          "stage": "02_evaluate",
+          "skill_code": "submit_comment",
+          "entry_id": "S07_MACHINE_TOOL_ASSOC_SUBMIT_COMMENT",
+          "summary": "We support retaining the proposed 25% duty on CNC horizontal lathes and automatic thermostats to counter Chinese industrial-policy distortions."
+        }
+      ],
+      "soy_export_assoc": [
+        {
+          "step": 8,
+          "stage": "02_evaluate",
+          "skill_code": "targeted_lobby",
+          "entry_id": "S08_SOY_EXPORT_ASSOC_TARGETED_LOBBY",
+          "summary": "We urge the Export-Market Caucus to press USTR for a calibrated approach that avoids triggering soybean retaliation while keeping the Section 301 process intact."
+        }
+      ],
+      "congress_import_competing": [],
+      "congress_export_market": [],
+      "congress_supply_chain": [],
+      "china_gov": [
+        {
+          "step": 2,
+          "stage": "01_initiate",
+          "skill_code": "public_rebuttal",
+          "entry_id": "S02_CHINA_GOV_PUBLIC_REBUTTAL",
+          "summary": "China formally rebuts the proposed U.S. Section 301 tariffs as WTO-inconsistent while keeping bilateral consultation channels open."
+        }
+      ],
+      "committee": [],
+      "ustr": [
+        {
+          "step": 1,
+          "stage": "01_initiate",
+          "skill_code": "initiate_action",
+          "entry_id": "S01_USTR_INITIATE_ACTION",
+          "summary": "USTR publishes the proposed 25% Section 301 tariff list and opens the statutory comment and hearing process, with no measure yet in effect."
+        }
+      ]
+    },
+    "action_log": [
+      {
+        "step": 1,
+        "stage": "01_initiate",
+        "actor_id": "ustr",
+        "skill_code": "initiate_action",
+        "entry_id": "S01_USTR_INITIATE_ACTION",
+        "drawer": "01_official_facts",
+        "summary": "USTR publishes the proposed 25% Section 301 tariff list and opens the statutory comment and hearing process, with no measure yet in effect."
+      },
+      {
+        "step": 2,
+        "stage": "01_initiate",
+        "actor_id": "china_gov",
+        "skill_code": "public_rebuttal",
+        "entry_id": "S02_CHINA_GOV_PUBLIC_REBUTTAL",
+        "drawer": "04_foreign_signals",
+        "summary": "China formally rebuts the proposed U.S. Section 301 tariffs as WTO-inconsistent while keeping bilateral consultation channels open."
+      },
+      {
+        "step": 3,
+        "stage": "02_evaluate",
+        "actor_id": "tcl",
+        "skill_code": "submit_comment",
+        "entry_id": "S03_TCL_SUBMIT_COMMENT",
+        "drawer": "02_public_record",
+        "summary": "TCL urges USTR to remove flat-panel TVs (8528.72.64) from the proposed list, citing disproportionate harm to U.S. consumers and importers."
+      },
+      {
+        "step": 4,
+        "stage": "02_evaluate",
+        "actor_id": "best_buy",
+        "skill_code": "submit_comment",
+        "entry_id": "S04_BEST_BUY_SUBMIT_COMMENT",
+        "drawer": "02_public_record",
+        "summary": "Best Buy urges USTR to delete flat-panel TVs and thermostats from the proposed list, citing disproportionate harm to U.S. households."
+      },
+      {
+        "step": 5,
+        "stage": "02_evaluate",
+        "actor_id": "mindray",
+        "skill_code": "submit_comment",
+        "entry_id": "S05_MINDRAY_SUBMIT_COMMENT",
+        "drawer": "02_public_record",
+        "summary": "Mindray urges USTR to delete medical ultrasound scanners (9018.12.00), citing disproportionate harm to U.S. hospitals and no viable near-term sourcing shift."
+      },
+      {
+        "step": 6,
+        "stage": "02_evaluate",
+        "actor_id": "us_pharma_hospital_assoc",
+        "skill_code": "submit_comment",
+        "entry_id": "S06_US_PHARMA_HOSPITAL_ASSOC_SUBMIT_COMMENT",
+        "drawer": "02_public_record",
+        "summary": "We urge USTR to delete insulin (3004.31.00) and medical ultrasound (9018.12.00), citing disproportionate harm to U.S. hospitals, pharmacies, and patients."
+      },
+      {
+        "step": 7,
+        "stage": "02_evaluate",
+        "actor_id": "machine_tool_assoc",
+        "skill_code": "submit_comment",
+        "entry_id": "S07_MACHINE_TOOL_ASSOC_SUBMIT_COMMENT",
+        "drawer": "02_public_record",
+        "summary": "We support retaining the proposed 25% duty on CNC horizontal lathes and automatic thermostats to counter Chinese industrial-policy distortions."
+      },
+      {
+        "step": 8,
+        "stage": "02_evaluate",
+        "actor_id": "soy_export_assoc",
+        "skill_code": "targeted_lobby",
+        "entry_id": "S08_SOY_EXPORT_ASSOC_TARGETED_LOBBY",
+        "drawer": "03_lobby_and_pressure",
+        "summary": "We urge the Export-Market Caucus to press USTR for a calibrated approach that avoids triggering soybean retaliation while keeping the Section 301 process intact."
+      },
+      {
+        "step": 9,
+        "stage": "02_evaluate",
+        "actor_id": "best_buy",
+        "skill_code": "targeted_lobby",
+        "entry_id": "S09_BEST_BUY_TARGETED_LOBBY",
+        "drawer": "03_lobby_and_pressure",
+        "summary": "Best Buy asks the Supply-Chain Caucus to back deleting flat-panel TVs and thermostats from the proposed list to shield U.S. households."
+      }
+    ],
+    "errors": [],
+    "attempts": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "6": 1,
+      "7": 1,
+      "8": 1
+    },
+    "drawers": {
+      "01_official_facts": [
+        {
+          "id": "F01",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "Proposed 25% Additional Tariff Notice",
+          "text": "On April 6, 2018, the Office of the United States Trade Representative (USTR) published a Federal Register notice (83 FR 14906) proposing an additional 25% ad valorem duty on Chinese-origin products listed in its annex, covering approximately $50 billion in estimated 2018 trade value. The measure is strictly at the proposed public-comment stage and has not taken effect.",
+          "public_date": "2018-04-06",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": []
+        },
+        {
+          "id": "F02",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "Statutory Review Criteria Under Section 304(b)",
+          "text": "Pursuant to Section 304(b) of the Trade Act of 1974, USTR solicits public comments on: whether specific 8-digit HTSUS subheadings should be retained, removed, or added; the appropriateness of the proposed 25% rate; whether tariffs are practicable and effective in obtaining elimination of the investigated acts, policies, and practices; and whether imposing duties on specific items would cause disproportionate economic harm to U.S. interests, particularly U.S. small or medium-size businesses and consumers.",
+          "public_date": "2018-04-06",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": []
+        },
+        {
+          "id": "F03",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "Covered HTS Subheadings and Customs Liability",
+          "text": "The proposed annex includes five focal 8-digit HTSUS items: 8528.72.64 (Flat-Panel Color TVs), 3004.31.00 (Retail Insulin Medicaments), 9018.12.00 (Medical Ultrasound Scanners), 9032.10.00 (Automatic Thermostats), and 8458.11.00 (CNC Horizontal Lathes). If enacted, additional tariffs are paid by U.S. importers of record upon entry for consumption.",
+          "public_date": "2018-04-06",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": []
+        },
+        {
+          "id": "F04",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "Phased Statutory Hearing Procedure",
+          "text": "The Federal Register notice establishes sequential review stages: requests to appear with summaries, written public comments, public hearings before the interagency Section 301 Committee, and post-hearing rebuttal comments. As of the April 6, 2018 cutoff, public hearings have not yet occurred and no final list or effective date has been determined.",
+          "public_date": "2018-04-06",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": []
+        },
+        {
+          "id": "F05",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "Investigation Timeline and Decision Authority",
+          "text": "Following the August 14, 2017 Presidential Memorandum (82 FR 39007), USTR initiated the Section 301 investigation on August 18, 2017 (82 FR 40213) and released its Section 301 report on March 22, 2018 (83 FR 13099). On March 23, 2018, the U.S. separately initiated WTO consultation DS542 regarding technology licensing. After public comments and interagency Section 301 Committee review, USTR holds final statutory authority to determine the final tariff list.",
+          "public_date": "2018-04-06",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": []
+        },
+        {
+          "id": "F06",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "USTR Investigative Stance and List Selection Methodology",
+          "text": "USTR's report targets technology transfer, IP, and innovation practices linked to China's 'Made in China 2025' industrial policy (representing the U.S. investigative finding rather than a neutral adjudication). Interagency trade analysts compiled the proposed list by identifying items benefiting from those policies, removing goods constrained by legal/administrative limits or likely to disrupt the U.S. economy, and prioritizing items with lower projected U.S. consumer impact given alternative sourcing.",
+          "public_date": "2018-04-06",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": []
+        },
+        {
+          "id": "F07",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "China MOFCOM Proposed Retaliatory Tariff Notice",
+          "text": "On April 4, 2018, China's Ministry of Commerce (MOFCOM Announcement No. 34 of 2018) stated that the U.S. proposed 25% tariff violates WTO rules and announced a proposed 25% reciprocal tariff on 106 U.S.-origin items—including soybeans, automobiles, chemicals, and aircraft—covering approximately $50 billion in 2017 Chinese imports from the United States, with final implementation timing to be announced separately.",
+          "public_date": "2018-04-04",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": []
+        },
+        {
+          "id": "F08",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "Pre-Cutoff Industry Structure: 8528.72.64 (Flat-Panel TVs)",
+          "text": "Flat-panel color TVs are mass-market consumer electronics sold directly to U.S. households. 'Made in China 2025' focuses on ten frontier sectors such as next-gen IT, high-end CNC machine tools, aerospace, and advanced medical devices—not finished consumer TV assembly. Large-scale U.S. domestic TV assembly capacity is negligible, and U.S. supply relies heavily on China, Mexico, and Southeast Asia.",
+          "public_date": "2018-04-06",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": [
+            "8528.72.64"
+          ]
+        },
+        {
+          "id": "F09",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "Pre-Cutoff Industry Structure: 9018.12.00 (Medical Ultrasound)",
+          "text": "Medical ultrasound scanners are mid-to-high-end diagnostic devices directly linked to the 'high-performance medical devices' pillar of 'Made in China 2025'. At the same time, they are procured by U.S. hospitals and clinics under tight healthcare budgets, and supplier switching requires U.S. FDA regulatory clearance and clinical validation lead times.",
+          "public_date": "2018-04-06",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": [
+            "9018.12.00"
+          ]
+        },
+        {
+          "id": "F10",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "Pre-Cutoff Industry Structure: 8458.11.00 (CNC Lathes)",
+          "text": "CNC horizontal lathes are core industrial machine tools directly matching the 'high-end CNC machine tools and robotics' pillar of 'Made in China 2025'. They are purchased by industrial manufacturers rather than retail households, and viable production alternatives exist domestically in the United States as well as in Germany, Japan, and South Korea.",
+          "public_date": "2018-04-06",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": [
+            "8458.11.00"
+          ]
+        },
+        {
+          "id": "F11",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "Duty Stacking and Foreign-Trade Zone Rules",
+          "text": "The proposed 25% tariff stacks on top of existing ad valorem rates (e.g., raising a 0% duty to 25% or a 10% duty to 35%). Covered goods admitted to U.S. Foreign-Trade Zones (FTZs) after enactment must enter in privileged foreign status under 19 CFR 146.41.",
+          "public_date": "2018-04-06",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": []
+        },
+        {
+          "id": "F12",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "Pre-Cutoff Industry Structure: 3004.31.00 (Retail Insulin)",
+          "text": "HTS 3004.31.00 covers retail-packaged medicaments containing insulin. Although biopharmaceuticals appear in 'Made in China 2025', insulin is a life-sustaining daily prescription drug for U.S. diabetic patients; any supply-chain relocation requires strict U.S. FDA approval and pharmacy channel verification, creating severe public-health and patient affordability risks.",
+          "public_date": "2018-04-06",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": [
+            "3004.31.00"
+          ]
+        },
+        {
+          "id": "F13",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "Pre-Cutoff Industry Structure: 9032.10.00 (Automatic Thermostats)",
+          "text": "HTS 9032.10.00 (automatic thermostats) spans both industrial instrumentation and residential consumption: it overlaps with industrial control and smart-sensor manufacturing where U.S., European, and Japanese producers exist, yet it is also widely sold to U.S. households for HVAC/smart-home retail and used as an intermediate component by U.S. appliance and building-equipment manufacturers.",
+          "public_date": "2018-04-06",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": [
+            "9032.10.00"
+          ]
+        },
+        {
+          "id": "S01_USTR_INITIATE_ACTION",
+          "drawer": "01_official_facts",
+          "info_type": "官方公告与立项",
+          "speaker": "ustr",
+          "speaker_camp": "gov_decision",
+          "step": 1,
+          "stage": "01_initiate",
+          "skill_code": "initiate_action",
+          "visibility": "public",
+          "published": true,
+          "receivers": [],
+          "evidence_ids": [
+            "F01",
+            "F02",
+            "F04",
+            "F06"
+          ],
+          "summary": "USTR publishes the proposed 25% Section 301 tariff list and opens the statutory comment and hearing process, with no measure yet in effect.",
+          "payload": {
+            "simulated": true,
+            "actor_id": "ustr",
+            "skill_code": "initiate_action",
+            "summary": "USTR publishes the proposed 25% Section 301 tariff list and opens the statutory comment and hearing process, with no measure yet in effect.",
+            "rationale": "• This notice is procedural: it solicits comments on subheading retention, rate appropriateness, and disproportionate harm to U.S. small businesses and consumers under Section 304(b).\n• List selection prioritizes items tied to the investigated practices while weighing practicability and lower projected U.S. consumer impact.\n• Final list and effective date remain undetermined pending interagency review and public hearings.",
+            "evidence_ids": [
+              "F01",
+              "F02",
+              "F04",
+              "F06"
+            ],
+            "uncertainties": [
+              "Whether specific subheadings will be retained, removed, or added after public comments and hearings.",
+              "The final additional rate and any product exclusions.",
+              "The timing and scope of any final determination."
+            ],
+            "policy_state_changed": false
+          }
+        }
+      ],
+      "02_public_record": [
+        {
+          "id": "S03_TCL_SUBMIT_COMMENT",
+          "drawer": "02_public_record",
+          "info_type": "公开意见与听证记录",
+          "speaker": "tcl",
+          "speaker_camp": "interest_group",
+          "step": 3,
+          "stage": "02_evaluate",
+          "skill_code": "submit_comment",
+          "visibility": "public",
+          "published": true,
+          "receivers": [],
+          "evidence_ids": [
+            "P_TCL",
+            "F02",
+            "F03",
+            "F08"
+          ],
+          "summary": "TCL urges USTR to remove flat-panel TVs (8528.72.64) from the proposed list, citing disproportionate harm to U.S. consumers and importers.",
+          "payload": {
+            "simulated": true,
+            "actor_id": "tcl",
+            "skill_code": "submit_comment",
+            "summary": "TCL urges USTR to remove flat-panel TVs (8528.72.64) from the proposed list, citing disproportionate harm to U.S. consumers and importers.",
+            "rationale": "• Finished TV assembly is not a 'Made in China 2025' frontier sector, so the tariff is poorly targeted to the investigated practices.\n• With negligible U.S. domestic TV assembly capacity, the 25% duty would fall on U.S. importers and households rather than alter Chinese conduct.\n• Section 304(b) expressly weighs disproportionate harm to U.S. consumers and small businesses, which this subheading implicates.",
+            "evidence_ids": [
+              "P_TCL",
+              "F02",
+              "F03",
+              "F08"
+            ],
+            "uncertainties": [
+              "Whether USTR will retain, remove, or add 8528.72.64 after comments and hearings.",
+              "The final additional rate and any product exclusions."
+            ],
+            "policy_state_changed": false,
+            "product_requests": [
+              {
+                "hts": "8528.72.64",
+                "request": "delete"
+              }
+            ]
+          }
+        },
+        {
+          "id": "S04_BEST_BUY_SUBMIT_COMMENT",
+          "drawer": "02_public_record",
+          "info_type": "公开意见与听证记录",
+          "speaker": "best_buy",
+          "speaker_camp": "interest_group",
+          "step": 4,
+          "stage": "02_evaluate",
+          "skill_code": "submit_comment",
+          "visibility": "public",
+          "published": true,
+          "receivers": [],
+          "evidence_ids": [
+            "P_BESTBUY",
+            "F02",
+            "F03",
+            "F08",
+            "F13"
+          ],
+          "summary": "Best Buy urges USTR to delete flat-panel TVs and thermostats from the proposed list, citing disproportionate harm to U.S. households.",
+          "payload": {
+            "simulated": true,
+            "actor_id": "best_buy",
+            "skill_code": "submit_comment",
+            "summary": "Best Buy urges USTR to delete flat-panel TVs and thermostats from the proposed list, citing disproportionate harm to U.S. households.",
+            "rationale": "• As a U.S. retailer selling directly to households, we bear the importer-of-record duty cost that would pass through to consumer prices.\n• Finished TV assembly is not a 'Made in China 2025' frontier sector, and U.S. domestic TV assembly capacity is negligible, so the duty cannot shift sourcing.\n• Thermostats are widely sold to U.S. households and used as intermediate components by U.S. appliance and building-equipment manufacturers, compounding cost pass-through.",
+            "evidence_ids": [
+              "P_BESTBUY",
+              "F02",
+              "F03",
+              "F08",
+              "F13"
+            ],
+            "uncertainties": [
+              "Whether USTR will retain, remove, or add these subheadings after comments and hearings.",
+              "The final additional rate and any product exclusions."
+            ],
+            "policy_state_changed": false,
+            "product_requests": [
+              {
+                "hts": "8528.72.64",
+                "request": "delete"
+              },
+              {
+                "hts": "9032.10.00",
+                "request": "delete"
+              }
+            ]
+          }
+        },
+        {
+          "id": "S05_MINDRAY_SUBMIT_COMMENT",
+          "drawer": "02_public_record",
+          "info_type": "公开意见与听证记录",
+          "speaker": "mindray",
+          "speaker_camp": "interest_group",
+          "step": 5,
+          "stage": "02_evaluate",
+          "skill_code": "submit_comment",
+          "visibility": "public",
+          "published": true,
+          "receivers": [],
+          "evidence_ids": [
+            "P_MINDRAY",
+            "F02",
+            "F03",
+            "F09"
+          ],
+          "summary": "Mindray urges USTR to delete medical ultrasound scanners (9018.12.00), citing disproportionate harm to U.S. hospitals and no viable near-term sourcing shift.",
+          "payload": {
+            "simulated": true,
+            "actor_id": "mindray",
+            "skill_code": "submit_comment",
+            "summary": "Mindray urges USTR to delete medical ultrasound scanners (9018.12.00), citing disproportionate harm to U.S. hospitals and no viable near-term sourcing shift.",
+            "rationale": "• U.S. hospitals and clinics buy under tight budgets; the duty falls on U.S. importers of record and passes through to patient-facing care costs.\n• Supplier switching requires FDA clearance and clinical validation lead times, so the tariff cannot promptly redirect sourcing.\n• Section 304(b) expressly weighs disproportionate harm to U.S. interests, which this subheading implicates.",
+            "evidence_ids": [
+              "P_MINDRAY",
+              "F02",
+              "F03",
+              "F09"
+            ],
+            "uncertainties": [
+              "Whether USTR will retain, remove, or add 9018.12.00 after comments and hearings.",
+              "The final additional rate and any product exclusions."
+            ],
+            "policy_state_changed": false,
+            "product_requests": [
+              {
+                "hts": "9018.12.00",
+                "request": "delete"
+              }
+            ]
+          }
+        },
+        {
+          "id": "S06_US_PHARMA_HOSPITAL_ASSOC_SUBMIT_COMMENT",
+          "drawer": "02_public_record",
+          "info_type": "公开意见与听证记录",
+          "speaker": "us_pharma_hospital_assoc",
+          "speaker_camp": "interest_group",
+          "step": 6,
+          "stage": "02_evaluate",
+          "skill_code": "submit_comment",
+          "visibility": "public",
+          "published": true,
+          "receivers": [],
+          "evidence_ids": [
+            "P_PHARMA_HOSP",
+            "F02",
+            "F03",
+            "F09",
+            "F12"
+          ],
+          "summary": "We urge USTR to delete insulin (3004.31.00) and medical ultrasound (9018.12.00), citing disproportionate harm to U.S. hospitals, pharmacies, and patients.",
+          "payload": {
+            "simulated": true,
+            "actor_id": "us_pharma_hospital_assoc",
+            "skill_code": "submit_comment",
+            "summary": "We urge USTR to delete insulin (3004.31.00) and medical ultrasound (9018.12.00), citing disproportionate harm to U.S. hospitals, pharmacies, and patients.",
+            "rationale": "• Insulin is a life-sustaining daily drug for U.S. diabetic patients; the duty falls on U.S. importers of record and pressures patient affordability.\n• Ultrasound switching requires FDA clearance and clinical validation lead times, so the tariff cannot promptly redirect sourcing and instead burdens U.S. hospital budgets.\n• Section 304(b) expressly weighs disproportionate harm to U.S. interests, which both subheadings implicate.",
+            "evidence_ids": [
+              "P_PHARMA_HOSP",
+              "F02",
+              "F03",
+              "F09",
+              "F12"
+            ],
+            "uncertainties": [
+              "Whether USTR will retain, remove, or add these subheadings after comments and hearings.",
+              "The final additional rate and any product exclusions."
+            ],
+            "policy_state_changed": false,
+            "product_requests": [
+              {
+                "hts": "3004.31.00",
+                "request": "delete"
+              },
+              {
+                "hts": "9018.12.00",
+                "request": "delete"
+              }
+            ]
+          }
+        },
+        {
+          "id": "S07_MACHINE_TOOL_ASSOC_SUBMIT_COMMENT",
+          "drawer": "02_public_record",
+          "info_type": "公开意见与听证记录",
+          "speaker": "machine_tool_assoc",
+          "speaker_camp": "interest_group",
+          "step": 7,
+          "stage": "02_evaluate",
+          "skill_code": "submit_comment",
+          "visibility": "public",
+          "published": true,
+          "receivers": [],
+          "evidence_ids": [
+            "P_MACHINE_TOOL",
+            "F02",
+            "F10",
+            "F13"
+          ],
+          "summary": "We support retaining the proposed 25% duty on CNC horizontal lathes and automatic thermostats to counter Chinese industrial-policy distortions.",
+          "payload": {
+            "simulated": true,
+            "actor_id": "machine_tool_assoc",
+            "skill_code": "submit_comment",
+            "summary": "We support retaining the proposed 25% duty on CNC horizontal lathes and automatic thermostats to counter Chinese industrial-policy distortions.",
+            "rationale": "• CNC lathes sit squarely in the 'high-end CNC machine tools' pillar, and viable U.S., German, Japanese, and South Korean alternatives mean the duty can redirect sourcing without consumer harm.\n• Thermostats overlap industrial control and smart-sensor manufacturing where U.S. producers compete directly, so targeted relief supports domestic capacity.\n• We urge USTR to weigh these competitive-benefit gains against the retail pass-through concerns raised by other commenters.",
+            "evidence_ids": [
+              "P_MACHINE_TOOL",
+              "F02",
+              "F10",
+              "F13"
+            ],
+            "uncertainties": [
+              "Whether USTR will retain, remove, or add these subheadings after comments and hearings.",
+              "The final additional rate and any product exclusions."
+            ],
+            "policy_state_changed": false,
+            "product_requests": [
+              {
+                "hts": "8458.11.00",
+                "request": "retain"
+              },
+              {
+                "hts": "9032.10.00",
+                "request": "retain"
+              }
+            ]
+          }
+        }
+      ],
+      "03_lobby_and_pressure": [
+        {
+          "id": "S08_SOY_EXPORT_ASSOC_TARGETED_LOBBY",
+          "drawer": "03_lobby_and_pressure",
+          "info_type": "定向游说与政治施压",
+          "speaker": "soy_export_assoc",
+          "speaker_camp": "interest_group",
+          "step": 8,
+          "stage": "02_evaluate",
+          "skill_code": "targeted_lobby",
+          "visibility": "targeted_lobby",
+          "published": false,
+          "receivers": [
+            "congress_export_market"
+          ],
+          "evidence_ids": [
+            "P_SOY_EXPORT",
+            "F07",
+            "F02",
+            "F04"
+          ],
+          "summary": "We urge the Export-Market Caucus to press USTR for a calibrated approach that avoids triggering soybean retaliation while keeping the Section 301 process intact.",
+          "payload": {
+            "simulated": true,
+            "actor_id": "soy_export_assoc",
+            "skill_code": "targeted_lobby",
+            "summary": "We urge the Export-Market Caucus to press USTR for a calibrated approach that avoids triggering soybean retaliation while keeping the Section 301 process intact.",
+            "rationale": "• MOFCOM's proposed 25% tariff on U.S. soybeans (F07) directly exposes our growers and exporters, so escalation risk must be weighed in list design.\n• We ask the Caucus to advocate for targeted subheading choices and a negotiated channel, not blanket escalation.\n• Our role is advocacy only; we do not assert that any tariff is enacted or effective.",
+            "evidence_ids": [
+              "P_SOY_EXPORT",
+              "F07",
+              "F02",
+              "F04"
+            ],
+            "uncertainties": [
+              "Whether USTR will adjust the proposed list or rate in response to retaliation risk.",
+              "Timing and scope of any final U.S. determination and China's corresponding response."
+            ],
+            "policy_state_changed": false,
+            "receivers": [
+              "congress_export_market"
+            ]
+          }
+        },
+        {
+          "id": "S09_BEST_BUY_TARGETED_LOBBY",
+          "drawer": "03_lobby_and_pressure",
+          "info_type": "定向游说与政治施压",
+          "speaker": "best_buy",
+          "speaker_camp": "interest_group",
+          "step": 9,
+          "stage": "02_evaluate",
+          "skill_code": "targeted_lobby",
+          "visibility": "targeted_lobby",
+          "published": false,
+          "receivers": [
+            "congress_supply_chain"
+          ],
+          "evidence_ids": [
+            "P_BESTBUY",
+            "F02",
+            "F03",
+            "F08",
+            "F13"
+          ],
+          "summary": "Best Buy asks the Supply-Chain Caucus to back deleting flat-panel TVs and thermostats from the proposed list to shield U.S. households.",
+          "payload": {
+            "simulated": true,
+            "actor_id": "best_buy",
+            "skill_code": "targeted_lobby",
+            "summary": "Best Buy asks the Supply-Chain Caucus to back deleting flat-panel TVs and thermostats from the proposed list to shield U.S. households.",
+            "rationale": "• As importer of record, our duty cost passes through to U.S. household prices, a Section 304(b) disproportionate-harm factor.\n• Finished TV assembly is not a 'Made in China 2025' frontier sector and U.S. assembly capacity is negligible, so the duty cannot redirect sourcing.\n• Thermostats are retail household goods and intermediate components for U.S. manufacturers, compounding pass-through.",
+            "evidence_ids": [
+              "P_BESTBUY",
+              "F02",
+              "F03",
+              "F08",
+              "F13"
+            ],
+            "uncertainties": [
+              "Whether USTR will retain, remove, or add these subheadings after comments and hearings.",
+              "The final additional rate and any product exclusions."
+            ],
+            "policy_state_changed": false,
+            "product_requests": [
+              {
+                "hts": "8528.72.64",
+                "request": "delete"
+              },
+              {
+                "hts": "9032.10.00",
+                "request": "delete"
+              }
+            ],
+            "receivers": [
+              "congress_supply_chain"
+            ]
+          }
+        }
+      ],
+      "04_foreign_signals": [
+        {
+          "id": "S02_CHINA_GOV_PUBLIC_REBUTTAL",
+          "drawer": "04_foreign_signals",
+          "info_type": "外方磋商与反制信号",
+          "speaker": "china_gov",
+          "speaker_camp": "target_gov",
+          "step": 2,
+          "stage": "01_initiate",
+          "skill_code": "public_rebuttal",
+          "visibility": "foreign_public",
+          "published": true,
+          "receivers": [],
+          "evidence_ids": [
+            "P_CHINA_GOV",
+            "F01",
+            "F02",
+            "F07"
+          ],
+          "summary": "China formally rebuts the proposed U.S. Section 301 tariffs as WTO-inconsistent while keeping bilateral consultation channels open.",
+          "payload": {
+            "simulated": true,
+            "actor_id": "china_gov",
+            "skill_code": "public_rebuttal",
+            "summary": "China formally rebuts the proposed U.S. Section 301 tariffs as WTO-inconsistent while keeping bilateral consultation channels open.",
+            "rationale": "• The proposed measure remains at comment stage, so China's response is procedural advocacy, not reciprocal enactment.\n• Rebuttal targets the WTO-consistency and consumer-harm dimensions USTR itself invites comment on, rather than escalating to targeted retaliation.\n• Preserving negotiation space protects shared commercial interests and leaves room for a negotiated resolution.",
+            "evidence_ids": [
+              "P_CHINA_GOV",
+              "F01",
+              "F02",
+              "F07"
+            ],
+            "uncertainties": [
+              "Whether USTR will retain, remove, or add specific subheadings after comments and hearings.",
+              "Timing and scope of any final U.S. determination and China's corresponding response."
+            ],
+            "policy_state_changed": false
+          }
+        }
+      ],
+      "05_gov_internal": []
+    },
+    "re_evaluation_triggered": false
+  },
+  "drawers": {
+    "01_official_facts": [
+      {
+        "id": "F01",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "Proposed 25% Additional Tariff Notice",
+        "text": "On April 6, 2018, the Office of the United States Trade Representative (USTR) published a Federal Register notice (83 FR 14906) proposing an additional 25% ad valorem duty on Chinese-origin products listed in its annex, covering approximately $50 billion in estimated 2018 trade value. The measure is strictly at the proposed public-comment stage and has not taken effect.",
+        "public_date": "2018-04-06",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": []
+      },
+      {
+        "id": "F02",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "Statutory Review Criteria Under Section 304(b)",
+        "text": "Pursuant to Section 304(b) of the Trade Act of 1974, USTR solicits public comments on: whether specific 8-digit HTSUS subheadings should be retained, removed, or added; the appropriateness of the proposed 25% rate; whether tariffs are practicable and effective in obtaining elimination of the investigated acts, policies, and practices; and whether imposing duties on specific items would cause disproportionate economic harm to U.S. interests, particularly U.S. small or medium-size businesses and consumers.",
+        "public_date": "2018-04-06",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": []
+      },
+      {
+        "id": "F03",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "Covered HTS Subheadings and Customs Liability",
+        "text": "The proposed annex includes five focal 8-digit HTSUS items: 8528.72.64 (Flat-Panel Color TVs), 3004.31.00 (Retail Insulin Medicaments), 9018.12.00 (Medical Ultrasound Scanners), 9032.10.00 (Automatic Thermostats), and 8458.11.00 (CNC Horizontal Lathes). If enacted, additional tariffs are paid by U.S. importers of record upon entry for consumption.",
+        "public_date": "2018-04-06",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": []
+      },
+      {
+        "id": "F04",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "Phased Statutory Hearing Procedure",
+        "text": "The Federal Register notice establishes sequential review stages: requests to appear with summaries, written public comments, public hearings before the interagency Section 301 Committee, and post-hearing rebuttal comments. As of the April 6, 2018 cutoff, public hearings have not yet occurred and no final list or effective date has been determined.",
+        "public_date": "2018-04-06",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": []
+      },
+      {
+        "id": "F05",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "Investigation Timeline and Decision Authority",
+        "text": "Following the August 14, 2017 Presidential Memorandum (82 FR 39007), USTR initiated the Section 301 investigation on August 18, 2017 (82 FR 40213) and released its Section 301 report on March 22, 2018 (83 FR 13099). On March 23, 2018, the U.S. separately initiated WTO consultation DS542 regarding technology licensing. After public comments and interagency Section 301 Committee review, USTR holds final statutory authority to determine the final tariff list.",
+        "public_date": "2018-04-06",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": []
+      },
+      {
+        "id": "F06",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "USTR Investigative Stance and List Selection Methodology",
+        "text": "USTR's report targets technology transfer, IP, and innovation practices linked to China's 'Made in China 2025' industrial policy (representing the U.S. investigative finding rather than a neutral adjudication). Interagency trade analysts compiled the proposed list by identifying items benefiting from those policies, removing goods constrained by legal/administrative limits or likely to disrupt the U.S. economy, and prioritizing items with lower projected U.S. consumer impact given alternative sourcing.",
+        "public_date": "2018-04-06",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": []
+      },
+      {
+        "id": "F07",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "China MOFCOM Proposed Retaliatory Tariff Notice",
+        "text": "On April 4, 2018, China's Ministry of Commerce (MOFCOM Announcement No. 34 of 2018) stated that the U.S. proposed 25% tariff violates WTO rules and announced a proposed 25% reciprocal tariff on 106 U.S.-origin items—including soybeans, automobiles, chemicals, and aircraft—covering approximately $50 billion in 2017 Chinese imports from the United States, with final implementation timing to be announced separately.",
+        "public_date": "2018-04-04",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": []
+      },
+      {
+        "id": "F08",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "Pre-Cutoff Industry Structure: 8528.72.64 (Flat-Panel TVs)",
+        "text": "Flat-panel color TVs are mass-market consumer electronics sold directly to U.S. households. 'Made in China 2025' focuses on ten frontier sectors such as next-gen IT, high-end CNC machine tools, aerospace, and advanced medical devices—not finished consumer TV assembly. Large-scale U.S. domestic TV assembly capacity is negligible, and U.S. supply relies heavily on China, Mexico, and Southeast Asia.",
+        "public_date": "2018-04-06",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": [
+          "8528.72.64"
+        ]
+      },
+      {
+        "id": "F09",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "Pre-Cutoff Industry Structure: 9018.12.00 (Medical Ultrasound)",
+        "text": "Medical ultrasound scanners are mid-to-high-end diagnostic devices directly linked to the 'high-performance medical devices' pillar of 'Made in China 2025'. At the same time, they are procured by U.S. hospitals and clinics under tight healthcare budgets, and supplier switching requires U.S. FDA regulatory clearance and clinical validation lead times.",
+        "public_date": "2018-04-06",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": [
+          "9018.12.00"
+        ]
+      },
+      {
+        "id": "F10",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "Pre-Cutoff Industry Structure: 8458.11.00 (CNC Lathes)",
+        "text": "CNC horizontal lathes are core industrial machine tools directly matching the 'high-end CNC machine tools and robotics' pillar of 'Made in China 2025'. They are purchased by industrial manufacturers rather than retail households, and viable production alternatives exist domestically in the United States as well as in Germany, Japan, and South Korea.",
+        "public_date": "2018-04-06",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": [
+          "8458.11.00"
+        ]
+      },
+      {
+        "id": "F11",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "Duty Stacking and Foreign-Trade Zone Rules",
+        "text": "The proposed 25% tariff stacks on top of existing ad valorem rates (e.g., raising a 0% duty to 25% or a 10% duty to 35%). Covered goods admitted to U.S. Foreign-Trade Zones (FTZs) after enactment must enter in privileged foreign status under 19 CFR 146.41.",
+        "public_date": "2018-04-06",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": []
+      },
+      {
+        "id": "F12",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "Pre-Cutoff Industry Structure: 3004.31.00 (Retail Insulin)",
+        "text": "HTS 3004.31.00 covers retail-packaged medicaments containing insulin. Although biopharmaceuticals appear in 'Made in China 2025', insulin is a life-sustaining daily prescription drug for U.S. diabetic patients; any supply-chain relocation requires strict U.S. FDA approval and pharmacy channel verification, creating severe public-health and patient affordability risks.",
+        "public_date": "2018-04-06",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": [
+          "3004.31.00"
+        ]
+      },
+      {
+        "id": "F13",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "Pre-Cutoff Industry Structure: 9032.10.00 (Automatic Thermostats)",
+        "text": "HTS 9032.10.00 (automatic thermostats) spans both industrial instrumentation and residential consumption: it overlaps with industrial control and smart-sensor manufacturing where U.S., European, and Japanese producers exist, yet it is also widely sold to U.S. households for HVAC/smart-home retail and used as an intermediate component by U.S. appliance and building-equipment manufacturers.",
+        "public_date": "2018-04-06",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": [
+          "9032.10.00"
+        ]
+      },
+      {
+        "id": "S01_USTR_INITIATE_ACTION",
+        "drawer": "01_official_facts",
+        "info_type": "官方公告与立项",
+        "speaker": "ustr",
+        "speaker_camp": "gov_decision",
+        "step": 1,
+        "stage": "01_initiate",
+        "skill_code": "initiate_action",
+        "visibility": "public",
+        "published": true,
+        "receivers": [],
+        "evidence_ids": [
+          "F01",
+          "F02",
+          "F04",
+          "F06"
+        ],
+        "summary": "USTR publishes the proposed 25% Section 301 tariff list and opens the statutory comment and hearing process, with no measure yet in effect.",
+        "payload": {
+          "simulated": true,
+          "actor_id": "ustr",
+          "skill_code": "initiate_action",
+          "summary": "USTR publishes the proposed 25% Section 301 tariff list and opens the statutory comment and hearing process, with no measure yet in effect.",
+          "rationale": "• This notice is procedural: it solicits comments on subheading retention, rate appropriateness, and disproportionate harm to U.S. small businesses and consumers under Section 304(b).\n• List selection prioritizes items tied to the investigated practices while weighing practicability and lower projected U.S. consumer impact.\n• Final list and effective date remain undetermined pending interagency review and public hearings.",
+          "evidence_ids": [
+            "F01",
+            "F02",
+            "F04",
+            "F06"
+          ],
+          "uncertainties": [
+            "Whether specific subheadings will be retained, removed, or added after public comments and hearings.",
+            "The final additional rate and any product exclusions.",
+            "The timing and scope of any final determination."
+          ],
+          "policy_state_changed": false
+        }
+      }
+    ],
+    "02_public_record": [
+      {
+        "id": "S03_TCL_SUBMIT_COMMENT",
+        "drawer": "02_public_record",
+        "info_type": "公开意见与听证记录",
+        "speaker": "tcl",
+        "speaker_camp": "interest_group",
+        "step": 3,
+        "stage": "02_evaluate",
+        "skill_code": "submit_comment",
+        "visibility": "public",
+        "published": true,
+        "receivers": [],
+        "evidence_ids": [
+          "P_TCL",
+          "F02",
+          "F03",
+          "F08"
+        ],
+        "summary": "TCL urges USTR to remove flat-panel TVs (8528.72.64) from the proposed list, citing disproportionate harm to U.S. consumers and importers.",
+        "payload": {
+          "simulated": true,
+          "actor_id": "tcl",
+          "skill_code": "submit_comment",
+          "summary": "TCL urges USTR to remove flat-panel TVs (8528.72.64) from the proposed list, citing disproportionate harm to U.S. consumers and importers.",
+          "rationale": "• Finished TV assembly is not a 'Made in China 2025' frontier sector, so the tariff is poorly targeted to the investigated practices.\n• With negligible U.S. domestic TV assembly capacity, the 25% duty would fall on U.S. importers and households rather than alter Chinese conduct.\n• Section 304(b) expressly weighs disproportionate harm to U.S. consumers and small businesses, which this subheading implicates.",
+          "evidence_ids": [
+            "P_TCL",
+            "F02",
+            "F03",
+            "F08"
+          ],
+          "uncertainties": [
+            "Whether USTR will retain, remove, or add 8528.72.64 after comments and hearings.",
+            "The final additional rate and any product exclusions."
+          ],
+          "policy_state_changed": false,
+          "product_requests": [
+            {
+              "hts": "8528.72.64",
+              "request": "delete"
+            }
+          ]
+        }
+      },
+      {
+        "id": "S04_BEST_BUY_SUBMIT_COMMENT",
+        "drawer": "02_public_record",
+        "info_type": "公开意见与听证记录",
+        "speaker": "best_buy",
+        "speaker_camp": "interest_group",
+        "step": 4,
+        "stage": "02_evaluate",
+        "skill_code": "submit_comment",
+        "visibility": "public",
+        "published": true,
+        "receivers": [],
+        "evidence_ids": [
+          "P_BESTBUY",
+          "F02",
+          "F03",
+          "F08",
+          "F13"
+        ],
+        "summary": "Best Buy urges USTR to delete flat-panel TVs and thermostats from the proposed list, citing disproportionate harm to U.S. households.",
+        "payload": {
+          "simulated": true,
+          "actor_id": "best_buy",
+          "skill_code": "submit_comment",
+          "summary": "Best Buy urges USTR to delete flat-panel TVs and thermostats from the proposed list, citing disproportionate harm to U.S. households.",
+          "rationale": "• As a U.S. retailer selling directly to households, we bear the importer-of-record duty cost that would pass through to consumer prices.\n• Finished TV assembly is not a 'Made in China 2025' frontier sector, and U.S. domestic TV assembly capacity is negligible, so the duty cannot shift sourcing.\n• Thermostats are widely sold to U.S. households and used as intermediate components by U.S. appliance and building-equipment manufacturers, compounding cost pass-through.",
+          "evidence_ids": [
+            "P_BESTBUY",
+            "F02",
+            "F03",
+            "F08",
+            "F13"
+          ],
+          "uncertainties": [
+            "Whether USTR will retain, remove, or add these subheadings after comments and hearings.",
+            "The final additional rate and any product exclusions."
+          ],
+          "policy_state_changed": false,
+          "product_requests": [
+            {
+              "hts": "8528.72.64",
+              "request": "delete"
+            },
+            {
+              "hts": "9032.10.00",
+              "request": "delete"
+            }
+          ]
+        }
+      },
+      {
+        "id": "S05_MINDRAY_SUBMIT_COMMENT",
+        "drawer": "02_public_record",
+        "info_type": "公开意见与听证记录",
+        "speaker": "mindray",
+        "speaker_camp": "interest_group",
+        "step": 5,
+        "stage": "02_evaluate",
+        "skill_code": "submit_comment",
+        "visibility": "public",
+        "published": true,
+        "receivers": [],
+        "evidence_ids": [
+          "P_MINDRAY",
+          "F02",
+          "F03",
+          "F09"
+        ],
+        "summary": "Mindray urges USTR to delete medical ultrasound scanners (9018.12.00), citing disproportionate harm to U.S. hospitals and no viable near-term sourcing shift.",
+        "payload": {
+          "simulated": true,
+          "actor_id": "mindray",
+          "skill_code": "submit_comment",
+          "summary": "Mindray urges USTR to delete medical ultrasound scanners (9018.12.00), citing disproportionate harm to U.S. hospitals and no viable near-term sourcing shift.",
+          "rationale": "• U.S. hospitals and clinics buy under tight budgets; the duty falls on U.S. importers of record and passes through to patient-facing care costs.\n• Supplier switching requires FDA clearance and clinical validation lead times, so the tariff cannot promptly redirect sourcing.\n• Section 304(b) expressly weighs disproportionate harm to U.S. interests, which this subheading implicates.",
+          "evidence_ids": [
+            "P_MINDRAY",
+            "F02",
+            "F03",
+            "F09"
+          ],
+          "uncertainties": [
+            "Whether USTR will retain, remove, or add 9018.12.00 after comments and hearings.",
+            "The final additional rate and any product exclusions."
+          ],
+          "policy_state_changed": false,
+          "product_requests": [
+            {
+              "hts": "9018.12.00",
+              "request": "delete"
+            }
+          ]
+        }
+      },
+      {
+        "id": "S06_US_PHARMA_HOSPITAL_ASSOC_SUBMIT_COMMENT",
+        "drawer": "02_public_record",
+        "info_type": "公开意见与听证记录",
+        "speaker": "us_pharma_hospital_assoc",
+        "speaker_camp": "interest_group",
+        "step": 6,
+        "stage": "02_evaluate",
+        "skill_code": "submit_comment",
+        "visibility": "public",
+        "published": true,
+        "receivers": [],
+        "evidence_ids": [
+          "P_PHARMA_HOSP",
+          "F02",
+          "F03",
+          "F09",
+          "F12"
+        ],
+        "summary": "We urge USTR to delete insulin (3004.31.00) and medical ultrasound (9018.12.00), citing disproportionate harm to U.S. hospitals, pharmacies, and patients.",
+        "payload": {
+          "simulated": true,
+          "actor_id": "us_pharma_hospital_assoc",
+          "skill_code": "submit_comment",
+          "summary": "We urge USTR to delete insulin (3004.31.00) and medical ultrasound (9018.12.00), citing disproportionate harm to U.S. hospitals, pharmacies, and patients.",
+          "rationale": "• Insulin is a life-sustaining daily drug for U.S. diabetic patients; the duty falls on U.S. importers of record and pressures patient affordability.\n• Ultrasound switching requires FDA clearance and clinical validation lead times, so the tariff cannot promptly redirect sourcing and instead burdens U.S. hospital budgets.\n• Section 304(b) expressly weighs disproportionate harm to U.S. interests, which both subheadings implicate.",
+          "evidence_ids": [
+            "P_PHARMA_HOSP",
+            "F02",
+            "F03",
+            "F09",
+            "F12"
+          ],
+          "uncertainties": [
+            "Whether USTR will retain, remove, or add these subheadings after comments and hearings.",
+            "The final additional rate and any product exclusions."
+          ],
+          "policy_state_changed": false,
+          "product_requests": [
+            {
+              "hts": "3004.31.00",
+              "request": "delete"
+            },
+            {
+              "hts": "9018.12.00",
+              "request": "delete"
+            }
+          ]
+        }
+      },
+      {
+        "id": "S07_MACHINE_TOOL_ASSOC_SUBMIT_COMMENT",
+        "drawer": "02_public_record",
+        "info_type": "公开意见与听证记录",
+        "speaker": "machine_tool_assoc",
+        "speaker_camp": "interest_group",
+        "step": 7,
+        "stage": "02_evaluate",
+        "skill_code": "submit_comment",
+        "visibility": "public",
+        "published": true,
+        "receivers": [],
+        "evidence_ids": [
+          "P_MACHINE_TOOL",
+          "F02",
+          "F10",
+          "F13"
+        ],
+        "summary": "We support retaining the proposed 25% duty on CNC horizontal lathes and automatic thermostats to counter Chinese industrial-policy distortions.",
+        "payload": {
+          "simulated": true,
+          "actor_id": "machine_tool_assoc",
+          "skill_code": "submit_comment",
+          "summary": "We support retaining the proposed 25% duty on CNC horizontal lathes and automatic thermostats to counter Chinese industrial-policy distortions.",
+          "rationale": "• CNC lathes sit squarely in the 'high-end CNC machine tools' pillar, and viable U.S., German, Japanese, and South Korean alternatives mean the duty can redirect sourcing without consumer harm.\n• Thermostats overlap industrial control and smart-sensor manufacturing where U.S. producers compete directly, so targeted relief supports domestic capacity.\n• We urge USTR to weigh these competitive-benefit gains against the retail pass-through concerns raised by other commenters.",
+          "evidence_ids": [
+            "P_MACHINE_TOOL",
+            "F02",
+            "F10",
+            "F13"
+          ],
+          "uncertainties": [
+            "Whether USTR will retain, remove, or add these subheadings after comments and hearings.",
+            "The final additional rate and any product exclusions."
+          ],
+          "policy_state_changed": false,
+          "product_requests": [
+            {
+              "hts": "8458.11.00",
+              "request": "retain"
+            },
+            {
+              "hts": "9032.10.00",
+              "request": "retain"
+            }
+          ]
+        }
+      }
+    ],
+    "03_lobby_and_pressure": [
+      {
+        "id": "S08_SOY_EXPORT_ASSOC_TARGETED_LOBBY",
+        "drawer": "03_lobby_and_pressure",
+        "info_type": "定向游说与政治施压",
+        "speaker": "soy_export_assoc",
+        "speaker_camp": "interest_group",
+        "step": 8,
+        "stage": "02_evaluate",
+        "skill_code": "targeted_lobby",
+        "visibility": "targeted_lobby",
+        "published": false,
+        "receivers": [
+          "congress_export_market"
+        ],
+        "evidence_ids": [
+          "P_SOY_EXPORT",
+          "F07",
+          "F02",
+          "F04"
+        ],
+        "summary": "We urge the Export-Market Caucus to press USTR for a calibrated approach that avoids triggering soybean retaliation while keeping the Section 301 process intact.",
+        "payload": {
+          "simulated": true,
+          "actor_id": "soy_export_assoc",
+          "skill_code": "targeted_lobby",
+          "summary": "We urge the Export-Market Caucus to press USTR for a calibrated approach that avoids triggering soybean retaliation while keeping the Section 301 process intact.",
+          "rationale": "• MOFCOM's proposed 25% tariff on U.S. soybeans (F07) directly exposes our growers and exporters, so escalation risk must be weighed in list design.\n• We ask the Caucus to advocate for targeted subheading choices and a negotiated channel, not blanket escalation.\n• Our role is advocacy only; we do not assert that any tariff is enacted or effective.",
+          "evidence_ids": [
+            "P_SOY_EXPORT",
+            "F07",
+            "F02",
+            "F04"
+          ],
+          "uncertainties": [
+            "Whether USTR will adjust the proposed list or rate in response to retaliation risk.",
+            "Timing and scope of any final U.S. determination and China's corresponding response."
+          ],
+          "policy_state_changed": false,
+          "receivers": [
+            "congress_export_market"
+          ]
+        }
+      },
+      {
+        "id": "S09_BEST_BUY_TARGETED_LOBBY",
+        "drawer": "03_lobby_and_pressure",
+        "info_type": "定向游说与政治施压",
+        "speaker": "best_buy",
+        "speaker_camp": "interest_group",
+        "step": 9,
+        "stage": "02_evaluate",
+        "skill_code": "targeted_lobby",
+        "visibility": "targeted_lobby",
+        "published": false,
+        "receivers": [
+          "congress_supply_chain"
+        ],
+        "evidence_ids": [
+          "P_BESTBUY",
+          "F02",
+          "F03",
+          "F08",
+          "F13"
+        ],
+        "summary": "Best Buy asks the Supply-Chain Caucus to back deleting flat-panel TVs and thermostats from the proposed list to shield U.S. households.",
+        "payload": {
+          "simulated": true,
+          "actor_id": "best_buy",
+          "skill_code": "targeted_lobby",
+          "summary": "Best Buy asks the Supply-Chain Caucus to back deleting flat-panel TVs and thermostats from the proposed list to shield U.S. households.",
+          "rationale": "• As importer of record, our duty cost passes through to U.S. household prices, a Section 304(b) disproportionate-harm factor.\n• Finished TV assembly is not a 'Made in China 2025' frontier sector and U.S. assembly capacity is negligible, so the duty cannot redirect sourcing.\n• Thermostats are retail household goods and intermediate components for U.S. manufacturers, compounding pass-through.",
+          "evidence_ids": [
+            "P_BESTBUY",
+            "F02",
+            "F03",
+            "F08",
+            "F13"
+          ],
+          "uncertainties": [
+            "Whether USTR will retain, remove, or add these subheadings after comments and hearings.",
+            "The final additional rate and any product exclusions."
+          ],
+          "policy_state_changed": false,
+          "product_requests": [
+            {
+              "hts": "8528.72.64",
+              "request": "delete"
+            },
+            {
+              "hts": "9032.10.00",
+              "request": "delete"
+            }
+          ],
+          "receivers": [
+            "congress_supply_chain"
+          ]
+        }
+      }
+    ],
+    "04_foreign_signals": [
+      {
+        "id": "S02_CHINA_GOV_PUBLIC_REBUTTAL",
+        "drawer": "04_foreign_signals",
+        "info_type": "外方磋商与反制信号",
+        "speaker": "china_gov",
+        "speaker_camp": "target_gov",
+        "step": 2,
+        "stage": "01_initiate",
+        "skill_code": "public_rebuttal",
+        "visibility": "foreign_public",
+        "published": true,
+        "receivers": [],
+        "evidence_ids": [
+          "P_CHINA_GOV",
+          "F01",
+          "F02",
+          "F07"
+        ],
+        "summary": "China formally rebuts the proposed U.S. Section 301 tariffs as WTO-inconsistent while keeping bilateral consultation channels open.",
+        "payload": {
+          "simulated": true,
+          "actor_id": "china_gov",
+          "skill_code": "public_rebuttal",
+          "summary": "China formally rebuts the proposed U.S. Section 301 tariffs as WTO-inconsistent while keeping bilateral consultation channels open.",
+          "rationale": "• The proposed measure remains at comment stage, so China's response is procedural advocacy, not reciprocal enactment.\n• Rebuttal targets the WTO-consistency and consumer-harm dimensions USTR itself invites comment on, rather than escalating to targeted retaliation.\n• Preserving negotiation space protects shared commercial interests and leaves room for a negotiated resolution.",
+          "evidence_ids": [
+            "P_CHINA_GOV",
+            "F01",
+            "F02",
+            "F07"
+          ],
+          "uncertainties": [
+            "Whether USTR will retain, remove, or add specific subheadings after comments and hearings.",
+            "Timing and scope of any final U.S. determination and China's corresponding response."
+          ],
+          "policy_state_changed": false
+        }
+      }
+    ],
+    "05_gov_internal": []
+  },
+  "created_at": "2026-12-08T18:32:42+08:00"
+}

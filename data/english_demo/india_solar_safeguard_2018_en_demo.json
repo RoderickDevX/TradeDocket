@@ -1,0 +1,347 @@
+{
+  "schema_version": "2.0",
+  "case_id": "india_solar_safeguard_2018_en_demo",
+  "title": "2018 India Safeguard Duty on Imported Solar Cells & Modules",
+  "tool_id": "tariff_301",
+  "simulation_mode": "teaching_simulation",
+  "language": "en",
+  "jurisdiction_meta": {
+    "initiator_country_en": "Indian",
+    "target_country_en": "Chinese and Malaysian"
+  },
+  "initial_cutoff": "2018-07-16T23:59:59+05:30",
+  "cutoff_note": "On July 16, 2018, India Directorate General of Trade Remedies (DGTR) recommended a stepped 25% safeguard duty on solar cells and modules imported from China and Malaysia, triggering fierce debate between Indian manufacturers and power developers.",
+  "forbidden_spoilers": [
+    "2018-07-30",
+    "2020-07-29",
+    "Notification 01/2018",
+    "20% after first year",
+    "15% final six months",
+    "extended in 2020"
+  ],
+  "products": [
+    {
+      "hts": "8541.40.11_IN",
+      "label": "Imported Crystalline Silicon Solar Cells",
+      "category": "official_fact",
+      "origin": "China / Malaysia",
+      "proposed_additional_rate_pct": 25
+    },
+    {
+      "hts": "8541.40.12_IN",
+      "label": "Imported Assembled Solar Modules",
+      "category": "official_fact",
+      "origin": "China / Malaysia",
+      "proposed_additional_rate_pct": 25
+    }
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "category": "official_fact",
+      "public_date": "2018-07-16",
+      "label": "India DGTR Recommends 25% Safeguard Duty on Solar Imports",
+      "text": "India DGTR recommended imposing a stepped 25% safeguard duty on solar cells and modules imported from developed nations as well as China and Malaysia (whose import shares exceed the developing-country de minimis threshold), submitting its findings to India Ministry of Finance for final enactment."
+    },
+    {
+      "id": "F02",
+      "category": "official_fact",
+      "public_date": "2018-07-16",
+      "target_products": [
+        "8541.40.11_IN",
+        "8541.40.12_IN"
+      ],
+      "label": "Make in India Ambition vs. 100GW Clean-Energy Cost Constraints",
+      "text": "Domestic Indian solar cell manufacturing satisfies only a small fraction of project demand, whereas Indian solar developers (NSEFI) import over 85% of modules from China and Malaysia to honor aggressive low-tariff power-purchase auctions tied to India 100GW solar deployment goal."
+    },
+    {
+      "id": "F03",
+      "category": "official_fact",
+      "public_date": "2018-07-16",
+      "label": "WTO Safeguard Agreement Rules and Exporter Consultations",
+      "text": "Chinese and Malaysian exporters argue Indian domestic capacity cannot meet demand, challenge injury causation under the WTO Agreement on Safeguards, and request consultations on trade compensation."
+    }
+  ],
+  "settings": [
+    {
+      "id": "IN_ISMA_SET",
+      "category": "teaching_setting",
+      "owner": "in_solar_manufacturers",
+      "label": "Indian Solar Manufacturers Assoc. (ISMA)",
+      "text": "Domestic Indian solar cell and module producers (domestic protection) strongly support the 25% safeguard duty to advance Make in India and stem low-cost imports."
+    },
+    {
+      "id": "IN_NSEFI_SET",
+      "category": "teaching_setting",
+      "owner": "in_solar_developers",
+      "label": "National Solar Energy Federation of India (NSEFI)",
+      "text": "Indian renewable power developers and utilities (import-input) oppose the 25% duty, warning it spikes electricity tariffs and jeopardizes contracted solar parks."
+    },
+    {
+      "id": "IN_MP_MFG_SET",
+      "category": "teaching_setting",
+      "owner": "in_mfg_state_mps",
+      "label": "Indian Manufacturing-State MPs",
+      "text": "MPs from Gujarat and industrial hubs back safeguard tariffs to cultivate domestic solar manufacturing jobs."
+    },
+    {
+      "id": "IN_MP_POWER_SET",
+      "category": "teaching_setting",
+      "owner": "in_power_state_mps",
+      "label": "Indian Clean-Power & Utility-State MPs",
+      "text": "MPs from Rajasthan and major power-consuming states warn 25% duties raise household electricity costs and urge exemptions."
+    },
+    {
+      "id": "CN_MY_EXP_SET",
+      "category": "teaching_setting",
+      "owner": "exporting_partners_in",
+      "label": "China & Malaysia Exporting Authorities",
+      "text": "Exporting governments invoke WTO Safeguards consultations, challenge discriminatory injury claims, and weigh WTO dispute or rebalancing rights."
+    }
+  ],
+  "actors": [
+    {
+      "id": "in_solar_manufacturers",
+      "label": "Indian Solar Mfrs Assoc. (ISMA)",
+      "camp": "interest_group",
+      "group_type": "domestic_protection",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "IN_ISMA_SET"
+      ],
+      "product_scope": [
+        "8541.40.11_IN",
+        "8541.40.12_IN"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "in_solar_developers",
+      "label": "India Solar Developers (NSEFI)",
+      "camp": "interest_group",
+      "group_type": "import_input",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "IN_NSEFI_SET"
+      ],
+      "product_scope": [
+        "8541.40.11_IN",
+        "8541.40.12_IN"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "in_mfg_state_mps",
+      "label": "India Mfg-State MPs",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "IN_MP_MFG_SET"
+      ],
+      "product_scope": [
+        "8541.40.11_IN",
+        "8541.40.12_IN"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "in_power_state_mps",
+      "label": "India Clean-Power State MPs",
+      "camp": "congress",
+      "congress_type": "supply_chain",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "IN_MP_POWER_SET"
+      ],
+      "product_scope": [
+        "8541.40.11_IN",
+        "8541.40.12_IN"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "exporting_partners_in",
+      "label": "China/Malaysia Exporters (Target)",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CN_MY_EXP_SET"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "india_dgtr",
+      "label": "India DGTR (Review Hub)",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "8541.40.11_IN",
+        "8541.40.12_IN"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "india_ministry_finance",
+      "label": "India Ministry of Finance",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "8541.40.11_IN",
+        "8541.40.12_IN"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "india_ministry_finance",
+      "skill_code": "initiate_action",
+      "label": "Finance Ministry reviews DGTR 25% solar safeguard recommendation"
+    },
+    {
+      "stage": "01_initiate",
+      "actor_id": "exporting_partners_in",
+      "skill_code": "public_rebuttal",
+      "label": "Exporters challenge WTO safeguard injury thresholds"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "in_solar_manufacturers",
+      "skill_code": "submit_comment",
+      "label": "ISMA urges immediate 25% safeguard protection for domestic fabs"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "in_solar_developers",
+      "skill_code": "submit_comment",
+      "label": "NSEFI warns 25% duties threaten 100GW solar buildout and tariffs"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "in_solar_developers",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "in_power_state_mps"
+      ],
+      "label": "Solar developers lobby utility-state MPs for project carveouts"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "exporting_partners_in",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "wto_rebalancing_threat": "targeted_retaliation",
+        "clean_energy_cost_focus": "bilateral_consult"
+      },
+      "label": "Exporter response (WTO safeguard consultations vs. rebalancing retaliation)"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "in_mfg_state_mps",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "india_ministry_finance",
+        "india_dgtr",
+        "in_solar_manufacturers"
+      ],
+      "label": "Manufacturing-state MPs back Make in India solar duties"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "in_power_state_mps",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "india_ministry_finance",
+        "india_dgtr",
+        "in_solar_developers"
+      ],
+      "label": "Utility-state MPs warn of electricity inflation and seek exemptions"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "india_dgtr",
+      "skill_code": "review_recommendation",
+      "label": "DGTR submits stepped safeguard-duty recommendations"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "india_ministry_finance",
+      "skill_code": "final_decision",
+      "label": "India Ministry of Finance issues final solar safeguard ruling"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "india_ministry_finance",
+      "skill_code": "post_adjustment",
+      "label": "Finance Ministry sets phased step-down and pass-through guidance"
+    }
+  ],
+  "branch_after_index": 5,
+  "comparison_options": [
+    "wto_rebalancing_threat",
+    "clean_energy_cost_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "Baseline: Enact stepped safeguard duty balancing Make in India and power transition",
+      "committee_instruction": "Balance Make in India solar manufacturing goals against short-term domestic cell deficits when recommending stepped safeguard duties.",
+      "foreign_instruction": "Chinese and Malaysian exporters seek WTO safeguard consultations and compensation dialogue."
+    },
+    "wto_rebalancing_threat": {
+      "label": "Counterfactual (WTO Rebalancing Threat): Exporters threaten reciprocal tariffs",
+      "committee_instruction": "Weigh explicit WTO rebalancing threats against Indian exports and module supply tightness when evaluating the 25% rate.",
+      "foreign_instruction": "Exporting partners signal reciprocal WTO rebalancing tariffs on Indian agricultural and industrial exports if safeguard duties proceed."
+    },
+    "clean_energy_cost_focus": {
+      "label": "Counterfactual (100GW Cost Weight): Prioritize low electricity prices & project delivery",
+      "committee_instruction": "Prioritize India 100GW clean-energy deployment and preventing PPA defaults, favoring duty removal or conditional exemptions on cells lacking domestic capacity.",
+      "foreign_instruction": "Chinese and Malaysian exporters seek WTO safeguard consultations."
+    }
+  },
+  "history_file": "evaluation/india_solar_safeguard_2018_en_historical_results.json"
+}

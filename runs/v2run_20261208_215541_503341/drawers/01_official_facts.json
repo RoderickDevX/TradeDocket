@@ -1,0 +1,211 @@
+[
+  {
+    "id": "AF01",
+    "drawer": "01_official_facts",
+    "info_type": "官方事实",
+    "category": "official_fact",
+    "label": "拟议加征25%关税公告",
+    "text": "2023年10月12日，西洲联邦对外贸易总署（OFT）在官方公报正式刊登拟议决定公告：拟对附件所列东海共和国原产商品额外加征25%从价关税，覆盖估算约480亿元联邦币的年度贸易额。当前处于拟议征求意见阶段，尚未正式征收。",
+    "public_date": "2023-10-12",
+    "speaker": "official_source",
+    "step": 0,
+    "target_products": []
+  },
+  {
+    "id": "AF02",
+    "drawer": "01_official_facts",
+    "info_type": "官方事实",
+    "category": "official_fact",
+    "label": "法定审查事项与公众征求意见范围",
+    "text": "公告依据西洲联邦《对外贸易救济法》第72条征求公众意见，重点涵盖：具体税目是否应保留、删除或新增；拟议25%额外税率是否适当；关税在推动消除涉案产业做法方面是否可行且有效；以及对特定税目加征关税是否会对西洲联邦国内利益、尤其是本土中小企业和普通消费者造成不成比例的经济损害。",
+    "public_date": "2023-10-12",
+    "speaker": "official_source",
+    "step": 0,
+    "target_products": []
+  },
+  {
+    "id": "AF03",
+    "drawer": "01_official_facts",
+    "info_type": "官方事实",
+    "category": "official_fact",
+    "label": "拟议附件涉案税目与海关缴税主体",
+    "text": "拟议附件包含TARIFF_ITEM_01（家用平板显示终端）、TARIFF_ITEM_02（零售包装降糖生物制剂）、TARIFF_ITEM_03（医用影像超声诊断仪）、TARIFF_ITEM_04（自动温控调节器）与TARIFF_ITEM_05（数控金属切削车床）。若关税实施，由西洲联邦进口商在货物入关消费环节缴纳额外关税。",
+    "public_date": "2023-10-12",
+    "speaker": "official_source",
+    "step": 0,
+    "target_products": []
+  },
+  {
+    "id": "AF04",
+    "drawer": "01_official_facts",
+    "info_type": "官方事实",
+    "category": "official_fact",
+    "label": "分阶段听证与审查程序安排",
+    "text": "公告设定后续程序依次包括提交出席听证申请与摘要、提交书面意见、由跨部门贸易审查委员会（ITRC）举行公开听证以及提交听证后反驳意见。截至2023年10月12日截点，公开听证尚未召开，最终清单与生效安排尚未确定。",
+    "public_date": "2023-10-12",
+    "speaker": "official_source",
+    "step": 0,
+    "target_products": []
+  },
+  {
+    "id": "AF05",
+    "drawer": "01_official_facts",
+    "info_type": "官方事实",
+    "category": "official_fact",
+    "label": "调查立案、行政首脑备忘录与法定决策分工",
+    "text": "2023年2月19日西洲联邦行政首脑发布备忘录启动审查，2月23日OFT正式发起第72条调查，2023年9月27日发布调查报告与行政指令，9月28日西洲联邦另就技术许可规定向多边贸易组织提起争端案号MTO-814磋商请求（拟议关税不重复计入该项）。经公众意见与ITRC跨部门审查咨询后，由OFT依法作出最终清单决定。",
+    "public_date": "2023-10-12",
+    "speaker": "official_source",
+    "step": 0,
+    "target_products": []
+  },
+  {
+    "id": "AF06",
+    "drawer": "01_official_facts",
+    "info_type": "官方事实",
+    "category": "official_fact",
+    "label": "发起国调查立场与拟议清单筛选方法论",
+    "text": "OFT调查报告指向与《东海先进产业十年纲要》相关的技术转让、知识产权与产业补贴做法（该认定系发起国单方调查立场，并非中立裁决）。公告披露拟议清单编制方法：由跨部门贸易分析人员识别受益于上述产业纲要的产品，先剔除易扰乱西洲联邦经济或受法律行政约束的品目，再依据现有贸易数据与替代来源国评估对国内消费者的潜在冲击，优先挑选消费者冲击较低的产品。",
+    "public_date": "2023-10-12",
+    "speaker": "official_source",
+    "step": 0,
+    "target_products": []
+  },
+  {
+    "id": "AF07",
+    "drawer": "01_official_facts",
+    "info_type": "官方事实",
+    "category": "official_fact",
+    "label": "目标国拟议对等反制公告",
+    "text": "2023年10月10日，东海共和国经贸部发布第34号公告：针对西洲联邦拟议加征25%关税清单，东海共和国认为该单边措施违反多边贸易规则，拟对原产于西洲联邦的油料作物等农产品、整车、化工原料、民用航空器等106项进口商品对等加征25%关税，涉及年度自西洲联邦进口金额约480亿元联邦币；最终措施及生效时间另行公告。",
+    "public_date": "2023-10-10",
+    "speaker": "official_source",
+    "step": 0,
+    "target_products": []
+  },
+  {
+    "id": "AF08",
+    "drawer": "01_official_facts",
+    "info_type": "官方事实",
+    "category": "official_fact",
+    "label": "TARIFF_ITEM_01（家用平板显示终端）截点前行业结构",
+    "text": "家用平板显示终端属于面向西洲联邦普通家庭日常零售的大众消费电子终端产品。《东海先进产业十年纲要》十大重点领域聚焦新一代信息技术、高端数控机床与机器人、航空航天、高性能医疗器械等前沿领域，普通成品家用平板显示终端并非其核心前沿领域；西洲联邦本土大规模整机组装产能极为有限，市场供应主要依赖东海共和国及南洋等海外产区。",
+    "public_date": "2023-10-12",
+    "speaker": "official_source",
+    "step": 0,
+    "target_products": [
+      "TARIFF_ITEM_01"
+    ]
+  },
+  {
+    "id": "AF09",
+    "drawer": "01_official_facts",
+    "info_type": "官方事实",
+    "category": "official_fact",
+    "label": "TARIFF_ITEM_03（医用影像超声诊断仪）截点前行业结构",
+    "text": "医用影像超声诊断仪属于中高端医疗诊断器械，与《东海先进产业十年纲要》公开列明的“高性能医疗器械”重点领域存在直接政策关联；同时该类设备面向西洲联邦医院与诊所采购，受医疗采购预算约束，且医疗器械上市与替换涉及联邦药械监管局（FMDA）合规认证及临床适配周期。",
+    "public_date": "2023-10-12",
+    "speaker": "official_source",
+    "step": 0,
+    "target_products": [
+      "TARIFF_ITEM_03"
+    ]
+  },
+  {
+    "id": "AF10",
+    "drawer": "01_official_facts",
+    "info_type": "官方事实",
+    "category": "official_fact",
+    "label": "TARIFF_ITEM_05（数控金属切削车床）截点前行业结构",
+    "text": "数控金属切削车床属于工业母机与高档数控机床，直接对应《东海先进产业十年纲要》公开列明的“高端数控机床与机器人”重点领域。该税目主要面向制造企业与工厂设备采购而非普通家庭零售，西洲联邦本土以及北陆盟友经济体均具备工业数控机床供应能力。",
+    "public_date": "2023-10-12",
+    "speaker": "official_source",
+    "step": 0,
+    "target_products": [
+      "TARIFF_ITEM_05"
+    ]
+  },
+  {
+    "id": "AF11",
+    "drawer": "01_official_facts",
+    "info_type": "官方事实",
+    "category": "official_fact",
+    "label": "25%附加税叠加方式与保税区规则",
+    "text": "公告明确拟议25%关税系在现行从价关税基础上叠加征收（例如原税率为0%的商品将升至25%，原税率为10%的商品将升至35%）；生效后进入西洲联邦对外贸易区的涉案商品须划为特权外国状态并在进入消费环节时适用额外关税。",
+    "public_date": "2023-10-12",
+    "speaker": "official_source",
+    "step": 0,
+    "target_products": []
+  },
+  {
+    "id": "AF12",
+    "drawer": "01_official_facts",
+    "info_type": "官方事实",
+    "category": "official_fact",
+    "label": "TARIFF_ITEM_02（零售包装降糖生物制剂）截点前行业结构",
+    "text": "TARIFF_ITEM_02涵盖已配定剂量或零售包装的降糖生物制剂。一方面，生物医药系《东海先进产业十年纲要》公开列明的“生物医药及高性能医疗器械”重点领域之一；另一方面，该制剂属于慢性病患者日常必需处方药品，直接关系西洲联邦患者用药负担与公共卫生安全，且药品供应链变更须经过严格的联邦药械监管局（FMDA）审批与药房渠道验证，短期难以无痛切换。",
+    "public_date": "2023-10-12",
+    "speaker": "official_source",
+    "step": 0,
+    "target_products": [
+      "TARIFF_ITEM_02"
+    ]
+  },
+  {
+    "id": "AF13",
+    "drawer": "01_official_facts",
+    "info_type": "官方事实",
+    "category": "official_fact",
+    "label": "TARIFF_ITEM_04（自动温控调节器）截点前行业结构",
+    "text": "TARIFF_ITEM_04（自动温控调节器）兼具工业自动控制与大众民用消费双重属性：一方面属于自动调节与测控仪表，与工业自动化、智能传感及《东海先进产业十年纲要》装备升级存在产业交叉，且西洲联邦及北陆盟友存在一定本土测控仪表制造能力；另一方面广泛应用于西洲联邦家庭暖通空调、智能家居零售及下游家电与建筑设备制造企业的中间部件采购，加征25%关税将同时触及家庭消费价格与下游装配成本。",
+    "public_date": "2023-10-12",
+    "speaker": "official_source",
+    "step": 0,
+    "target_products": [
+      "TARIFF_ITEM_04"
+    ]
+  },
+  {
+    "id": "S01_OFT_INITIATE_ACTION",
+    "drawer": "01_official_facts",
+    "info_type": "官方公告与立项",
+    "speaker": "oft",
+    "speaker_camp": "gov_decision",
+    "step": 1,
+    "stage": "01_initiate",
+    "skill_code": "initiate_action",
+    "visibility": "public",
+    "published": true,
+    "receivers": [],
+    "evidence_ids": [
+      "AF01",
+      "AF02",
+      "AF04",
+      "AF06",
+      "AF07",
+      "AF12"
+    ],
+    "summary": "OFT正式立案并公布五税目拟议25%清单，即日启动公众意见与跨部门审查程序。",
+    "payload": {
+      "simulated": true,
+      "actor_id": "oft",
+      "skill_code": "initiate_action",
+      "summary": "OFT正式立案并公布五税目拟议25%清单，即日启动公众意见与跨部门审查程序。",
+      "rationale": "• 立案系法定程序起点，最终清单与税率仍待听证与ITRC审查后由OFT依法决定，本步不预设结论。\n• 清单筛选已按消费者冲击优先原则剔除高敏感品目，但药品与家用终端仍存国内损害争议，须在意见征集中重点核证。\n• 目标国已预告对等反制，涉及西洲联邦农产品与航空器出口，需在评估中同步纳入。",
+      "evidence_ids": [
+        "AF01",
+        "AF02",
+        "AF04",
+        "AF06",
+        "AF07",
+        "AF12"
+      ],
+      "uncertainties": [
+        "各税目西洲联邦国内中小企业与消费者的具体成本影响数据尚未提交",
+        "替代来源国供应能力与切换周期缺乏量化评估",
+        "目标国反制清单最终范围与生效时间未定"
+      ],
+      "policy_state_changed": false
+    }
+  }
+]

@@ -1,0 +1,77 @@
+{
+  "schema_version": "2.0",
+  "case_id": "congress_uranium_2024_en_demo",
+  "title": "2024 Prohibiting Russian Uranium Imports Act (H.R. 1042)",
+  "language": "en",
+  "tool_id": "congress_bill",
+  "simulation_mode": "teaching_simulation",
+  "initial_cutoff": "2024-04-29T23:59:59-04:00",
+  "cutoff_note": "U.S. Congress considers H.R. 1042 banning imports of Russian low-enriched uranium (LEU) nuclear fuel while domestic utilities, U.S. uranium producers, and the Department of Energy negotiate transitional waiver caps through 2028.",
+  "history_file": "evaluation/congress_uranium_2024_en_historical_results.json",
+  "forbidden_spoilers": [
+    "2024-04-30", "2024-05-13", "May 13, 2024", "Public Law 118-62", "signed on May 13"
+  ],
+  "products": [
+    {"hts": "RUSSIAN_LEU_FUEL", "label": "Russian Low-Enriched Uranium (LEU) Fuel", "category": "official_fact", "origin": "Russia", "proposed_additional_rate_pct": 0},
+    {"hts": "DOMESTIC_HALEU_CAPACITY", "label": "Transitional Waiver Quota & Domestic Fuel Supply", "category": "official_fact", "origin": "Russia / Allied Quota", "proposed_additional_rate_pct": 0}
+  ],
+  "facts": [
+    {
+      "id": "BF01",
+      "category": "official_fact",
+      "label": "House Passage and Senate Deliberation on H.R. 1042",
+      "public_date": "2024-04-29",
+      "text": "Although the United States previously banned Russian oil and coal imports, U.S. commercial nuclear reactors still source more than 20% of their enriched uranium fuel from Russia's Rosatom. The House passed H.R. 1042 to ban Russian LEU imports; the Senate is deliberating final passage alongside Department of Energy (DOE) temporary waiver provisions."
+    },
+    {
+      "id": "BF02",
+      "category": "official_fact",
+      "label": "Nuclear Grid Reliability and $2.7B Domestic Build-Out",
+      "public_date": "2024-04-29",
+      "target_products": ["RUSSIAN_LEU_FUEL", "DOMESTIC_HALEU_CAPACITY"],
+      "text": "Reactor refueling cycles span multiple years, and new U.S. and European allied uranium-enrichment capacity requires 3 to 4 years to replace Russian supply. Congress paired the bill with roughly $2.7 billion in domestic nuclear-fuel funding, balancing a clear statutory ban against short-term blackout prevention."
+    }
+  ],
+  "settings": [
+    {"id": "NEI_UTILITIES_SETTING", "category": "teaching_setting", "owner": "us_nuclear_utilities", "label": "Nuclear Energy Institute & U.S. Utilities Profile", "text": "U.S. nuclear utilities support long-term diversification away from Russia but strongly urge DOE waiver authority through 2028 to prevent reactor fuel shortages and electricity price spikes before replacement capacity comes online."},
+    {"id": "US_URANIUM_MINERS_SETTING", "category": "teaching_setting", "owner": "us_uranium_producers", "label": "U.S. Domestic Uranium Producers Profile", "text": "Domestic uranium miners and enrichers advocate prompt enactment of a strict statutory ban with tight waiver caps to lock in long-term demand for the $2.7 billion U.S. nuclear-fuel build-out."},
+    {"id": "CONG_ENERGY_SETTING", "category": "teaching_setting", "owner": "congress_energy_committee", "label": "Bipartisan Energy & Trade Committee Profile", "text": "Bipartisan lawmakers aim to cut off Russian nuclear-fuel revenues while weighing pragmatic, time-limited DOE waiver guardrails to protect U.S. grid reliability."},
+    {"id": "RUSSIA_URANIUM_SETTING", "category": "teaching_setting", "owner": "russia_gov", "label": "Target Government (Russia) Profile", "text": "The Russian government criticizes the U.S. ban as destabilizing global nuclear markets and signals potential preemptive export restrictions on enriched uranium to the United States."}
+  ],
+  "actors": [
+    {"id": "us_nuclear_utilities", "label": "U.S. Nuclear Utilities Coalition", "camp": "interest_group", "group_type": "import_input", "stance": "oppose_tariff", "policy_update_authority": false, "setting_ids": ["NEI_UTILITIES_SETTING"], "product_scope": ["RUSSIAN_LEU_FUEL", "DOMESTIC_HALEU_CAPACITY"], "allowed_skills": ["submit_comment", "targeted_lobby", "request_exemption"]},
+    {"id": "us_uranium_producers", "label": "U.S. Uranium Producers Assoc.", "camp": "interest_group", "group_type": "domestic_protection", "stance": "support_protection", "policy_update_authority": false, "setting_ids": ["US_URANIUM_MINERS_SETTING"], "product_scope": ["RUSSIAN_LEU_FUEL"], "allowed_skills": ["submit_comment", "targeted_lobby"]},
+    {"id": "congress_energy_committee", "label": "Congress Energy & Trade Committee", "camp": "congress", "congress_type": "import_competing", "stance": "support_protection", "policy_update_authority": false, "setting_ids": ["CONG_ENERGY_SETTING"], "product_scope": ["RUSSIAN_LEU_FUEL", "DOMESTIC_HALEU_CAPACITY"], "allowed_skills": ["legislative_action", "congressional_inquiry", "congressional_letter"]},
+    {"id": "russia_gov", "label": "Government of Russia", "camp": "target_gov", "stance": "counter_and_consult", "policy_update_authority": false, "setting_ids": ["RUSSIA_URANIUM_SETTING"], "product_scope": [], "allowed_skills": ["public_rebuttal", "bilateral_consult", "targeted_retaliation"]},
+    {"id": "white_house_doe", "label": "White House & DOE (Final Authority)", "camp": "gov_decision", "sub_role": "final_authority", "sub_roles": ["review_committee", "final_authority"], "stance": "neutral_review", "policy_update_authority": true, "setting_ids": [], "product_scope": ["RUSSIAN_LEU_FUEL", "DOMESTIC_HALEU_CAPACITY"], "allowed_skills": ["review_recommendation", "final_decision", "post_adjustment"]}
+  ],
+  "workflow_plan": [
+    {"stage": "01_initiate", "actor_id": "congress_energy_committee", "skill_code": "legislative_action", "label": "Congress advances H.R. 1042 uranium ban bill"},
+    {"stage": "02_evaluate", "actor_id": "us_uranium_producers", "skill_code": "submit_comment", "label": "Domestic uranium producers urge strict statutory ban"},
+    {"stage": "02_evaluate", "actor_id": "us_nuclear_utilities", "skill_code": "targeted_lobby", "receivers": ["congress_energy_committee"], "label": "Nuclear utilities lobby Congress for DOE waiver authority"},
+    {"stage": "02_evaluate", "actor_id": "russia_gov", "skill_code": "targeted_retaliation", "condition_skill_map": {"baseline": "public_rebuttal", "russia_preemptive_cutoff": "targeted_retaliation", "grid_reliability_focus": "public_rebuttal"}, "label": "Russia response (rebuttal vs. preemptive export cutoff)"},
+    {"stage": "02_evaluate", "actor_id": "congress_energy_committee", "skill_code": "legislative_action", "label": "Congress marks up waiver caps and votes on final bill"},
+    {"stage": "03_decide", "actor_id": "white_house_doe", "skill_code": "final_decision", "label": "President signs act and sets DOE enforcement rules"},
+    {"stage": "04_adjust", "actor_id": "us_nuclear_utilities", "skill_code": "request_exemption", "label": "Nuclear utilities apply for DOE transitional waivers"},
+    {"stage": "04_adjust", "actor_id": "white_house_doe", "skill_code": "post_adjustment", "label": "DOE adjudicates waivers under statutory annual caps"}
+  ],
+  "branch_after_index": 3,
+  "comparison_options": ["russia_preemptive_cutoff", "grid_reliability_focus"],
+  "conditions": {
+    "baseline": {
+      "label": "Baseline: Statutory LEU ban + limited DOE waivers through 2028",
+      "committee_instruction": "Establish a binding statutory ban on Russian uranium imports while providing prudent, capped DOE waivers through 2028 to protect commercial reactors.",
+      "foreign_instruction": "Publicly criticize the U.S. bill for disrupting nuclear supply chains without announcing immediate preemptive export halts."
+    },
+    "russia_preemptive_cutoff": {
+      "label": "Counterfactual (Foreign Retaliation): Russia threatens preemptive LEU export halt",
+      "committee_instruction": "Assess urgent grid-reliability buffers and accelerated allied supply coordination in light of preemptive Russian cutoff threats.",
+      "foreign_instruction": "Announce reciprocal countermeasures preparing preemptive restrictions on enriched uranium exports to the United States."
+    },
+    "grid_reliability_focus": {
+      "label": "Counterfactual (Grid Reliability Weight): Prioritize uninterrupted reactor supply",
+      "committee_instruction": "Prioritize preventing fuel shortages across U.S. nuclear plants generating nearly 20% of U.S. electricity by favoring broader statutory waiver carve-outs.",
+      "foreign_instruction": "Publicly criticize the U.S. bill for disrupting nuclear supply chains without announcing immediate preemptive export halts."
+    }
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "branch_point_sha256": "e520069e9c4d18b989bf792e62bb784254d44300f37f2059a15b5cc93f60cd14",
+  "parent_run_id": "v2run_20261204_172726_537672",
+  "next_index": 1,
+  "stage": "02_evaluate",
+  "state": {
+    "schema_version": "2.0",
+    "run_id": "v2run_20261204_172726_537672",
+    "case_id": "entity_list_export_control_demo",
+    "case_fingerprint": "77032b5707082248458b0b445e463c66a23c0c2907bfdf5affb457150b8b7354",
+    "tool_id": "entity_list",
+    "simulation_mode": "teaching_simulation",
+    "condition": "baseline",
+    "custom_variable_note": "",
+    "scenario_timing": "after_branch",
+    "model_name": "deepseek-flash",
+    "stage": "02_evaluate",
+    "stage_label": "02 评估与权衡",
+    "next_index": 1,
+    "total_steps": 6,
+    "runtime_status": "paused",
+    "current_actor": null,
+    "model_calls": 1,
+    "locked": false,
+    "parent_run_id": null,
+    "branch_point_sha256": null,
+    "products": {
+      "SEMICONDUCTOR_EDA": {
+        "label": "高端芯片设计与EDA软件工具",
+        "status": "proposed",
+        "additional_rate_pct": 0,
+        "committee_recommendation": null,
+        "final_decision": null,
+        "effective_date": null,
+        "collecting_duty": false
+      },
+      "OPTICAL_TRANSCEIVER": {
+        "label": "商用光通信模块组件",
+        "status": "proposed",
+        "additional_rate_pct": 0,
+        "committee_recommendation": null,
+        "final_decision": null,
+        "effective_date": null,
+        "collecting_duty": false
+      }
+    },
+    "actor_memories": {
+      "us_semi_supplier": [],
+      "congress_import_competing": [],
+      "target_gov": [],
+      "erc": [],
+      "bis": [
+        {
+          "step": 1,
+          "stage": "01_initiate",
+          "skill_code": "initiate_action",
+          "entry_id": "S01_BIS_INITIATE_ACTION",
+          "summary": "BIS启动内部安全评估，拟将特定外国通信与科技实体列入实体清单，程序保密、不预告。"
+        }
+      ]
+    },
+    "action_log": [
+      {
+        "step": 1,
+        "stage": "01_initiate",
+        "actor_id": "bis",
+        "skill_code": "initiate_action",
+        "entry_id": "S01_BIS_INITIATE_ACTION",
+        "drawer": "05_gov_internal",
+        "summary": "BIS启动内部安全评估，拟将特定外国通信与科技实体列入实体清单，程序保密、不预告。"
+      }
+    ],
+    "errors": [],
+    "attempts": {
+      "0": 1
+    },
+    "drawers": {
+      "01_official_facts": [
+        {
+          "id": "EF01",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "出口管制立项背景",
+          "text": "商务部工业与安全局（BIS）基于国家安全与外交政策评估，内部审议将特定外国通信与科技实体列入《出口管理条例》（EAR）实体清单。",
+          "public_date": "2019-05-15",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": []
+        },
+        {
+          "id": "EF02",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "程序规则特征",
+          "text": "实体清单不举行事前公开听证，跨部门最终用户审查委员会（ERC，含商务、国防、国务院、能源部）内部保密评估后公告即刻生效；后续美国供应商可申请临时通用许可或个案许可证。",
+          "public_date": "2019-05-15",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": []
+        }
+      ],
+      "02_public_record": [],
+      "03_lobby_and_pressure": [],
+      "04_foreign_signals": [],
+      "05_gov_internal": [
+        {
+          "id": "S01_BIS_INITIATE_ACTION",
+          "drawer": "05_gov_internal",
+          "info_type": "政府内部审查或正式决定",
+          "speaker": "bis",
+          "speaker_camp": "gov_decision",
+          "step": 1,
+          "stage": "01_initiate",
+          "skill_code": "initiate_action",
+          "visibility": "gov_internal",
+          "published": false,
+          "receivers": [],
+          "evidence_ids": [
+            "EF01",
+            "EF02"
+          ],
+          "summary": "BIS启动内部安全评估，拟将特定外国通信与科技实体列入实体清单，程序保密、不预告。",
+          "payload": {
+            "simulated": true,
+            "actor_id": "bis",
+            "skill_code": "initiate_action",
+            "summary": "BIS启动内部安全评估，拟将特定外国通信与科技实体列入实体清单，程序保密、不预告。",
+            "rationale": "• 基于国家安全与外交政策评估，先内部立项、不公开预告，避免打草惊蛇。\n• 走ERC跨部门保密审查路径，公告即刻生效，保留后续许可与临时通用许可弹性。\n• 本步仅启动评估，最终清单与生效不由BIS单方拍板。",
+            "evidence_ids": [
+              "EF01",
+              "EF02"
+            ],
+            "uncertainties": [
+              "具体拟列实体名单与产品范围尚未在抽屉中明确",
+              "ERC跨部门意见与最终审查时间表待核实"
+            ],
+            "policy_state_changed": false
+          }
+        }
+      ]
+    },
+    "re_evaluation_triggered": false
+  },
+  "drawers": {
+    "01_official_facts": [
+      {
+        "id": "EF01",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "出口管制立项背景",
+        "text": "商务部工业与安全局（BIS）基于国家安全与外交政策评估，内部审议将特定外国通信与科技实体列入《出口管理条例》（EAR）实体清单。",
+        "public_date": "2019-05-15",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": []
+      },
+      {
+        "id": "EF02",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "程序规则特征",
+        "text": "实体清单不举行事前公开听证，跨部门最终用户审查委员会（ERC，含商务、国防、国务院、能源部）内部保密评估后公告即刻生效；后续美国供应商可申请临时通用许可或个案许可证。",
+        "public_date": "2019-05-15",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": []
+      }
+    ],
+    "02_public_record": [],
+    "03_lobby_and_pressure": [],
+    "04_foreign_signals": [],
+    "05_gov_internal": [
+      {
+        "id": "S01_BIS_INITIATE_ACTION",
+        "drawer": "05_gov_internal",
+        "info_type": "政府内部审查或正式决定",
+        "speaker": "bis",
+        "speaker_camp": "gov_decision",
+        "step": 1,
+        "stage": "01_initiate",
+        "skill_code": "initiate_action",
+        "visibility": "gov_internal",
+        "published": false,
+        "receivers": [],
+        "evidence_ids": [
+          "EF01",
+          "EF02"
+        ],
+        "summary": "BIS启动内部安全评估，拟将特定外国通信与科技实体列入实体清单，程序保密、不预告。",
+        "payload": {
+          "simulated": true,
+          "actor_id": "bis",
+          "skill_code": "initiate_action",
+          "summary": "BIS启动内部安全评估，拟将特定外国通信与科技实体列入实体清单，程序保密、不预告。",
+          "rationale": "• 基于国家安全与外交政策评估，先内部立项、不公开预告，避免打草惊蛇。\n• 走ERC跨部门保密审查路径，公告即刻生效，保留后续许可与临时通用许可弹性。\n• 本步仅启动评估，最终清单与生效不由BIS单方拍板。",
+          "evidence_ids": [
+            "EF01",
+            "EF02"
+          ],
+          "uncertainties": [
+            "具体拟列实体名单与产品范围尚未在抽屉中明确",
+            "ERC跨部门意见与最终审查时间表待核实"
+          ],
+          "policy_state_changed": false
+        }
+      }
+    ]
+  },
+  "created_at": "2026-12-04T17:27:28+08:00"
+}

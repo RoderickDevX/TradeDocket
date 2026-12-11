@@ -1,0 +1,17 @@
+{
+  "category": "historical_comparison",
+  "purpose": "Held-out historical ground truth for the 2024 Prohibiting Russian Uranium Imports Act (H.R. 1042, EN Demo). Isolated in Drawer 6 and unlocked only after paired branches lock.",
+  "source": "Prohibiting Russian Uranium Imports Act (H.R. 1042 / Public Law 118-62; passed Senate unanimously April 30, 2024; signed by President May 13, 2024)",
+  "official_url": "https://www.congress.gov/bill/118th-congress/house-bill/1042",
+  "products": {
+    "RUSSIAN_LEU_FUEL": {
+      "result": "Passed Congress and signed into law on May 13, 2024 (banning Russian LEU imports effective 90 days later in August 2024)",
+      "source_locator": "Public Law 118-62"
+    },
+    "DOMESTIC_HALEU_CAPACITY": {
+      "result": "Enacted with capped DOE case-by-case waiver authority through January 1, 2028 if no alternative supply exists or in the national interest, unlocking $2.7B in domestic fuel funding; Russia imposed temporary retaliatory export limits in Nov. 2024",
+      "source_locator": "Public Law 118-62 Waiver Provision"
+    }
+  },
+  "boundary": "Drawer 6 held-out outcomes are never exposed to any runtime agent and are unlocked solely for human researchers after paired runs lock."
+}

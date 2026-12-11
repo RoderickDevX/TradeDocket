@@ -1,0 +1,27 @@
+{
+  "category": "historical_comparison",
+  "purpose": "两场同源对照推演完成并锁定后的历史真相比较，禁止作为角色资料输入",
+  "source": "欧盟委员会实施条例 (EU) 2018/886（2018年6月20日公布，6月22日起对波本威士忌、重型摩托车及牛仔服等28亿欧元美国商品正式加征25%再平衡关税，2021年10月达成美欧TRQ休战暂停）",
+  "official_url": "https://eur-lex.europa.eu/eli/reg_impl/2018/886/oj",
+  "products": {
+    "2208.30.00": {
+      "result": "正式保留并自2018年6月22日起加征25%再平衡关税（2021年休战暂停）",
+      "additional_rate_pct": 25,
+      "effective_date": "2018-06-22",
+      "source_locator": "Commission Implementing Regulation (EU) 2018/886"
+    },
+    "8711.50.00": {
+      "result": "正式保留并自2018年6月22日起加征25%再平衡关税（2021年休战暂停）",
+      "additional_rate_pct": 25,
+      "effective_date": "2018-06-22",
+      "source_locator": "Commission Implementing Regulation (EU) 2018/886"
+    },
+    "6203.42.00": {
+      "result": "正式保留并自2018年6月22日起加征25%再平衡关税（2021年休战暂停）",
+      "additional_rate_pct": 25,
+      "effective_date": "2018-06-22",
+      "source_locator": "Commission Implementing Regulation (EU) 2018/886"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在锁定双场对照实验后核对，严禁进入任何智能体输入。"
+}

@@ -1,0 +1,363 @@
+{
+  "schema_version": "2.0",
+  "case_id": "eu_us_rebalancing_tariffs_2018",
+  "title": "2018年欧盟对美钢铝争端再平衡报复关税案",
+  "tool_id": "tariff_301",
+  "simulation_mode": "teaching_simulation",
+  "language": "zh",
+  "jurisdiction_meta": {
+    "initiator_country_en": "EU",
+    "target_country_en": "U.S.",
+    "initiator_country": "欧盟",
+    "target_country": "美国"
+  },
+  "initial_cutoff": "2018-06-06T23:59:59+02:00",
+  "cutoff_note": "美国于2018年6月1日正式对欧盟钢铝加征25%和10%的232关税后，欧盟委员会于6月6日核准对28亿欧元美国波本威士忌、重型摩托车及牛仔服等商品加征25%再平衡关税清单，进入成员国审议与美欧汽车战博弈。",
+  "forbidden_spoilers": [
+    "2018-06-20",
+    "2018-06-22",
+    "2018/886",
+    "2021-10-31",
+    "6月22日生效",
+    "哈雷宣布转移产能",
+    "2021年关税配额休战"
+  ],
+  "products": [
+    {
+      "hts": "2208.30.00",
+      "label": "美国产波本威士忌烈酒",
+      "category": "official_fact",
+      "origin": "美国",
+      "proposed_additional_rate_pct": 25
+    },
+    {
+      "hts": "8711.50.00",
+      "label": "美国产重型摩托车（排量>800cc）",
+      "category": "official_fact",
+      "origin": "美国",
+      "proposed_additional_rate_pct": 25
+    },
+    {
+      "hts": "6203.42.00",
+      "label": "美国产棉质牛仔裤与休闲服装",
+      "category": "official_fact",
+      "origin": "美国",
+      "proposed_additional_rate_pct": 25
+    }
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "category": "official_fact",
+      "public_date": "2018-06-06",
+      "label": "欧委会核准28亿欧元对美25%再平衡报复关税清单",
+      "text": "针对美方自6月1日起对欧盟钢铁征收25%、对铝征收10%的232关税（涉及约64亿欧元欧盟对美出口），欧盟委员会依据WTO《保障措施协定》再平衡条款核准首批28亿欧元对美25%报复关税清单，精准锁定肯塔基州波本威士忌、威斯康星州重型摩托车及美国牛仔服饰。"
+    },
+    {
+      "id": "F02",
+      "category": "official_fact",
+      "public_date": "2018-06-06",
+      "target_products": [
+        "2208.30.00",
+        "8711.50.00",
+        "6203.42.00"
+      ],
+      "label": "欧盟内部产业诉求与美方汽车232反制隐患",
+      "text": "欧洲钢铁协会（EUROFER）面临对美出口受阻及第三国钢材涌入欧洲的双重压力，要求欧盟果断反制；但欧洲酒类分销商与摩托车经销商担心25%关税伤及自身客流，且美方已启动针对进口汽车的232调查，若美方对欧洲汽车加税将重创德国与欧洲整车出口。"
+    },
+    {
+      "id": "F03",
+      "category": "official_fact",
+      "public_date": "2018-06-06",
+      "label": "政治精准打击设计与欧盟内部团结考量",
+      "text": "波本威士忌与重型摩托车产地高度对应美国国会关键领袖选区，且欧盟消费者拥有苏格兰/爱尔兰威士忌和欧洲/日本摩托车等充足替代品，旨在以较小欧盟消费者代价形成最大化政治对等威慑。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "EUROFER_SET",
+      "category": "teaching_setting",
+      "owner": "eu_steel_eurofer",
+      "label": "欧洲钢铁协会（EUROFER）设定",
+      "text": "欧洲钢铁制造联盟（国内生产保护类）坚定支持对全部清单商品实施25%再平衡报复关税，倒逼美方撤销对欧盟钢铝的232关税。"
+    },
+    {
+      "id": "EU_SPIRITS_MOTO_SET",
+      "category": "teaching_setting",
+      "owner": "eu_spirits_moto_importers",
+      "label": "欧洲烈酒与摩托车进口分销联盟设定",
+      "text": "欧洲烈酒贸易商与重型摩托车经销商（进口销售类）反对将烈酒与消费品作为钢铝争端人质，主张豁免消费品并回到跨大西洋谈判桌。"
+    },
+    {
+      "id": "EP_STEEL_SET",
+      "category": "teaching_setting",
+      "owner": "ep_industrial_meps",
+      "label": "欧盟钢铁与传统工业区议员设定",
+      "text": "来自欧盟钢铁重镇的欧洲议会议员力主维护欧盟单一市场尊严与WTO规则，要求如期落地25%精准反制。"
+    },
+    {
+      "id": "EP_AUTO_MEPS_SET",
+      "category": "teaching_setting",
+      "owner": "ep_auto_export_meps",
+      "label": "欧洲汽车出口国议员设定",
+      "text": "来自汽车出口大国的欧洲议员高度警惕美方借机对欧洲汽车加征20%–25%惩罚性关税，呼吁审慎控制升级节奏。"
+    },
+    {
+      "id": "US_GOV_2018_SET",
+      "category": "teaching_setting",
+      "owner": "us_government",
+      "label": "美国政府设定",
+      "text": "美国政府坚称钢铝232关税关乎国家安全，指责欧盟报复不公，并在磋商与威胁对欧洲汽车加征高额关税之间施压。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "eu_steel_eurofer",
+      "label": "欧洲钢铁协会（EUROFER）",
+      "camp": "interest_group",
+      "group_type": "domestic_protection",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EUROFER_SET"
+      ],
+      "product_scope": [
+        "2208.30.00",
+        "8711.50.00",
+        "6203.42.00"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "eu_spirits_moto_importers",
+      "label": "欧洲烈酒与摩托车进口商联盟",
+      "camp": "interest_group",
+      "group_type": "import_sales",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EU_SPIRITS_MOTO_SET"
+      ],
+      "product_scope": [
+        "2208.30.00",
+        "8711.50.00",
+        "6203.42.00"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "ep_industrial_meps",
+      "label": "欧盟钢铁工业区议员团体",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EP_STEEL_SET"
+      ],
+      "product_scope": [
+        "2208.30.00",
+        "8711.50.00",
+        "6203.42.00"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "ep_auto_export_meps",
+      "label": "欧盟汽车出口国议员团体",
+      "camp": "congress",
+      "congress_type": "export_market",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EP_AUTO_MEPS_SET"
+      ],
+      "product_scope": [
+        "2208.30.00",
+        "8711.50.00"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "us_government",
+      "label": "目标国政府（美国政府）",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "US_GOV_2018_SET"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "eu_trade_barriers_cmte",
+      "label": "欧盟贸易壁垒与成员国审查委员会",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "2208.30.00",
+        "8711.50.00",
+        "6203.42.00"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "eu_commission",
+      "label": "欧盟委员会（European Commission）",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "2208.30.00",
+        "8711.50.00",
+        "6203.42.00"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "eu_commission",
+      "skill_code": "initiate_action",
+      "label": "欧委会核准28亿欧元对美25%再平衡报复关税清单"
+    },
+    {
+      "stage": "01_initiate",
+      "actor_id": "us_government",
+      "skill_code": "public_rebuttal",
+      "label": "美国政府抨击欧盟报复清单并重申钢铝安全立场"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_steel_eurofer",
+      "skill_code": "submit_comment",
+      "label": "欧洲钢铁协会力挺对美标志性商品实施25%精准报复"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_spirits_moto_importers",
+      "skill_code": "submit_comment",
+      "label": "欧洲烈酒与摩托车进口商反对波及消费品分销"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_spirits_moto_importers",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "ep_auto_export_meps"
+      ],
+      "label": "进口商联手汽车出口派议员警示跨大西洋升级风险"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "us_government",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "us_auto_tariff_threat": "targeted_retaliation",
+        "deescalation_focus": "bilateral_consult"
+      },
+      "label": "美方回应（跨大西洋磋商 vs 威胁对欧洲汽车加征20%报复关税）"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "ep_industrial_meps",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "eu_commission",
+        "eu_trade_barriers_cmte",
+        "eu_steel_eurofer"
+      ],
+      "label": "工业区欧洲议员敦促坚持对等威慑维护WTO规则"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "ep_auto_export_meps",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "eu_commission",
+        "eu_trade_barriers_cmte",
+        "eu_spirits_moto_importers"
+      ],
+      "label": "汽车出口国议员呼吁避免诱发美方汽车232打击"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_trade_barriers_cmte",
+      "skill_code": "review_recommendation",
+      "label": "成员国审查委员会汇总政治威慑与升级风险建议"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "eu_commission",
+      "skill_code": "final_decision",
+      "label": "欧委会正式签发对美再平衡关税实施条例"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "eu_commission",
+      "skill_code": "post_adjustment",
+      "label": "欧委会根据跨大西洋谈判动向决定后续调整安排"
+    }
+  ],
+  "branch_after_index": 5,
+  "comparison_options": [
+    "us_auto_tariff_threat",
+    "deescalation_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：以25%精准再平衡关税建立对等威慑并保持替代品缓冲",
+      "committee_instruction": "综合评估三类美国标志性商品在欧洲的充足替代品及对美方政治威慑效果，作出清晰再平衡裁定。",
+      "foreign_instruction": "美国政府提出愿就工业关税配额进行双边磋商，同时坚持现有钢铝措施。"
+    },
+    "us_auto_tariff_threat": {
+      "label": "只改「外方回应」：美方明确威胁立即对欧盟汽车加征20%惩罚性关税",
+      "committee_instruction": "在美方以欧洲核心汽车出口作为直接报复筹码的高压情境下，重新权衡是坚持全面反制还是缩减部分条目缓和局势。",
+      "foreign_instruction": "美国政府发出明确精准反制威胁，若欧盟落地25%报复清单将立即对欧洲输美整车加征20%关税。"
+    },
+    "deescalation_focus": {
+      "label": "只改「审查权重」：优先避免美欧贸易战升级并保护欧洲消费分销商",
+      "committee_instruction": "以稳住跨大西洋经贸关系与避免波及欧洲汽车和烈酒分销就业为最高优先，倾向延缓或豁免部分商品。",
+      "foreign_instruction": "美国政府提出愿就工业关税配额进行双边磋商。"
+    }
+  },
+  "history_file": "evaluation/eu_us_rebalancing_tariffs_2018_historical_results.json"
+}

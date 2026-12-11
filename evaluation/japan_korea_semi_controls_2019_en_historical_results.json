@@ -1,0 +1,21 @@
+{
+  "category": "historical_comparison",
+  "purpose": "Held-out ground truth unlocked only after paired branches are locked; never fed to agents.",
+  "source": "Japan METI individual export licensing effective July 4, 2019 and Cabinet Whitelist removal approved Aug 2, 2019 (effective Aug 28, 2019); METI began approving individual permits from Aug 2019 and fully restored trade ties in March-June 2023.",
+  "official_url": "https://www.meti.go.jp/english/press/2019/0701_001.html",
+  "products": {
+    "JP_EUV_PHOTORESIST": {
+      "result": "Shifted to individual licensing with first civilian permits approved in Aug 2019 (fully lifted 2023)",
+      "source_locator": "METI Press Releases July-Aug 2019"
+    },
+    "JP_HYDROGEN_FLUORIDE": {
+      "result": "Shifted to individual licensing with selective permits from late Aug 2019 alongside Korean localization (lifted 2023)",
+      "source_locator": "METI Press Releases July-Aug 2019"
+    },
+    "JP_FLUORINATED_POLYIMIDE": {
+      "result": "Shifted to individual licensing with civilian export permits granted (lifted 2023)",
+      "source_locator": "METI Press Releases July 2019 & March 2023"
+    }
+  },
+  "boundary": "Held-out historical ground truth for post-lock human evaluation only; strictly sealed from agent inputs."
+}

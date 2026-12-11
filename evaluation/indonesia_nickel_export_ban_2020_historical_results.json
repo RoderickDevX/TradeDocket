@@ -1,0 +1,17 @@
+{
+  "category": "historical_comparison",
+  "purpose": "两场同源对照推演完成并锁定后的历史真相比较，禁止作为角色资料输入",
+  "source": "印尼能矿部第11/2019号条例（2019年9月公布、2020年1月1日起全面禁止未加工原镍矿出口，拒绝低品位豁免并改为出台国内基准矿价HPM；欧盟提起WTO DS592诉讼并于2022年11月专家组胜诉，印尼随后提起上诉）",
+  "official_url": "https://www.wto.org/english/tratop_e/dispu_e/cases_e/ds592_e.htm",
+  "products": {
+    "ID_RAW_NICKEL_LOW_GRADE": {
+      "result": "2020年1月1日起提前全面禁止出口（纳入严格管制，未批过渡出口豁免）",
+      "source_locator": "ESDM Regulation No. 11/2019 & WTO DS592"
+    },
+    "ID_RAW_NICKEL_HIGH_GRADE": {
+      "result": "维持全面禁止未加工原矿出口，仅允许国内冶炼加工产品出口",
+      "source_locator": "ESDM Regulation No. 11/2019 & WTO DS592"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在锁定双场对照实验后核对，严禁进入任何智能体输入。"
+}

@@ -1,0 +1,755 @@
+"""本机中文演示界面：逐步真实调用与已验证归档回放。"""
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
+from dataclasses import replace
+import json
+import os
+from pathlib import Path
+import shutil
+from threading import Lock, RLock
+import time
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+from .case_data import load_case, initial_state, actor_packet, CATALOG_PATH
+from .cabinet import build_actor_drawer_view
+from .config import load_config, save_env_config, ConfigError, ModelConfig
+from .engine import (
+    GenericSimulationSession,
+    compare_paired_runs,
+    create_custom_case,
+    fork_block_reason,
+    fork_paired_run,
+    list_sibling_runs,
+    list_v2_cases,
+    list_v2_runs,
+    resolve_step_skill,
+    resolved_workflow,
+    scenario_started_before_branch,
+    step_scenario,
+)
+from .persistence import read_json
+from .model import DeepSeekClient
+from .replay import ReplaySession, RUN_PATTERN, ATTEMPT_PATTERN, list_saved_runs, save_run
+from .tools_config import export_tools_catalog
+from .workflow import WorkflowSession, STEPS, PHASES, ROOT
+
+STATIC = Path(__file__).parent / 'static'
+ARTIFACTS = {'完整输入.md', '模型原始返回.md', '可读行动.md', 'request.json', 'response.json', 'record.json', 'output.json', 'input_provenance.json', 'state_after.json'}
+TASK_LABELS = {'opinion': '提交意见', 'questions': '提出问题', 'response': '回应问题', 'recommendation': '提出建议', 'decision': '模拟处置'}
+
+
+class Move(BaseModel):
+    retry: bool = False
+    expected_index: int | None = None
+
+
+class V2StartRequest(BaseModel):
+    case_id: str = 'section301_2018_v2'
+    condition: str = 'baseline'
+    custom_variable_note: str = ''
+
+
+class V2ForkRequest(BaseModel):
+    condition: str = 'retaliation_and_cost'
+    custom_variable_note: str = ''
+
+
+class V2CustomCaseRequest(BaseModel):
+    title: str
+    tool_id: str = 'tariff_301'
+    cutoff_date: str
+    simulation_mode: str = 'teaching_simulation'
+    cutoff_note: str = ''
+    products: list[dict]
+    facts: list[dict]
+    actors: list[dict]
+    baseline_label: str = ''
+    alt_label: str = ''
+
+
+class V2ModelConfigRequest(BaseModel):
+    api_key: str
+    model: str = 'deepseek-flash'
+    base_url: str = 'https://api.deepseek.com'
+
+
+V2_RUN_PATTERN = __import__('re').compile(r'v2run_\d{8}_\d{6}_\d{6}(?:_[a-zA-Z0-9_]+)?')
+
+
+def fail(message, code=400):
+    raise HTTPException(code, message)
+
+
+def run_name(name):
+    if not RUN_PATTERN.fullmatch(name): fail('运行编号无效')
+    return name
+
+
+def event_folders(folder):
+    result = []
+    for path in sorted(folder.iterdir()):
+        if not path.is_dir() or not ATTEMPT_PATTERN.fullmatch(path.name): continue
+        record_path = path / 'record.json'
+        if not record_path.exists(): continue
+        record = json.loads(record_path.read_text(encoding='utf-8'))
+        if record['status'] in ('accepted', 'failed'):
+            result.append({'folder': path.name, 'step': record['step'], 'actor_id': record['actor_id'],
+                           'task': record['task'], 'attempt': record['attempt'], 'status': record['status']})
+    return result
+
+
+def references(value):
+    ids = set()
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if key == 'evidence_id' and isinstance(item, str): ids.add(item)
+            elif key == 'evidence_ids' and isinstance(item, list): ids.update(i for i in item if isinstance(i, str))
+            ids.update(references(item))
+    elif isinstance(value, list):
+        for item in value: ids.update(references(item))
+    return sorted(ids)
+
+
+def view(case, state, folder, events, position, *, mode, busy=False, current=None, error=None, saved=False):
+    if not 0 <= position <= len(events): fail('查看位置超出记录范围')
+    item = None
+    if position:
+        event = events[position - 1]
+        path = folder / event['folder']
+        record = json.loads((path / 'record.json').read_text(encoding='utf-8'))
+        readable = (path / '可读行动.md').read_text(encoding='utf-8') if record['status'] == 'accepted' else '## 本步失败，未接收\n\n' + record.get('error', '调用未完成')
+        value = json.loads((path / 'output.json').read_text(encoding='utf-8')) if record['status'] == 'accepted' else {}
+        item = {**event, 'readable': readable, 'evidence_ids': references(value),
+                'elapsed_seconds': record.get('elapsed_seconds'), 'usage': record.get('response', {}).get('usage', {}),
+                'model': record.get('response', {}).get('model', record['configuration']['model']),
+                'input_action_ids': record['input_action_ids'], 'error': record.get('error'),
+                'files': [name for name in sorted(ARTIFACTS) if (path / name).is_file()]}
+    next_index = state.get('next_index', 0)
+    return {'mode': mode, 'run_id': state['run_id'], 'case': case, 'state': state,
+            'events': events, 'position': position, 'frame_count': len(events), 'item': item,
+            'busy': busy, 'current': current, 'service_error': error, 'saved': saved,
+            'next_action': {'actor_id': STEPS[next_index][0], 'task': STEPS[next_index][1]} if next_index < len(STEPS) else None,
+            'replay_model_calls': 0 if mode == 'replay' else None}
+
+
+class WebService:
+    def __init__(self, config_file=None, model=None, *, client=None, output_root=None, archives_root=None, runs_root=None, history_root=None, custom_cases_dir=None):
+        self.config_file = config_file
+        self.model = model
+        self.client = client
+        self.output_root = Path(output_root or ROOT / 'records')
+        self.archives_root = Path(archives_root or ROOT / 'saved_runs')
+        self.runs_root = Path(runs_root or ROOT / 'runs')
+        self.history_root = Path(history_root or ROOT)
+        self.custom_cases_dir = Path(custom_cases_dir) if custom_cases_dir else None
+        self.lock = RLock()
+        self.executor = ThreadPoolExecutor(max_workers=1)
+        self.runs = {}
+        self.v2_sessions: dict[str, GenericSimulationSession] = {}
+        self.v2_advancing = Lock()
+
+    def start(self):
+        with self.lock:
+            if any(r['busy'] for r in self.runs.values()): fail('已有角色正在生成，请等待本次行动结束', 409)
+            if any(not r['saved'] for r in self.runs.values()): fail('请先保存并结束当前现场推演，再开始新推演', 409)
+            try:
+                config = load_config(self.config_file)
+                config = replace(config, model=self.model or config.model or 'deepseek-flash')
+                if not config.ready: fail('模型尚未配置。仍可使用已有记录回放。')
+                session = WorkflowSession(config, client=self.client, output_root=self.output_root)
+            except (ConfigError, OSError, ValueError): fail('模型配置或运行目录不可用，请检查启动设置。')
+            self.runs[session.run_id] = {'session': session, 'state': session.state, 'busy': False, 'error': None,
+                                         'current': None, 'pause_requested': False, 'saved': False, 'events': []}
+            return {'run_id': session.run_id}
+
+    def get(self, name):
+        run_name(name)
+        if name not in self.runs: fail('此现场推演不在当前服务中。请从保存记录回放。', 404)
+        return self.runs[name]
+
+    def advance(self, name, retry):
+        with self.lock:
+            run = self.get(name); state = run['state']; index = state['next_index']
+            if run['busy']: fail('当前角色仍在生成，不能重复推进', 409)
+            if run['saved']: fail('本场已经保存，不能继续生成', 409)
+            if run['error']: fail(run['error'], 409)
+            if index >= len(STEPS): fail('本轮已经结束', 409)
+            if state['runtime_status'] == 'failed':
+                if not retry: fail('本步失败，请使用重试操作', 409)
+                if run['session'].attempts.get(index, 0) >= 2: fail('本步已尝试两次，请保存失败记录后另开推演', 409)
+            elif retry: fail('当前没有失败行动，无需重试', 409)
+            run['busy'] = True; run['pause_requested'] = False
+            run['current'] = {'actor_id': STEPS[index][0], 'task': STEPS[index][1], 'step': index + 1,
+                              'started_at': time.time(), 'attempt': run['session'].attempts.get(index, 0) + 1}
+            self.executor.submit(self._work, name, retry)
+            return {'status': 'generating', 'current': deepcopy(run['current'])}
+
+    def _work(self, name, retry):
+        run = self.runs[name]; session = run['session']
+        try:
+            state = session.advance(retry=retry)
+            with self.lock:
+                if run['pause_requested']: session.pause()
+                run['state'] = state
+                run['events'] = event_folders(session.out)
+        except Exception:
+            # 不把配置对象、认证信息或不可核实的结果返回页面。
+            with self.lock:
+                run['state'] = session.state
+                run['events'] = event_folders(session.out)
+                run['error'] = '本步未能完整保存，已停止。请保留当前记录并检查本地服务。'
+        finally:
+            with self.lock: run['busy'] = False; run['current'] = None
+
+    def snapshot(self, name, position=None):
+        with self.lock:
+            run = self.get(name); state = deepcopy(run['state']); events = deepcopy(run['events'])
+            chosen = len(events) if position is None else position
+            if chosen < len(events):
+                if chosen == 0:
+                    state = initial_state(run['session'].case)
+                    state.update(run_id=name, next_index=0, model_configuration=run['state']['model_configuration'])
+                else: state = json.loads((run['session'].out / events[chosen - 1]['folder'] / 'state_after.json').read_text(encoding='utf-8'))
+            data = view(run['session'].case, state, run['session'].out, events, chosen, mode='live',
+                        busy=run['busy'], current=deepcopy(run['current']), error=run['error'], saved=run['saved'])
+            data['live_state'] = deepcopy(run['state'])
+            data['retry_allowed'] = run['state']['runtime_status'] == 'failed' and run['session'].attempts.get(run['state']['next_index'], 0) < 2
+            return data
+
+    def discard(self, name):
+        with self.lock:
+            run = self.get(name)
+            if run['busy']: fail('请等待当前行动结束后回到起点', 409)
+            if run['saved']: fail('本场已经保存，请使用回放返回起点', 409)
+            # End the live session without creating an archive. Original model
+            # artifacts remain available on disk for project audit purposes.
+            del self.runs[name]
+            return {'status': 'discarded', 'run_id': name}
+
+    def _v2_soft_config(self) -> ModelConfig:
+        try:
+            cfg = load_config(self.config_file)
+            return replace(cfg, model=self.model or cfg.model or 'deepseek-flash')
+        except ConfigError:
+            return ModelConfig('', self.model or 'deepseek-flash', 'https://api.deepseek.com', '未配置')
+
+    def _v2_config(self):
+        try:
+            config = load_config(self.config_file)
+            chosen_model = self.model or config.model or 'deepseek-flash'
+            config = replace(config, model=chosen_model)
+        except ConfigError as err:
+            fail(f'{err}。请点击右上角「配置模型」设置接口地址与密钥。', 400)
+        if not config.ready:
+            fail('尚未配置模型 API 密钥。请点击右上角「配置模型」填写后重试。', 400)
+        return config
+
+    def v2_get_model_config(self) -> dict:
+        cfg = self._v2_soft_config()
+        return {
+            'ready': cfg.ready,
+            'model': cfg.model,
+            'base_url': cfg.base_url,
+            'key_configured': bool(cfg.api_key),
+        }
+
+    def v2_save_model_config(self, api_key: str, model: str, base_url: str) -> dict:
+        with self.lock:
+            target = self.config_file if (self.config_file and self.config_file.parent.is_dir()) else (ROOT / '.env')
+            cfg = save_env_config(target, api_key=api_key, model=model, base_url=base_url)
+            self.config_file = target
+            self.model = cfg.model
+            for sess in self.v2_sessions.values():
+                sess.close()
+            self.v2_sessions.clear()
+            return self.v2_get_model_config()
+
+    def _v2_dir(self, run_id: str) -> Path:
+        if not V2_RUN_PATTERN.fullmatch(run_id):
+            fail('运行编号格式无效', 400)
+        folder = (self.runs_root / run_id).resolve()
+        if not folder.is_relative_to(self.runs_root.resolve()) or not (folder / 'manifest.json').is_file():
+            fail('未找到该通用推演记录', 404)
+        return folder
+
+    def v2_get_session(self, run_id: str, *, require_ready: bool = False) -> GenericSimulationSession:
+        with self.lock:
+            folder = self._v2_dir(run_id)
+            config = self._v2_config() if (require_ready and self.client is None) else self._v2_soft_config()
+            if run_id in self.v2_sessions:
+                sess = self.v2_sessions[run_id]
+                if require_ready and self.client is None:
+                    sess.config = replace(config, model=sess.config.model)
+                    sess.client = DeepSeekClient(sess.config)
+                return sess
+            session = GenericSimulationSession.resume(folder, config=config, client=self.client)
+            self.v2_sessions[run_id] = session
+            return session
+
+    def v2_start(self, case_id: str, condition: str, custom_variable_note: str = '') -> dict:
+        with self.lock:
+            config = self._v2_soft_config()
+            session = GenericSimulationSession.create(
+                case_id=case_id,
+                condition=condition,
+                custom_variable_note=custom_variable_note,
+                config=config,
+                runs_root=self.runs_root,
+                custom_cases_dir=self.custom_cases_dir,
+                client=self.client,
+            )
+            self.v2_sessions[session.run_id] = session
+            return self.v2_snapshot(session.run_id)
+
+    def v2_create_case(self, payload: dict) -> dict:
+        with self.lock:
+            case_doc = create_custom_case(payload, custom_cases_dir=self.custom_cases_dir)
+            return {'case': case_doc, 'cases': list_v2_cases(custom_cases_dir=self.custom_cases_dir)}
+
+    def v2_snapshot(self, run_id: str) -> dict:
+        folder = self._v2_dir(run_id)
+        manifest = read_json(folder / 'manifest.json')
+        state = read_json(folder / 'state_latest.json')
+        case = read_json(folder / 'case_snapshot.json')
+        steps_dir = folder / 'steps'
+        step_artifacts = sorted(p.name for p in steps_dir.iterdir() if p.is_dir()) if steps_dir.is_dir() else []
+        executed_skills = {action['step']: action['skill_code'] for action in state.get('action_log', [])}
+        if 'scenario_timing' not in state and scenario_started_before_branch(folder, case, state):
+            state['scenario_timing'] = 'from_start'
+        resolved_steps = [
+            {**step, 'resolved_skill': executed_skills.get(index + 1) or resolve_step_skill(step, step_scenario(case, state, index)[0])}
+            for index, step in enumerate(resolved_workflow(case, state))
+        ]
+        snap_path = folder / 'branch_point_snapshot.json'
+        has_branch = snap_path.is_file()
+        snapshot = read_json(snap_path) if has_branch else None
+        branch_step = snapshot['next_index'] if snapshot is not None else case.get('branch_after_index')
+        return {
+            'manifest': manifest,
+            'state': state,
+            'case': case,
+            'resolved_steps': resolved_steps,
+            'has_branch_point': has_branch,
+            'branch_step_index': branch_step,
+            'fork_block_reason': fork_block_reason(folder, case, snapshot) if snapshot is not None else None,
+            'sibling_runs': list_sibling_runs(folder, self.runs_root) if has_branch else [],
+            'step_folders': step_artifacts,
+            'retry_allowed': state.get('runtime_status') == 'failed' and int(state.get('attempts', {}).get(str(state.get('next_index')), 0)) < 2,
+        }
+
+    def v2_advance(self, run_id: str, retry: bool, expected_index: int | None = None) -> dict:
+        if not self.v2_advancing.acquire(blocking=False):
+            fail('已有推演步骤正在生成，请等待完成后再推进', 409)
+        try:
+            with self.lock:
+                session = self.v2_get_session(run_id, require_ready=True)
+                if expected_index is not None and expected_index != session.state['next_index']:
+                    fail('本场进度已变化，请刷新后再推进', 409)
+                session.advance(retry=retry)
+                return self.v2_snapshot(run_id)
+        finally:
+            self.v2_advancing.release()
+
+    def v2_fork(self, run_id: str, new_condition: str, custom_variable_note: str = '') -> dict:
+        with self.lock:
+            parent_dir = self._v2_dir(run_id)
+            config = self._v2_soft_config()
+            child = fork_paired_run(
+                parent_run_dir=parent_dir,
+                new_condition=new_condition,
+                custom_variable_note=custom_variable_note,
+                config=config,
+                runs_root=self.runs_root,
+                client=self.client,
+            )
+            self.v2_sessions[child.run_id] = child
+            return self.v2_snapshot(child.run_id)
+
+    def v2_lock(self, run_id: str) -> dict:
+        with self.lock:
+            session = self.v2_get_session(run_id)
+            session.lock()
+            return self.v2_snapshot(run_id)
+
+    def v2_delete_run(self, run_id: str, *, force: bool = False) -> dict:
+        with self.lock:
+            folder = self._v2_dir(run_id)
+            manifest = read_json(folder / 'manifest.json')
+            if manifest.get('locked') and not force:
+                fail('该推演场次已锁定存档，确认删除请传入 force=true', 409)
+            sess = self.v2_sessions.pop(run_id, None)
+            if sess is not None:
+                sess.close()
+            shutil.rmtree(folder)
+            return {'deleted': run_id, 'runs': list_v2_runs(runs_root=self.runs_root)}
+
+    def v2_drawer_view(self, run_id: str, actor_id: str) -> dict:
+        folder = self._v2_dir(run_id)
+        case = read_json(folder / 'case_snapshot.json')
+        state = read_json(folder / 'state_latest.json')
+        actor = next((a for a in case['actors'] if a['id'] == actor_id), None)
+        if not actor:
+            fail('角色不存在', 404)
+        return build_actor_drawer_view(case, state['drawers'], actor, state['actor_memories'].get(actor_id, []))
+
+    def v2_compare(self, run_a: str, run_b: str) -> dict:
+        dir_a = self._v2_dir(run_a)
+        dir_b = self._v2_dir(run_b)
+        return compare_paired_runs(dir_a, dir_b, history_root=self.history_root)
+
+    def v2_step_detail(self, run_id: str, step_folder: str) -> dict:
+        folder = self._v2_dir(run_id)
+        steps_root = (folder / 'steps').resolve()
+        target = (steps_root / step_folder).resolve()
+        if not target.is_relative_to(steps_root) or not target.is_dir():
+            fail('步骤审计目录不存在', 404)
+        return {
+            'step_folder': step_folder,
+            'readable_md': (target / 'readable.md').read_text(encoding='utf-8') if (target / 'readable.md').is_file() else '',
+            'validation': read_json(target / 'validation.json') if (target / 'validation.json').is_file() else {},
+            'response': read_json(target / 'response.json') if (target / 'response.json').is_file() else {},
+            'request': read_json(target / 'request.json') if (target / 'request.json').is_file() else {},
+        }
+
+
+def _env_flag(name: str, default: bool = False) -> bool:
+    raw = os.environ.get(name)
+    if raw is None:
+        return default
+    return raw.strip().lower() in ('1', 'true', 'yes', 'on')
+
+
+def _parse_allowed_hosts(extra=None) -> set[str]:
+    hosts = {'127.0.0.1', 'localhost', 'testserver'}
+    sources = []
+    env_hosts = os.environ.get('SANCTIONS_ALLOWED_HOSTS', '')
+    if env_hosts:
+        sources.extend(env_hosts.split(','))
+    if isinstance(extra, str):
+        sources.extend(extra.split(','))
+    elif extra:
+        sources.extend(extra)
+    for item in sources:
+        host = str(item or '').strip().lower()
+        if host:
+            hosts.add(host)
+    return hosts
+
+
+def _env_int(name: str, default: int) -> int:
+    raw = os.environ.get(name)
+    if raw is None:
+        return default
+    try:
+        return max(1, int(raw.strip()))
+    except ValueError:
+        return default
+
+
+class _PublicDemoRateLimiter:
+    """In-memory sliding-window limiter for public live demo endpoints."""
+
+    def __init__(self, *, max_steps_per_hour: int = 60, max_steps_per_day: int = 200, max_creates_per_hour: int = 20):
+        self.max_steps_per_hour = max_steps_per_hour
+        self.max_steps_per_day = max_steps_per_day
+        self.max_creates_per_hour = max_creates_per_hour
+        self._lock = Lock()
+        self._ip_steps: dict[str, deque[float]] = {}
+        self._ip_creates: dict[str, deque[float]] = {}
+        self._global_steps: deque[float] = deque()
+
+    @staticmethod
+    def _prune(bucket: deque[float], cutoff: float) -> None:
+        while bucket and bucket[0] <= cutoff:
+            bucket.popleft()
+
+    def check_and_record(self, client_ip: str, kind: str) -> str | None:
+        now = time.monotonic()
+        with self._lock:
+            if kind == 'step':
+                self._prune(self._global_steps, now - 86400.0)
+                if len(self._global_steps) >= self.max_steps_per_day:
+                    return '今日公开演示全站模型推进额度已达上限，仍可自由回放所有已保存推演与历史对照，请明日再试或本地部署。 / Daily public demo LLM step quota reached; archived runs remain fully browsable.'
+                ip_bucket = self._ip_steps.setdefault(client_ip, deque())
+                self._prune(ip_bucket, now - 3600.0)
+                if len(ip_bucket) >= self.max_steps_per_hour:
+                    return f'当前访问频率已达公开演示上限（每小时最多推进 {self.max_steps_per_hour} 步），请稍后再试或浏览已有实测存档。 / Hourly step rate limit ({self.max_steps_per_hour}/hr) reached for your IP; please retry later.'
+                ip_bucket.append(now)
+                self._global_steps.append(now)
+                return None
+            if kind == 'create':
+                ip_bucket = self._ip_creates.setdefault(client_ip, deque())
+                self._prune(ip_bucket, now - 3600.0)
+                if len(ip_bucket) >= self.max_creates_per_hour:
+                    return f'当前创建频率已达公开演示上限（每小时最多新建 {self.max_creates_per_hour} 次），请稍后再试。 / Hourly creation rate limit ({self.max_creates_per_hour}/hr) reached; please retry later.'
+                ip_bucket.append(now)
+                return None
+            return None
+
+
+def _client_ip(request: Request) -> str:
+    cf_ip = (request.headers.get('cf-connecting-ip') or '').strip()
+    if cf_ip:
+        return cf_ip
+    xff = (request.headers.get('x-forwarded-for') or '').split(',')[0].strip()
+    if xff:
+        return xff
+    return request.client.host if request.client else 'unknown'
+
+
+def create_app(
+    config_file=None,
+    model=None,
+    *,
+    service=None,
+    allowed_hosts=None,
+    public_demo=None,
+    public_allow_live=None,
+    max_steps_per_hour=None,
+    max_steps_per_day=None,
+    max_creates_per_hour=None,
+):
+    app = FastAPI(title='301关税教学演示', docs_url=None, redoc_url=None, openapi_url=None)
+    service = service or WebService(config_file, model)
+    app.state.service = service
+    permitted_hosts = _parse_allowed_hosts(allowed_hosts)
+    is_public_demo = _env_flag('SANCTIONS_PUBLIC_DEMO', False) if public_demo is None else bool(public_demo)
+    allow_live_in_public = _env_flag('SANCTIONS_PUBLIC_ALLOW_LIVE', False) if public_allow_live is None else bool(public_allow_live)
+    is_public_readonly = is_public_demo and not allow_live_in_public
+    rate_limiter = _PublicDemoRateLimiter(
+        max_steps_per_hour=_env_int('SANCTIONS_PUBLIC_MAX_STEPS_PER_HOUR', 60) if max_steps_per_hour is None else max(1, int(max_steps_per_hour)),
+        max_steps_per_day=_env_int('SANCTIONS_PUBLIC_MAX_STEPS_PER_DAY', 200) if max_steps_per_day is None else max(1, int(max_steps_per_day)),
+        max_creates_per_hour=_env_int('SANCTIONS_PUBLIC_MAX_CREATES_PER_HOUR', 20) if max_creates_per_hour is None else max(1, int(max_creates_per_hour)),
+    ) if is_public_demo else None
+
+    @app.middleware('http')
+    async def local_only(request: Request, call_next):
+        req_host = (request.url.hostname or '').lower()
+        if req_host not in permitted_hosts:
+            return JSONResponse({'detail': '仅供授权域名或本机使用'}, status_code=403)
+        if request.method not in ('GET', 'HEAD'):
+            origin = request.headers.get('origin')
+            forwarded_proto = request.headers.get('x-forwarded-proto', '').split(',')[0].strip().lower()
+            host_header = request.headers.get('host') or request.url.netloc
+            expected_origins = {f'{request.url.scheme}://{request.url.netloc}'}
+            if forwarded_proto and host_header:
+                expected_origins.add(f'{forwarded_proto}://{host_header}')
+            if origin and origin not in expected_origins:
+                return JSONResponse({'detail': '请从当前演示页面操作'}, status_code=403)
+            if request.headers.get('x-demo-action') != 'local':
+                return JSONResponse({'detail': '操作请求缺少演示页面标记'}, status_code=403)
+            if is_public_demo:
+                path = request.url.path
+                if path == '/api/v2/model-config':
+                    return JSONResponse({'detail': '公开演示模式已禁用在线修改服务器模型配置。 / Online model configuration is disabled in Public Demo mode.'}, status_code=403)
+                if request.method == 'DELETE' and path.startswith('/api/v2/runs/'):
+                    return JSONResponse({'detail': '公开演示模式已禁用删除推演存档。 / Deleting archived runs is disabled in Public Demo mode.'}, status_code=403)
+                if is_public_readonly and path.startswith('/api/'):
+                    return JSONResponse({'detail': '当前为公开演示只读模式：可自由浏览与回放所有已保存推演、6抽屉门禁审计与历史对照；如需发起新推演请本地部署运行。 / Public Demo (Read-Only): Explore and replay all archived simulations, 6-drawer audits, and comparisons. Deploy locally to run new live simulations.'}, status_code=403)
+                if rate_limiter is not None and request.method == 'POST':
+                    if path.endswith('/advance'):
+                        err = rate_limiter.check_and_record(_client_ip(request), 'step')
+                        if err:
+                            return JSONResponse({'detail': err}, status_code=429)
+                    elif path in ('/api/v2/runs', '/api/v2/cases', '/api/live') or path.endswith('/fork'):
+                        err = rate_limiter.check_and_record(_client_ip(request), 'create')
+                        if err:
+                            return JSONResponse({'detail': err}, status_code=429)
+        response = await call_next(request)
+        response.headers['Cache-Control'] = 'no-store'
+        response.headers['X-Content-Type-Options'] = 'nosniff'
+        response.headers['Content-Security-Policy'] = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+        return response
+
+    @app.exception_handler(ValueError)
+    async def value_error(request, error):
+        if request.url.path.startswith('/api/v2/'):
+            return JSONResponse({'detail': str(error)}, status_code=400)
+        return JSONResponse({'detail': '记录校验未通过，未加载该场。请检查保存记录。'}, status_code=400)
+
+    @app.get('/')
+    def index(): return FileResponse(STATIC / 'v2_home.html')
+
+    @app.get('/stage')
+    def stage_page(): return FileResponse(STATIC / 'v2.html')
+
+    @app.get('/v2')
+    def v2_page(): return FileResponse(STATIC / 'v2.html')
+
+    @app.get('/legacy')
+    def legacy_page(): return FileResponse(STATIC / 'index.html')
+
+    @app.get('/api/case')
+    def case():
+        value = load_case(); catalog = json.loads(CATALOG_PATH.read_text(encoding='utf-8'))
+        materials = []
+        for item in value['facts'] + value['settings']:
+            locator = catalog['locators'][item['review_ref']]; source = catalog['sources'][locator['source']]
+            materials.append({**item, 'source': {**source, 'id': locator['source'], 'location': locator['location']}})
+        return {'case': value, 'initial_state': initial_state(value), 'materials': materials,
+                'configured_model': service._v2_soft_config().model, 'steps': [{'actor_id': a, 'task': t, 'label': TASK_LABELS[t], 'phase': PHASES[t]} for a, t in STEPS]}
+
+    @app.get('/api/actors/{actor}')
+    def actor(actor: str):
+        value = load_case()
+        if actor not in {a['id'] for a in value['actors']}: fail('角色不存在', 404)
+        return actor_packet(value, actor)
+
+    @app.get('/api/sources/{name}')
+    def source(name: str):
+        catalog = json.loads(CATALOG_PATH.read_text(encoding='utf-8'))
+        if name not in catalog['sources']: fail('来源不存在', 404)
+        path = (ROOT.parent / catalog['sources'][name]['local_path']).resolve()
+        if not path.is_relative_to(ROOT.parent.resolve()) or not path.is_file(): fail('来源文件不可用', 404)
+        return FileResponse(path, filename=path.name)
+
+    @app.get('/api/saved-runs')
+    def saved_runs(): return {'runs': list_saved_runs(archives_root=service.archives_root)}
+
+    @app.get('/api/replay/{name}')
+    def replay(name: str, position: int = 0):
+        run_name(name); folder = service.archives_root / name
+        if not folder.is_dir(): fail('保存记录不存在', 404)
+        session = ReplaySession(folder); session.seek(position)
+        events = []
+        for e in session.archive['events']:
+            r = json.loads((folder / e['folder'] / 'record.json').read_text(encoding='utf-8'))
+            events.append({k: r[k] for k in ('step', 'actor_id', 'task', 'attempt', 'status')} | {'folder': e['folder']})
+        return view(session.archive['case'], session.state, folder, events, position, mode='replay', saved=True)
+
+    @app.post('/api/live')
+    def start(): return service.start()
+
+    @app.get('/api/live')
+    def live_runs():
+        with service.lock:
+            return {'runs': [{'run_id': name, 'busy': run['busy'], 'saved': run['saved']}
+                             for name, run in service.runs.items()]}
+
+    @app.get('/api/live/{name}')
+    def live(name: str, position: int | None = None): return service.snapshot(name, position)
+
+    @app.post('/api/live/{name}/advance', status_code=202)
+    def advance(name: str, move: Move): return service.advance(name, move.retry)
+
+    @app.post('/api/live/{name}/pause')
+    def pause(name: str):
+        with service.lock:
+            run = service.get(name)
+            if run['saved']: return {'status': 'saved'}
+            run['pause_requested'] = True
+            if not run['busy']: run['session'].pause()
+            return {'status': 'pause_after_current' if run['busy'] else 'paused'}
+
+    @app.post('/api/live/{name}/discard')
+    def discard(name: str): return service.discard(name)
+
+    @app.post('/api/live/{name}/save')
+    def save(name: str):
+        with service.lock:
+            run = service.get(name)
+            if run['busy']: fail('请等待本次行动结束后保存', 409)
+            run['session'].pause()
+            run['session']._save('stopped')
+            try: save_run(name, records_root=service.output_root, archives_root=service.archives_root)
+            except (ValueError, OSError, KeyError, TypeError): fail('本场保存校验未通过，原记录仍保留。')
+            run['saved'] = True
+            return {'status': 'saved', 'run_id': name}
+
+    @app.get('/api/files/{mode}/{name}/{folder}/{filename}')
+    def file(mode: str, name: str, folder: str, filename: str):
+        run_name(name)
+        if filename not in ARTIFACTS or not ATTEMPT_PATTERN.fullmatch(folder): fail('文件不在允许查看的记录范围', 404)
+        if mode == 'replay':
+            session = ReplaySession(service.archives_root / name)
+            if folder not in {e['folder'] for e in session.archive['events']}: fail('行动不存在', 404)
+            root = session.archive['folder']
+        elif mode == 'live':
+            with service.lock:
+                run = service.get(name); root = run['session'].out
+        else: fail('查看模式无效', 404)
+        path = (root / folder / filename).resolve()
+        if not path.is_relative_to(root.resolve()) or not path.is_file(): fail('文件尚未产生或不存在', 404)
+        return {'filename': filename, 'text': path.read_text(encoding='utf-8')}
+
+    @app.get('/api/v2/model-config')
+    def v2_model_config_get():
+        return {
+            **service.v2_get_model_config(),
+            'public_demo': is_public_demo,
+            'readonly': is_public_readonly,
+        }
+
+    @app.post('/api/v2/model-config')
+    def v2_model_config_post(payload: V2ModelConfigRequest):
+        return service.v2_save_model_config(payload.api_key, payload.model, payload.base_url)
+
+    @app.get('/api/v2/catalog')
+    def v2_catalog():
+        return {
+            'catalog': export_tools_catalog(),
+            'cases': list_v2_cases(custom_cases_dir=service.custom_cases_dir),
+            'configured_model': service._v2_soft_config().model,
+        }
+
+    @app.post('/api/v2/cases')
+    def v2_create_case(payload: V2CustomCaseRequest):
+        return service.v2_create_case(payload.model_dump())
+
+    @app.get('/api/v2/runs')
+    def v2_runs():
+        return {'runs': list_v2_runs(runs_root=service.runs_root)}
+
+    @app.post('/api/v2/runs')
+    def v2_start(payload: V2StartRequest):
+        return service.v2_start(payload.case_id, payload.condition, payload.custom_variable_note)
+
+    @app.get('/api/v2/runs/{run_id}')
+    def v2_run_detail(run_id: str):
+        return service.v2_snapshot(run_id)
+
+    @app.delete('/api/v2/runs/{run_id}')
+    def v2_delete_run(run_id: str, force: bool = False):
+        return service.v2_delete_run(run_id, force=force)
+
+    @app.post('/api/v2/runs/{run_id}/advance')
+    def v2_advance(run_id: str, move: Move):
+        return service.v2_advance(run_id, move.retry, move.expected_index)
+
+    @app.post('/api/v2/runs/{run_id}/fork')
+    def v2_fork(run_id: str, payload: V2ForkRequest):
+        return service.v2_fork(run_id, payload.condition, payload.custom_variable_note)
+
+    @app.post('/api/v2/runs/{run_id}/lock')
+    def v2_lock(run_id: str):
+        return service.v2_lock(run_id)
+
+    @app.get('/api/v2/runs/{run_id}/drawer-view/{actor_id}')
+    def v2_drawer_view(run_id: str, actor_id: str):
+        return service.v2_drawer_view(run_id, actor_id)
+
+    @app.get('/api/v2/compare')
+    def v2_compare(run_a: str, run_b: str):
+        return service.v2_compare(run_a, run_b)
+
+    @app.get('/api/v2/runs/{run_id}/steps/{step_folder}')
+    def v2_step_detail(run_id: str, step_folder: str):
+        return service.v2_step_detail(run_id, step_folder)
+
+    @app.get('/api/v2/runs/{run_id}/drawers')
+    def v2_drawers_audit(run_id: str):
+        snapshot = service.v2_snapshot(run_id)
+        locked = {run['run_id']: run['scenario_signature'] for run in snapshot['sibling_runs'] if run['locked']}
+        history_unlocked = (
+            not snapshot['fork_block_reason'] and bool(snapshot['case'].get('history_file'))
+            and run_id in locked and len(set(locked.values())) >= 2
+        )
+        return {'drawers': snapshot['state'].get('drawers', {}), 'held_out_history_locked': not history_unlocked}
+
+    app.mount('/static', StaticFiles(directory=STATIC), name='static')
+    return app

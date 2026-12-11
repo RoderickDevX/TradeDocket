@@ -1,0 +1,18 @@
+{
+  "schema_version": "2.0",
+  "run_id": "v2run_20261208_183303_376620_domestic_cost_focus",
+  "case_id": "section301_2018_en_demo",
+  "case_fingerprint": "f9683045203e4c6ea510aaa49cfc37dfabc5ae6fc9eb76774c0ae79d18de0650",
+  "tool_id": "tariff_301",
+  "simulation_mode": "strict_cutoff_eval",
+  "condition": "domestic_cost_focus",
+  "model_name": "deepseek-flash",
+  "locked": true,
+  "parent_run_id": "v2run_20261208_183227_386952",
+  "branch_point_sha256": "d4bba1bb262d5f294f9307c553122411db6bb89984d4ebf44d1d1c0ddd69c2e2",
+  "created_at": "2026-12-08T18:33:03+08:00",
+  "updated_at": "2026-12-08T18:33:26+08:00",
+  "step_count": 19,
+  "runtime_status": "completed",
+  "locked_at": "2026-12-08T18:33:26+08:00"
+}

@@ -1,0 +1,26 @@
+{
+  "purpose": "仅供资料整理者和老师核查，不作为模型输入读取入口",
+  "prepared_date": "2026-10-09",
+  "sources": {
+    "S01": {"label": "拟议措施及公开意见程序", "public_date": "2018-04-06", "url": "https://www.govinfo.gov/content/pkg/FR-2018-04-06/pdf/2018-07119.pdf", "local_path": "项目材料/演示案例/证据/当时公开资料/S01_20180406拟议措施.pdf"},
+    "S07": {"label": "中方拟议反制公告", "public_time": "2018-04-04 15:45", "url": "https://www.mofcom.gov.cn/zcfb/blgg/art/2018/art_84a985144b0d47e5bc3e022204dfbf8d.html", "local_path": "项目材料/演示案例/证据/当时公开资料/S07_20180404中方拟议反制.html"},
+    "S04": {"label": "首日听证记录，企业设定的整理依据", "event_date": "2018-05-15", "first_upload_time": null, "url": "https://ustr.gov/sites/default/files/enforcement/301Investigations/Hearing%20Transcript%20Proposed%20Tariffs%2C%20Day%201.pdf", "local_path": "项目材料/演示案例/证据/听证与后续事实/S04_20180515听证.pdf"},
+    "S06": {"label": "第三日听证记录，企业设定的整理依据", "event_date": "2018-05-17", "first_upload_time": null, "url": "https://ustr.gov/sites/default/files/enforcement/301Investigations/Hearing%20Transcript%2C%20Proposed%20Tariffs%20Day%203.pdf", "local_path": "项目材料/演示案例/证据/听证与后续事实/S06_20180517听证.pdf"}
+  },
+  "locators": {
+    "R_PROPOSAL": {"source": "S01", "location": "C节"},
+    "R_REVIEW": {"source": "S01", "location": "E节；首版结果选项与固定税率另外属于演示设定"},
+    "R_PRODUCTS": {"source": "S01", "location": "C节及附件；原产地与海关缴税的说明沿用已核对案例文案"},
+    "R_TV": {"source": "S01", "location": "PDF第36页，8528.72.64"},
+    "R_ULTRASOUND": {"source": "S01", "location": "PDF第44页，9018.12.00"},
+    "R_LATHE": {"source": "S01", "location": "PDF第25页，8458.11.00"},
+    "R_SCHEDULE": {"source": "S01", "location": "DATES及E、F节"},
+    "R_AUTHORITY": {"source": "S01", "location": "C节；两个功能环节的Agent划分属于已确认教学方案"},
+    "R_INVESTIGATION": {"source": "S01", "location": "B、D节"},
+    "R_CHINA": {"source": "S07", "location": "公告正文；排除当前网站导航和后续政策入口"},
+    "R_TCL": {"source": "S04", "location": "第120—125页，定性业务关系与删除诉求；不提供量化预测或实际问答"},
+    "R_BESTBUY": {"source": "S04", "location": "第131—135页，删除诉求、零售与Insignia视角；不提供未独立核实的涨价数字"},
+    "R_MINDRAY": {"source": "S06", "location": "第145—150页，成熟技术、医院成本与删除医疗设备诉求；本演示只取超声样例"},
+    "R_SOLARWORLD": {"source": "S04", "location": "第13—17页，支持301及新增太阳能申请；结尾请求亦见第18页前段"}
+  }
+}

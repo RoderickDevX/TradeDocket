@@ -1,0 +1,17 @@
+{
+  "id": "70cb7734-c9e3-479d-837d-2354c98a3a46",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1614,
+    "completion_tokens": 203,
+    "total_tokens": 1817,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1614
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"bis\",\n  \"skill_code\": \"initiate_action\",\n  \"summary\": \"BIS内部启动先进计算芯片、半导体设备及EDA对华出口管制立案，不预告不听证。\",\n  \"rationale\": \"• 国安委与国防部已协同，需抢在盟友动作前锁定EAR临时最终规则框架。\\n• 美企营收高度依赖中国市场，单边收紧须预留评估窗口以测算外溢成本。\\n• 荷兰日本尚未同步，立案阶段先内部评估，避免过早暴露底牌。\",\n  \"evidence_ids\": [\n    \"EF01\",\n    \"EF02\",\n    \"EF03\"\n  ],\n  \"uncertainties\": [\n    \"盟友荷兰、日本同步管制的时间表与覆盖范围尚不明确\",\n    \"美企在华营收敞口的具体量化数据待补\"\n  ],\n  \"policy_state_changed\": false\n}",
+  "elapsed_seconds": 1.358
+}

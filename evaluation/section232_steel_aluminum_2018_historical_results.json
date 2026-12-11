@@ -1,0 +1,27 @@
+{
+  "category": "historical_comparison",
+  "purpose": "两场同源对照推演完成并锁定后的历史真相比较，禁止作为角色资料输入",
+  "source": "白宫 2018年3月8日第9704号（铝）与第9705号（钢铁）总统公告及商务部排除程序细则",
+  "official_url": "https://www.federalregister.gov/documents/2018/03/15/2018-05478/adjusting-imports-of-steel-into-the-united-states",
+  "products": {
+    "7208.39.00": {
+      "result": "实施25%全球关税（初期临时豁免加墨欧，6月1日取消并引发盟友反制）",
+      "additional_rate_pct": 25,
+      "effective_date": "2018-03-23",
+      "source_locator": "Proclamation 9705"
+    },
+    "7219.33.00": {
+      "result": "列入25%钢铁关税，但开放商务部逐项产品排除申请（本土无产能特种材获批排除）",
+      "additional_rate_pct": 25,
+      "effective_date": "2018-03-23",
+      "source_locator": "Proclamation 9705 & BIS Exclusion Process"
+    },
+    "7601.10.00": {
+      "result": "实施10%全球关税（澳大利亚获豁免，加墨后于2019年美墨加协定谈判中取消）",
+      "additional_rate_pct": 10,
+      "effective_date": "2018-03-23",
+      "source_locator": "Proclamation 9704"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在锁定双场对照实验后核对，严禁进入任何智能体输入。"
+}

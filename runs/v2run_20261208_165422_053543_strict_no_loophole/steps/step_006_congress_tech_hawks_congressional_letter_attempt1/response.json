@@ -1,0 +1,17 @@
+{
+  "id": "444c8613-aed8-4704-8f03-7655c5c4f20f",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2927,
+    "completion_tokens": 276,
+    "total_tokens": 3203,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2927
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"congress_tech_hawks\",\n  \"skill_code\": \"congressional_letter\",\n  \"summary\": \"致信BIS要求严审许可、堵住降配芯片与境外子公司绕道，并施压盟友同步。\",\n  \"rationale\": \"• 设备端附盟友同步条件等于留后门，荷兰日本未跟进前应逐案严审，防止订单流向非美对手。\\n• 高端GPU与EDA已推定拒绝，但须盯紧“降配版”和境外子公司绕道，避免算力变相流出。\\n• 中方反制信号表明须以许可审查收紧回应，不能给外界松动预期。\",\n  \"evidence_ids\": [\n    \"CONG_TECH_HAWK_2022\",\n    \"EF03\",\n    \"S03_BIS_FINAL_DECISION\",\n    \"S04_CHINA_GOV_TARGETED_RETALIATION\"\n  ],\n  \"uncertainties\": [\n    \"BIS临时通用许可与个案许可的具体审查标准尚未公开\",\n    \"盟友同步管制的时间表与对等程度仍不明确\"\n  ],\n  \"policy_state_changed\": false,\n  \"receivers\": [\n    \"bis\"\n  ]\n}",
+  "elapsed_seconds": 1.664
+}

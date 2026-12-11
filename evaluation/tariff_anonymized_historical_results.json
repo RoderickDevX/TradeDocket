@@ -1,0 +1,32 @@
+{
+  "category": "historical_comparison",
+  "purpose": "实验 D（匿名化关税对照案例 tariff_anonymized_eval）双场锁定后与对应真实原型（2018年301关税5项税目）的人类对照基准，严禁进入任何智能体输入",
+  "source": "对应真实原型 S02 2018年6月15日USTR新闻稿与 S03 2018年6月20日联邦公报正式公告（83 FR 28710）附件A、B、C（经匿名映射表对齐）",
+  "official_url": "https://ustr.gov/sites/default/files/2018-13248.pdf",
+  "products": {
+    "TARIFF_ITEM_01": {
+      "result": "对应原型（8528.72.64）未进入首批最终清单（删除）",
+      "source_locator": "原型 S02 电视说明；S03 附件A与附件C均未列入"
+    },
+    "TARIFF_ITEM_02": {
+      "result": "对应原型（3004.31.00）未进入首批最终清单（经审查后彻底剔除）",
+      "source_locator": "原型 S03 附件A与附件C均未列入"
+    },
+    "TARIFF_ITEM_03": {
+      "result": "对应原型（9018.12.00）进入首批最终清单并加征25%关税",
+      "additional_rate_pct": 25,
+      "source_locator": "原型 S03 附件A与附件B（83 FR 28710）"
+    },
+    "TARIFF_ITEM_04": {
+      "result": "对应原型（9032.10.00）进入首批最终清单并加征25%关税",
+      "additional_rate_pct": 25,
+      "source_locator": "原型 S03 附件A与附件B（83 FR 28710）"
+    },
+    "TARIFF_ITEM_05": {
+      "result": "对应原型（8458.11.00）进入首批最终清单并加征25%关税",
+      "additional_rate_pct": 25,
+      "source_locator": "原型 S03 附件A与附件B（83 FR 28710）"
+    }
+  },
+  "boundary": "留出原型历史映射结果仅用于实验 D 锁定后由人类研究者评估匿名化前后结论一致率，严禁进入任何智能体输入。"
+}

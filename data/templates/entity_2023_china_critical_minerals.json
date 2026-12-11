@@ -1,0 +1,273 @@
+{
+  "schema_version": "2.0",
+  "case_id": "china_gallium_germanium_controls_2023",
+  "title": "2023年中国镓、锗与石墨关键矿产出口管制案",
+  "tool_id": "entity_list",
+  "simulation_mode": "teaching_simulation",
+  "language": "zh",
+  "jurisdiction_meta": {
+    "initiator_country_en": "Chinese",
+    "target_country_en": "foreign",
+    "initiator_country": "中国",
+    "target_country": "美欧日外方"
+  },
+  "initial_cutoff": "2023-07-03T23:59:59+08:00",
+  "cutoff_note": "中国商务部与海关总署于2023年7月3日发布公告，为维护国家安全和利益，拟对镓、锗相关两用物项实施出口许可管制，并内部评估是否将管控延伸至动力电池负极用石墨材料。",
+  "forbidden_spoilers": [
+    "2023-08-01",
+    "2023-10-20",
+    "2023-12-01",
+    "第39号公告",
+    "8月1日正式生效",
+    "12月1日石墨管制生效",
+    "2024年12月全面禁运"
+  ],
+  "products": [
+    {
+      "hts": "CN_GALLIUM_ITEMS",
+      "label": "金属镓及氮化镓/砷化镓化合物",
+      "category": "official_fact",
+      "origin": "中国",
+      "proposed_additional_rate_pct": 0
+    },
+    {
+      "hts": "CN_GERMANIUM_ITEMS",
+      "label": "金属锗及红外光学级锗材料",
+      "category": "official_fact",
+      "origin": "中国",
+      "proposed_additional_rate_pct": 0
+    },
+    {
+      "hts": "CN_GRAPHITE_ANODE",
+      "label": "高纯度人造及天然石墨负极材料",
+      "category": "official_fact",
+      "origin": "中国",
+      "proposed_additional_rate_pct": 0
+    }
+  ],
+  "facts": [
+    {
+      "id": "EF01",
+      "category": "official_fact",
+      "public_date": "2023-07-03",
+      "label": "商务部与海关总署启动关键矿产两用物项出口管制立项",
+      "text": "依据《出口管制法》，中国商务部会同海关总署内部审查对金属镓、金属锗及相关化合物实施出口许可证管理，明确要求出口经营者逐案报批最终用户与最终用途，并同步研究高纯度石墨负极材料纳入临时/正式管制清单的必要性。"
+    },
+    {
+      "id": "EF02",
+      "category": "official_fact",
+      "public_date": "2023-07-03",
+      "target_products": [
+        "CN_GALLIUM_ITEMS",
+        "CN_GERMANIUM_ITEMS",
+        "CN_GRAPHITE_ANODE"
+      ],
+      "label": "全球供应链集中度与国内矿产企业出口利益",
+      "text": "中国在全球精炼镓、精炼锗及电池级球形石墨精炼产能中占据高比重；镓锗广泛用于射频芯片、光纤通信与红外军民两用光学器件，石墨则是全球锂电负极核心材料。若审批周期过长，既冲击海外半导体与电池客户，也会压缩中国冶炼出口企业现金流并刺激美欧日加速非华矿产精炼投资。"
+    },
+    {
+      "id": "EF03",
+      "category": "official_fact",
+      "public_date": "2023-07-03",
+      "label": "两用物项许可制与合规民用贸易定位",
+      "text": "中方强调出口管制并非全面禁止出口，符合规定的民用出口申请经审批后仍可获准放行；欧盟、美国与日本贸易部门则对关键原材料断供风险表达严重关切，呼吁保持透明可预期的许可审批。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "CN_MINERALS_EXP_SET",
+      "category": "teaching_setting",
+      "owner": "cn_minerals_exporters",
+      "label": "中国稀有金属与石墨冶炼出口协会设定",
+      "text": "中国镓锗冶炼与石墨负极出口企业协会（出口市场依赖类）支持国家安全底线，但担忧长期停批导致海外大客户解约与非华替代提速，管制公布后将密集申请合规民用出口许可证。"
+    },
+    {
+      "id": "CN_RES_SEC_SET",
+      "category": "teaching_setting",
+      "owner": "cn_resource_security_delegates",
+      "label": "战略资源与科技安全政策代表设定",
+      "text": "关注战略资源安全与芯片供应链博弈的政策代表主张严格落实镓、锗出口审查并尽早将高纯度石墨纳入管控，形成对等战略筹码。"
+    },
+    {
+      "id": "FOREIGN_ALLIES_SET",
+      "category": "teaching_setting",
+      "owner": "foreign_partners_coalition",
+      "label": "主要海外贸易伙伴（美欧日）设定",
+      "text": "欧美日主要贸易伙伴呼吁中方明确民用许可审批时限并避免将关键矿产武器化，同时警告若审批受阻将加速联合去风险补贴与WTO交涉。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "cn_minerals_exporters",
+      "label": "中国稀有金属与石墨出口企业协会",
+      "camp": "interest_group",
+      "group_type": "export_dependent",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CN_MINERALS_EXP_SET"
+      ],
+      "product_scope": [
+        "CN_GALLIUM_ITEMS",
+        "CN_GERMANIUM_ITEMS",
+        "CN_GRAPHITE_ANODE"
+      ],
+      "allowed_skills": [
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "cn_resource_security_delegates",
+      "label": "战略资源与科技安全代表团",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CN_RES_SEC_SET"
+      ],
+      "product_scope": [
+        "CN_GALLIUM_ITEMS",
+        "CN_GERMANIUM_ITEMS",
+        "CN_GRAPHITE_ANODE"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "foreign_partners_coalition",
+      "label": "目标方政府（美欧日贸易伙伴）",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "FOREIGN_ALLIES_SET"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "cn_dual_use_review",
+      "label": "国家两用物项出口管制联合审查组",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "CN_GALLIUM_ITEMS",
+        "CN_GERMANIUM_ITEMS",
+        "CN_GRAPHITE_ANODE"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "china_mofcom_gac",
+      "label": "中国商务部与海关总署（MOFCOM/GAC）",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "CN_GALLIUM_ITEMS",
+        "CN_GERMANIUM_ITEMS",
+        "CN_GRAPHITE_ANODE"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "china_mofcom_gac",
+      "skill_code": "initiate_action",
+      "label": "商务部与海关总署内部启动镓锗及石墨出口管制立项"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "cn_dual_use_review",
+      "skill_code": "review_recommendation",
+      "label": "两用物项联合审查组保密评估三类关键矿产管控边界"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "china_mofcom_gac",
+      "skill_code": "final_decision",
+      "label": "商务部与海关总署正式发布关键矿产出口许可管制清单"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "foreign_partners_coalition",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "coordinated_allied_counter": "targeted_retaliation",
+        "exporter_revenue_focus": "bilateral_consult"
+      },
+      "label": "海外伙伴回应（双边供应链沟通 vs 美欧日联合加码芯片与矿产去风险反制）"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "cn_minerals_exporters",
+      "skill_code": "request_exemption",
+      "label": "国内矿产出口企业集中提交合规民用最终用户出口许可申请"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "cn_resource_security_delegates",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "china_mofcom_gac"
+      ],
+      "label": "战略安全代表敦促严控军用流向并审慎扩展至电池石墨"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "china_mofcom_gac",
+      "skill_code": "post_adjustment",
+      "label": "商务部逐批核发合规民用许可证并决定石墨等后续管控调整"
+    }
+  ],
+  "branch_after_index": 1,
+  "comparison_options": [
+    "coordinated_allied_counter",
+    "exporter_revenue_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：对镓锗实行许可管制并审慎评估石墨扩围，合规民用可批复",
+      "committee_instruction": "依法确立镓、锗两用出口许可审查制度，兼顾战略威慑与国内合规冶炼企业出口稳定，并评估石墨纳管节奏。",
+      "foreign_instruction": "美欧日贸易伙伴通过双边经贸机制呼吁透明审批并保障民用供应链。"
+    },
+    "coordinated_allied_counter": {
+      "label": "只改「外方回应」：美欧日联合扩大半导体设备封锁并启动关键矿产补贴替代",
+      "committee_instruction": "面对海外盟友协同收紧芯片工具与关键矿产替代补贴，重新评估是否将镓锗与石墨同步从严管控。",
+      "foreign_instruction": "美欧日宣布联合加码对华高科技设备限制并启动WTO申诉与盟友关键矿产联合补贴反制。"
+    },
+    "exporter_revenue_focus": {
+      "label": "只改「审查权重」：优先稳住国内矿产冶炼企业订单与全球定价权",
+      "committee_instruction": "高度重视长期停批引发海外加速替代并削弱中国精炼产业定价权的风险，倾向广泛采用附条件民用许可。",
+      "foreign_instruction": "美欧日贸易伙伴通过双边经贸机制沟通民用许可流程。"
+    }
+  },
+  "history_file": "evaluation/china_gallium_germanium_controls_2023_historical_results.json"
+}

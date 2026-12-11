@@ -1,0 +1,17 @@
+{
+  "id": "3b3d6a76-16f4-4293-9fb4-8e97f8c88a49",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 5355,
+    "completion_tokens": 273,
+    "total_tokens": 5628,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 5355
+  },
+  "content": "{\"simulated\": true, \"actor_id\": \"us_semi_industry\", \"skill_code\": \"targeted_lobby\", \"summary\": \"Coalition urges Congress to back calibrated case-by-case licensing for non-sensitive commercial chips, preserving U.S. R&D revenue without weakening core security controls.\", \"rationale\": \"• Blanket denial of commercial chip licenses erodes the revenue base funding U.S. advanced R&D, weakening long-term technological leadership.\\n• A defined licensing channel for non-sensitive variants keeps frontier EDA and core 5G chokepoints controlled while avoiding ceded global market share.\\n• Congressional support for calibrated enforcement reinforces the interagency review framework rather than overriding it.\", \"evidence_ids\": [\"HP_SEMI\", \"HF07\", \"HF09\", \"HF10\", \"HF02\"], \"uncertainties\": [\"Scope of non-sensitive chip variants eligible for case-by-case licensing remains undefined.\", \"Whether any TGL relief will cover semiconductor categories is unconfirmed.\"], \"policy_state_changed\": false, \"product_requests\": [{\"hts\": \"CORE_5G_CHIPS\", \"request\": \"amend\"}, {\"hts\": \"SEMICONDUCTOR_EDA\", \"request\": \"amend\"}], \"receivers\": [\"congress_tech_and_rural\"]}",
+  "elapsed_seconds": 1.625
+}

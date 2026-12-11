@@ -1,0 +1,17 @@
+{
+  "id": "4d3a0ad5-e3cc-414d-abc7-d475cc7cb1e2",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4547,
+    "completion_tokens": 267,
+    "total_tokens": 4814,
+    "prompt_tokens_details": {
+      "cached_tokens": 3712
+    },
+    "prompt_cache_hit_tokens": 3712,
+    "prompt_cache_miss_tokens": 835
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"eastsea_gov\",\n  \"skill_code\": \"public_rebuttal\",\n  \"summary\": \"东海共和国公开反驳西洲联邦拟议关税依据，指其违背多边规则，同时保留双边磋商空间。\",\n  \"rationale\": \"• 西洲联邦以单方调查立场认定产业纲要做法，未经多边裁决即拟加征25%关税，程序与实体均缺乏多边规则依据。\\n• 拟议清单中药品与家用终端直接冲击西洲联邦患者与普通家庭，与其宣称的消费者冲击筛选原则自相矛盾。\\n• 东海共和国已于10月10日公布对等反制清单但保留生效弹性，当前优先通过双边磋商解决，避免立即升级。\",\n  \"evidence_ids\": [\n    \"AF01\",\n    \"AF02\",\n    \"AF06\",\n    \"AF07\",\n    \"AF12\",\n    \"AF08\"\n  ],\n  \"uncertainties\": [\n    \"西洲联邦最终清单是否保留药品与家用终端税目尚待听证程序\",\n    \"双边磋商渠道与时间安排尚未获西洲联邦回应\"\n  ],\n  \"policy_state_changed\": false\n}",
+  "elapsed_seconds": 1.687
+}

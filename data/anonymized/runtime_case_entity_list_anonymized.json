@@ -1,0 +1,229 @@
+{
+  "schema_version": "2.0",
+  "case_id": "entity_list_anonymized_eval",
+  "title": "西洲联邦将星耀通信列入出口管制实体清单",
+  "tool_id": "entity_list",
+  "simulation_mode": "strict_cutoff_eval",
+  "anonymized": true,
+  "anonymization_meta": {
+    "initiator_country": "西洲联邦",
+    "target_country": "东海共和国",
+    "currency_unit": "联邦币"
+  },
+  "initial_cutoff": "2024-02-18T23:59:59-04:00",
+  "cutoff_note": "严格匿名化截点（2024-02-18）：西洲联邦出口管制局（BSEC）与跨部门保密委员会（EURC）评估列管星耀通信科技，覆盖芯片设计工具、新一代基站芯片、消费级商用软件与乡村通信网络运维4类标的。",
+  "history_file": "evaluation/entity_list_anonymized_historical_results.json",
+  "forbidden_spoilers": [
+    "美国", "中国", "美方", "中方", "华为", "Huawei", "海思", "HiSilicon", "中兴", "ZTE",
+    "BIS", "ERC", "EAR", "ECRA", "NDAA", "IEEPA", "FCC", "DOJ", "13873",
+    "Synopsys", "Cadence", "Qualcomm", "Intel", "Broadcom", "Micron", "Google", "Microsoft", "T-Mobile", "Skycom",
+    "美元", "伊朗", "不可靠实体清单", "鸿蒙", "HarmonyOS", "FDPR", "84 FR",
+    "2019-05-15", "2019-05-16", "2019-05-20", "2019-05-31", "2019-08-21", "2019-11-20",
+    "68家关联实体", "46家关联实体", "保卫美国5G未来法案"
+  ],
+  "products": [
+    {"hts": "CTRL_ITEM_01", "label": "先进芯片自动化设计工具与核心架构授权", "category": "official_fact", "origin": "西洲联邦及受管制技术物项", "proposed_additional_rate_pct": 0},
+    {"hts": "CTRL_ITEM_02", "label": "新一代通信基站射频、高速光模块与高端计算芯片", "category": "official_fact", "origin": "西洲联邦及受管制技术物项", "proposed_additional_rate_pct": 0},
+    {"hts": "CTRL_ITEM_03", "label": "消费级终端通用操作系统与商业应用生态服务", "category": "official_fact", "origin": "西洲联邦及受管制技术物项", "proposed_additional_rate_pct": 0},
+    {"hts": "CTRL_ITEM_04", "label": "西洲既有乡村通信网络运维与存量基站安全补丁", "category": "official_fact", "origin": "西洲联邦及受管制技术物项", "proposed_additional_rate_pct": 0}
+  ],
+  "facts": [
+    {
+      "id": "EF01",
+      "category": "official_fact",
+      "label": "实体清单法定授权与推定拒绝原则",
+      "public_date": "2023-05-19",
+      "text": "依据西洲联邦《出口管制条例》第610章及2023年5月19日生效的《战略技术出口法》，当联邦政府有合理理由相信特定外国实体从事违背国家安全或外交政策利益的活动时，联邦产业安全与出口管制局（BSEC）可将其列入出口管制实体清单。列入后，向目标实体出口、再出口或境内转移受管辖硬件、软件与技术均须申请许可证，且默认适用推定拒绝审查政策。"
+    },
+    {
+      "id": "EF02",
+      "category": "official_fact",
+      "label": "EURC内部保密审查程序与表决规则",
+      "public_date": "2024-02-18",
+      "text": "依据出口管制程序规定，实体清单增列与调整由产业安全局主持的跨部门最终用户保密审查委员会（EURC，成员含产业、外交、防务、能源与财政部门）内部保密审议，不举行事前公开听证。增列实体须多数票通过，移除或修改已有条目须全体一致票。清单公告即刻生效后，受影响供应商与运营商可向BSEC申请临时通用许可或个案出口许可证。"
+    },
+    {
+      "id": "EF03",
+      "category": "official_fact",
+      "label": "第904号行政令（信息通信供应链紧急状态）",
+      "public_date": "2024-02-18",
+      "text": "2024年2月18日，西洲联邦行政首脑依据《紧急经济权力法》签署第904号行政令，宣布外国对手利用信息通信技术与服务供应链漏洞构成国家紧急状态，授权产业部长会同相关部委审查并禁止对关键基础设施、数字经济或国家安全构成不可接受风险的通信供应链交易。该行政令未点名具体企业，但与BSEC针对大型外国通信设备商的出口管制评估同步推进。"
+    },
+    {
+      "id": "EF04",
+      "category": "official_fact",
+      "label": "议会情报委员会早期通信安全评估报告",
+      "public_date": "2017-07-14",
+      "text": "2017年7月14日，西洲联邦议会常设情报委员会发布调查报告，以国家安全与关键通信基础设施风险为由，建议联邦政府系统及电信运营商避免在核心通信网络中采购东海共和国星耀通信科技等大型设备商的硬件。"
+    },
+    {
+      "id": "EF05",
+      "category": "official_fact",
+      "label": "《国防采购法案》第412条采购禁令",
+      "public_date": "2023-05-19",
+      "text": "2023年5月19日签署生效的《国防采购法案》第412条明确禁止西洲联邦政府机构及联邦承包商采购或使用星耀通信科技等特定企业生产的受覆盖电信设备或服务，并推动联邦通信监管局（FCA）限制普遍服务补贴基金用于购买相关设备。"
+    },
+    {
+      "id": "EF06",
+      "category": "official_fact",
+      "label": "联邦司法部门刑事起诉书",
+      "public_date": "2023-11-03",
+      "text": "2023年11月3日，西洲联邦司法部门在两地联邦法院公布针对星耀通信科技及其关联实体的两份刑事起诉书，指控其涉及银行欺诈、通过关联贸易实体K-Trade违反西洲对丙国单边制裁、妨碍司法及涉嫌窃取西洲本土电信商T-Net商业秘密。星耀通信方面予以否认，相关司法程序尚处起诉阶段、未经定罪，但该起诉书成为行政部门评估其是否符合实体清单列管标准的重要公开依据。"
+    },
+    {
+      "id": "EF07",
+      "category": "official_fact",
+      "label": "目标企业对西洲供应链采购规模与芯片研发依存",
+      "public_date": "2024-02-18",
+      "text": "依据上一年度公开供应链披露数据，星耀通信科技全球元器件采购总额约680亿元联邦币，其中直接向西洲联邦供应商采购约105亿元联邦币，涵盖半导体芯片、芯片自动化设计工具、高速光通信模块及商业软件生态。西洲半导体行业高度依赖全球高额销售营收反哺先进制程研发，且通用商用元器件面临海外非西洲供应商替代风险。"
+    },
+    {
+      "id": "EF08",
+      "category": "official_fact",
+      "label": "西洲乡村无线运营商存量设备依存评估",
+      "public_date": "2024-02-18",
+      "text": "依据西洲乡村无线运营商协会（RWCA）向联邦通信监管局提交的公开行业评估，约25%的西洲中小型乡村无线运营商成员在既有移动通信网络中部署了星耀通信存量基站设备。若缺乏缓冲过渡许可或设备更换资金支持，骤然切断存量设备软件补丁与维保支持将直接危及偏远农村地区的应急通信与日常信号覆盖。"
+    },
+    {
+      "id": "EF09",
+      "category": "official_fact",
+      "label": "CTRL_ITEM_01（先进芯片自动化设计工具与架构授权）截点前特征",
+      "public_date": "2024-02-18",
+      "target_products": ["CTRL_ITEM_01"],
+      "text": "先进芯片自动化设计工具与核心架构授权是设计高端基站与计算芯片的基础工具链，西洲联邦头部工具商占据全球绝对技术主导地位、短期海外难以替代，国家安全与前沿技术外溢敏感度极高。"
+    },
+    {
+      "id": "EF10",
+      "category": "official_fact",
+      "label": "CTRL_ITEM_02（新一代基站射频、高速光模块与高端计算芯片）截点前特征",
+      "public_date": "2024-02-18",
+      "target_products": ["CTRL_ITEM_02"],
+      "text": "新一代通信基站射频芯片、高速光模块与高端计算芯片直接支撑新一代通信基础设施，处于国家安全重点审查范围；同时该类器件占西洲半导体与光通信企业对星耀通信约105亿元出口额的核心部分，全面断供将显著冲击西洲企业研发营收并可能加速海外替代供应链成型。"
+    },
+    {
+      "id": "EF11",
+      "category": "official_fact",
+      "label": "CTRL_ITEM_03（消费级终端通用操作系统与商业软件生态）截点前特征",
+      "public_date": "2024-02-18",
+      "target_products": ["CTRL_ITEM_03"],
+      "text": "面向大众消费级笔记本电脑与智能手机的通用操作系统软件与商业应用生态服务属于广谱民用商业软件，并非军用或核心通信基站基础设施，但因含西洲联邦原产软件与技术更新而落入出口管制管辖范围，全面封禁可能削弱西洲商业软件生态的全球主导份额。"
+    },
+    {
+      "id": "EF12",
+      "category": "official_fact",
+      "label": "CTRL_ITEM_04（西洲既有乡村通信网络运维与安全补丁）截点前特征",
+      "public_date": "2024-02-18",
+      "target_products": ["CTRL_ITEM_04"],
+      "text": "针对已部署在西洲乡村地区及既有商用网络中的存量设备提供软件安全补丁、漏洞修复与过渡维保支持，不涉及新增敏感设备扩张；其核心政策张力在于防范西洲约25%乡村无线运营商成员陷入突发断网与财务危机，需权衡短期过渡缓冲与长期设备替换安全目标。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "EP_CHIP",
+      "category": "official_fact",
+      "owner": "wl_chip_alliance",
+      "public_date": "2024-02-18",
+      "label": "西洲半导体与芯片工具联盟截点前公开结构",
+      "text": "代表西洲联邦主要芯片设计、半导体制造、高速光通信及芯片设计工具供应商（参考EF07对目标企业约105亿元出口规模），依赖全球商业营收支撑高额研发投入，密切关注出口管制对西洲企业全球份额与非敏感商用芯片许可的影响。"
+    },
+    {
+      "id": "EP_SW",
+      "category": "official_fact",
+      "owner": "wl_software_ecosystem",
+      "public_date": "2024-02-18",
+      "label": "西洲商用软件与终端生态代表截点前公开结构",
+      "text": "代表向全球消费级笔记本与智能手机提供通用操作系统及商业应用生态服务的西洲软件企业，业务面向大众消费市场而非军用或核心基站，高度关注消费级通用软件更新与个案许可路径。"
+    },
+    {
+      "id": "EP_RURAL",
+      "category": "official_fact",
+      "owner": "wl_rural_telecom",
+      "public_date": "2024-02-18",
+      "label": "西洲乡村无线运营商协会（RWCA）截点前公开结构",
+      "text": "代表西洲联邦农村及偏远地区中小型区域移动通信运营商，约25%成员网络运行星耀通信存量基站设备（EF08），在缺乏替换资金前高度依赖既有网络维保与安全补丁支持。"
+    },
+    {
+      "id": "EP_DEFENSE",
+      "category": "official_fact",
+      "owner": "wl_defense_telecom",
+      "public_date": "2024-02-18",
+      "label": "西洲本土通信安全与防务产业联盟截点前公开结构",
+      "text": "代表西洲本土网络安全、防务通信及可信替代设备供应商，支持严格执行《国防采购法案》第412条与出口管制推定拒绝原则，主张收紧先进设计工具与新一代基站芯片管制并严防关联实体绕道。"
+    },
+    {
+      "id": "EP_PARL_SEC",
+      "category": "official_fact",
+      "owner": "parl_security_hawks",
+      "public_date": "2024-02-18",
+      "label": "联邦议会国安强硬派议员团体截点前公开立场",
+      "text": "长期推动情报安全报告（EF04）与《国防采购法案》第412条（EF05）的联邦议会国家安全与外交委员会议员团体，高度警惕先进半导体与通信技术外溢风险，反对在双边经贸磋商中弱化执法。"
+    },
+    {
+      "id": "EP_PARL_PRAG",
+      "category": "official_fact",
+      "owner": "parl_tech_rural",
+      "public_date": "2024-02-18",
+      "label": "联邦议会科技与乡村选区务实派议员团体截点前公开立场",
+      "text": "代表西洲联邦半导体科技重镇与偏远乡村通信覆盖薄弱选区的议会团体，同时面对选区乡村运营商断网警报（EF08）与科技企业研发营收流失关切（EF07）。"
+    },
+    {
+      "id": "EP_EASTSEA",
+      "category": "official_fact",
+      "owner": "eastsea_gov",
+      "public_date": "2024-02-18",
+      "label": "东海共和国政府（目标国）截点前公开立场",
+      "text": "东海共和国为本案目标国政府，一贯反对西洲联邦泛化国家安全概念、动用国内出口管制法实施长臂管辖打压东海科技企业，在双边经贸磋商与采取必要对等反制措施之间进行战略权衡。"
+    }
+  ],
+  "actors": [
+    {"id": "bsec", "label": "联邦产业安全与出口管制局 BSEC", "camp": "gov_decision", "sub_role": "final_authority", "sub_roles": ["initiator", "final_authority"], "stance": "neutral_review", "policy_update_authority": true, "setting_ids": [], "product_scope": ["CTRL_ITEM_01", "CTRL_ITEM_02", "CTRL_ITEM_03", "CTRL_ITEM_04"], "allowed_skills": ["initiate_action", "final_decision", "post_adjustment"]},
+    {"id": "eurc", "label": "跨部门最终用户保密审查委员会 EURC", "camp": "gov_decision", "sub_role": "review_committee", "stance": "neutral_review", "policy_update_authority": false, "setting_ids": [], "product_scope": ["CTRL_ITEM_01", "CTRL_ITEM_02", "CTRL_ITEM_03", "CTRL_ITEM_04"], "allowed_skills": ["review_question", "review_recommendation"]},
+    {"id": "wl_chip_alliance", "label": "西洲半导体与芯片工具联盟", "camp": "interest_group", "group_type": "tech_ip", "stance": "oppose_tariff", "policy_update_authority": false, "setting_ids": ["EP_CHIP"], "product_scope": ["CTRL_ITEM_02", "CTRL_ITEM_01"], "allowed_skills": ["targeted_lobby", "request_exemption"]},
+    {"id": "wl_software_ecosystem", "label": "西洲商用软件与终端生态代表", "camp": "interest_group", "group_type": "import_sales", "stance": "oppose_tariff", "policy_update_authority": false, "setting_ids": ["EP_SW"], "product_scope": ["CTRL_ITEM_03"], "allowed_skills": ["targeted_lobby", "request_exemption"]},
+    {"id": "wl_rural_telecom", "label": "西洲乡村无线运营商协会 RWCA", "camp": "interest_group", "group_type": "import_input", "stance": "oppose_tariff", "policy_update_authority": false, "setting_ids": ["EP_RURAL"], "product_scope": ["CTRL_ITEM_04"], "allowed_skills": ["targeted_lobby", "request_exemption"]},
+    {"id": "wl_defense_telecom", "label": "西洲本土通信安全与防务产业联盟", "camp": "interest_group", "group_type": "domestic_protection", "stance": "support_protection", "policy_update_authority": false, "setting_ids": ["EP_DEFENSE"], "product_scope": ["CTRL_ITEM_01", "CTRL_ITEM_02"], "allowed_skills": ["targeted_lobby"]},
+    {"id": "parl_security_hawks", "label": "联邦议会国安强硬派议员团体", "camp": "congress", "congress_type": "import_competing", "stance": "support_protection", "policy_update_authority": false, "setting_ids": ["EP_PARL_SEC"], "product_scope": ["CTRL_ITEM_01", "CTRL_ITEM_02"], "allowed_skills": ["congressional_letter", "congressional_inquiry"]},
+    {"id": "parl_tech_rural", "label": "联邦议会科技与乡村选区务实派议员团体", "camp": "congress", "congress_type": "supply_chain", "stance": "oppose_tariff", "policy_update_authority": false, "setting_ids": ["EP_PARL_PRAG"], "product_scope": ["CTRL_ITEM_04", "CTRL_ITEM_03", "CTRL_ITEM_02"], "allowed_skills": ["congressional_letter", "congressional_inquiry"]},
+    {"id": "eastsea_gov", "label": "目标国政府（东海共和国政府）", "camp": "target_gov", "stance": "counter_and_consult", "policy_update_authority": false, "setting_ids": ["EP_EASTSEA"], "product_scope": [], "allowed_skills": ["public_rebuttal", "bilateral_consult", "targeted_retaliation"]}
+  ],
+  "workflow_plan": [
+    {"stage": "01_initiate", "actor_id": "bsec", "skill_code": "initiate_action", "label": "BSEC基于国安与起诉依据内部保密立项"},
+    {"stage": "02_evaluate", "actor_id": "eurc", "skill_code": "review_recommendation", "label": "EURC跨部门内部保密审查并提出逐标的列管建议"},
+    {"stage": "03_decide", "actor_id": "bsec", "skill_code": "final_decision", "label": "BSEC发布实体清单正式列管决定（立即生效）"},
+    {"stage": "03_decide", "actor_id": "eastsea_gov", "skill_code": "public_rebuttal", "label": "东海共和国就单边实体清单决定发表公开反驳声明"},
+    {"stage": "04_adjust", "actor_id": "wl_rural_telecom", "skill_code": "request_exemption", "label": "西洲乡村无线运营商协会紧急申请临时通用许可保障运维"},
+    {"stage": "04_adjust", "actor_id": "wl_chip_alliance", "skill_code": "request_exemption", "label": "西洲半导体联盟申请非敏感商用芯片个案出口许可"},
+    {"stage": "04_adjust", "actor_id": "wl_software_ecosystem", "skill_code": "request_exemption", "label": "西洲商用软件代表申请消费级通用软件许可与补丁豁免"},
+    {"stage": "04_adjust", "actor_id": "wl_rural_telecom", "skill_code": "targeted_lobby", "receivers": ["parl_tech_rural"], "label": "乡村运营商定向游说务实派议员防范农村断网"},
+    {"stage": "04_adjust", "actor_id": "wl_chip_alliance", "skill_code": "targeted_lobby", "receivers": ["parl_tech_rural"], "label": "半导体联盟定向游说务实派议员反映企业研发营收损失"},
+    {"stage": "04_adjust", "actor_id": "wl_defense_telecom", "skill_code": "targeted_lobby", "receivers": ["parl_security_hawks"], "label": "本土安全产业联盟定向游说国安强硬派议员严防许可漏洞"},
+    {"stage": "04_adjust", "actor_id": "eastsea_gov", "skill_code": "targeted_retaliation", "condition_skill_map": {"baseline": "bilateral_consult", "foreign_retaliation": "targeted_retaliation", "domestic_cost_focus": "bilateral_consult", "retaliation_and_cost": "targeted_retaliation"}, "label": "目标国政府落地后回应（双边磋商 vs 精准反制信号）"},
+    {"stage": "04_adjust", "actor_id": "parl_tech_rural", "skill_code": "congressional_letter", "receivers": ["bsec", "eurc", "wl_rural_telecom", "wl_chip_alliance"], "label": "务实派议员致信BSEC呼吁签发过渡许可并区分非敏感商用件"},
+    {"stage": "04_adjust", "actor_id": "parl_security_hawks", "skill_code": "congressional_letter", "receivers": ["bsec", "eurc", "wl_defense_telecom"], "label": "国安强硬派议员致信BSEC敦促从严审批许可、防止技术外溢"},
+    {"stage": "04_adjust", "actor_id": "bsec", "skill_code": "post_adjustment", "label": "BSEC综合审批临时通用许可、个案许可与严格管制细则"}
+  ],
+  "branch_after_index": 1,
+  "comparison_options": ["foreign_retaliation", "domestic_cost_focus"],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：国安主导严审，目标国优先经贸磋商",
+      "committee_instruction": "按出口管制国家安全与外交政策标准逐项权衡：对高敏感核心技术坚持严格管控，对存量民生运维与非敏感商用件结合实际风险给出清晰区分建议。",
+      "foreign_instruction": "本情景下目标国政府公开驳斥后优先通过双边经贸磋商渠道施压交涉，暂不立即公布针对发起国科技企业的强硬反制清单。"
+    },
+    "foreign_retaliation": {
+      "label": "只改「外方回应」：东海共和国明确发出对等反制在东海西洲企业信号",
+      "committee_instruction": "按出口管制国家安全与外交政策标准逐项权衡：对高敏感核心技术坚持严格管控，对存量民生运维与非敏感商用件结合实际风险给出清晰区分建议。",
+      "foreign_instruction": "本情景下目标国政府明确发出针对配合断供的外国科技企业建立对等反制机制的强硬信号，显著放大在目标国经营的发起国半导体与商业软件企业的对冲压力。"
+    },
+    "domestic_cost_focus": {
+      "label": "只改「审查权重」：强化西洲企业研发营收流失与乡村通信断网代价权衡",
+      "committee_instruction": "在守住尖端芯片设计工具安全底线的前提下，重点权衡西洲半导体约105亿元出口营收损失、海外替代风险以及约25%乡村无线运营商断网代价，优先考虑分级临时许可与非敏感商用豁免。",
+      "foreign_instruction": "本情景下目标国政府公开驳斥后优先通过双边经贸磋商渠道施压交涉，暂不立即公布针对发起国科技企业的强硬反制清单。"
+    },
+    "retaliation_and_cost": {
+      "label": "对照：目标国明确对等反制 + 强化发起国国内产业与乡村网络成本权衡",
+      "committee_instruction": "在守住尖端芯片设计工具安全底线的前提下，重点权衡西洲半导体约105亿元出口营收损失、外方对等反制冲击以及约25%乡村无线运营商断网代价，优先考虑分级临时许可与非敏感商用豁免。",
+      "foreign_instruction": "本情景下目标国政府明确发出针对配合断供的外国科技企业建立对等反制机制的强硬信号，显著放大在目标国经营的发起国半导体与商业软件企业的对冲压力。"
+    }
+  }
+}

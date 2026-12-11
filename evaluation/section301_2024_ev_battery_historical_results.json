@@ -1,0 +1,33 @@
+{
+  "category": "historical_comparison",
+  "purpose": "两场同源对照推演完成并锁定后的历史真相比较，禁止作为角色资料输入",
+  "source": "USTR 2024年9月13日301四年期复审最终修改公告（Federal Register Vol. 89, No. 181）",
+  "official_url": "https://ustr.gov/about-us/policy-offices/press-office/press-releases/2024/september/ustr-finalizes-action-china-tariffs-following-statutory-four-year-review",
+  "products": {
+    "8703.80.00": {
+      "result": "正式加征至100%关税",
+      "additional_rate_pct": 100,
+      "effective_date": "2024-09-27",
+      "source_locator": "USTR 2024-09-13 最终公告附件"
+    },
+    "8507.60.00": {
+      "result": "正式加征至25%关税",
+      "additional_rate_pct": 25,
+      "effective_date": "2024-09-27",
+      "source_locator": "USTR 2024-09-13 最终公告附件"
+    },
+    "8426.19.00": {
+      "result": "保留25%关税，但为2024年5月14日前签约且2026年5月14日前交付的岸桥设立有限合同豁免",
+      "additional_rate_pct": 25,
+      "effective_date": "2024-09-27",
+      "source_locator": "USTR 2024-09-13 最终公告岸桥豁免条款"
+    },
+    "4015.12.10": {
+      "result": "从严加码提前：2025年1月提至50%，2026年1月提至100%",
+      "additional_rate_pct": 50,
+      "effective_date": "2025-01-01",
+      "source_locator": "USTR 2024-09-13 最终公告医疗手套条款"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在锁定双场对照实验后核对，严禁进入任何智能体输入。"
+}

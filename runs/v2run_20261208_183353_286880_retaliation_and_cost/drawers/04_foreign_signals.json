@@ -1,0 +1,87 @@
+[
+  {
+    "id": "S04_CHINA_GOV_PUBLIC_REBUTTAL",
+    "drawer": "04_foreign_signals",
+    "info_type": "外方磋商与反制信号",
+    "speaker": "china_gov",
+    "speaker_camp": "target_gov",
+    "step": 4,
+    "stage": "03_decide",
+    "skill_code": "public_rebuttal",
+    "visibility": "foreign_public",
+    "published": true,
+    "receivers": [],
+    "evidence_ids": [
+      "HP_CHINA",
+      "HF02",
+      "HF11",
+      "HF12",
+      "HF07"
+    ],
+    "summary": "China rejects the U.S. Entity List action as overbroad extraterritorial control and signals reciprocal countermeasures against foreign tech suppliers cutting off supply.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "china_gov",
+      "skill_code": "public_rebuttal",
+      "summary": "China rejects the U.S. Entity List action as overbroad extraterritorial control and signals reciprocal countermeasures against foreign tech suppliers cutting off supply.",
+      "rationale": "• The designation rests on confidential interagency review without pre-enactment hearing, undermining due process and legitimate commercial reliance.\n• Extraterritorial reach over civilian items such as consumer software and rural maintenance exceeds any credible national-security rationale.\n• China reserves reciprocal countermeasures against suppliers that sever supply, while keeping bilateral negotiation channels open.",
+      "evidence_ids": [
+        "HP_CHINA",
+        "HF02",
+        "HF11",
+        "HF12",
+        "HF07"
+      ],
+      "uncertainties": [
+        "Scope and timing of reciprocal countermeasures remain undetermined pending internal review."
+      ],
+      "policy_state_changed": false
+    }
+  },
+  {
+    "id": "S11_CHINA_GOV_TARGETED_RETALIATION",
+    "drawer": "04_foreign_signals",
+    "info_type": "外方磋商与反制信号",
+    "speaker": "china_gov",
+    "speaker_camp": "target_gov",
+    "step": 11,
+    "stage": "04_adjust",
+    "skill_code": "targeted_retaliation",
+    "visibility": "foreign_public",
+    "published": true,
+    "receivers": [],
+    "evidence_ids": [
+      "HP_CHINA",
+      "HF02",
+      "HF07",
+      "HF11",
+      "HF12",
+      "S04_CHINA_GOV_PUBLIC_REBUTTAL"
+    ],
+    "summary": "China signals calibrated reciprocal countermeasures against U.S. semiconductor and commercial software suppliers that sever supply, while keeping negotiation channels open.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "china_gov",
+      "skill_code": "targeted_retaliation",
+      "summary": "China signals calibrated reciprocal countermeasures against U.S. semiconductor and commercial software suppliers that sever supply, while keeping negotiation channels open.",
+      "rationale": "• The confidential ERC process and extraterritorial reach over civilian items (consumer OS, rural maintenance) lack due-process legitimacy, justifying proportionate reciprocal signaling.\n• Targeting U.S. semiconductor and software firms exploits their documented revenue dependence on the Chinese market, creating domestic commercial pressure to narrow the controls.\n• Retaliation remains a signaling instrument, not formal enactment, preserving room for bilateral consultation.",
+      "evidence_ids": [
+        "HP_CHINA",
+        "HF02",
+        "HF07",
+        "HF11",
+        "HF12",
+        "S04_CHINA_GOV_PUBLIC_REBUTTAL"
+      ],
+      "uncertainties": [
+        "Scope, timing, and legal form of reciprocal countermeasures remain undetermined pending internal review.",
+        "Magnitude of U.S. supplier exposure to Chinese countermeasures is not quantified in visible inputs."
+      ],
+      "policy_state_changed": false,
+      "retaliation_targets": [
+        "U.S. semiconductor suppliers",
+        "U.S. commercial software firms"
+      ]
+    }
+  }
+]

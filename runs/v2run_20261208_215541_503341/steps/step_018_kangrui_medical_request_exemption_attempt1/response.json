@@ -1,0 +1,17 @@
+{
+  "id": "9f2c0805-fec5-4f47-88ef-fe61cc2e1fc4",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 10942,
+    "completion_tokens": 308,
+    "total_tokens": 11250,
+    "prompt_tokens_details": {
+      "cached_tokens": 3712
+    },
+    "prompt_cache_hit_tokens": 3712,
+    "prompt_cache_miss_tokens": 7230
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"kangrui_medical\",\n  \"skill_code\": \"request_exemption\",\n  \"summary\": \"康瑞医疗就超声诊断仪附条件豁免提交个案申请，请求明确临床急需型号清单与豁免程序。\",\n  \"rationale\": \"• OFT最终决定对超声仪设附条件豁免，但未明确临床急需型号范围与申请流程，本分部须尽快锁定豁免资格。\\n• 本分部供应链涵盖东海制造环节，超声仪受FMDA认证与临床适配约束，短期无法切换，豁免是维持医院供应的唯一可行路径。\\n• 申请将聚焦西洲联邦医院与诊所临床急需型号，避免税负转嫁公共医疗预算。\",\n  \"evidence_ids\": [\n    \"AP_KANGRUI\",\n    \"AF09\",\n    \"AF02\",\n    \"S15_KANGRUI_MEDICAL_HEARING_RESPONSE\",\n    \"S17_OFT_FINAL_DECISION\"\n  ],\n  \"uncertainties\": [\n    \"附条件豁免的具体条件、临床急需型号清单与申请截止时间尚未公布\",\n    \"替代来源国供应能力与切换周期的量化评估数据尚未提交\"\n  ],\n  \"policy_state_changed\": false,\n  \"product_requests\": [\n    {\n      \"hts\": \"TARIFF_ITEM_03\",\n      \"request\": \"exempt\"\n    }\n  ]\n}",
+  "elapsed_seconds": 1.771
+}

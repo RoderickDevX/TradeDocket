@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>博弈推演工作台 · 贸易制裁多智能体研究系统</title>
+  <link rel="stylesheet" href="/static/v2.css?v=20261210a">
+  <script src="/static/i18n.js?v=20261210a" defer></script>
+  <script src="/static/v2.js?v=20261210a" defer></script>
+</head>
+<body>
+<div class="warroom-shell">
+  <!-- 顶部主栏：哈佛 Growth Lab 哑光深灰蓝学术顶栏，极简无零碎胶囊 -->
+  <header class="wr-header">
+    <div class="wr-head-left">
+      <a class="wr-back-link" href="/" data-i18n="backToLibrary">← 案例库</a>
+      <span class="wr-head-sep" aria-hidden="true">|</span>
+      <h1 id="stage-title">贸易制裁博弈推演</h1>
+      <span id="stage-tool-label" class="wr-tool-tag">载入中</span>
+    </div>
+
+    <div class="wr-head-right">
+      <button type="button" id="open-audit-btn" class="wr-nav-link" data-i18n="officialFacts">官方事实</button>
+      <button type="button" id="stage-cfg-btn" class="wr-nav-link" data-i18n="modelSettings">模型设置</button>
+      <span id="stage-status-pill" class="wr-status-text">载入中</span>
+    </div>
+  </header>
+
+  <!-- 二级浅灰信息条：当前情景说明 + 极简四阶段进程 -->
+  <div class="wr-subbar">
+    <p id="stage-condition-line" class="wr-cond-line">正在读取推演设置…</p>
+    <nav id="stage-phase-bar" class="wr-phase-bar" aria-label="推演阶段"></nav>
+  </div>
+
+  <!-- 同源分叉路线条（到达分叉点后出现） -->
+  <section id="stage-branch-bar" class="wr-branch-bar" aria-label="同源分叉路线切换" hidden></section>
+
+  <!-- 错误提示条 -->
+  <div id="stage-error" class="wr-error-bar" hidden></div>
+
+  <!-- 主双栏工作区：左 62% 纸白点阵交互关系图谱 + 右 38% 学术研究情报栏 -->
+  <main class="wr-main" id="wr-main">
+    <!-- 左栏：交互式博弈关系图谱画布（上工具条 + 中纯画布 + 下图例与回放条，绝不遮挡节点） -->
+    <section class="graph-stage" id="graph-stage" aria-label="博弈关系图谱">
+      <div class="graph-top-bar">
+        <div class="graph-title-inline">
+          <span class="graph-title-main" data-i18n="graphTitle">博弈关系图谱</span>
+          <span id="arena-live-caption" class="graph-live-sub">准备就绪 · 点击右下角按钮推进第 1 步</span>
+        </div>
+        <div class="graph-top-controls">
+          <label class="edge-toggle-pill" title="Show all historical edge labels (current step &amp; focused node always shown)">
+            <input type="checkbox" id="toggle-edge-labels">
+            <span class="edge-switch" aria-hidden="true"></span>
+            <span class="edge-toggle-text" data-i18n="edgeLabels">全部连线标签</span>
+          </label>
+          <button type="button" id="graph-reset-btn" class="graph-icon-btn" data-i18n="resetView" title="Reset zoom and layout">重置</button>
+          <button type="button" id="graph-fullscreen-btn" class="graph-icon-btn" data-i18n="fullscreen" title="Toggle fullscreen">全屏</button>
+        </div>
+      </div>
+
+      <!-- 实际 SVG 交互画布（支持滚轮缩放、拖动画布、拖动任意节点） -->
+      <div class="graph-canvas-body">
+        <div id="stage-arena-svg" class="graph-canvas-wrap"></div>
+        <!-- 节点聚焦过滤浮条 -->
+        <div id="arena-filter-bar" class="graph-focus-toast" hidden></div>
+      </div>
+
+      <!-- 画布底部独立工具条：图例（左）+ 回放控制（中/右）+ 缩放（最右），彻底告别悬浮遮挡 -->
+      <div class="graph-bottom-bar">
+        <div class="graph-legend-bar" id="graph-legend-card" title="Scroll to zoom · Drag canvas/nodes · Click node to focus">
+          <span class="legend-item"><i class="dot-gov"></i><span data-i18n="legendGov">政府中枢</span></span>
+          <span class="legend-item"><i class="dot-hawk"></i><span data-i18n="legendHawk">保护派</span></span>
+          <span class="legend-item"><i class="dot-dove"></i><span data-i18n="legendDove">豁免派</span></span>
+          <span class="legend-item"><i class="dot-congress"></i><span data-i18n="legendCongress">国会两院</span></span>
+          <span class="legend-item"><i class="dot-foreign"></i><span data-i18n="legendForeign">目标国</span></span>
+          <span class="legend-item"><i class="dot-product"></i><span data-i18n="legendProduct">标的物</span></span>
+        </div>
+
+        <div class="graph-bottom-controls">
+          <div class="graph-replay-dock" id="arena-replay-group" hidden>
+            <button type="button" id="replay-prev-btn" class="replay-btn" title="Previous step">◀</button>
+            <button type="button" id="replay-play-btn" class="replay-play-btn">▶ 演示回放</button>
+            <button type="button" id="replay-next-btn" class="replay-btn" title="Next step">▶</button>
+            <span id="replay-step-label" class="replay-step-label">第 0 / 0 步</span>
+            <button type="button" id="replay-live-btn" class="replay-live-btn" hidden>回到最新</button>
+          </div>
+
+          <div class="graph-zoom-dock">
+            <button type="button" id="graph-zoom-out" class="zoom-btn" title="Zoom out">−</button>
+            <button type="button" id="graph-zoom-in" class="zoom-btn" title="Zoom in">+</button>
+          </div>
+          <button type="button" id="fs-next-btn" class="fs-next-btn" hidden>下一步 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右栏：干净白底学术情报与交锋记录栏 -->
+    <aside class="intel-panel" aria-label="交锋实况与标的物状态">
+      <div class="intel-tabs">
+        <button type="button" class="intel-tab active" data-intel-tab="feed"><span data-i18n="tabFeed">交锋实况</span> <span id="feed-step-badge" class="tab-badge">0/0</span></button>
+        <button type="button" class="intel-tab" data-intel-tab="products"><span data-i18n="tabProducts">标的物天平</span> <span id="products-count-badge" class="tab-badge">0</span></button>
+        <button type="button" class="intel-tab" data-intel-tab="actors"><span data-i18n="tabActors">角色档案</span> <span id="stage-actor-count" class="tab-badge">0</span></button>
+      </div>
+
+      <!-- 标的物实时状态速览条 -->
+      <div id="intel-products-strip" class="intel-products-strip"></div>
+
+      <!-- Tab 1: 交锋实况 -->
+      <div class="intel-pane" id="pane-feed">
+        <div class="pane-toolbar">
+          <span class="pane-tip" data-i18n="feedTip">点击卡片展开理由，或点击左侧节点聚焦</span>
+          <button type="button" id="feed-toggle-all-btn" class="mini-ghost-btn" hidden data-i18n="expandAll">展开全部理由</button>
+        </div>
+        <div id="stage-feed" class="intel-feed-scroll">
+          <p class="muted">正在载入推演记录…</p>
+        </div>
+      </div>
+
+      <!-- Tab 2: 标的物拉锯天平 -->
+      <div class="intel-pane" id="pane-products" hidden>
+        <div class="pane-toolbar">
+          <span id="products-sub" class="pane-tip">截至当前步骤的立场拉锯</span>
+        </div>
+        <div id="stage-products" class="intel-products-scroll"></div>
+      </div>
+
+      <!-- Tab 3: 参与角色名录 -->
+      <div class="intel-pane" id="pane-actors" hidden>
+        <div class="pane-toolbar">
+          <span class="pane-tip" data-i18n="actorsTip">点击角色查看其权限边界与抽屉隔离设定</span>
+        </div>
+        <div id="stage-actor-list" class="intel-actors-scroll"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 底部稳重推进栏 -->
+  <footer class="wr-footer">
+    <div class="wr-progress-area">
+      <div class="wr-progress-meta">
+        <strong id="footer-progress-label">进度：0 / 0 步</strong>
+        <span id="footer-hint" class="muted">每次点击推进一步，进度自动落盘保存</span>
+      </div>
+      <progress id="footer-progress" class="wr-progress" value="0" max="100"></progress>
+    </div>
+    <div class="wr-footer-actions">
+      <button type="button" id="footer-retry-btn" class="wr-primary-btn warn" hidden>重试这一步 →</button>
+      <button type="button" id="footer-primary-btn" class="wr-primary-btn" disabled>正在载入…</button>
+    </div>
+  </footer>
+</div>
+
+<!-- 侧滑浅色学术详情弹窗 -->
+<dialog id="stage-modal" class="stage-modal">
+  <div class="modal-head">
+    <div>
+      <p id="modal-kicker" class="mini-label" data-i18n="modalDetail">详细资料</p>
+      <h2 id="modal-title"></h2>
+    </div>
+    <button type="button" id="modal-close" class="modal-close-btn" data-i18n="close">关闭</button>
+  </div>
+  <div id="modal-body" class="modal-body"></div>
+</dialog>
+</body>
+</html>

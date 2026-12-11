@@ -1,0 +1,17 @@
+{
+  "id": "e471bbfd-6d84-4ce0-a31a-9fdf85160d4f",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 14004,
+    "completion_tokens": 258,
+    "total_tokens": 14262,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 14004
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"ustr\",\n  \"skill_code\": \"post_adjustment\",\n  \"summary\": \"I deny the ultrasound exclusion request, as 9018.12.00 was already deleted from the proposed list.\",\n  \"adjustment_action\": \"reject_exemption\",\n  \"trigger_re_evaluation\": false,\n  \"product_adjustments\": [\n    {\n      \"hts\": \"9018.12.00\"\n    }\n  ],\n  \"rationale\": \"• The requested exclusion for 9018.12.00 is moot: my final decision already deleted this subheading, so no duty attaches to grant relief against.\\n• Reopening a decided deletion on a single requester's petition would unsettle the Section 304(b) record without new evidence of disproportionate harm.\\n• Retained items (8458.11.00; conditional 9032.10.00) remain unchanged pending the statutory hearing process.\",\n  \"evidence_ids\": [\n    \"S18_MINDRAY_REQUEST_EXEMPTION\",\n    \"S17_USTR_FINAL_DECISION\",\n    \"F02\",\n    \"F09\"\n  ],\n  \"policy_state_changed\": true\n}",
+  "elapsed_seconds": 1.406
+}

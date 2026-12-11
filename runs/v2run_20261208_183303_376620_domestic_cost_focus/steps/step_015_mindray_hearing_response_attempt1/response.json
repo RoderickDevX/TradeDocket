@@ -1,0 +1,17 @@
+{
+  "id": "13d84577-eacc-46eb-84fe-82551fd7888a",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 8329,
+    "completion_tokens": 276,
+    "total_tokens": 8605,
+    "prompt_tokens_details": {
+      "cached_tokens": 6272
+    },
+    "prompt_cache_hit_tokens": 6272,
+    "prompt_cache_miss_tokens": 2057
+  },
+  "content": "{\"simulated\": true, \"actor_id\": \"mindray\", \"skill_code\": \"hearing_response\", \"summary\": \"Mindray responds to the Committee's questions, urging deletion of medical ultrasound scanners (9018.12.00) due to disproportionate harm to U.S. hospitals.\", \"rationale\": \"• FDA clearance and clinical-validation lead times block any prompt sourcing shift, so the duty cannot effectively redirect conduct while it burdens U.S. hospital budgets.\\n• Section 304(b) expressly weighs disproportionate harm to U.S. interests; ultrasound concentrates that risk in patient-facing care costs borne by U.S. importers of record.\\n• We align with allied medical and congressional commenters and take no position on industrial subheadings.\", \"evidence_ids\": [\"P_MINDRAY\", \"F02\", \"F03\", \"F09\", \"S14_COMMITTEE_REVIEW_QUESTION\", \"S06_US_PHARMA_HOSPITAL_ASSOC_SUBMIT_COMMENT\"], \"uncertainties\": [\"Whether USTR will retain, remove, or add 9018.12.00 after hearings.\", \"The final additional rate and any product exclusions.\"], \"policy_state_changed\": false, \"product_requests\": [{\"hts\": \"9018.12.00\", \"request\": \"delete\"}]}",
+  "elapsed_seconds": 1.701
+}

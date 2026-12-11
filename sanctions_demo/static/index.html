@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>301听证推演 · 教学演示</title><link rel="stylesheet" href="/static/review.css"><script src="/static/review.js" defer></script></head>
+<body>
+<div class="workspace">
+  <aside class="participants" aria-label="参与角色">
+    <a class="brand" href="/static/review.html"><span class="brand-symbol">301</span><span>贸易政策推演<small>经济制裁智能体</small></span></a>
+    <div class="case-nav"><span class="nav-label">当前案例</span><div class="case-item"><span class="case-icon" aria-hidden="true">▤</span><div>2018年301关税<small>听证与清单审查</small></div></div></div>
+    <div class="role-heading"><h2>参与角色</h2><span>6位</span></div>
+    <p class="role-help">点击角色查看资料与权限</p>
+    <div id="role-list"></div>
+    <button class="sidebar-source" id="case-sources">▤　案例资料与来源</button>
+    <div class="sidebar-foot">教学模拟<small>六个选取角色，非全部历史参与者</small></div>
+  </aside>
+  <div class="main-shell">
+    <header class="page-header"><div><p class="breadcrumb">旧版 6 角色演示（v1 归档） / 301关税</p><h1>听证与清单审查（v1）</h1></div><div class="header-actions"><a class="previous" href="/">返回通用系统 v2 ↗</a><span id="mode-label" class="mode-label">正在载入</span><button id="open-runs" class="previous" disabled>已有记录回放</button><button id="start-live" class="primary" disabled>开始新推演</button></div></header>
+    <div class="review-note" role="status"><strong id="session-status">正在读取演示记录</strong><span id="session-help">每次推进一项行动</span></div>
+    <nav id="phase-nav" class="phase-nav" aria-label="审查阶段"></nav>
+    <div class="stage-layout">
+      <main class="conversation">
+        <div class="conversation-head"><div><h2>听证过程</h2><p>企业陈述、委员会问答与政府处置</p></div><button id="records-button" class="quiet">本步原始记录 ↗</button></div>
+        <div id="feed" class="feed" aria-label="按顺序展示的行动记录" aria-busy="true"><p class="loading">正在读取已保存的推演…</p></div>
+        <div id="error" class="error" role="alert" hidden></div>
+      </main>
+      <aside class="results" aria-label="当前产品状态">
+        <div class="results-heading"><span class="section-label">政策结果</span><h2>三个产品的状态</h2><p id="state-position">截至当前步骤</p></div>
+        <div class="scope-note">中国原产商品 · 拟议额外<strong>25%</strong><br>本场模拟不表示真实征税。</div>
+        <div id="product-list"></div>
+        <div id="solar-note" class="solar-note"></div>
+      </aside>
+    </div>
+    <footer class="playback" aria-label="回放控制">
+      <div class="playback-caption"><button id="reset" class="replay-icon" aria-label="回到起点" title="回到起点；现场推演不保存本场" disabled><svg class="reset-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11a9 9 0 1 1 2.51 6.26M3 3v8h8"/></svg></button><div><span id="playback-mode">逐步回放</span><small id="playback-count">正在载入</small></div></div>
+      <div class="scrubber"><label for="seek" id="seek-label">第1步 / 共11步</label><input id="seek" type="range" min="0" max="11" value="1" step="1" disabled aria-label="选择回放步骤"><p id="next-description">每次推进一项行动</p></div>
+      <div class="playback-buttons"><button id="reset-mobile" class="previous" disabled><svg class="reset-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11a9 9 0 1 1 2.51 6.26M3 3v8h8"/></svg><span>回到起点</span></button><button id="pause" class="previous" hidden>暂停在此处</button><button id="save" class="previous" hidden>保存并结束</button><button id="previous" class="previous" disabled>← 上一步</button><button id="next" class="primary" disabled>下一步 →</button></div>
+    </footer>
+  </div>
+</div>
+<dialog id="drawer" aria-labelledby="drawer-title" tabindex="-1"><div class="drawer-heading"><div><p id="drawer-caption" class="section-label">详细资料</p><h2 id="drawer-title"></h2></div><button id="drawer-close" type="button" aria-label="关闭详情" title="关闭详情"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div id="drawer-body"></div></dialog>
+</body></html>

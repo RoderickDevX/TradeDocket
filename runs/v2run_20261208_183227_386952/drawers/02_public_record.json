@@ -1,0 +1,374 @@
+[
+  {
+    "id": "S03_TCL_SUBMIT_COMMENT",
+    "drawer": "02_public_record",
+    "info_type": "公开意见与听证记录",
+    "speaker": "tcl",
+    "speaker_camp": "interest_group",
+    "step": 3,
+    "stage": "02_evaluate",
+    "skill_code": "submit_comment",
+    "visibility": "public",
+    "published": true,
+    "receivers": [],
+    "evidence_ids": [
+      "P_TCL",
+      "F02",
+      "F03",
+      "F08"
+    ],
+    "summary": "TCL urges USTR to remove flat-panel TVs (8528.72.64) from the proposed list, citing disproportionate harm to U.S. consumers and importers.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "tcl",
+      "skill_code": "submit_comment",
+      "summary": "TCL urges USTR to remove flat-panel TVs (8528.72.64) from the proposed list, citing disproportionate harm to U.S. consumers and importers.",
+      "rationale": "• Finished TV assembly is not a 'Made in China 2025' frontier sector, so the tariff is poorly targeted to the investigated practices.\n• With negligible U.S. domestic TV assembly capacity, the 25% duty would fall on U.S. importers and households rather than alter Chinese conduct.\n• Section 304(b) expressly weighs disproportionate harm to U.S. consumers and small businesses, which this subheading implicates.",
+      "evidence_ids": [
+        "P_TCL",
+        "F02",
+        "F03",
+        "F08"
+      ],
+      "uncertainties": [
+        "Whether USTR will retain, remove, or add 8528.72.64 after comments and hearings.",
+        "The final additional rate and any product exclusions."
+      ],
+      "policy_state_changed": false,
+      "product_requests": [
+        {
+          "hts": "8528.72.64",
+          "request": "delete"
+        }
+      ]
+    }
+  },
+  {
+    "id": "S04_BEST_BUY_SUBMIT_COMMENT",
+    "drawer": "02_public_record",
+    "info_type": "公开意见与听证记录",
+    "speaker": "best_buy",
+    "speaker_camp": "interest_group",
+    "step": 4,
+    "stage": "02_evaluate",
+    "skill_code": "submit_comment",
+    "visibility": "public",
+    "published": true,
+    "receivers": [],
+    "evidence_ids": [
+      "P_BESTBUY",
+      "F02",
+      "F03",
+      "F08",
+      "F13"
+    ],
+    "summary": "Best Buy urges USTR to delete flat-panel TVs and thermostats from the proposed list, citing disproportionate harm to U.S. households.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "best_buy",
+      "skill_code": "submit_comment",
+      "summary": "Best Buy urges USTR to delete flat-panel TVs and thermostats from the proposed list, citing disproportionate harm to U.S. households.",
+      "rationale": "• As a U.S. retailer selling directly to households, we bear the importer-of-record duty cost that would pass through to consumer prices.\n• Finished TV assembly is not a 'Made in China 2025' frontier sector, and U.S. domestic TV assembly capacity is negligible, so the duty cannot shift sourcing.\n• Thermostats are widely sold to U.S. households and used as intermediate components by U.S. appliance and building-equipment manufacturers, compounding cost pass-through.",
+      "evidence_ids": [
+        "P_BESTBUY",
+        "F02",
+        "F03",
+        "F08",
+        "F13"
+      ],
+      "uncertainties": [
+        "Whether USTR will retain, remove, or add these subheadings after comments and hearings.",
+        "The final additional rate and any product exclusions."
+      ],
+      "policy_state_changed": false,
+      "product_requests": [
+        {
+          "hts": "8528.72.64",
+          "request": "delete"
+        },
+        {
+          "hts": "9032.10.00",
+          "request": "delete"
+        }
+      ]
+    }
+  },
+  {
+    "id": "S05_MINDRAY_SUBMIT_COMMENT",
+    "drawer": "02_public_record",
+    "info_type": "公开意见与听证记录",
+    "speaker": "mindray",
+    "speaker_camp": "interest_group",
+    "step": 5,
+    "stage": "02_evaluate",
+    "skill_code": "submit_comment",
+    "visibility": "public",
+    "published": true,
+    "receivers": [],
+    "evidence_ids": [
+      "P_MINDRAY",
+      "F02",
+      "F03",
+      "F09"
+    ],
+    "summary": "Mindray urges USTR to delete medical ultrasound scanners (9018.12.00), citing disproportionate harm to U.S. hospitals and no viable near-term sourcing shift.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "mindray",
+      "skill_code": "submit_comment",
+      "summary": "Mindray urges USTR to delete medical ultrasound scanners (9018.12.00), citing disproportionate harm to U.S. hospitals and no viable near-term sourcing shift.",
+      "rationale": "• U.S. hospitals and clinics buy under tight budgets; the duty falls on U.S. importers of record and passes through to patient-facing care costs.\n• Supplier switching requires FDA clearance and clinical validation lead times, so the tariff cannot promptly redirect sourcing.\n• Section 304(b) expressly weighs disproportionate harm to U.S. interests, which this subheading implicates.",
+      "evidence_ids": [
+        "P_MINDRAY",
+        "F02",
+        "F03",
+        "F09"
+      ],
+      "uncertainties": [
+        "Whether USTR will retain, remove, or add 9018.12.00 after comments and hearings.",
+        "The final additional rate and any product exclusions."
+      ],
+      "policy_state_changed": false,
+      "product_requests": [
+        {
+          "hts": "9018.12.00",
+          "request": "delete"
+        }
+      ]
+    }
+  },
+  {
+    "id": "S06_US_PHARMA_HOSPITAL_ASSOC_SUBMIT_COMMENT",
+    "drawer": "02_public_record",
+    "info_type": "公开意见与听证记录",
+    "speaker": "us_pharma_hospital_assoc",
+    "speaker_camp": "interest_group",
+    "step": 6,
+    "stage": "02_evaluate",
+    "skill_code": "submit_comment",
+    "visibility": "public",
+    "published": true,
+    "receivers": [],
+    "evidence_ids": [
+      "P_PHARMA_HOSP",
+      "F02",
+      "F03",
+      "F09",
+      "F12"
+    ],
+    "summary": "We urge USTR to delete insulin (3004.31.00) and medical ultrasound (9018.12.00), citing disproportionate harm to U.S. hospitals, pharmacies, and patients.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "us_pharma_hospital_assoc",
+      "skill_code": "submit_comment",
+      "summary": "We urge USTR to delete insulin (3004.31.00) and medical ultrasound (9018.12.00), citing disproportionate harm to U.S. hospitals, pharmacies, and patients.",
+      "rationale": "• Insulin is a life-sustaining daily drug for U.S. diabetic patients; the duty falls on U.S. importers of record and pressures patient affordability.\n• Ultrasound switching requires FDA clearance and clinical validation lead times, so the tariff cannot promptly redirect sourcing and instead burdens U.S. hospital budgets.\n• Section 304(b) expressly weighs disproportionate harm to U.S. interests, which both subheadings implicate.",
+      "evidence_ids": [
+        "P_PHARMA_HOSP",
+        "F02",
+        "F03",
+        "F09",
+        "F12"
+      ],
+      "uncertainties": [
+        "Whether USTR will retain, remove, or add these subheadings after comments and hearings.",
+        "The final additional rate and any product exclusions."
+      ],
+      "policy_state_changed": false,
+      "product_requests": [
+        {
+          "hts": "3004.31.00",
+          "request": "delete"
+        },
+        {
+          "hts": "9018.12.00",
+          "request": "delete"
+        }
+      ]
+    }
+  },
+  {
+    "id": "S07_MACHINE_TOOL_ASSOC_SUBMIT_COMMENT",
+    "drawer": "02_public_record",
+    "info_type": "公开意见与听证记录",
+    "speaker": "machine_tool_assoc",
+    "speaker_camp": "interest_group",
+    "step": 7,
+    "stage": "02_evaluate",
+    "skill_code": "submit_comment",
+    "visibility": "public",
+    "published": true,
+    "receivers": [],
+    "evidence_ids": [
+      "P_MACHINE_TOOL",
+      "F02",
+      "F10",
+      "F13"
+    ],
+    "summary": "We support retaining the proposed 25% duty on CNC horizontal lathes and automatic thermostats to counter Chinese industrial-policy distortions.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "machine_tool_assoc",
+      "skill_code": "submit_comment",
+      "summary": "We support retaining the proposed 25% duty on CNC horizontal lathes and automatic thermostats to counter Chinese industrial-policy distortions.",
+      "rationale": "• CNC lathes sit squarely in the 'high-end CNC machine tools' pillar, and viable U.S., German, Japanese, and South Korean alternatives mean the duty can redirect sourcing without consumer harm.\n• Thermostats overlap industrial control and smart-sensor manufacturing where U.S. producers compete directly, so targeted relief supports domestic capacity.\n• We urge USTR to weigh these competitive-benefit gains against the retail pass-through concerns raised by other commenters.",
+      "evidence_ids": [
+        "P_MACHINE_TOOL",
+        "F02",
+        "F10",
+        "F13"
+      ],
+      "uncertainties": [
+        "Whether USTR will retain, remove, or add these subheadings after comments and hearings.",
+        "The final additional rate and any product exclusions."
+      ],
+      "policy_state_changed": false,
+      "product_requests": [
+        {
+          "hts": "8458.11.00",
+          "request": "retain"
+        },
+        {
+          "hts": "9032.10.00",
+          "request": "retain"
+        }
+      ]
+    }
+  },
+  {
+    "id": "S14_COMMITTEE_REVIEW_QUESTION",
+    "drawer": "02_public_record",
+    "info_type": "公开意见与听证记录",
+    "speaker": "committee",
+    "speaker_camp": "gov_decision",
+    "step": 14,
+    "stage": "02_evaluate",
+    "skill_code": "review_question",
+    "visibility": "public",
+    "published": true,
+    "receivers": [],
+    "evidence_ids": [
+      "F02",
+      "F04",
+      "F07",
+      "F09",
+      "F10",
+      "F12",
+      "F13"
+    ],
+    "summary": "The Committee poses formal hearing questions on subheading retention, rate appropriateness, and disproportionate harm to U.S. consumers, hospitals, and small businesses.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "committee",
+      "skill_code": "review_question",
+      "summary": "The Committee poses formal hearing questions on subheading retention, rate appropriateness, and disproportionate harm to U.S. consumers, hospitals, and small businesses.",
+      "rationale": "• Questioners will press commenters to substantiate disproportionate-harm claims under Section 304(b) for insulin, ultrasound, TVs, and thermostats, distinguishing household and patient exposure from industrial purchases.\n• We will test whether viable alternative sourcing exists for CNC lathes and thermostats, and whether FDA-driven switching delays undercut near-term redirection.\n• Retaliation exposure from China's announced reciprocal list bears on practicability and effectiveness, not on final list selection, which remains with USTR.",
+      "evidence_ids": [
+        "F02",
+        "F04",
+        "F07",
+        "F09",
+        "F10",
+        "F12",
+        "F13"
+      ],
+      "uncertainties": [
+        "Whether commenters can quantify disproportionate harm without unsupported figures.",
+        "Whether subheadings will be retained, removed, or added after hearings."
+      ],
+      "policy_state_changed": false
+    }
+  },
+  {
+    "id": "S15_MINDRAY_HEARING_RESPONSE",
+    "drawer": "02_public_record",
+    "info_type": "公开意见与听证记录",
+    "speaker": "mindray",
+    "speaker_camp": "interest_group",
+    "step": 15,
+    "stage": "02_evaluate",
+    "skill_code": "hearing_response",
+    "visibility": "public",
+    "published": true,
+    "receivers": [],
+    "evidence_ids": [
+      "P_MINDRAY",
+      "F02",
+      "F03",
+      "F09",
+      "S14_COMMITTEE_REVIEW_QUESTION"
+    ],
+    "summary": "Mindray urges the Committee to delete medical ultrasound scanners (9018.12.00), citing disproportionate harm to U.S. hospitals and FDA-driven switching delays.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "mindray",
+      "skill_code": "hearing_response",
+      "summary": "Mindray urges the Committee to delete medical ultrasound scanners (9018.12.00), citing disproportionate harm to U.S. hospitals and FDA-driven switching delays.",
+      "rationale": "• The duty is paid by U.S. importers of record and passes through to U.S. hospital and clinic budgets already under tight healthcare cost pressure.\n• FDA clearance and clinical validation lead times mean the tariff cannot promptly redirect sourcing, so it burdens U.S. providers without near-term effect on the investigated practices.\n• Section 304(b) expressly weighs disproportionate harm to U.S. interests, which this subheading implicates.",
+      "evidence_ids": [
+        "P_MINDRAY",
+        "F02",
+        "F03",
+        "F09",
+        "S14_COMMITTEE_REVIEW_QUESTION"
+      ],
+      "uncertainties": [
+        "Whether USTR will retain, remove, or add 9018.12.00 after comments and hearings.",
+        "The final additional rate and any product exclusions."
+      ],
+      "policy_state_changed": false,
+      "product_requests": [
+        {
+          "hts": "9018.12.00",
+          "request": "delete"
+        }
+      ]
+    }
+  },
+  {
+    "id": "S18_MINDRAY_REQUEST_EXEMPTION",
+    "drawer": "02_public_record",
+    "info_type": "公开意见与听证记录",
+    "speaker": "mindray",
+    "speaker_camp": "interest_group",
+    "step": 18,
+    "stage": "04_adjust",
+    "skill_code": "request_exemption",
+    "visibility": "exemption_request",
+    "published": false,
+    "receivers": [],
+    "evidence_ids": [
+      "P_MINDRAY",
+      "F02",
+      "F03",
+      "F09",
+      "S15_MINDRAY_HEARING_RESPONSE"
+    ],
+    "summary": "Mindray requests a product-specific exclusion for medical ultrasound scanners (9018.12.00) to shield U.S. hospitals from disproportionate cost.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "mindray",
+      "skill_code": "request_exemption",
+      "summary": "Mindray requests a product-specific exclusion for medical ultrasound scanners (9018.12.00) to shield U.S. hospitals from disproportionate cost.",
+      "rationale": "• The duty is borne by U.S. importers of record and passes through to U.S. hospital and clinic budgets already under tight cost pressure.\n• FDA clearance and clinical validation lead times prevent prompt sourcing redirection, so an exclusion avoids harm without weakening the investigated-practice remedy.\n• Section 304(b) expressly weighs disproportionate harm to U.S. interests, which this subheading implicates.",
+      "evidence_ids": [
+        "P_MINDRAY",
+        "F02",
+        "F03",
+        "F09",
+        "S15_MINDRAY_HEARING_RESPONSE"
+      ],
+      "uncertainties": [
+        "Whether USTR will grant an item-specific exclusion for 9018.12.00 or set conditions and duration.",
+        "The final additional rate and scope of any exclusion granted."
+      ],
+      "policy_state_changed": false,
+      "product_requests": [
+        {
+          "hts": "9018.12.00",
+          "request": "exempt"
+        }
+      ]
+    }
+  }
+]

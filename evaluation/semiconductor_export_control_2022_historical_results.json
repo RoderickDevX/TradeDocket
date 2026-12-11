@@ -1,0 +1,21 @@
+{
+  "category": "historical_comparison",
+  "purpose": "两场同源对照推演完成并锁定后的历史真相比较，禁止作为角色资料输入",
+  "source": "美国商务部BIS 2022年10月7日先进计算与半导体制造物项临时最终规则（FR Doc. 2022-21658）",
+  "official_url": "https://www.federalregister.gov/documents/2022/10/13/2022-21658/implementation-of-additional-export-controls-certain-advanced-computing-and-semiconductor",
+  "products": {
+    "ADVANCED_AI_GPU": {
+      "result": "实施严格算力与互联带宽门槛管制（推定拒绝）；2023年10月进一步堵住降配特供版漏洞",
+      "source_locator": "BIS 2022-10-07 IFR"
+    },
+    "SEMI_FAB_EQUIPMENT": {
+      "result": "全面限制14/16nm及以下逻辑、128层及以上NAND与18nm及以下DRAM设备；对三星、SK海力士、台积电在华工厂授予一年过渡授权（后转为VEU）",
+      "source_locator": "BIS 2022-10-07 IFR & Temporary General License"
+    },
+    "EDA_US_PERSONS": {
+      "result": "限制“美国人”（U.S. Persons）在无许可下支持中国先进节点晶圆厂研发或生产",
+      "source_locator": "15 CFR § 744.6"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在锁定双场对照实验后核对，严禁进入任何智能体输入。"
+}

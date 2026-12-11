@@ -1,0 +1,17 @@
+{
+  "id": "70cbe80b-fdb3-4eb1-9778-dff78c16bb21",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 5330,
+    "completion_tokens": 308,
+    "total_tokens": 5638,
+    "prompt_tokens_details": {
+      "cached_tokens": 2944
+    },
+    "prompt_cache_hit_tokens": 2944,
+    "prompt_cache_miss_tokens": 2386
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"us_semi_industry\",\n  \"skill_code\": \"targeted_lobby\",\n  \"summary\": \"We urge Congress to back tiered case-by-case licensing for non-sensitive 5G chips and EDA to protect U.S. R&D revenue.\",\n  \"rationale\": \"• Tiered licensing cushions a major share of the $11 billion U.S. supplier exposure without granting frontier capability.\\n• EDA case-by-case review preserves legitimate commercial revenue while retaining presumption-of-denial for sensitive end-uses.\\n• Blanket denial would erode the R&D funding that sustains U.S. leadership.\",\n  \"evidence_ids\": [\n    \"HP_SEMI\",\n    \"HF07\",\n    \"HF10\",\n    \"HF09\",\n    \"HF02\"\n  ],\n  \"uncertainties\": [\n    \"Precise scope of 'non-sensitive' chip categories eligible for case-by-case licensing remains undefined.\",\n    \"Timeline for BIS license processing is not specified in visible inputs.\"\n  ],\n  \"policy_state_changed\": false,\n  \"product_requests\": [\n    {\n      \"hts\": \"CORE_5G_CHIPS\",\n      \"request\": \"amend\"\n    },\n    {\n      \"hts\": \"SEMICONDUCTOR_EDA\",\n      \"request\": \"amend\"\n    }\n  ],\n  \"receivers\": [\n    \"congress_tech_and_rural\"\n  ]\n}",
+  "elapsed_seconds": 1.798
+}

@@ -1,0 +1,27 @@
+{
+  "category": "historical_comparison",
+  "purpose": "两场同源对照推演完成并锁定后的历史真相比较，禁止作为角色资料输入",
+  "source": "加拿大财政部2024年8月26日公告：自2024年10月1日起对华电动车加征100%附加税，10月22日起对华钢铝加征25%附加税，并同步设立短缺品减免（remission）框架；中方随后对加油菜籽启动反倾销调查",
+  "official_url": "https://www.canada.ca/en/department-finance/news/2024/08/canada-implementing-measures-to-protect-canadian-workers-and-key-economic-sectors-from-unfair-chinese-trade-practices.html",
+  "products": {
+    "8703.80.00_CA": {
+      "result": "正式征收100%附加税（2024年10月1日生效），并开放个案减免审查框架",
+      "additional_rate_pct": 100,
+      "effective_date": "2024-10-01",
+      "source_locator": "Canada Dept. of Finance 2024-08-26 Release"
+    },
+    "7208.39.00_CA": {
+      "result": "正式征收25%附加税（2024年10月22日生效），同步提供短缺品减免申请通道",
+      "additional_rate_pct": 25,
+      "effective_date": "2024-10-22",
+      "source_locator": "Canada Dept. of Finance 2024-08-26 Release"
+    },
+    "7606.12.00_CA": {
+      "result": "正式征收25%附加税（2024年10月22日生效），同步提供短缺品减免申请通道",
+      "additional_rate_pct": 25,
+      "effective_date": "2024-10-22",
+      "source_locator": "Canada Dept. of Finance 2024-08-26 Release"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在锁定双场对照实验后核对，严禁进入任何智能体输入。"
+}

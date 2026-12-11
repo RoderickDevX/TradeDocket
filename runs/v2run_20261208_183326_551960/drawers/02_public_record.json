@@ -1,0 +1,142 @@
+[
+  {
+    "id": "S05_US_RURAL_CARRIERS_REQUEST_EXEMPTION",
+    "drawer": "02_public_record",
+    "info_type": "公开意见与听证记录",
+    "speaker": "us_rural_carriers",
+    "speaker_camp": "interest_group",
+    "step": 5,
+    "stage": "04_adjust",
+    "skill_code": "request_exemption",
+    "visibility": "exemption_request",
+    "published": false,
+    "receivers": [],
+    "evidence_ids": [
+      "HP_RURAL",
+      "HF08",
+      "HF12",
+      "HF02",
+      "S03_BIS_FINAL_DECISION"
+    ],
+    "summary": "RWA requests a Temporary General License for rural legacy network maintenance to prevent service collapse for small U.S. carriers.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "us_rural_carriers",
+      "skill_code": "request_exemption",
+      "summary": "RWA requests a Temporary General License for rural legacy network maintenance to prevent service collapse for small U.S. carriers.",
+      "rationale": "• BIS already conditionally licenses rural maintenance, but a TGL would give small carriers predictable, immediate relief rather than case-by-case delay.\n• Roughly 25% of RWA members operate legacy gear; abrupt loss of security patches risks rural emergency-communications outages.\n• Maintenance and patches for deployed equipment do not expand sensitive capacity, so relief preserves security controls while avoiding domestic harm.",
+      "evidence_ids": [
+        "HP_RURAL",
+        "HF08",
+        "HF12",
+        "HF02",
+        "S03_BIS_FINAL_DECISION"
+      ],
+      "uncertainties": [
+        "Scope and duration of any TGL relief remain unconfirmed.",
+        "Whether case-by-case licensing timelines can meet rural carriers' immediate patch needs."
+      ],
+      "policy_state_changed": false,
+      "product_requests": [
+        {
+          "hts": "RURAL_NETWORK_MAINT",
+          "request": "license"
+        }
+      ]
+    }
+  },
+  {
+    "id": "S06_US_SEMI_INDUSTRY_REQUEST_EXEMPTION",
+    "drawer": "02_public_record",
+    "info_type": "公开意见与听证记录",
+    "speaker": "us_semi_industry",
+    "speaker_camp": "interest_group",
+    "step": 6,
+    "stage": "04_adjust",
+    "skill_code": "request_exemption",
+    "visibility": "exemption_request",
+    "published": false,
+    "receivers": [],
+    "evidence_ids": [
+      "HP_SEMI",
+      "HF07",
+      "HF09",
+      "HF10",
+      "HF02"
+    ],
+    "summary": "Coalition seeks case-by-case licenses for non-sensitive commercial chips to preserve U.S. R&D revenue without eroding core security controls.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "us_semi_industry",
+      "skill_code": "request_exemption",
+      "summary": "Coalition seeks case-by-case licenses for non-sensitive commercial chips to preserve U.S. R&D revenue without eroding core security controls.",
+      "rationale": "• We accept the presumption-of-denial framework for frontier EDA and core 5G gear, but request licensing channels for non-sensitive commercial variants.\n• Preserving supplier revenue sustains the R&D base that underpins U.S. technological leadership.\n• A calibrated licensing path avoids ceding global market share while keeping sensitive chokepoints controlled.",
+      "evidence_ids": [
+        "HP_SEMI",
+        "HF07",
+        "HF09",
+        "HF10",
+        "HF02"
+      ],
+      "uncertainties": [
+        "Scope of non-sensitive chip variants eligible for case-by-case licensing remains undefined.",
+        "Whether TGL relief will cover any semiconductor categories is unconfirmed."
+      ],
+      "policy_state_changed": false,
+      "product_requests": [
+        {
+          "hts": "CORE_5G_CHIPS",
+          "request": "license"
+        },
+        {
+          "hts": "SEMICONDUCTOR_EDA",
+          "request": "license"
+        }
+      ]
+    }
+  },
+  {
+    "id": "S07_US_CONSUMER_SOFTWARE_REQUEST_EXEMPTION",
+    "drawer": "02_public_record",
+    "info_type": "公开意见与听证记录",
+    "speaker": "us_consumer_software",
+    "speaker_camp": "interest_group",
+    "step": 7,
+    "stage": "04_adjust",
+    "skill_code": "request_exemption",
+    "visibility": "exemption_request",
+    "published": false,
+    "receivers": [],
+    "evidence_ids": [
+      "HP_SOFTWARE",
+      "HF11",
+      "HF02",
+      "S03_BIS_FINAL_DECISION"
+    ],
+    "summary": "We request a Temporary General License preserving consumer OS and app-ecosystem licensing for civilian devices.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "us_consumer_software",
+      "skill_code": "request_exemption",
+      "summary": "We request a Temporary General License preserving consumer OS and app-ecosystem licensing for civilian devices.",
+      "rationale": "• Consumer OS and app ecosystems are mass-market civilian software, not military or core 5G gear, so broad restriction is disproportionate.\n• A TGL for consumer updates and licensing protects U.S. software vendors' commercial revenue and ecosystem stability without expanding sensitive capacity.\n• We seek procedural clarity through the ERC process rather than formal enactment claims.",
+      "evidence_ids": [
+        "HP_SOFTWARE",
+        "HF11",
+        "HF02",
+        "S03_BIS_FINAL_DECISION"
+      ],
+      "uncertainties": [
+        "Scope and duration of any Temporary General License relief remain unconfirmed.",
+        "Whether case-by-case licensing will cover ongoing consumer software updates is unclear."
+      ],
+      "policy_state_changed": false,
+      "product_requests": [
+        {
+          "hts": "CONSUMER_OS_SOFTWARE",
+          "request": "license"
+        }
+      ]
+    }
+  }
+]

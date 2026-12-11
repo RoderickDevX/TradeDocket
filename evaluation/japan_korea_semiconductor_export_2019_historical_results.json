@@ -1,0 +1,21 @@
+{
+  "category": "historical_comparison",
+  "purpose": "两场同源对照推演完成并锁定后的历史真相比较，禁止作为角色资料输入",
+  "source": "日本METI 2019年7月4日实施逐笔许可、8月2日内阁决定移出白名单（8月28日生效），8月起陆续批复EUV光刻胶与氟化氢个案许可，2023年3–6月全面解除并恢复白名单",
+  "official_url": "https://www.meti.go.jp/english/press/2019/0701_001.html",
+  "products": {
+    "JP_EUV_PHOTORESIST": {
+      "result": "取消综合许可改行逐笔审查，2019年8月起批复首批合规个案许可（2023年解除）",
+      "source_locator": "METI 2019-07-04 & 2019-08 许可公告"
+    },
+    "JP_HYDROGEN_FLUORIDE": {
+      "result": "取消综合许可改行逐笔审查，2019年8月底起陆续批复个案许可，同时韩企加速本土替代（2023年解除）",
+      "source_locator": "METI 2019-07-04 & 2019-08 许可公告"
+    },
+    "JP_FLUORINATED_POLYIMIDE": {
+      "result": "取消综合许可改行逐笔审查并批复合规民用许可（2023年解除）",
+      "source_locator": "METI 2019-07-04 管制规则与2023年复归公告"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在锁定双场对照实验后核对，严禁进入任何智能体输入。"
+}

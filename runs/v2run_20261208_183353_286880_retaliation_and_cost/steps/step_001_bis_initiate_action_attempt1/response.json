@@ -1,0 +1,17 @@
+{
+  "id": "caf4b60b-d235-4912-9a50-8b2007f3abb5",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3120,
+    "completion_tokens": 249,
+    "total_tokens": 3369,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3120
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"bis\",\n  \"skill_code\": \"initiate_action\",\n  \"summary\": \"BIS opens a confidential Entity List case on Huawei, proposing licensing under a presumption of denial across sensitive 5G and EDA items.\",\n  \"rationale\": \"• Reasonable cause rests on unsealed DOJ indictments and longstanding congressional telecom-security findings, satisfying 15 CFR 744.11 thresholds.\\n• Confidential ERC review avoids pre-enactment notice; any addition would publish immediately with TGL and case-by-case licensing avenues.\\n• Scope should be calibrated to protect national-security-sensitive items while flagging rural U.S. carrier maintenance and supplier exposure for later stages.\",\n  \"evidence_ids\": [\n    \"HF01\",\n    \"HF02\",\n    \"HF06\",\n    \"HF04\",\n    \"HF08\"\n  ],\n  \"uncertainties\": [\n    \"ERC majority-vote composition and timing not yet established.\",\n    \"Scope of TGL coverage for existing rural deployments unresolved.\",\n    \"No verified estimate of U.S. supplier revenue at risk beyond public 2018 disclosures.\"\n  ],\n  \"policy_state_changed\": false\n}",
+  "elapsed_seconds": 2.004
+}

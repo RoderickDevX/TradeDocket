@@ -1,0 +1,261 @@
+{
+  "schema_version": "2.0",
+  "case_id": "russia_uranium_ban_act_2024",
+  "title": "2024年《禁止进口俄罗斯铀法案》（H.R. 1042）",
+  "tool_id": "congress_bill",
+  "simulation_mode": "teaching_simulation",
+  "initial_cutoff": "2024-04-29T23:59:59-04:00",
+  "cutoff_note": "美国国会两院审议全面禁止进口俄罗斯低浓缩核反应堆铀燃料法案，核电公用事业、本土核燃料商与能源部围绕2028年前豁免宽限条款展开博弈。",
+  "forbidden_spoilers": [
+    "2024-04-30",
+    "2024-05-13",
+    "5月13日签署",
+    "90天后生效",
+    "Public Law 118-62"
+  ],
+  "products": [
+    {
+      "hts": "RUSSIAN_LEU_FUEL",
+      "label": "俄罗斯原产未辐照低浓缩铀（LEU）核燃料",
+      "category": "official_fact",
+      "origin": "俄罗斯",
+      "proposed_additional_rate_pct": 0
+    },
+    {
+      "hts": "DOMESTIC_HALEU_CAPACITY",
+      "label": "美国及盟友替代浓缩铀供应链配额过渡机制",
+      "category": "official_fact",
+      "origin": "俄罗斯/过渡配额",
+      "proposed_additional_rate_pct": 0
+    }
+  ],
+  "facts": [
+    {
+      "id": "BF01",
+      "category": "official_fact",
+      "label": "众院通过与参院审议对俄禁铀法案",
+      "public_date": "2024-04-29",
+      "text": "尽管美方此前已禁止进口俄罗斯石油与煤炭，美国商业核电站目前仍有约20%以上的浓缩铀燃料依赖俄罗斯国家原子能公司（Rosatom）。众议院已通过H.R. 1042法案拟立法禁止进口俄罗斯低浓缩铀，参议院正审议最终表决与能源部临时豁免条款。"
+    },
+    {
+      "id": "BF02",
+      "category": "official_fact",
+      "label": "美国核电电网安全与本土产能重建周期",
+      "public_date": "2024-04-29",
+      "target_products": [
+        "RUSSIAN_LEU_FUEL",
+        "DOMESTIC_HALEU_CAPACITY"
+      ],
+      "text": "核电站装料周期长达数年，美国本土及欧洲盟友的新增铀浓缩产能尚需3至4年才能完全填补俄罗斯缺口；国会同步配套拨款约27亿美元扶持本土核燃料扩产，但需要明确禁令信号与短期豁免防断电机制并行。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "NEI_UTILITIES_SETTING",
+      "category": "teaching_setting",
+      "owner": "us_nuclear_utilities",
+      "label": "美国核能协会与电力公用事业联盟设定",
+      "text": "美国核能协会与核电公用事业公司（进口投入依赖类）支持长期去俄化，但强烈要求法案必须纳入能源部可审批的过渡豁免机制（持续至2028年），防止在替代产能就绪前出现核燃料断供与电价飙升。"
+    },
+    {
+      "id": "US_URANIUM_MINERS_SETTING",
+      "category": "teaching_setting",
+      "owner": "us_uranium_producers",
+      "label": "美国本土铀矿与浓缩燃料生产商协会设定",
+      "text": "美国本土铀生产与浓缩企业（国内生产保护类）力主尽快通过严厉禁令并收紧豁免总量上限，为本土27亿美元核燃料投资提供确定性市场需求。"
+    },
+    {
+      "id": "CONG_ENERGY_SETTING",
+      "category": "teaching_setting",
+      "owner": "congress_energy_committee",
+      "label": "国会能源与自然资源委员会两党提案团体设定",
+      "text": "国会两党能源与外交议员力推彻底切断俄罗斯核燃料外汇收入，同时在审议中权衡“原则禁止+能源部限期有限豁免”的务实条款。"
+    },
+    {
+      "id": "RUSSIA_URANIUM_SETTING",
+      "category": "teaching_setting",
+      "owner": "russia_gov",
+      "label": "俄罗斯政府设定",
+      "text": "俄罗斯政府反驳美国禁铀法案将反噬全球核电市场与美国自身电力安全，并警示俄方可能主动提前限制对美浓缩铀出口作为反制。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "us_nuclear_utilities",
+      "label": "美国核能协会与商业核电公用事业联盟",
+      "camp": "interest_group",
+      "group_type": "import_input",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "NEI_UTILITIES_SETTING"
+      ],
+      "product_scope": [
+        "RUSSIAN_LEU_FUEL",
+        "DOMESTIC_HALEU_CAPACITY"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "us_uranium_producers",
+      "label": "美国本土铀燃料生产与浓缩协会",
+      "camp": "interest_group",
+      "group_type": "domestic_protection",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "US_URANIUM_MINERS_SETTING"
+      ],
+      "product_scope": [
+        "RUSSIAN_LEU_FUEL"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "congress_energy_committee",
+      "label": "国会两院能源与贸易提案审议委员会",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CONG_ENERGY_SETTING"
+      ],
+      "product_scope": [
+        "RUSSIAN_LEU_FUEL",
+        "DOMESTIC_HALEU_CAPACITY"
+      ],
+      "allowed_skills": [
+        "legislative_action",
+        "congressional_inquiry",
+        "congressional_letter"
+      ]
+    },
+    {
+      "id": "russia_gov",
+      "label": "目标国政府（俄罗斯政府）",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "RUSSIA_URANIUM_SETTING"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "white_house_doe",
+      "label": "白宫与美国能源部（DOE）执法端",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "review_committee",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "RUSSIAN_LEU_FUEL",
+        "DOMESTIC_HALEU_CAPACITY"
+      ],
+      "allowed_skills": [
+        "review_recommendation",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "congress_energy_committee",
+      "skill_code": "legislative_action",
+      "label": "国会两院推进《禁止进口俄罗斯铀法案》立法草案"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "us_uranium_producers",
+      "skill_code": "submit_comment",
+      "label": "本土核燃料商主张严格立法禁止俄铀进口"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "us_nuclear_utilities",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "congress_energy_committee"
+      ],
+      "label": "核电公用事业联盟游说国会保留能源部过渡豁免权"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "russia_gov",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "public_rebuttal",
+        "russia_preemptive_cutoff": "targeted_retaliation",
+        "grid_reliability_focus": "public_rebuttal"
+      },
+      "label": "俄方回应（公开反驳 vs 威胁主动断供浓缩铀）"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "congress_energy_committee",
+      "skill_code": "legislative_action",
+      "label": "国会两院审议修订豁免上限并表决通过法案"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "white_house_doe",
+      "skill_code": "final_decision",
+      "label": "总统签署禁铀法案生效并明确能源部执行规则"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "us_nuclear_utilities",
+      "skill_code": "request_exemption",
+      "label": "商业核电站向能源部提交替代来源不足过渡豁免申请"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "white_house_doe",
+      "skill_code": "post_adjustment",
+      "label": "能源部按法定年度配额上限逐案审批临时豁免"
+    }
+  ],
+  "branch_after_index": 3,
+  "comparison_options": [
+    "russia_preemptive_cutoff",
+    "grid_reliability_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：立法全面禁铀 + 2028年前能源部有限过渡豁免",
+      "committee_instruction": "在确立彻底摆脱俄核燃料依赖的法定禁令的同时，审慎设置至2028年的能源部个案豁免机制以防商业核电站断料。",
+      "foreign_instruction": "俄罗斯政府公开批评美方法案破坏全球核能供应链，但暂未提前单方面停供。"
+    },
+    "russia_preemptive_cutoff": {
+      "label": "只改「外方回应」：俄方威胁立即反制提前单方面切断对美铀供应",
+      "committee_instruction": "面对俄方主动断供反制威胁，紧急评估国内电网安全缓冲与加速盟友应急调配方案。",
+      "foreign_instruction": "俄罗斯政府宣布将对美方立法采取对等反制，准备提前限制本国浓缩铀对美出口。"
+    },
+    "grid_reliability_focus": {
+      "label": "只改「审查权重」：优先保障商业核电供电连续性与电价稳定",
+      "committee_instruction": "优先确保占美国发电近两成的核电机组不出现燃料短缺，倾向在法案中增设更宽裕的豁免条款与延长过渡期。",
+      "foreign_instruction": "俄罗斯政府公开批评美方法案破坏全球核能供应链。"
+    }
+  },
+  "history_file": "evaluation/russia_uranium_ban_act_2024_historical_results.json"
+}

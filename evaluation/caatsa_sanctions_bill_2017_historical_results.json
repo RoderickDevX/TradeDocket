@@ -1,0 +1,17 @@
+{
+  "category": "historical_comparison",
+  "purpose": "两场同源对照推演完成并锁定后的历史真相比较，禁止作为角色资料输入",
+  "source": "美国《以制裁反击美国敌人法案》（CAATSA / Public Law 115-44，2017年7月参院98-2、众院419-3通过，8月2日总统附带异议签署声明签署）",
+  "official_url": "https://www.congress.gov/bill/115th-congress/house-bill/3364",
+  "products": {
+    "ENERGY_PIPELINE_TECH": {
+      "result": "两院修订为“经与盟友协调后总统可酌情实施”并提高俄方持股门槛（33%）以保护美企合资项目；总统于8月2日被迫签署生效，国务院后续对既有管道项目发布豁免指引",
+      "source_locator": "Public Law 115-44 § 232"
+    },
+    "DEFENSE_SECONDARY_TX": {
+      "result": "强制性立法生效（第231条），授权对购置俄大型防务装备的第三国实体实施次级制裁，同时包含国家安全豁免条款（后续用于对印度等盟友灵活权衡、对土耳其及中方实体实施制裁）",
+      "source_locator": "Public Law 115-44 § 231"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在锁定双场对照实验后核对，严禁进入任何智能体输入。"
+}

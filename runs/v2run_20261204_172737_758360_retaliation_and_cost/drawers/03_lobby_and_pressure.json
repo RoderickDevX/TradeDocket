@@ -1,0 +1,42 @@
+[
+  {
+    "id": "S05_CONGRESS_IMPORT_COMPETING_CONGRESSIONAL_LETTER",
+    "drawer": "03_lobby_and_pressure",
+    "info_type": "定向游说与政治施压",
+    "speaker": "congress_import_competing",
+    "speaker_camp": "congress",
+    "step": 5,
+    "stage": "04_adjust",
+    "skill_code": "congressional_letter",
+    "visibility": "congress_pressure",
+    "published": false,
+    "receivers": [
+      "bis"
+    ],
+    "evidence_ids": [
+      "CONGRESS_HAWK_SETTING",
+      "EF02",
+      "S03_BIS_FINAL_DECISION"
+    ],
+    "summary": "我们联名致信BIS，要求从严审批光模块临时许可，堵住境外子公司绕道漏洞。",
+    "payload": {
+      "simulated": true,
+      "actor_id": "congress_import_competing",
+      "skill_code": "congressional_letter",
+      "summary": "我们联名致信BIS，要求从严审批光模块临时许可，堵住境外子公司绕道漏洞。",
+      "rationale": "• 光模块附条件许可存在被目标实体通过境外子公司规避的风险，需逐案严审最终用途。\n• EDA已从严列入清单，但许可审批环节若松动将削弱管控效果，必须堵住漏洞。\n• 我们要求BIS在审批中强化最终用户核查，防止技术经第三国转口。",
+      "evidence_ids": [
+        "CONGRESS_HAWK_SETTING",
+        "EF02",
+        "S03_BIS_FINAL_DECISION"
+      ],
+      "uncertainties": [
+        "尚未掌握BIS当前许可审批的具体标准和积压情况"
+      ],
+      "policy_state_changed": false,
+      "receivers": [
+        "bis"
+      ]
+    }
+  }
+]

@@ -1,0 +1,274 @@
+[
+  {
+    "id": "S08_US_RURAL_CARRIERS_TARGETED_LOBBY",
+    "drawer": "03_lobby_and_pressure",
+    "info_type": "定向游说与政治施压",
+    "speaker": "us_rural_carriers",
+    "speaker_camp": "interest_group",
+    "step": 8,
+    "stage": "04_adjust",
+    "skill_code": "targeted_lobby",
+    "visibility": "targeted_lobby",
+    "published": false,
+    "receivers": [
+      "congress_tech_and_rural"
+    ],
+    "evidence_ids": [
+      "HP_RURAL",
+      "HF08",
+      "HF12",
+      "HF02"
+    ],
+    "summary": "RWA urges the Tech & Rural Caucus to back a maintenance TGL so rural carriers avoid emergency-communications outages.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "us_rural_carriers",
+      "skill_code": "targeted_lobby",
+      "summary": "RWA urges the Tech & Rural Caucus to back a maintenance TGL so rural carriers avoid emergency-communications outages.",
+      "rationale": "• Patching deployed legacy gear adds no sensitive capacity, so relief carries minimal national-security cost.\n• A sudden cutoff strands roughly a quarter of our small-carrier members, risking rural emergency-communications failure.\n• Caucus support for a defined transition window lets small carriers migrate without service collapse.",
+      "evidence_ids": [
+        "HP_RURAL",
+        "HF08",
+        "HF12",
+        "HF02"
+      ],
+      "uncertainties": [
+        "TGL duration and covered maintenance scope remain unspecified by BIS.",
+        "Transition funding for rural equipment replacement is unconfirmed."
+      ],
+      "policy_state_changed": false,
+      "product_requests": [
+        {
+          "hts": "RURAL_NETWORK_MAINT",
+          "request": "exempt"
+        }
+      ],
+      "receivers": [
+        "congress_tech_and_rural"
+      ]
+    }
+  },
+  {
+    "id": "S09_US_SEMI_INDUSTRY_TARGETED_LOBBY",
+    "drawer": "03_lobby_and_pressure",
+    "info_type": "定向游说与政治施压",
+    "speaker": "us_semi_industry",
+    "speaker_camp": "interest_group",
+    "step": 9,
+    "stage": "04_adjust",
+    "skill_code": "targeted_lobby",
+    "visibility": "targeted_lobby",
+    "published": false,
+    "receivers": [
+      "congress_tech_and_rural"
+    ],
+    "evidence_ids": [
+      "HP_SEMI",
+      "HF07",
+      "HF10",
+      "HF09",
+      "HF02"
+    ],
+    "summary": "We urge Congress to back tiered case-by-case licensing for non-sensitive 5G chips and EDA to protect U.S. R&D revenue.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "us_semi_industry",
+      "skill_code": "targeted_lobby",
+      "summary": "We urge Congress to back tiered case-by-case licensing for non-sensitive 5G chips and EDA to protect U.S. R&D revenue.",
+      "rationale": "• Tiered licensing cushions a major share of the $11 billion U.S. supplier exposure without granting frontier capability.\n• EDA case-by-case review preserves legitimate commercial revenue while retaining presumption-of-denial for sensitive end-uses.\n• Blanket denial would erode the R&D funding that sustains U.S. leadership.",
+      "evidence_ids": [
+        "HP_SEMI",
+        "HF07",
+        "HF10",
+        "HF09",
+        "HF02"
+      ],
+      "uncertainties": [
+        "Precise scope of 'non-sensitive' chip categories eligible for case-by-case licensing remains undefined.",
+        "Timeline for BIS license processing is not specified in visible inputs."
+      ],
+      "policy_state_changed": false,
+      "product_requests": [
+        {
+          "hts": "CORE_5G_CHIPS",
+          "request": "amend"
+        },
+        {
+          "hts": "SEMICONDUCTOR_EDA",
+          "request": "amend"
+        }
+      ],
+      "receivers": [
+        "congress_tech_and_rural"
+      ]
+    }
+  },
+  {
+    "id": "S10_US_SECURITY_HAWKS_INDUSTRY_TARGETED_LOBBY",
+    "drawer": "03_lobby_and_pressure",
+    "info_type": "定向游说与政治施压",
+    "speaker": "us_security_hawks_industry",
+    "speaker_camp": "interest_group",
+    "step": 10,
+    "stage": "04_adjust",
+    "skill_code": "targeted_lobby",
+    "visibility": "targeted_lobby",
+    "published": false,
+    "receivers": [
+      "congress_national_security"
+    ],
+    "evidence_ids": [
+      "HP_DEFENSE",
+      "HF01",
+      "HF02",
+      "HF05",
+      "HF09",
+      "HF10"
+    ],
+    "summary": "We urge the National-Security Caucus to back strict EDA controls and close licensing loopholes that could dilute the Entity List.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "us_security_hawks_industry",
+      "skill_code": "targeted_lobby",
+      "summary": "We urge the National-Security Caucus to back strict EDA controls and close licensing loopholes that could dilute the Entity List.",
+      "rationale": "• EDA is a near-monopoly U.S. capability central to adversary 5G and AI design; presumption-of-denial licensing should stand firm.\n• Tiered carve-outs for core 5G chips risk becoming broad loopholes; we seek narrow, auditable TGL criteria tied to national-security review.\n• Strict enforcement of Section 889 and EAR denial protects domestic defense-telecom suppliers from subsidized competition.",
+      "evidence_ids": [
+        "HP_DEFENSE",
+        "HF01",
+        "HF02",
+        "HF05",
+        "HF09",
+        "HF10"
+      ],
+      "uncertainties": [
+        "Scope of any TGL carve-out criteria for 5G chips remains undefined pending ERC implementation."
+      ],
+      "policy_state_changed": false,
+      "product_requests": [
+        {
+          "hts": "SEMICONDUCTOR_EDA",
+          "request": "support_control"
+        },
+        {
+          "hts": "CORE_5G_CHIPS",
+          "request": "amend"
+        }
+      ],
+      "receivers": [
+        "congress_national_security"
+      ]
+    }
+  },
+  {
+    "id": "S12_CONGRESS_TECH_AND_RURAL_CONGRESSIONAL_LETTER",
+    "drawer": "03_lobby_and_pressure",
+    "info_type": "定向游说与政治施压",
+    "speaker": "congress_tech_and_rural",
+    "speaker_camp": "congress",
+    "step": 12,
+    "stage": "04_adjust",
+    "skill_code": "congressional_letter",
+    "visibility": "congress_pressure",
+    "published": false,
+    "receivers": [
+      "bis",
+      "erc",
+      "us_rural_carriers",
+      "us_semi_industry"
+    ],
+    "evidence_ids": [
+      "HP_CONG_PRAG",
+      "HF08",
+      "HF12",
+      "HF07",
+      "HF10",
+      "HF09",
+      "HF02",
+      "S08_US_RURAL_CARRIERS_TARGETED_LOBBY",
+      "S09_US_SEMI_INDUSTRY_TARGETED_LOBBY"
+    ],
+    "summary": "We urge BIS to issue a defined rural-maintenance TGL and tiered case-by-case licensing for non-sensitive 5G chips and EDA.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "congress_tech_and_rural",
+      "skill_code": "congressional_letter",
+      "summary": "We urge BIS to issue a defined rural-maintenance TGL and tiered case-by-case licensing for non-sensitive 5G chips and EDA.",
+      "rationale": "• A maintenance TGL protects rural emergency communications at minimal security cost, since patching deployed gear adds no sensitive capacity.\n• Tiered licensing cushions documented U.S. supplier revenue exposure while retaining presumption-of-denial for sensitive end-uses.\n• A defined transition window lets small carriers migrate without service collapse and preserves R&D funding.",
+      "evidence_ids": [
+        "HP_CONG_PRAG",
+        "HF08",
+        "HF12",
+        "HF07",
+        "HF10",
+        "HF09",
+        "HF02",
+        "S08_US_RURAL_CARRIERS_TARGETED_LOBBY",
+        "S09_US_SEMI_INDUSTRY_TARGETED_LOBBY"
+      ],
+      "uncertainties": [
+        "TGL duration and covered maintenance scope remain unspecified by BIS.",
+        "Scope of 'non-sensitive' chip categories eligible for case-by-case licensing is undefined.",
+        "Transition funding for rural equipment replacement is unconfirmed."
+      ],
+      "policy_state_changed": false,
+      "receivers": [
+        "bis",
+        "erc",
+        "us_rural_carriers",
+        "us_semi_industry"
+      ]
+    }
+  },
+  {
+    "id": "S13_CONGRESS_NATIONAL_SECURITY_CONGRESSIONAL_LETTER",
+    "drawer": "03_lobby_and_pressure",
+    "info_type": "定向游说与政治施压",
+    "speaker": "congress_national_security",
+    "speaker_camp": "congress",
+    "step": 13,
+    "stage": "04_adjust",
+    "skill_code": "congressional_letter",
+    "visibility": "congress_pressure",
+    "published": false,
+    "receivers": [
+      "bis",
+      "erc",
+      "us_security_hawks_industry"
+    ],
+    "evidence_ids": [
+      "HP_CONG_SEC",
+      "HF01",
+      "HF02",
+      "HF05",
+      "HF09",
+      "HF10",
+      "HF12"
+    ],
+    "summary": "National-Security Caucus urges BIS and ERC to deny broad TGL carve-outs and keep strict presumption-of-denial licensing on sensitive items.",
+    "payload": {
+      "simulated": true,
+      "actor_id": "congress_national_security",
+      "skill_code": "congressional_letter",
+      "summary": "National-Security Caucus urges BIS and ERC to deny broad TGL carve-outs and keep strict presumption-of-denial licensing on sensitive items.",
+      "rationale": "• Narrow, auditable TGL criteria should apply only where no sensitive capability transfers; broad carve-outs risk diluting the Entity List's deterrent effect.\n• EDA and core 5G chips warrant firm denial given near-monopoly U.S. leverage and infrastructure sensitivity.\n• We support targeted relief for rural U.S. carriers' maintenance only, not expansion of sensitive supply.",
+      "evidence_ids": [
+        "HP_CONG_SEC",
+        "HF01",
+        "HF02",
+        "HF05",
+        "HF09",
+        "HF10",
+        "HF12"
+      ],
+      "uncertainties": [
+        "Final TGL scope and ERC implementation criteria remain undefined in visible inputs."
+      ],
+      "policy_state_changed": false,
+      "receivers": [
+        "bis",
+        "erc",
+        "us_security_hawks_industry"
+      ]
+    }
+  }
+]

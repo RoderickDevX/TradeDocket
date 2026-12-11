@@ -1,0 +1,17 @@
+{
+  "id": "682c5796-3ca5-4344-9b12-c65f6d251df5",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2059,
+    "completion_tokens": 228,
+    "total_tokens": 2287,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152
+    },
+    "prompt_cache_hit_tokens": 1152,
+    "prompt_cache_miss_tokens": 907
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"congress_import_competing\",\n  \"skill_code\": \"congressional_letter\",\n  \"summary\": \"我们联名致信BIS，要求从严审批光模块临时许可，堵住境外子公司绕道漏洞。\",\n  \"rationale\": \"• 光模块附条件许可存在被目标实体通过境外子公司规避的风险，需逐案严审最终用途。\\n• EDA已从严列入清单，但许可审批环节若松动将削弱管控效果，必须堵住漏洞。\\n• 我们要求BIS在审批中强化最终用户核查，防止技术经第三国转口。\",\n  \"evidence_ids\": [\n    \"CONGRESS_HAWK_SETTING\",\n    \"EF02\",\n    \"S03_BIS_FINAL_DECISION\"\n  ],\n  \"uncertainties\": [\n    \"尚未掌握BIS当前许可审批的具体标准和积压情况\"\n  ],\n  \"policy_state_changed\": false,\n  \"receivers\": [\n    \"bis\"\n  ]\n}",
+  "elapsed_seconds": 1.439
+}

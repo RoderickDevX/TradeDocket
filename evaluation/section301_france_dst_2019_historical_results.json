@@ -1,0 +1,27 @@
+{
+  "category": "historical_comparison",
+  "purpose": "两场同源对照推演完成并锁定后的历史真相比较，禁止作为角色资料输入",
+  "source": "USTR 2020年7月10日法国DST最终公告（调降税率至25%、移除香槟并推迟180天；2021年1月无限期暂停，2021年10月随OECD支柱一协议终止）",
+  "official_url": "https://ustr.gov/about-us/policy-offices/press-office/press-releases/2020/july/ustr-announces-initiation-section-301-investigations-digital-services-taxes",
+  "products": {
+    "2204.10.00": {
+      "result": "从最终清单中剔除（香槟起泡酒免于加税）",
+      "additional_rate_pct": 0,
+      "effective_date": "2020-07-10",
+      "source_locator": "USTR 2020-07-10 最终决定"
+    },
+    "4202.21.90": {
+      "result": "税率由100%下调至25%并推迟180天征收，2021年1月无限期暂停未实际开征",
+      "additional_rate_pct": 25,
+      "effective_date": "2021-01-06",
+      "source_locator": "USTR 2020-07-10 最终决定（后暂停）"
+    },
+    "3304.99.50": {
+      "result": "税率由100%下调至25%并推迟180天征收，2021年1月无限期暂停未实际开征",
+      "additional_rate_pct": 25,
+      "effective_date": "2021-01-06",
+      "source_locator": "USTR 2020-07-10 最终决定（后暂停）"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在锁定双场对照实验后核对，严禁进入任何智能体输入。"
+}

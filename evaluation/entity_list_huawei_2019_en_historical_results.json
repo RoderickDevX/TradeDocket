@@ -1,0 +1,26 @@
+{
+  "category": "historical_comparison",
+  "purpose": "Held-out historical ground truth for the 2019 U.S. Huawei Entity List Designation (EN Demo, 4 graded items). Physically isolated in Drawer 6 and unlocked only after two SHA-256-paired branches complete and lock.",
+  "source": "U.S. Commerce BIS Final Rules 84 FR 22961 (effective May 16, 2019), 84 FR 23468 (initial TGL), 84 FR 43487/43493 (TGL extension), 84 FR 63551, and Nov. 2019 BIS licensing disclosures",
+  "official_url": "https://www.federalregister.gov/documents/2019/05/21/2019-10616/addition-of-entities-to-the-entity-list",
+  "effective_date": "2019-05-16",
+  "products": {
+    "SEMICONDUCTOR_EDA": {
+      "result": "Listed under strict presumption of denial; U.S. EDA vendors suspended licenses and technical support without broad exemptions",
+      "source_locator": "84 FR 22961 (effective May 16, 2019) & BIS enforcement practice"
+    },
+    "CORE_5G_CHIPS": {
+      "result": "Listed under strict high-sensitivity control; only ~25% of ~300 license requests approved by late Nov. 2019 (mainly non-5G mature components), while core 5G chips remained denied/stalled",
+      "source_locator": "84 FR 22961 & Nov. 2019 U.S. Commerce Department licensing disclosure"
+    },
+    "CONSUMER_OS_SOFTWARE": {
+      "result": "Split outcome: consumer desktop OS (Microsoft Windows) received a case-by-case license in Nov. 2019, whereas proprietary mobile services (Google GMS) remained restricted except legacy security patches under TGL",
+      "source_locator": "84 FR 23468 (TGL handset updates) & Nov. 2019 licensing records"
+    },
+    "RURAL_NETWORK_MAINT": {
+      "result": "Granted consecutive 90-day Temporary General Licenses (TGL) issued May 20, Aug. 21, and Nov. 20, 2019 through Feb. 16, 2020 to maintain existing U.S. rural carrier networks",
+      "source_locator": "84 FR 23468, 84 FR 43487, and 84 FR 63551"
+    }
+  },
+  "boundary": "Drawer 6 held-out outcomes are never exposed to any runtime agent and are unlocked solely for human researchers after paired runs lock."
+}

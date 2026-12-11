@@ -1,0 +1,17 @@
+{
+  "id": "7d27b854-f5f9-4f3b-b1e7-6242673df287",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 9113,
+    "completion_tokens": 238,
+    "total_tokens": 9351,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 9113
+  },
+  "content": "{\"simulated\": true, \"actor_id\": \"committee\", \"skill_code\": \"review_question\", \"summary\": \"The Committee poses formal hearing questions on subheading retention, rate appropriateness, and disproportionate harm to U.S. consumers, hospitals, and small businesses.\", \"rationale\": \"• Questioners will press commenters to substantiate disproportionate-harm claims under Section 304(b) for insulin, ultrasound, TVs, and thermostats, distinguishing household and patient exposure from industrial purchases.\\n• We will test whether viable alternative sourcing exists for CNC lathes and thermostats, and whether FDA-driven switching delays undercut near-term redirection.\\n• Retaliation exposure from China's announced reciprocal list bears on practicability and effectiveness, not on final list selection, which remains with USTR.\", \"evidence_ids\": [\"F02\", \"F04\", \"F07\", \"F09\", \"F10\", \"F12\", \"F13\"], \"uncertainties\": [\"Whether commenters can quantify disproportionate harm without unsupported figures.\", \"Whether subheadings will be retained, removed, or added after hearings.\"], \"policy_state_changed\": false}",
+  "elapsed_seconds": 1.664
+}

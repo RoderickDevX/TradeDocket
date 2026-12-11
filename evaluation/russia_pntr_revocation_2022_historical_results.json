@@ -1,0 +1,21 @@
+{
+  "category": "historical_comparison",
+  "purpose": "两场同源对照推演完成并锁定后的历史真相比较，禁止作为角色资料输入",
+  "source": "美国《终止与俄罗斯和白俄罗斯正常贸易关系法案》（H.R. 7108 / Public Law 117-110，2022年4月7日两院压倒性通过，4月8日签署）",
+  "official_url": "https://www.congress.gov/bill/117th-congress/house-bill/7108",
+  "products": {
+    "RUSSIA_METALS_COL2": {
+      "result": "取消PNTR转入高税率第二栏；白宫随后依授权于2022年6月加征35%、2023年2月对俄铝加征200%惩罚性关税",
+      "source_locator": "Public Law 117-110 & Proclamation 10522"
+    },
+    "RUSSIA_TIMBER_SEAFOOD": {
+      "result": "转入第二栏大幅提税（胶合板提至40%-50%），并叠加行政部门海产品进口禁令",
+      "source_locator": "Public Law 117-110 & EO 14068"
+    },
+    "CRITICAL_FERTILIZER_INPUTS": {
+      "result": "主要化肥税目在第二栏中维持零关税且未被后续行政加税清单纳入，避免冲击全球与美国农业",
+      "source_locator": "USITC HTS Column 2 & Treasury General License 6"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在锁定双场对照实验后核对，严禁进入任何智能体输入。"
+}

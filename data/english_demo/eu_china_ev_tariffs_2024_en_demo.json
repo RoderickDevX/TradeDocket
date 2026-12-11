@@ -1,0 +1,400 @@
+{
+  "schema_version": "2.0",
+  "case_id": "eu_china_ev_tariffs_2024_en_demo",
+  "title": "2024 EU Anti-Subsidy Tariffs on Chinese Electric Vehicles",
+  "tool_id": "tariff_301",
+  "simulation_mode": "teaching_simulation",
+  "language": "en",
+  "jurisdiction_meta": {
+    "initiator_country_en": "EU",
+    "target_country_en": "Chinese"
+  },
+  "initial_cutoff": "2024-07-04T23:59:59+02:00",
+  "cutoff_note": "On July 4, 2024, the European Commission announced provisional countervailing duties (17% to 38% atop the standard 10% duty) on battery electric vehicles imported from China, initiating stakeholder hearings, Member State consultations, and price-undertaking talks.",
+  "forbidden_spoilers": [
+    "2024-10-04",
+    "2024-10-29",
+    "2024-10-30",
+    "2024/2754",
+    "17.0%",
+    "18.8%",
+    "35.3%",
+    "October 4 vote",
+    "October 29 definitive",
+    "five-year definitive duties"
+  ],
+  "products": [
+    {
+      "hts": "8703.80.10_BYD",
+      "label": "BYD-Group Chinese BEVs",
+      "category": "official_fact",
+      "origin": "China",
+      "proposed_additional_rate_pct": 17
+    },
+    {
+      "hts": "8703.80.10_GEELY",
+      "label": "Geely-Group Chinese BEVs",
+      "category": "official_fact",
+      "origin": "China",
+      "proposed_additional_rate_pct": 20
+    },
+    {
+      "hts": "8703.80.10_SAIC",
+      "label": "SAIC-Group & Non-Cooperating BEVs",
+      "category": "official_fact",
+      "origin": "China",
+      "proposed_additional_rate_pct": 38
+    }
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "category": "official_fact",
+      "public_date": "2024-07-04",
+      "label": "European Commission Provisional Anti-Subsidy Determination",
+      "text": "Under the EU Basic Anti-Subsidy Regulation, the European Commission provisionally found unfair state subsidization across the Chinese BEV value chain and proposed company-specific additional duties of 17% (BYD), 20% (Geely), and 38% (SAIC and non-cooperating exporters) atop the existing 10% MFN tariff, opening formal stakeholder comments."
+    },
+    {
+      "id": "F02",
+      "category": "official_fact",
+      "public_date": "2024-07-04",
+      "target_products": [
+        "8703.80.10_BYD",
+        "8703.80.10_GEELY",
+        "8703.80.10_SAIC"
+      ],
+      "label": "Intra-EU Automotive Split and Green-Transition Cost Tradeoffs",
+      "text": "French and Southern European mass-market automakers warn that lower-cost Chinese BEVs threaten European assembly plants and battery investments; German luxury automakers (VDA) earn substantial revenues in China and export China-built EVs back to Europe, fearing retaliation; EU dealers and consumers rely on affordable EVs to meet 2035 decarbonization targets."
+    },
+    {
+      "id": "F03",
+      "category": "official_fact",
+      "public_date": "2024-07-04",
+      "label": "EU Member State Voting Rules and Price-Undertaking Channel",
+      "text": "Definitive EU duties proceed unless blocked by a qualified majority of Member States in the Trade Defense Committee. Both Brussels and Beijing may negotiate WTO-compatible minimum price undertakings, while China has opened an anti-dumping probe into EU brandy and signaled scrutiny of European pork, dairy, and large-engine cars."
+    }
+  ],
+  "settings": [
+    {
+      "id": "EU_AUTO_PROTECT_SET",
+      "category": "teaching_setting",
+      "owner": "eu_auto_manufacturers",
+      "label": "European Mass-Market Automakers Coalition",
+      "text": "French and Southern EU volume automakers (domestic protection) strongly support retaining countervailing tariffs to offset Chinese state subsidies and shield European EV manufacturing jobs."
+    },
+    {
+      "id": "GERMAN_VDA_SET",
+      "category": "teaching_setting",
+      "owner": "german_auto_vda",
+      "label": "German Association of the Automotive Industry (VDA)",
+      "text": "German automakers and parts exporters (export-dependent) oppose steep tariffs, warning of Chinese retaliation against German luxury vehicles and advocating negotiated price undertakings instead."
+    },
+    {
+      "id": "EU_DEALERS_SET",
+      "category": "teaching_setting",
+      "owner": "eu_ev_dealers_consumers",
+      "label": "EU EV Importers & Consumer Mobility Alliance",
+      "text": "European auto dealers and green-mobility groups (import sales) argue that 38% additional duties inflate EV retail prices for EU households and slow climate goals, urging tariff removal or reduction."
+    },
+    {
+      "id": "EP_HAWKS_SET",
+      "category": "teaching_setting",
+      "owner": "ep_trade_hawks",
+      "label": "European Parliament Industrial Sovereignty Caucus",
+      "text": "MEPs from French and Italian manufacturing regions urge the Commission to hold firm on countervailing duties to defend European industrial autonomy."
+    },
+    {
+      "id": "EP_AUTO_EXPORT_SET",
+      "category": "teaching_setting",
+      "owner": "ep_auto_export_meps",
+      "label": "German & Export-Oriented MEPs",
+      "text": "MEPs from Germany, Hungary, and Nordic free-trade states warn against escalating a trade war with China and urge diplomatic settlement over tariffs."
+    },
+    {
+      "id": "CN_MOFCOM_SET",
+      "category": "teaching_setting",
+      "owner": "china_mofcom",
+      "label": "China Ministry of Commerce (MOFCOM)",
+      "text": "China rejects the EU provisional duties as protectionist, proposes bilateral price-undertaking talks, and signals targeted countermeasures on EU brandy, pork, dairy, and large-engine vehicles if duties proceed."
+    }
+  ],
+  "actors": [
+    {
+      "id": "eu_auto_manufacturers",
+      "label": "EU Mass-Market Automakers Coalition",
+      "camp": "interest_group",
+      "group_type": "domestic_protection",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EU_AUTO_PROTECT_SET"
+      ],
+      "product_scope": [
+        "8703.80.10_BYD",
+        "8703.80.10_GEELY",
+        "8703.80.10_SAIC"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "german_auto_vda",
+      "label": "German Auto Industry Assoc. (VDA)",
+      "camp": "interest_group",
+      "group_type": "export_dependent",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "GERMAN_VDA_SET"
+      ],
+      "product_scope": [
+        "8703.80.10_BYD",
+        "8703.80.10_GEELY",
+        "8703.80.10_SAIC"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "eu_ev_dealers_consumers",
+      "label": "EU EV Dealers & Consumers Alliance",
+      "camp": "interest_group",
+      "group_type": "import_sales",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EU_DEALERS_SET"
+      ],
+      "product_scope": [
+        "8703.80.10_BYD",
+        "8703.80.10_GEELY",
+        "8703.80.10_SAIC"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "ep_trade_hawks",
+      "label": "EP Industrial Sovereignty Caucus",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EP_HAWKS_SET"
+      ],
+      "product_scope": [
+        "8703.80.10_BYD",
+        "8703.80.10_GEELY",
+        "8703.80.10_SAIC"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "ep_auto_export_meps",
+      "label": "EP Auto-Export & Free-Trade Caucus",
+      "camp": "congress",
+      "congress_type": "export_market",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EP_AUTO_EXPORT_SET"
+      ],
+      "product_scope": [
+        "8703.80.10_BYD",
+        "8703.80.10_GEELY",
+        "8703.80.10_SAIC"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "china_mofcom",
+      "label": "China MOFCOM (Target Gov)",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CN_MOFCOM_SET"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "eu_trade_defense_cmte",
+      "label": "EU Trade Defense Committee",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "8703.80.10_BYD",
+        "8703.80.10_GEELY",
+        "8703.80.10_SAIC"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "eu_commission",
+      "label": "European Commission (DG Trade)",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "8703.80.10_BYD",
+        "8703.80.10_GEELY",
+        "8703.80.10_SAIC"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "eu_commission",
+      "skill_code": "initiate_action",
+      "label": "Commission publishes provisional BEV countervailing duties"
+    },
+    {
+      "stage": "01_initiate",
+      "actor_id": "china_mofcom",
+      "skill_code": "public_rebuttal",
+      "label": "China MOFCOM rejects provisional anti-subsidy findings"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_auto_manufacturers",
+      "skill_code": "submit_comment",
+      "label": "EU volume automakers back retaining countervailing duties"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "german_auto_vda",
+      "skill_code": "submit_comment",
+      "label": "German VDA opposes duties citing retaliation risks"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_ev_dealers_consumers",
+      "skill_code": "submit_comment",
+      "label": "EU EV dealers warn duties raise consumer green-transition costs"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "german_auto_vda",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "ep_auto_export_meps"
+      ],
+      "label": "German VDA lobbies export-state MEPs for negotiated settlement"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "china_mofcom",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "agri_auto_retaliation": "targeted_retaliation",
+        "green_cost_focus": "bilateral_consult"
+      },
+      "label": "China response (price-undertaking talks vs. brandy/pork/auto retaliation)"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "ep_trade_hawks",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "eu_commission",
+        "eu_trade_defense_cmte",
+        "eu_auto_manufacturers"
+      ],
+      "label": "Industrial sovereignty MEPs press Commission to enforce tariffs"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "ep_auto_export_meps",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "eu_commission",
+        "eu_trade_defense_cmte",
+        "german_auto_vda"
+      ],
+      "label": "Export-oriented MEPs urge price undertakings over duties"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_trade_defense_cmte",
+      "skill_code": "review_recommendation",
+      "label": "EU Trade Defense Committee submits company-specific recommendations"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "eu_commission",
+      "skill_code": "final_decision",
+      "label": "European Commission issues definitive BEV countervailing determination"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "eu_commission",
+      "skill_code": "post_adjustment",
+      "label": "Commission decides post-enactment price-undertaking and exemption adjustments"
+    }
+  ],
+  "branch_after_index": 6,
+  "comparison_options": [
+    "agri_auto_retaliation",
+    "green_cost_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "Baseline: Differentiated countervailing duties with parallel price-undertaking talks",
+      "committee_instruction": "Assess differentiated company-level duties based on cooperation and subsidy margins while weighing Member State splits and price-undertaking feasibility.",
+      "foreign_instruction": "China MOFCOM prioritizes bilateral technical talks on minimum price undertakings without escalating broad retaliation."
+    },
+    "agri_auto_retaliation": {
+      "label": "Counterfactual (Targeted Retaliation): China threatens EU brandy, pork, dairy & luxury autos",
+      "committee_instruction": "Weigh acute Chinese retaliation threats targeting French brandy, Spanish pork, and German luxury cars when evaluating definitive tariff levels.",
+      "foreign_instruction": "China MOFCOM issues explicit targeted retaliation signals against EU brandy, pork, dairy, and large-engine vehicles."
+    },
+    "green_cost_focus": {
+      "label": "Counterfactual (Green Affordability Weight): Prioritize EU 2035 EV adoption & VDA supply chains",
+      "committee_instruction": "Prioritize keeping EU household EV prices affordable for 2035 climate goals and protecting German auto exports, favoring reduced duties or conditional price-undertaking exemptions.",
+      "foreign_instruction": "China MOFCOM prioritizes bilateral technical talks on minimum price undertakings."
+    }
+  },
+  "history_file": "evaluation/eu_china_ev_tariffs_2024_en_historical_results.json"
+}

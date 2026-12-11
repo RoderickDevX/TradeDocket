@@ -1,0 +1,17 @@
+{
+  "id": "e9d36800-0342-4241-828b-0b836ee57586",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 6724,
+    "completion_tokens": 270,
+    "total_tokens": 6994,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 6724
+  },
+  "content": "{\"simulated\": true, \"actor_id\": \"machine_tool_assoc\", \"skill_code\": \"submit_comment\", \"summary\": \"We support retaining the proposed 25% duty on CNC horizontal lathes and automatic thermostats to counter Chinese industrial-policy distortions.\", \"rationale\": \"• CNC lathes sit squarely in the 'high-end CNC machine tools' pillar, and viable U.S., German, Japanese, and South Korean alternatives mean the duty can redirect sourcing without consumer harm.\\n• Thermostats overlap industrial control and smart-sensor manufacturing where U.S. producers compete directly, so targeted relief supports domestic capacity.\\n• We urge USTR to weigh these competitive-benefit gains against the retail pass-through concerns raised by other commenters.\", \"evidence_ids\": [\"P_MACHINE_TOOL\", \"F02\", \"F10\", \"F13\"], \"uncertainties\": [\"Whether USTR will retain, remove, or add these subheadings after comments and hearings.\", \"The final additional rate and any product exclusions.\"], \"policy_state_changed\": false, \"product_requests\": [{\"hts\": \"8458.11.00\", \"request\": \"retain\"}, {\"hts\": \"9032.10.00\", \"request\": \"retain\"}]}",
+  "elapsed_seconds": 1.683
+}

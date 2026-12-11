@@ -1,0 +1,86 @@
+[
+  {
+    "id": "S02_EASTSEA_GOV_PUBLIC_REBUTTAL",
+    "drawer": "04_foreign_signals",
+    "info_type": "外方磋商与反制信号",
+    "speaker": "eastsea_gov",
+    "speaker_camp": "target_gov",
+    "step": 2,
+    "stage": "01_initiate",
+    "skill_code": "public_rebuttal",
+    "visibility": "foreign_public",
+    "published": true,
+    "receivers": [],
+    "evidence_ids": [
+      "AF01",
+      "AF02",
+      "AF06",
+      "AF07",
+      "AF12",
+      "AF08"
+    ],
+    "summary": "东海共和国公开反驳西洲联邦拟议关税依据，指其违背多边规则，同时保留双边磋商空间。",
+    "payload": {
+      "simulated": true,
+      "actor_id": "eastsea_gov",
+      "skill_code": "public_rebuttal",
+      "summary": "东海共和国公开反驳西洲联邦拟议关税依据，指其违背多边规则，同时保留双边磋商空间。",
+      "rationale": "• 西洲联邦以单方调查立场认定产业纲要做法，未经多边裁决即拟加征25%关税，程序与实体均缺乏多边规则依据。\n• 拟议清单中药品与家用终端直接冲击西洲联邦患者与普通家庭，与其宣称的消费者冲击筛选原则自相矛盾。\n• 东海共和国已于10月10日公布对等反制清单但保留生效弹性，当前优先通过双边磋商解决，避免立即升级。",
+      "evidence_ids": [
+        "AF01",
+        "AF02",
+        "AF06",
+        "AF07",
+        "AF12",
+        "AF08"
+      ],
+      "uncertainties": [
+        "西洲联邦最终清单是否保留药品与家用终端税目尚待听证程序",
+        "双边磋商渠道与时间安排尚未获西洲联邦回应"
+      ],
+      "policy_state_changed": false
+    }
+  },
+  {
+    "id": "S10_EASTSEA_GOV_BILATERAL_CONSULT",
+    "drawer": "04_foreign_signals",
+    "info_type": "外方磋商与反制信号",
+    "speaker": "eastsea_gov",
+    "speaker_camp": "target_gov",
+    "step": 10,
+    "stage": "02_evaluate",
+    "skill_code": "bilateral_consult",
+    "visibility": "foreign_bilateral",
+    "published": false,
+    "receivers": [],
+    "evidence_ids": [
+      "AF07",
+      "AF12",
+      "AF08",
+      "AF10",
+      "AF13",
+      "S02_EASTSEA_GOV_PUBLIC_REBUTTAL"
+    ],
+    "summary": "东海共和国正式提议双边磋商，要求西洲联邦在听证前撤回药品与家用终端税目，反制清单暂缓生效。",
+    "payload": {
+      "simulated": true,
+      "actor_id": "eastsea_gov",
+      "skill_code": "bilateral_consult",
+      "summary": "东海共和国正式提议双边磋商，要求西洲联邦在听证前撤回药品与家用终端税目，反制清单暂缓生效。",
+      "rationale": "• 第34号公告已保留磋商空间，当前优先以磋商换取西洲联邦在听证阶段调整清单，避免全面升级。\n• 降糖制剂与家用终端直接冲击西洲联邦患者与普通家庭，与其宣称的消费者冲击筛选原则矛盾，是磋商有力切入点。\n• 数控车床与温控器涉及纲要重点领域，可作为对等让步筹码，换取西洲联邦删除高敏感税目。",
+      "evidence_ids": [
+        "AF07",
+        "AF12",
+        "AF08",
+        "AF10",
+        "AF13",
+        "S02_EASTSEA_GOV_PUBLIC_REBUTTAL"
+      ],
+      "uncertainties": [
+        "西洲联邦是否回应磋商渠道及时间安排尚未确认",
+        "最终清单调整幅度与反制清单生效时点仍待观察"
+      ],
+      "policy_state_changed": false
+    }
+  }
+]

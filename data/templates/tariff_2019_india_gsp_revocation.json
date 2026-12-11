@@ -1,0 +1,374 @@
+{
+  "schema_version": "2.0",
+  "case_id": "gsp_revocation_india_2019",
+  "title": "2019年美国取消印度普惠制（GSP）待遇与关税交锋",
+  "tool_id": "tariff_301",
+  "simulation_mode": "teaching_simulation",
+  "initial_cutoff": "2019-03-04T23:59:59-05:00",
+  "cutoff_note": "白宫向国会通报拟终止印度普惠制（GSP）免税待遇（涉及56亿美元商品），美印乳制品/医疗器械企业与进口商展开60天博弈。",
+  "forbidden_spoilers": [
+    "2019-05-31",
+    "2019-06-05",
+    "2019-06-16",
+    "6月5日生效",
+    "28项美国商品反制"
+  ],
+  "products": [
+    {
+      "hts": "8708.30.50",
+      "label": "印度产汽车制动与工业机电零部件",
+      "category": "official_fact",
+      "origin": "印度",
+      "proposed_additional_rate_pct": 5
+    },
+    {
+      "hts": "2933.99.79",
+      "label": "印度产精细化工与医药中间体",
+      "category": "official_fact",
+      "origin": "印度",
+      "proposed_additional_rate_pct": 6.5
+    },
+    {
+      "hts": "7113.19.50",
+      "label": "印度产珠宝首饰与手工消费品",
+      "category": "official_fact",
+      "origin": "印度",
+      "proposed_additional_rate_pct": 5.5
+    }
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "category": "official_fact",
+      "label": "白宫启动60天取消印度GSP法定期限",
+      "public_date": "2019-03-04",
+      "text": "白宫依据《1974年贸易法》正式通知国会，因印度未能向美国提供公平合理的市场准入（特别是乳制品检疫壁垒与医疗器械价格上限），拟在法定60天通知期满后终止印度作为普惠制（GSP）最大受益国的零关税待遇，涉及约56亿美元印度输美商品恢复正常最惠国关税（约4%至7%）。"
+    },
+    {
+      "id": "F02",
+      "category": "official_fact",
+      "label": "美国下游中小企业进口成本与印度市场诉求",
+      "public_date": "2019-03-04",
+      "target_products": [
+        "8708.30.50",
+        "2933.99.79",
+        "7113.19.50"
+      ],
+      "text": "印度通过GSP免税输美的商品多为工业零部件、精细化工原料与劳动密集型消费品，美国数百家制造与零售中小企业正借助印度渠道分散供应链；与此同时，美国乳业与医疗器械行业抱怨印度贸易壁垒长期阻碍出口。"
+    },
+    {
+      "id": "F03",
+      "category": "official_fact",
+      "label": "印度反制筹码与大选政治窗口",
+      "public_date": "2019-03-04",
+      "text": "印度此前已就美方232钢铝关税公布过针对美国杏仁、苹果、核桃等28项商品的报复清单并多次推迟生效，且印度正临近全国大选，政府难以在农业和民生医疗价格上轻易公开让步。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "DAIRY_MED_SETTING",
+      "category": "teaching_setting",
+      "owner": "us_dairy_medtech",
+      "label": "美国乳制品与医疗器械出口联盟设定",
+      "text": "美国全国牛奶生产者联合会与先进医疗技术协会（出口维权与国内产业保护诉求）支持取消印度GSP资格，认为只有收回单方面免税优惠才能迫使新德里松动乳制品和心脏支架价格管制壁垒。"
+    },
+    {
+      "id": "GSP_COALITION_SETTING",
+      "category": "teaching_setting",
+      "owner": "us_gsp_importers",
+      "label": "美国GSP进口商与中小企业制造联盟设定",
+      "text": "美国GSP联盟（进口投入依赖类）反对取消印度GSP，指出此举将令美国中小制造企业多缴数亿美元关税，反而削弱“供应链多元化”战略。"
+    },
+    {
+      "id": "ALMOND_APPLE_SETTING",
+      "category": "teaching_setting",
+      "owner": "us_almond_apple_growers",
+      "label": "美国杏仁与苹果种植出口商协会设定",
+      "text": "加州杏仁与华盛顿州苹果协会（出口市场依赖类）担忧取消GSP会促使印度立即激活搁置的28项农产品报复关税，重创美国对印农产品出口。"
+    },
+    {
+      "id": "CONG_DAIRY_SETTING",
+      "category": "teaching_setting",
+      "owner": "congress_dairy_states",
+      "label": "乳业州议员团体设定",
+      "text": "来自威斯康星等乳制品大州的议员支持以GSP资格施压印度开放农产品与医疗器械市场。"
+    },
+    {
+      "id": "CONG_INDIA_CAUCUS_SETTING",
+      "category": "teaching_setting",
+      "owner": "congress_india_caucus",
+      "label": "美印友好与西部农产品州议员团体设定",
+      "text": "跨党派美印核心小组及加州/华盛顿州议员呼吁在印度大选后延长磋商窗口，避免取消GSP引发印度农业报复并损害战略伙伴关系。"
+    },
+    {
+      "id": "INDIA_2019_SETTING",
+      "category": "teaching_setting",
+      "owner": "india_gov_2019",
+      "label": "印度政府（商工部）设定",
+      "text": "印度政府强调GSP实际节税额有限、不会在乳制品宗教检疫与低价医疗民生问题上屈服，若美方强行取消GSP，将激活对美国杏仁、苹果等商品的报复关税。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "us_dairy_medtech",
+      "label": "美国乳制品与医疗器械出口联盟",
+      "camp": "interest_group",
+      "group_type": "domestic_protection",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "DAIRY_MED_SETTING"
+      ],
+      "product_scope": [
+        "8708.30.50",
+        "2933.99.79"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "us_gsp_importers",
+      "label": "美国GSP中小企业进口联盟",
+      "camp": "interest_group",
+      "group_type": "import_input",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "GSP_COALITION_SETTING"
+      ],
+      "product_scope": [
+        "8708.30.50",
+        "2933.99.79",
+        "7113.19.50"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "us_almond_apple_growers",
+      "label": "美国杏仁与苹果出口商协会",
+      "camp": "interest_group",
+      "group_type": "export_dependent",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "ALMOND_APPLE_SETTING"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "submit_comment",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "congress_dairy_states",
+      "label": "乳业州强硬派议员团体",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CONG_DAIRY_SETTING"
+      ],
+      "product_scope": [
+        "8708.30.50"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "congress_india_caucus",
+      "label": "西部农业州与美印小组议员团体",
+      "camp": "congress",
+      "congress_type": "export_market",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CONG_INDIA_CAUCUS_SETTING"
+      ],
+      "product_scope": [
+        "2933.99.79",
+        "7113.19.50"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "india_gov_2019",
+      "label": "目标国政府（印度政府）",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "INDIA_2019_SETTING"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "gsp_committee",
+      "label": "跨部门GSP审查小组",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "8708.30.50",
+        "2933.99.79",
+        "7113.19.50"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "white_house_ustr_2019",
+      "label": "白宫与USTR最终拍板端",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "8708.30.50",
+        "2933.99.79",
+        "7113.19.50"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "white_house_ustr_2019",
+      "skill_code": "initiate_action",
+      "label": "白宫通知国会启动取消印度GSP 60天程序"
+    },
+    {
+      "stage": "01_initiate",
+      "actor_id": "india_gov_2019",
+      "skill_code": "public_rebuttal",
+      "label": "印度商工部回应称维护国内民生与监管主权"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "us_dairy_medtech",
+      "skill_code": "submit_comment",
+      "label": "乳制品与医械联盟主张取消免税待遇施压开放"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "us_gsp_importers",
+      "skill_code": "submit_comment",
+      "label": "GSP中小企业联盟反对增加本土制造采购成本"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "us_almond_apple_growers",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "congress_india_caucus"
+      ],
+      "label": "杏仁与苹果种植商游说议员警惕印度报复"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "india_gov_2019",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "india_ag_retaliation": "targeted_retaliation",
+        "supply_chain_div_focus": "bilateral_consult"
+      },
+      "label": "印度政府回应（大选后一揽子磋商 vs 激活28项报复）"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "congress_dairy_states",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "white_house_ustr_2019",
+        "gsp_committee",
+        "us_dairy_medtech"
+      ],
+      "label": "乳业州议员致信支持兑现市场准入红线"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "congress_india_caucus",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "white_house_ustr_2019",
+        "gsp_committee",
+        "us_almond_apple_growers"
+      ],
+      "label": "美印小组与农业州议员呼吁推迟撤销继续谈判"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "gsp_committee",
+      "skill_code": "review_recommendation",
+      "label": "GSP审查小组评估市场准入法定条件与战略代价"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "white_house_ustr_2019",
+      "skill_code": "final_decision",
+      "label": "白宫最终拍板是否正式撤销印度GSP待遇"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "white_house_ustr_2019",
+      "skill_code": "post_adjustment",
+      "label": "USTR依据印方反制与后续小贸易协议谈判调整安排"
+    }
+  ],
+  "branch_after_index": 5,
+  "comparison_options": [
+    "india_ag_retaliation",
+    "supply_chain_div_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：严格审查法定市场准入标准并权衡谈判进展",
+      "committee_instruction": "逐项评估印度在乳制品与医疗器械准入上是否满足GSP法定条件，以及取消优惠对美国中小进口商的影响。",
+      "foreign_instruction": "印度提议在大选结束后推进涵盖医疗器械和部分农产品的双边小贸易协议谈判，希望美方暂缓取消GSP。"
+    },
+    "india_ag_retaliation": {
+      "label": "只改「外方回应」：印度明确宣布立即激活28项美农产品报复关税",
+      "committee_instruction": "重点权衡印度对美国杏仁、苹果和核桃实施高额报复关税给西部农业州造成的直接经济损害。",
+      "foreign_instruction": "印度强硬通知若美方撤销GSP，将不再推迟并立即生效针对美国杏仁、苹果、核桃等28项商品的报复性高关税。"
+    },
+    "supply_chain_div_focus": {
+      "label": "只改「审查权重」：优先保全对印供应链多元化与中小制造企业",
+      "committee_instruction": "重点评估保留印度零关税渠道对帮助美国中小企业分散供应链、降低投入成本的战略价值。",
+      "foreign_instruction": "印度提议在大选结束后推进双边小贸易协议谈判，希望美方暂缓取消GSP。"
+    }
+  },
+  "history_file": "evaluation/gsp_revocation_india_2019_historical_results.json"
+}

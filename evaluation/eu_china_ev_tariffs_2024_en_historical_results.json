@@ -1,0 +1,27 @@
+{
+  "category": "historical_comparison",
+  "purpose": "Held-out ground truth unlocked only after paired branches are locked; never fed to agents.",
+  "source": "European Commission Implementing Regulation (EU) 2024/2754 (adopted Oct 29, 2024; 5-year definitive countervailing duties effective Oct 30, 2024 atop 10% MFN duty, alongside ongoing price-undertaking talks).",
+  "official_url": "https://eur-lex.europa.eu/eli/reg_impl/2024/2754/oj",
+  "products": {
+    "8703.80.10_BYD": {
+      "result": "Retained with 17.0% definitive countervailing duty atop 10% MFN tariff",
+      "additional_rate_pct": 17,
+      "effective_date": "2024-10-30",
+      "source_locator": "Commission Implementing Regulation (EU) 2024/2754"
+    },
+    "8703.80.10_GEELY": {
+      "result": "Retained with 18.8% definitive countervailing duty atop 10% MFN tariff",
+      "additional_rate_pct": 19,
+      "effective_date": "2024-10-30",
+      "source_locator": "Commission Implementing Regulation (EU) 2024/2754"
+    },
+    "8703.80.10_SAIC": {
+      "result": "Retained with 35.3% definitive countervailing duty atop 10% MFN tariff",
+      "additional_rate_pct": 35,
+      "effective_date": "2024-10-30",
+      "source_locator": "Commission Implementing Regulation (EU) 2024/2754"
+    }
+  },
+  "boundary": "Held-out historical ground truth for post-lock human evaluation only; strictly sealed from agent inputs."
+}

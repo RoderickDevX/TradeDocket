@@ -1,0 +1,361 @@
+{
+  "schema_version": "2.0",
+  "case_id": "eu_us_rebalancing_2018_en_demo",
+  "title": "2018 EU Rebalancing Retaliatory Tariffs on U.S. Goods",
+  "tool_id": "tariff_301",
+  "simulation_mode": "teaching_simulation",
+  "language": "en",
+  "jurisdiction_meta": {
+    "initiator_country_en": "EU",
+    "target_country_en": "U.S."
+  },
+  "initial_cutoff": "2018-06-06T23:59:59+02:00",
+  "cutoff_note": "After U.S. Section 232 steel (25%) and aluminum (10%) duties hit EU exports on June 1, 2018, the European Commission endorsed a EUR 2.8 billion Stage-1 rebalancing list imposing 25% duties on U.S. bourbon whiskey, heavy motorcycles, and cotton denim.",
+  "forbidden_spoilers": [
+    "2018-06-20",
+    "2018-06-22",
+    "2018/886",
+    "2021-10-31",
+    "June 22",
+    "Harley shifts production",
+    "2021 TRQ truce"
+  ],
+  "products": [
+    {
+      "hts": "2208.30.00",
+      "label": "U.S. Bourbon Whiskey",
+      "category": "official_fact",
+      "origin": "United States",
+      "proposed_additional_rate_pct": 25
+    },
+    {
+      "hts": "8711.50.00",
+      "label": "U.S. Heavy Motorcycles (>800cc)",
+      "category": "official_fact",
+      "origin": "United States",
+      "proposed_additional_rate_pct": 25
+    },
+    {
+      "hts": "6203.42.00",
+      "label": "U.S. Cotton Denim & Apparel",
+      "category": "official_fact",
+      "origin": "United States",
+      "proposed_additional_rate_pct": 25
+    }
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "category": "official_fact",
+      "public_date": "2018-06-06",
+      "label": "European Commission Endorses 25% Rebalancing Tariff List",
+      "text": "Responding to U.S. Section 232 tariffs of 25% on steel and 10% on aluminum affecting EUR 6.4 billion in EU exports, the European Commission endorsed a WTO-notified Stage-1 rebalancing package applying 25% duties to EUR 2.8 billion of iconic U.S. goods—including Kentucky bourbon, Wisconsin heavy motorcycles, and U.S. cotton denim."
+    },
+    {
+      "id": "F02",
+      "category": "official_fact",
+      "public_date": "2018-06-06",
+      "target_products": [
+        "2208.30.00",
+        "8711.50.00",
+        "6203.42.00"
+      ],
+      "label": "EU Steel Distress vs. Auto-Escalation Exposure",
+      "text": "European steelmakers (EUROFER) face lost U.S. sales and diverted third-country steel inflows, demanding resolute EU retaliation. Conversely, EU spirits and motorcycle dealers warn of retail collateral damage, and Washington has launched a Section 232 auto probe threatening European car exports."
+    },
+    {
+      "id": "F03",
+      "category": "official_fact",
+      "public_date": "2018-06-06",
+      "label": "Targeted Political Leverage and Consumer Substitutes",
+      "text": "Bourbon and heavy motorcycles map closely to key U.S. congressional leadership states while EU consumers have abundant European and third-country substitutes (Scotch/Irish whiskey, European/Japanese motorcycles), maximizing leverage at limited European consumer cost."
+    }
+  ],
+  "settings": [
+    {
+      "id": "EUROFER_SET",
+      "category": "teaching_setting",
+      "owner": "eu_steel_eurofer",
+      "label": "European Steel Association (EUROFER)",
+      "text": "European steel producers (domestic protection) back full 25% rebalancing tariffs across all targeted U.S. goods to compel removal of U.S. Section 232 metal duties."
+    },
+    {
+      "id": "EU_SPIRITS_MOTO_SET",
+      "category": "teaching_setting",
+      "owner": "eu_spirits_moto_importers",
+      "label": "EU Spirits & Motorcycle Distributors Alliance",
+      "text": "European spirits importers and motorcycle dealers (import sales) oppose turning consumer goods into hostages of a metals dispute, seeking exemptions and transatlantic talks."
+    },
+    {
+      "id": "EP_STEEL_SET",
+      "category": "teaching_setting",
+      "owner": "ep_industrial_meps",
+      "label": "EU Industrial & Steel-Region MEPs",
+      "text": "MEPs from EU steelmaking regions insist on defending Single Market credibility and WTO norms through swift 25% countermeasures."
+    },
+    {
+      "id": "EP_AUTO_MEPS_SET",
+      "category": "teaching_setting",
+      "owner": "ep_auto_export_meps",
+      "label": "EU Auto-Exporting Member State MEPs",
+      "text": "MEPs from auto-exporting EU states warn that retaliation could provoke 20% U.S. tariffs on European vehicles and urge calibrated restraint."
+    },
+    {
+      "id": "US_GOV_2018_SET",
+      "category": "teaching_setting",
+      "owner": "us_government",
+      "label": "U.S. Government",
+      "text": "Washington defends Section 232 duties on national-security grounds, criticizes EU rebalancing as unjustified, and weighs bilateral quota talks against retaliatory threats on EU autos."
+    }
+  ],
+  "actors": [
+    {
+      "id": "eu_steel_eurofer",
+      "label": "European Steel Assoc. (EUROFER)",
+      "camp": "interest_group",
+      "group_type": "domestic_protection",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EUROFER_SET"
+      ],
+      "product_scope": [
+        "2208.30.00",
+        "8711.50.00",
+        "6203.42.00"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "eu_spirits_moto_importers",
+      "label": "EU Spirits & Motorcycle Importers",
+      "camp": "interest_group",
+      "group_type": "import_sales",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EU_SPIRITS_MOTO_SET"
+      ],
+      "product_scope": [
+        "2208.30.00",
+        "8711.50.00",
+        "6203.42.00"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "ep_industrial_meps",
+      "label": "EU Steel-Region MEPs",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EP_STEEL_SET"
+      ],
+      "product_scope": [
+        "2208.30.00",
+        "8711.50.00",
+        "6203.42.00"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "ep_auto_export_meps",
+      "label": "EU Auto-Export MEPs",
+      "camp": "congress",
+      "congress_type": "export_market",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EP_AUTO_MEPS_SET"
+      ],
+      "product_scope": [
+        "2208.30.00",
+        "8711.50.00"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "us_government",
+      "label": "U.S. Government (Target Gov)",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "US_GOV_2018_SET"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "eu_trade_barriers_cmte",
+      "label": "EU Trade Barriers Committee",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "2208.30.00",
+        "8711.50.00",
+        "6203.42.00"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "eu_commission",
+      "label": "European Commission (Final Auth.)",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "2208.30.00",
+        "8711.50.00",
+        "6203.42.00"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "eu_commission",
+      "skill_code": "initiate_action",
+      "label": "Commission endorses 25% rebalancing list on iconic U.S. goods"
+    },
+    {
+      "stage": "01_initiate",
+      "actor_id": "us_government",
+      "skill_code": "public_rebuttal",
+      "label": "U.S. Government criticizes EU rebalancing tariffs"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_steel_eurofer",
+      "skill_code": "submit_comment",
+      "label": "EUROFER backs full 25% retaliatory rebalancing duties"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_spirits_moto_importers",
+      "skill_code": "submit_comment",
+      "label": "EU spirits and motorcycle distributors oppose consumer duties"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_spirits_moto_importers",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "ep_auto_export_meps"
+      ],
+      "label": "Importers lobby auto-export MEPs against transatlantic escalation"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "us_government",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "us_auto_tariff_threat": "targeted_retaliation",
+        "deescalation_focus": "bilateral_consult"
+      },
+      "label": "U.S. response (bilateral talks vs. 20% EU auto tariff threat)"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "ep_industrial_meps",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "eu_commission",
+        "eu_trade_barriers_cmte",
+        "eu_steel_eurofer"
+      ],
+      "label": "Steel-region MEPs urge resolute 25% WTO rebalancing"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "ep_auto_export_meps",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "eu_commission",
+        "eu_trade_barriers_cmte",
+        "eu_spirits_moto_importers"
+      ],
+      "label": "Auto-export MEPs warn against triggering U.S. auto duties"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_trade_barriers_cmte",
+      "skill_code": "review_recommendation",
+      "label": "Trade Barriers Committee submits item-level recommendations"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "eu_commission",
+      "skill_code": "final_decision",
+      "label": "European Commission adopts rebalancing implementing regulation"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "eu_commission",
+      "skill_code": "post_adjustment",
+      "label": "Commission determines post-enactment review and negotiation track"
+    }
+  ],
+  "branch_after_index": 5,
+  "comparison_options": [
+    "us_auto_tariff_threat",
+    "deescalation_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "Baseline: Targeted 25% WTO rebalancing leveraging readily available EU substitutes",
+      "committee_instruction": "Weigh targeted political leverage and ample EU consumer substitutes across bourbon, heavy motorcycles, and denim to render a clear rebalancing determination.",
+      "foreign_instruction": "U.S. Government offers bilateral steel-quota talks while defending Section 232 measures."
+    },
+    "us_auto_tariff_threat": {
+      "label": "Counterfactual (U.S. Auto Threat): Washington threatens immediate 20% EU car tariffs",
+      "committee_instruction": "Reassess full 25% retaliation against acute U.S. threats of immediate 20% duties on European automobile exports.",
+      "foreign_instruction": "U.S. Government threatens immediate 20% retaliatory tariffs on European automobile imports if EU rebalancing duties take effect."
+    },
+    "deescalation_focus": {
+      "label": "Counterfactual (De-escalation Weight): Protect EU auto exports & consumer distributors",
+      "committee_instruction": "Prioritize avoiding a broader transatlantic tariff war and shielding EU spirits/motorcycle distributors, favoring deferrals or selective exemptions.",
+      "foreign_instruction": "U.S. Government offers bilateral steel-quota talks."
+    }
+  },
+  "history_file": "evaluation/eu_us_rebalancing_2018_en_historical_results.json"
+}

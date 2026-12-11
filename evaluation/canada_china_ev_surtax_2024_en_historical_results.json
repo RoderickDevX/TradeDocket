@@ -1,0 +1,27 @@
+{
+  "category": "historical_comparison",
+  "purpose": "Held-out ground truth unlocked only after paired branches are locked; never fed to agents.",
+  "source": "Department of Finance Canada announcement (Aug 26, 2024): 100% EV surtax effective Oct 1, 2024 and 25% steel/aluminum surtaxes effective Oct 22, 2024, paired with a remission framework; China subsequently initiated an anti-dumping probe on Canadian canola.",
+  "official_url": "https://www.canada.ca/en/department-finance/news/2024/08/canada-implementing-measures-to-protect-canadian-workers-and-key-economic-sectors-from-unfair-chinese-trade-practices.html",
+  "products": {
+    "8703.80.00_CA": {
+      "result": "Retained with 100% surtax effective Oct 1, 2024 plus remission review track",
+      "additional_rate_pct": 100,
+      "effective_date": "2024-10-01",
+      "source_locator": "Finance Canada Aug 26, 2024 Announcement"
+    },
+    "7208.39.00_CA": {
+      "result": "Retained with 25% surtax effective Oct 22, 2024 plus scarce-input remission",
+      "additional_rate_pct": 25,
+      "effective_date": "2024-10-22",
+      "source_locator": "Finance Canada Aug 26, 2024 Announcement"
+    },
+    "7606.12.00_CA": {
+      "result": "Retained with 25% surtax effective Oct 22, 2024 plus scarce-input remission",
+      "additional_rate_pct": 25,
+      "effective_date": "2024-10-22",
+      "source_locator": "Finance Canada Aug 26, 2024 Announcement"
+    }
+  },
+  "boundary": "Held-out historical ground truth for post-lock human evaluation only; strictly sealed from agent inputs."
+}

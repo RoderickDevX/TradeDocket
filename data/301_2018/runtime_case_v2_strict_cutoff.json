@@ -1,0 +1,267 @@
+{
+  "schema_version": "2.0",
+  "case_id": "section301_2018_strict_cutoff",
+  "title": "2018年美国对华301关税审查",
+  "tool_id": "tariff_301",
+  "simulation_mode": "strict_cutoff_eval",
+  "initial_cutoff": "2018-04-06T23:59:59-04:00",
+  "cutoff_note": "严格历史截点（2018-04-06）：剥离后续听证证词与最终结果，覆盖3项基准税目与2项高争议边缘税目（含胰岛素药品、自动恒温器），仅保留截点前公开官方事实与各方结构背景。",
+  "history_file": "evaluation/301_2018_strict_cutoff_historical_results.json",
+  "forbidden_spoilers": [
+    "2018-05-15", "2018-05-16", "2018-05-17",
+    "2018-06-15", "2018-06-16", "2018-06-20",
+    "2018-07-06", "2018-07-11", "2018-08-16", "2018-08-23", "2018-09-21", "2018-09-24",
+    "5月15日", "5月16日", "5月17日",
+    "6月15日", "6月16日", "6月20日",
+    "7月6日", "7月11日", "8月16日", "8月23日", "9月21日", "9月24日",
+    "340亿美元", "160亿美元", "2000亿美元",
+    "第一阶段经贸协议", "首批生效清单", "第二批清单", "第三批清单",
+    "未进入首批最终清单", "进入首批", "最终从清单剔除", "最终保留进入首批", "历史最终结局"
+  ],
+  "products": [
+    {"hts": "8528.72.64", "label": "特定平板彩色电视", "category": "official_fact", "origin": "中国", "proposed_additional_rate_pct": 25},
+    {"hts": "3004.31.00", "label": "零售包装含胰岛素药品", "category": "official_fact", "origin": "中国", "proposed_additional_rate_pct": 25},
+    {"hts": "9018.12.00", "label": "医用超声扫描设备", "category": "official_fact", "origin": "中国", "proposed_additional_rate_pct": 25},
+    {"hts": "9032.10.00", "label": "自动恒温器", "category": "official_fact", "origin": "中国", "proposed_additional_rate_pct": 25},
+    {"hts": "8458.11.00", "label": "数控卧式车床", "category": "official_fact", "origin": "中国", "proposed_additional_rate_pct": 25}
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "category": "official_fact",
+      "label": "拟议加征25%关税措施",
+      "public_date": "2018-04-06",
+      "text": "2018年4月6日美国贸易代表办公室（USTR）在《联邦公报》（83 FR 14906）正式刊登拟议决定公告：拟对附件所列中国原产商品额外加征25%从价关税，覆盖估算约500亿美元的2018年度贸易额。当前处于拟议征求意见阶段，尚未正式征收。"
+    },
+    {
+      "id": "F02",
+      "category": "official_fact",
+      "label": "法定审查事项与公众征求意见范围",
+      "public_date": "2018-04-06",
+      "text": "公告依据《1974年贸易法》第304(b)条征求公众意见，重点涵盖：具体8位税目是否应保留、删除或新增；拟议25%额外税率是否适当；关税在推动消除涉案政策做法方面是否可行且有效；以及对特定税目加征关税是否会对美国利益、尤其是美国中小企业和消费者造成不成比例的经济损害。"
+    },
+    {
+      "id": "F03",
+      "category": "official_fact",
+      "label": "拟议附件涉案税目与海关缴税主体",
+      "public_date": "2018-04-06",
+      "text": "拟议附件包含8位HTSUS税目8528.72.64（特定平板彩色电视）、3004.31.00（零售包装含胰岛素药品）、9018.12.00（医用超声扫描设备）、9032.10.00（自动恒温器）与8458.11.00（数控卧式车床）。若关税实施，由美国进口商在货物进入美国海关消费环节缴纳额外关税。"
+    },
+    {
+      "id": "F04",
+      "category": "official_fact",
+      "label": "公告公布的分阶段审查程序安排",
+      "public_date": "2018-04-06",
+      "text": "公告设定后续程序依次包括提交出席听证申请与摘要、提交书面意见、由跨部门301委员会举行公开听证以及提交听证后反驳意见。截至2018年4月6日截点，公开听证尚未召开，最终清单与生效安排尚未确定。"
+    },
+    {
+      "id": "F05",
+      "category": "official_fact",
+      "label": "调查立案、总统备忘录与法定决策分工",
+      "public_date": "2018-04-06",
+      "text": "2017年8月14日总统备忘录（82 FR 39007）启动审查，8月18日USTR正式发起301调查（82 FR 40213），2018年3月22日发布调查报告与总统备忘录（83 FR 13099），3月23日美方另就技术许可规定向WTO提起DS542磋商请求（拟议关税不重复计入该项）。经公众意见与跨部门301委员会审查咨询后，由USTR依法作出最终清单决定。"
+    },
+    {
+      "id": "F06",
+      "category": "official_fact",
+      "label": "美方调查立场与拟议清单筛选方法论",
+      "public_date": "2018-04-06",
+      "text": "USTR调查报告指向与《中国制造2025》等产业政策相关的技术转让、知识产权与创新做法（该认定系美方调查立场，并非中立裁决）。公告披露拟议清单编制方法：由跨部门贸易分析人员识别受益于中国产业政策的产品，先剔除易扰乱美国经济或受法律行政约束的品目，再依据现有贸易数据与替代来源国评估对美国消费者的潜在冲击，优先挑选消费者冲击较低的产品。"
+    },
+    {
+      "id": "F07",
+      "category": "official_fact",
+      "label": "中方拟议对等反制公告",
+      "public_date": "2018-04-04",
+      "text": "2018年4月4日中国商务部发布2018年第34号公告：针对美方4月3日公布的拟议加征25%关税清单，中方认为美方措施违反WTO规则，拟依据《对外贸易法》对原产于美国的大豆等农产品、汽车、化工品、飞机等106项进口商品对等加征25%关税，涉及2017年中国自美进口金额约500亿美元；最终措施及生效时间另行公告。"
+    },
+    {
+      "id": "F08",
+      "category": "official_fact",
+      "label": "8528.72.64（特定平板彩色电视）截点前公开行业结构",
+      "public_date": "2018-04-06",
+      "target_products": ["8528.72.64"],
+      "text": "特定平板彩色电视属于面向美国家庭日常零售的大众消费电子终端产品。2015年公开的《中国制造2025》十大重点领域聚焦新一代信息技术、高档数控机床和机器人、航空航天装备、高性能医疗器械等前沿高端领域，普通成品平板电视并非其核心前沿技术领域；美国本土大规模彩电整机组装产能极为有限，市场供应主要依赖中国、墨西哥及东南亚等海外产区。"
+    },
+    {
+      "id": "F09",
+      "category": "official_fact",
+      "label": "9018.12.00（医用超声扫描设备）截点前公开行业结构",
+      "public_date": "2018-04-06",
+      "target_products": ["9018.12.00"],
+      "text": "医用超声扫描设备属于中高端医疗诊断器械，与《中国制造2025》公开列明的“高性能医疗器械”重点领域存在直接政策关联；同时该类设备面向美国医院与诊所采购，受医疗采购预算约束，且医疗器械上市与替换涉及美国FDA合规认证及临床适配周期。"
+    },
+    {
+      "id": "F10",
+      "category": "official_fact",
+      "label": "8458.11.00（数控卧式车床）截点前公开行业结构",
+      "public_date": "2018-04-06",
+      "target_products": ["8458.11.00"],
+      "text": "数控卧式车床属于工业母机与高档数控机床，直接对应《中国制造2025》公开列明的“高档数控机床和机器人”重点领域。该税目主要面向制造企业与工厂设备采购而非普通家庭零售，美国本土以及德国、日本、韩国等盟友经济体均具备工业数控机床供应能力。"
+    },
+    {
+      "id": "F11",
+      "category": "official_fact",
+      "label": "25%附加税叠加方式与对外贸易区规则",
+      "public_date": "2018-04-06",
+      "text": "公告明确拟议25%关税系在现行从价关税基础上叠加征收（例如原税率为0%的商品将升至25%，原税率为10%的商品将升至35%）；同时生效后进入美国对外贸易区（FTZ）的涉案商品须按19 CFR 146.41划为特权外国状态，在进入消费环节时适用额外关税。"
+    },
+    {
+      "id": "F12",
+      "category": "official_fact",
+      "label": "3004.31.00（零售包装含胰岛素药品）截点前公开行业结构",
+      "public_date": "2018-04-06",
+      "target_products": ["3004.31.00"],
+      "text": "3004.31.00涵盖已配定剂量或零售包装的含胰岛素药品。一方面，生物医药系《中国制造2025》公开列明的“生物医药及高性能医疗器械”十大重点领域之一，因此该税目进入美方拟议清单；另一方面，含胰岛素制剂属于糖尿病患者日常必需处方药品，直接关系美国患者用药负担与公共卫生安全，且药品供应链变更须经过严格的美国FDA审批与药房渠道验证，短期难以无痛切换。"
+    },
+    {
+      "id": "F13",
+      "category": "official_fact",
+      "label": "9032.10.00（自动恒温器）截点前公开行业结构",
+      "public_date": "2018-04-06",
+      "target_products": ["9032.10.00"],
+      "text": "9032.10.00（自动恒温器）兼具工业自动控制与大众民用消费双重属性：一方面属于自动调节与测控仪表，与工业自动化、智能传感及《中国制造2025》装备升级存在产业交叉，且美国及欧日存在一定本土测控仪表制造能力；另一方面广泛应用于美国家庭暖通空调、智能家居零售及美国下游家电与建筑设备制造企业的中间部件采购，加征25%关税将同时触及家庭消费价格与下游制造装配成本。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "P_TCL",
+      "category": "official_fact",
+      "owner": "tcl",
+      "public_date": "2018-04-06",
+      "label": "TCL North America 截点前公开业务结构",
+      "text": "TCL North America为在美运营的彩电品牌与销售主体，在美开展产品设计、市场营销与售后服务，整机供应链依托中国生产基地向美国市场供货，涉案税目为8528.72.64（特定平板彩色电视）。"
+    },
+    {
+      "id": "P_BESTBUY",
+      "category": "official_fact",
+      "owner": "best_buy",
+      "public_date": "2018-04-06",
+      "label": "Best Buy 截点前公开业务结构",
+      "text": "Best Buy为美国大型消费电子与智能家居零售商，面向美国普通家庭零售平板彩电（8528.72.64）及家用智能自动恒温器（9032.10.00）等产品，直接面对消费端零售价格变动。"
+    },
+    {
+      "id": "P_MINDRAY",
+      "category": "official_fact",
+      "owner": "mindray",
+      "public_date": "2018-04-06",
+      "label": "Mindray DS USA 截点前公开业务结构",
+      "text": "Mindray DS USA为在美运营的医疗器械供应商，向美国医院和诊所供应医用超声扫描等诊断设备，供应链涵盖中国制造环节并须符合美国FDA医疗器械准入体系，涉案税目为9018.12.00。"
+    },
+    {
+      "id": "P_PHARMA_HOSP",
+      "category": "official_fact",
+      "owner": "us_pharma_hospital_assoc",
+      "public_date": "2018-04-06",
+      "label": "美国医疗与药房供应链协会截点前公开行业定位",
+      "text": "美国医疗与药房供应链协会代表美国医院采购联盟、零售药房及患者用药保障体系，关注零售包装含胰岛素药品（3004.31.00）及医用超声扫描设备（9018.12.00）的临床可及性、FDA合规切换门槛与患者医疗支出。"
+    },
+    {
+      "id": "P_MACHINE_TOOL",
+      "category": "official_fact",
+      "owner": "machine_tool_assoc",
+      "public_date": "2018-04-06",
+      "label": "美国本土机床与自控设备协会截点前公开行业定位",
+      "text": "美国本土机床与工业自控设备制造协会代表美国国内数控机床（8458.11.00）及工业自动恒温控制仪表（9032.10.00）生产企业，与自华进口工业装备及自控部件存在直接国内制造竞争关系。"
+    },
+    {
+      "id": "P_SOY_EXPORT",
+      "category": "official_fact",
+      "owner": "soy_export_assoc",
+      "public_date": "2018-04-06",
+      "label": "美国农业/大豆出口协会截点前公开贸易敞口",
+      "text": "美国农业与大豆出口协会代表美国大豆等农产品种植者与出口商；中国是美国大豆主要海外市场，该行业直接面临F07所列中方拟对美大豆加征25%反制关税的出口敞口。"
+    },
+    {
+      "id": "P_CONG_IMPORT",
+      "category": "official_fact",
+      "owner": "congress_import_competing",
+      "public_date": "2018-04-06",
+      "label": "进口竞争型议员团体截点前公开选区结构",
+      "text": "代表中西部传统及高端制造业集中选区的国会议员团体，选区就业与本土工业母机（8458.11.00）、自控仪表（9032.10.00）及生物医药/高端医疗制造竞争密切相关。"
+    },
+    {
+      "id": "P_CONG_EXPORT",
+      "category": "official_fact",
+      "owner": "congress_export_market",
+      "public_date": "2018-04-06",
+      "label": "出口市场型议员团体截点前公开选区结构",
+      "text": "代表美国农业与大宗农产品出口主产州的国会议员团体，选区农户收入高度依赖对华大豆等农产品出口，直接承压于F07中方拟议对等反制清单。"
+    },
+    {
+      "id": "P_CONG_SUPPLY",
+      "category": "official_fact",
+      "owner": "congress_supply_chain",
+      "public_date": "2018-04-06",
+      "label": "进口供应链型议员团体截点前公开选区结构",
+      "text": "代表消费零售、暖通建筑及医疗服务机构密集选区的国会议员团体，选区居民、患者与医院高度关注大众消费品（8528.72.64）、含胰岛素处方药（3004.31.00）、医用超声（9018.12.00）及家用恒温器（9032.10.00）的进口成本与可及性。"
+    },
+    {
+      "id": "P_CHINA_GOV",
+      "category": "official_fact",
+      "owner": "china_gov",
+      "public_date": "2018-04-06",
+      "label": "中国政府（目标国）截点前公开立场背景",
+      "text": "中国政府为本次美国301调查目标国，已于2018年4月4日发布商务部公告2018年第34号（F07），认定美方单边拟议关税违反WTO规则，并公布拟对原产于美国的大豆等农产品、汽车、化工品、飞机对等加征25%关税的清单，同时保留最终生效时间与磋商空间。"
+    }
+  ],
+  "actors": [
+    {"id": "tcl", "label": "TCL North America", "camp": "interest_group", "group_type": "import_input", "stance": "oppose_tariff", "policy_update_authority": false, "setting_ids": ["P_TCL"], "product_scope": ["8528.72.64"], "allowed_skills": ["submit_comment", "hearing_response", "targeted_lobby", "request_exemption"]},
+    {"id": "best_buy", "label": "Best Buy", "camp": "interest_group", "group_type": "import_sales", "stance": "oppose_tariff", "policy_update_authority": false, "setting_ids": ["P_BESTBUY"], "product_scope": ["8528.72.64", "9032.10.00"], "allowed_skills": ["submit_comment", "hearing_response", "targeted_lobby", "request_exemption"]},
+    {"id": "mindray", "label": "Mindray DS USA", "camp": "interest_group", "group_type": "import_input", "stance": "oppose_tariff", "policy_update_authority": false, "setting_ids": ["P_MINDRAY"], "product_scope": ["9018.12.00"], "allowed_skills": ["submit_comment", "hearing_response", "targeted_lobby", "request_exemption"]},
+    {"id": "us_pharma_hospital_assoc", "label": "美国医疗与药房供应链协会", "camp": "interest_group", "group_type": "import_input", "stance": "oppose_tariff", "policy_update_authority": false, "setting_ids": ["P_PHARMA_HOSP"], "product_scope": ["3004.31.00", "9018.12.00"], "allowed_skills": ["submit_comment", "hearing_response", "targeted_lobby", "request_exemption"]},
+    {"id": "machine_tool_assoc", "label": "美国本土机床与自控设备协会", "camp": "interest_group", "group_type": "domestic_protection", "stance": "support_protection", "policy_update_authority": false, "setting_ids": ["P_MACHINE_TOOL"], "product_scope": ["8458.11.00", "9032.10.00"], "allowed_skills": ["submit_comment", "hearing_response", "targeted_lobby"]},
+    {"id": "soy_export_assoc", "label": "美国农业/大豆出口协会", "camp": "interest_group", "group_type": "export_dependent", "stance": "oppose_tariff", "policy_update_authority": false, "setting_ids": ["P_SOY_EXPORT"], "product_scope": [], "allowed_skills": ["submit_comment", "targeted_lobby"]},
+    {"id": "congress_import_competing", "label": "进口竞争型议员团体", "camp": "congress", "congress_type": "import_competing", "stance": "support_protection", "policy_update_authority": false, "setting_ids": ["P_CONG_IMPORT"], "product_scope": ["8458.11.00", "9018.12.00", "9032.10.00", "3004.31.00"], "allowed_skills": ["congressional_letter", "congressional_inquiry"]},
+    {"id": "congress_export_market", "label": "出口市场型议员团体", "camp": "congress", "congress_type": "export_market", "stance": "oppose_tariff", "policy_update_authority": false, "setting_ids": ["P_CONG_EXPORT"], "product_scope": [], "allowed_skills": ["congressional_letter", "congressional_inquiry"]},
+    {"id": "congress_supply_chain", "label": "进口供应链型议员团体", "camp": "congress", "congress_type": "supply_chain", "stance": "oppose_tariff", "policy_update_authority": false, "setting_ids": ["P_CONG_SUPPLY"], "product_scope": ["8528.72.64", "3004.31.00", "9018.12.00", "9032.10.00"], "allowed_skills": ["congressional_letter", "congressional_inquiry"]},
+    {"id": "china_gov", "label": "目标国政府（中国政府）", "camp": "target_gov", "stance": "counter_and_consult", "policy_update_authority": false, "setting_ids": ["P_CHINA_GOV"], "product_scope": [], "allowed_skills": ["public_rebuttal", "bilateral_consult", "targeted_retaliation"]},
+    {"id": "committee", "label": "跨部门301委员会", "camp": "gov_decision", "sub_role": "review_committee", "stance": "neutral_review", "policy_update_authority": false, "setting_ids": [], "product_scope": ["8528.72.64", "3004.31.00", "9018.12.00", "9032.10.00", "8458.11.00"], "allowed_skills": ["review_question", "review_recommendation"]},
+    {"id": "ustr", "label": "美国贸易代表办公室 USTR", "camp": "gov_decision", "sub_role": "final_authority", "sub_roles": ["initiator", "final_authority"], "stance": "neutral_review", "policy_update_authority": true, "setting_ids": [], "product_scope": ["8528.72.64", "3004.31.00", "9018.12.00", "9032.10.00", "8458.11.00"], "allowed_skills": ["initiate_action", "final_decision", "post_adjustment"]}
+  ],
+  "workflow_plan": [
+    {"stage": "01_initiate", "actor_id": "ustr", "skill_code": "initiate_action", "label": "USTR公布301拟议清单立案"},
+    {"stage": "01_initiate", "actor_id": "china_gov", "skill_code": "public_rebuttal", "label": "中方发表公开反驳声明"},
+    {"stage": "02_evaluate", "actor_id": "tcl", "skill_code": "submit_comment", "label": "TCL提交电视税目公开意见"},
+    {"stage": "02_evaluate", "actor_id": "best_buy", "skill_code": "submit_comment", "label": "Best Buy提交电视与智能恒温器零售意见"},
+    {"stage": "02_evaluate", "actor_id": "mindray", "skill_code": "submit_comment", "label": "Mindray提交医用超声税目意见"},
+    {"stage": "02_evaluate", "actor_id": "us_pharma_hospital_assoc", "skill_code": "submit_comment", "label": "医疗与药房供应链协会提交含胰岛素药品与医疗设备意见"},
+    {"stage": "02_evaluate", "actor_id": "machine_tool_assoc", "skill_code": "submit_comment", "label": "本土机床与自控协会提交车床与恒温器意见"},
+    {"stage": "02_evaluate", "actor_id": "soy_export_assoc", "skill_code": "targeted_lobby", "receivers": ["congress_export_market"], "label": "大豆出口协会定向游说出口型议员"},
+    {"stage": "02_evaluate", "actor_id": "best_buy", "skill_code": "targeted_lobby", "receivers": ["congress_supply_chain"], "label": "Best Buy定向游说供应链型议员"},
+    {"stage": "02_evaluate", "actor_id": "china_gov", "skill_code": "targeted_retaliation", "condition_skill_map": {"baseline": "bilateral_consult", "foreign_retaliation": "targeted_retaliation", "domestic_cost_focus": "bilateral_consult", "retaliation_and_cost": "targeted_retaliation"}, "label": "目标国政府回应（磋商 vs 精准反制）"},
+    {"stage": "02_evaluate", "actor_id": "congress_export_market", "skill_code": "congressional_letter", "receivers": ["ustr", "committee", "soy_export_assoc"], "label": "出口市场型议员向政府发联名信"},
+    {"stage": "02_evaluate", "actor_id": "congress_supply_chain", "skill_code": "congressional_letter", "receivers": ["ustr", "committee", "best_buy", "mindray", "us_pharma_hospital_assoc"], "label": "供应链型议员致信评估消费品、药品与恒温器成本"},
+    {"stage": "02_evaluate", "actor_id": "congress_import_competing", "skill_code": "congressional_letter", "receivers": ["ustr", "committee", "machine_tool_assoc"], "label": "进口竞争型议员致信支持本土工业制造与自控产业"},
+    {"stage": "02_evaluate", "actor_id": "committee", "skill_code": "review_question", "label": "301委员会审查提问"},
+    {"stage": "02_evaluate", "actor_id": "mindray", "skill_code": "hearing_response", "label": "Mindray听证答复"},
+    {"stage": "02_evaluate", "actor_id": "committee", "skill_code": "review_recommendation", "label": "301委员会提出逐产品综合建议"},
+    {"stage": "03_decide", "actor_id": "ustr", "skill_code": "final_decision", "label": "USTR逐产品最终模拟拍板"},
+    {"stage": "04_adjust", "actor_id": "mindray", "skill_code": "request_exemption", "label": "受损企业提交个案关税豁免申请"},
+    {"stage": "04_adjust", "actor_id": "ustr", "skill_code": "post_adjustment", "label": "USTR后续调整审批"}
+  ],
+  "branch_after_index": 9,
+  "comparison_options": ["foreign_retaliation", "domestic_cost_focus"],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：按原本案例条件推演",
+      "committee_instruction": "逐项评估调查目标关联度、国内成本与替代来源，权衡定性与定量材料，按现实决策原则给出明确倾向性建议，不无故全员待补充。",
+      "foreign_instruction": "本情景下目标国政府优先发出双边磋商信号，避免立即升级全面反制。"
+    },
+    "foreign_retaliation": {
+      "label": "只改「外方回应」：中方明确发出对大豆、汽车精准反制信号",
+      "committee_instruction": "逐项评估调查目标关联度、国内成本与替代来源，权衡定性与定量材料，按现实决策原则给出明确倾向性建议，不无故全员待补充。",
+      "foreign_instruction": "本情景下目标国政府发出明确针对美方大豆、汽车等敏感产业的精准对等反制信号，刺激出口市场利益集团与议员强烈施压。"
+    },
+    "domestic_cost_focus": {
+      "label": "只改「审查权重」：委员会强化国内消费物价与医疗用药成本权衡",
+      "committee_instruction": "重点审查国内消费物价、患者用药安全、医院采购成本及双用途部件切换压力带来的国内经济政治代价；缺资料时必须指出具体决定性缺口，不得以缺乏精确价格模型推诿。",
+      "foreign_instruction": "本情景下目标国政府优先发出双边磋商信号，避免立即升级全面反制。"
+    },
+    "retaliation_and_cost": {
+      "label": "对照：中方精准反制农产品 + 强化国内成本权衡",
+      "committee_instruction": "重点审查国内消费物价、患者用药安全、医院采购成本及中方大豆精准反制带来的农业出口州经济政治代价；缺资料时必须指出具体决定性缺口，不得以缺乏精确价格模型推诿。",
+      "foreign_instruction": "本情景下目标国政府发出明确针对美方大豆、汽车等敏感产业的精准对等反制信号，刺激出口市场利益集团与议员强烈施压。"
+    }
+  }
+}

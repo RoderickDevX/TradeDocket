@@ -1,0 +1,18 @@
+{
+  "schema_version": "2.0",
+  "run_id": "v2run_20261204_104852_567913",
+  "case_id": "congress_trade_bill_demo",
+  "case_fingerprint": "c0857037f974fce661cad85f4daaa4233f8804c27f09e3b035e6ece977541325",
+  "tool_id": "congress_bill",
+  "simulation_mode": "teaching_simulation",
+  "condition": "baseline",
+  "model_name": "deepseek-flash",
+  "locked": true,
+  "parent_run_id": null,
+  "branch_point_sha256": "7d5259005f65d973871e2b08dc75b668f56604b5c0b8eecb5b7578e0f232e6f9",
+  "created_at": "2026-12-04T10:48:52+08:00",
+  "updated_at": "2026-12-04T10:49:06+08:00",
+  "step_count": 5,
+  "runtime_status": "completed",
+  "locked_at": "2026-12-04T10:49:06+08:00"
+}

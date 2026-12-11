@@ -1,0 +1,17 @@
+{
+  "id": "c2ea4b0e-17e2-4144-bd05-696aec265b1e",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 7820,
+    "completion_tokens": 364,
+    "total_tokens": 8184,
+    "prompt_tokens_details": {
+      "cached_tokens": 3712
+    },
+    "prompt_cache_hit_tokens": 3712,
+    "prompt_cache_miss_tokens": 4108
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"baihui_retail\",\n  \"skill_code\": \"targeted_lobby\",\n  \"summary\": \"百汇零售定向游说供应链型议员，请其向OFT施压删除家用平板显示终端与自动温控调节器两税目。\",\n  \"rationale\": \"• 两税目均面向西洲联邦普通家庭零售，加税直接推高消费价格，与公告宣称的消费者冲击筛选原则相悖。\\n• 家用平板显示终端非东海纲要核心前沿领域，关联薄弱；温控器本土及盟友有产能但短期切换难，税负将挤压本地零售运营与就业。\\n• 请议员在公开听证前联名致函OFT，要求将两税目从拟议清单中删除。\",\n  \"evidence_ids\": [\n    \"AP_BAIHUI\",\n    \"AF02\",\n    \"AF08\",\n    \"AF13\",\n    \"AF11\",\n    \"S04_BAIHUI_RETAIL_SUBMIT_COMMENT\"\n  ],\n  \"uncertainties\": [\n    \"两税目替代来源国供应能力与切换周期缺乏量化评估\",\n    \"供应链型议员团体的具体联名意向与施压效果尚待确认\"\n  ],\n  \"policy_state_changed\": false,\n  \"product_requests\": [\n    {\n      \"hts\": \"TARIFF_ITEM_01\",\n      \"request\": \"delete\"\n    },\n    {\n      \"hts\": \"TARIFF_ITEM_04\",\n      \"request\": \"delete\"\n    }\n  ],\n  \"receivers\": [\n    \"parl_supply_chain\"\n  ]\n}",
+  "elapsed_seconds": 1.927
+}

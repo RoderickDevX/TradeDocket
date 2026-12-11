@@ -1,0 +1,17 @@
+{
+  "id": "c859f809-820f-4b26-98b2-f39c24946abb",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 5111,
+    "completion_tokens": 290,
+    "total_tokens": 5401,
+    "prompt_tokens_details": {
+      "cached_tokens": 3712
+    },
+    "prompt_cache_hit_tokens": 3712,
+    "prompt_cache_miss_tokens": 1399
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"hengguang_north\",\n  \"skill_code\": \"submit_comment\",\n  \"summary\": \"恒光北美正式提交意见，请求将家用平板显示终端税目从拟议清单中删除，反对加征25%关税。\",\n  \"rationale\": \"• 家用平板显示终端属大众消费电子，并非《东海先进产业十年纲要》核心前沿领域，与调查指向的产业做法关联薄弱。\\n• 西洲联邦本土整机组装产能极为有限，加税直接推高普通家庭零售价格，对国内消费者造成不成比例损害。\\n• 本公司在西洲联邦从事设计、营销与售后，供应链短期难以切换，税负将挤压本地运营与就业。\",\n  \"evidence_ids\": [\n    \"AP_HENGGUANG\",\n    \"AF01\",\n    \"AF02\",\n    \"AF08\",\n    \"AF11\"\n  ],\n  \"uncertainties\": [\n    \"替代来源国供应能力与切换周期缺乏量化评估\",\n    \"拟议清单最终是否保留该税目尚待听证与ITRC审查\"\n  ],\n  \"policy_state_changed\": false,\n  \"product_requests\": [\n    {\n      \"hts\": \"TARIFF_ITEM_01\",\n      \"request\": \"delete\"\n    }\n  ]\n}",
+  "elapsed_seconds": 1.982
+}

@@ -1,0 +1,17 @@
+{
+  "id": "657b44f0-7e53-473e-89c6-56c760b01738",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2221,
+    "completion_tokens": 249,
+    "total_tokens": 2470,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1965
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"congress_sponsor\",\n  \"skill_code\": \"legislative_action\",\n  \"summary\": \"委员会启动审议，拟将溯源举证宽限期与合规豁免程序写入修正案，但保留可反驳推定框架。\",\n  \"rationale\": \"• 零售联盟的诉求集中在技术性条文，宽限期与豁免程序可谈，不触动法案核心禁令框架。\\n• 保留可反驳推定可维持跨党派联署基础，避免委员会阶段被贴上“放水”标签。\\n• 豁免标准与举证责任分配仍待条文细化，本步只出修正案草案，不锁定最终清单。\",\n  \"evidence_ids\": [\n    \"BF01\",\n    \"S01_CONGRESS_SPONSOR_LEGISLATIVE_ACTION\",\n    \"S02_RETAIL_COALITION_TARGETED_LOBBY\"\n  ],\n  \"uncertainties\": [\n    \"宽限期具体长度与豁免举证标准尚无官方口径\",\n    \"委员会排期与可争取的修正案联署议员名单未确认\"\n  ],\n  \"policy_state_changed\": false\n}",
+  "elapsed_seconds": 2.056
+}

@@ -1,0 +1,21 @@
+{
+  "category": "historical_comparison",
+  "purpose": "Held-out ground truth unlocked only after paired branches are locked; never fed to agents.",
+  "source": "China MOFCOM & GAC Notice No. 23 (gallium & germanium export licensing effective Aug 1, 2023 with subsequent civilian approvals) and Notice No. 39 (high-purity graphite licensing effective Dec 1, 2023).",
+  "official_url": "https://www.mofcom.gov.cn/article/zwgk/gkzcfb/202307/20230703419666.shtml",
+  "products": {
+    "CN_GALLIUM_ITEMS": {
+      "result": "Placed under export licensing effective Aug 1, 2023 with selective civilian permits granted",
+      "source_locator": "MOFCOM/GAC Notice No. 23 (2023)"
+    },
+    "CN_GERMANIUM_ITEMS": {
+      "result": "Placed under export licensing effective Aug 1, 2023 with selective civilian permits granted",
+      "source_locator": "MOFCOM/GAC Notice No. 23 (2023)"
+    },
+    "CN_GRAPHITE_ANODE": {
+      "result": "Added to export licensing effective Dec 1, 2023",
+      "source_locator": "MOFCOM/GAC Notice No. 39 (2023)"
+    }
+  },
+  "boundary": "Held-out historical ground truth for post-lock human evaluation only; strictly sealed from agent inputs."
+}

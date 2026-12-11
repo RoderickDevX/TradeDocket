@@ -1,0 +1,17 @@
+{
+  "id": "e002a529-935a-48c0-92ea-2dabe83cc069",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4150,
+    "completion_tokens": 220,
+    "total_tokens": 4370,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 4150
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"china_gov\",\n  \"skill_code\": \"public_rebuttal\",\n  \"summary\": \"China firmly rejects the U.S. Entity List action as an overbroad extraterritorial abuse of national security and calls for bilateral consultation.\",\n  \"rationale\": \"• The designation rests on a confidential ERC process with no pre-enactment hearing, denying affected firms procedural fairness.\\n• Extraterritorial controls on civilian EDA, 5G chips, and consumer software exceed legitimate security scope and disrupt global supply chains.\\n• China prioritizes diplomatic and trade consultation channels over immediate sectoral retaliation.\",\n  \"evidence_ids\": [\n    \"HP_CHINA\",\n    \"HF02\",\n    \"HF11\",\n    \"S03_BIS_FINAL_DECISION\"\n  ],\n  \"uncertainties\": [\n    \"Scope of any Temporary General License relief remains unconfirmed.\",\n    \"Timing and format of bilateral consultation channels not yet established.\"\n  ],\n  \"policy_state_changed\": false\n}",
+  "elapsed_seconds": 1.708
+}

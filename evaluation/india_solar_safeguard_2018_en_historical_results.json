@@ -1,0 +1,21 @@
+{
+  "category": "historical_comparison",
+  "purpose": "Held-out ground truth unlocked only after paired branches are locked; never fed to agents.",
+  "source": "India Ministry of Finance Notification No. 01/2018-Customs (SG) (July 30, 2018): two-year stepped safeguard duty (25% year 1, 20% next 6 months, 15% final 6 months) on Chinese and Malaysian solar cells/modules, later extended one year in 2020.",
+  "official_url": "https://www.dgtr.gov.in/safeguard-investigations/solar-cells-whether-or-not-assembled-modules-or-panels",
+  "products": {
+    "8541.40.11_IN": {
+      "result": "Retained with stepped safeguard duty starting at 25% (25% -> 20% -> 15%)",
+      "additional_rate_pct": 25,
+      "effective_date": "2018-07-30",
+      "source_locator": "India MoF Notification 01/2018-Customs(SG)"
+    },
+    "8541.40.12_IN": {
+      "result": "Retained with stepped safeguard duty starting at 25% (25% -> 20% -> 15%)",
+      "additional_rate_pct": 25,
+      "effective_date": "2018-07-30",
+      "source_locator": "India MoF Notification 01/2018-Customs(SG)"
+    }
+  },
+  "boundary": "Held-out historical ground truth for post-lock human evaluation only; strictly sealed from agent inputs."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "6c95f4de-b5c9-4864-9c03-cc77e6f574db",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 6691,
+    "completion_tokens": 335,
+    "total_tokens": 7026,
+    "prompt_tokens_details": {
+      "cached_tokens": 3712
+    },
+    "prompt_cache_hit_tokens": 3712,
+    "prompt_cache_miss_tokens": 2979
+  },
+  "content": "{\n  \"simulated\": true,\n  \"actor_id\": \"wl_pharma_assoc\",\n  \"skill_code\": \"submit_comment\",\n  \"summary\": \"本协会正式提交意见，请求将降糖生物制剂与超声诊断仪两税目从拟议清单中删除，反对加征25%关税。\",\n  \"rationale\": \"• 降糖制剂属慢性病日常必需处方药，供应链切换须经FMDA审批与药房渠道验证，短期无法无痛替代，加税直接推高患者用药负担。\\n• 超声诊断仪受FMDA合规认证与临床适配周期约束，加税将挤压医院采购预算并转嫁公共医疗支出。\\n• 两税目均直接冲击西洲联邦患者与医疗体系，与公告宣称的消费者冲击筛选原则相悖。\",\n  \"evidence_ids\": [\n    \"AP_PHARMA\",\n    \"AF01\",\n    \"AF02\",\n    \"AF12\",\n    \"AF09\",\n    \"AF11\"\n  ],\n  \"uncertainties\": [\n    \"两税目替代来源国供应能力与切换周期缺乏量化评估\",\n    \"拟议清单最终是否保留该两税目尚待听证与ITRC审查\"\n  ],\n  \"policy_state_changed\": false,\n  \"product_requests\": [\n    {\n      \"hts\": \"TARIFF_ITEM_02\",\n      \"request\": \"delete\"\n    },\n    {\n      \"hts\": \"TARIFF_ITEM_03\",\n      \"request\": \"delete\"\n    }\n  ]\n}",
+  "elapsed_seconds": 2.088
+}

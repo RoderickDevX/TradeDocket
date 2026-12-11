@@ -1,0 +1,349 @@
+{
+  "schema_version": "2.0",
+  "case_id": "section421_china_tires_2009",
+  "title": "2009年美国421条款对华轮胎特保关税案",
+  "tool_id": "tariff_301",
+  "simulation_mode": "teaching_simulation",
+  "initial_cutoff": "2009-07-09T23:59:59-04:00",
+  "cutoff_note": "USITC依据421条款认定中国产乘用车轮胎扰乱美国市场并建议加征55%高关税，工会、轮胎经销商与中方鸡肉汽车反制博弈升温。",
+  "forbidden_spoilers": [
+    "2009-09-11",
+    "2009-09-26",
+    "9月11日",
+    "9月26日",
+    "35%/30%/25%",
+    "白羽肉鸡反倾销"
+  ],
+  "products": [
+    {
+      "hts": "4011.10.10",
+      "label": "中国产乘用车与轻卡替换轮胎",
+      "category": "official_fact",
+      "origin": "中国",
+      "proposed_additional_rate_pct": 55
+    }
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "category": "official_fact",
+      "label": "USITC 421特保调查裁决与建议",
+      "public_date": "2009-07-09",
+      "text": "应美国钢铁工人联合会（USW）申诉，USITC依据中国入世议定书第16条对应的美国《1974年贸易法》421条款裁定，2004至2008年中国产乘用车和轻卡轮胎对美出口激增造成市场扰乱，向总统建议实施3年阶梯关税（首年55%、次年45%、第三年35%）。总统须在9月中旬前作出最终决定。"
+    },
+    {
+      "id": "F02",
+      "category": "official_fact",
+      "label": "美国轮胎市场分层与大厂态度",
+      "public_date": "2009-07-09",
+      "target_products": [
+        "4011.10.10"
+      ],
+      "text": "中国输美轮胎主要集中在经济型低端替换市场，美国本土大型轮胎制造商（如固特异、库珀等）自身多已专注中高端轮胎或在海外设厂，并未作为本案申诉方。美国独立轮胎经销商警告高关税将大幅推高工薪家庭换胎成本，且订单可能流向印尼、泰国而非回流美国。"
+    },
+    {
+      "id": "F03",
+      "category": "official_fact",
+      "label": "中方交涉与WTO立场",
+      "public_date": "2009-07-09",
+      "text": "中国商务部强烈反对滥用421特保条款，指出国际金融危机背景下此举构成严重贸易保护主义，并警告美方若执意加税将损害中美经贸合作大局。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "USW_TIRE_SETTING",
+      "category": "teaching_setting",
+      "owner": "usw_tire_union",
+      "label": "美国钢铁工人联合会（USW）设定",
+      "text": "美国钢铁工人联合会（劳动与就业类）作为本案唯一申诉方，要求白宫批准55%高额特保关税，挽救俄亥俄、宾夕法尼亚等州持续流失的本土轮胎厂就业岗位。"
+    },
+    {
+      "id": "TIRE_DEALERS_SETTING",
+      "category": "teaching_setting",
+      "owner": "us_tire_importers",
+      "label": "美国轮胎零售与进口商联盟设定",
+      "text": "美国轮胎工业协会与零售商联盟（进口销售类）反对特保关税，强调美国本土几乎已不生产低端经济型轮胎，加税只会由美国工薪车主买单且无法显著恢复美国岗位。"
+    },
+    {
+      "id": "US_POULTRY_2009_SETTING",
+      "category": "teaching_setting",
+      "owner": "us_poultry_export_2009",
+      "label": "美国禽肉与汽车出口商协会设定",
+      "text": "美国禽肉出口委员会（出口市场依赖类）高度担忧中国启动对美鸡肉产品反倾销/反补贴报复调查，呼吁白宫谨慎权衡。"
+    },
+    {
+      "id": "CONG_LABOR_2009_SETTING",
+      "category": "teaching_setting",
+      "owner": "congress_labor_belt",
+      "label": "工业州劳工派议员团体设定",
+      "text": "来自俄亥俄、印第安纳等工业州的议员向白宫施压兑现保护美国制造工人的竞选承诺，支持实施421特保关税。"
+    },
+    {
+      "id": "CONG_EXPORT_2009_SETTING",
+      "category": "teaching_setting",
+      "owner": "congress_ag_trade_2009",
+      "label": "农业出口州议员团体设定",
+      "text": "来自南方家禽出口州与自由贸易派的议员警告421特保将招致中方对美农产品反制并违背G20反保护主义承诺。"
+    },
+    {
+      "id": "CHINA_2009_SETTING",
+      "category": "teaching_setting",
+      "owner": "china_gov_2009",
+      "label": "中国政府设定",
+      "text": "中国政府主张通过双边磋商化解轮胎摩擦，但若美方批准421特保，将准备在WTO起诉并对美国产肉鸡和汽车产品启动贸易救济调查。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "usw_tire_union",
+      "label": "美国钢铁工人联合会（USW）",
+      "camp": "interest_group",
+      "group_type": "labor_employment",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "USW_TIRE_SETTING"
+      ],
+      "product_scope": [
+        "4011.10.10"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "us_tire_importers",
+      "label": "美国轮胎进口商与零售商联盟",
+      "camp": "interest_group",
+      "group_type": "import_sales",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "TIRE_DEALERS_SETTING"
+      ],
+      "product_scope": [
+        "4011.10.10"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "hearing_response",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "us_poultry_export_2009",
+      "label": "美国禽肉与农产品出口协会",
+      "camp": "interest_group",
+      "group_type": "export_dependent",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "US_POULTRY_2009_SETTING"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "submit_comment",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "congress_labor_belt",
+      "label": "工业州劳工派议员团体",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CONG_LABOR_2009_SETTING"
+      ],
+      "product_scope": [
+        "4011.10.10"
+      ],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "congress_ag_trade_2009",
+      "label": "农业出口州议员团体",
+      "camp": "congress",
+      "congress_type": "export_market",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CONG_EXPORT_2009_SETTING"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "congressional_letter",
+        "congressional_inquiry"
+      ]
+    },
+    {
+      "id": "china_gov_2009",
+      "label": "目标国政府（中国政府）",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CHINA_2009_SETTING"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "tpsc_2009",
+      "label": "跨部门贸易政策委员会（TPSC）",
+      "camp": "gov_decision",
+      "sub_role": "review_committee",
+      "stance": "neutral_review",
+      "policy_update_authority": false,
+      "setting_ids": [],
+      "product_scope": [
+        "4011.10.10"
+      ],
+      "allowed_skills": [
+        "review_question",
+        "review_recommendation"
+      ]
+    },
+    {
+      "id": "obama_ustr",
+      "label": "白宫与USTR最终拍板端",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "initiator",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "4011.10.10"
+      ],
+      "allowed_skills": [
+        "initiate_action",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "obama_ustr",
+      "skill_code": "initiate_action",
+      "label": "USITC提交55%轮胎特保建议启动TPSC听证"
+    },
+    {
+      "stage": "01_initiate",
+      "actor_id": "china_gov_2009",
+      "skill_code": "public_rebuttal",
+      "label": "中国商务部反对滥用421特保条款"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "usw_tire_union",
+      "skill_code": "submit_comment",
+      "label": "USW提交拯救本土轮胎工人就业支持意见"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "us_tire_importers",
+      "skill_code": "submit_comment",
+      "label": "轮胎零售商警告工薪车主换胎涨价且产能转向第三国"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "us_poultry_export_2009",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "congress_ag_trade_2009"
+      ],
+      "label": "禽肉出口商游说农业州议员警惕中方反制"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "china_gov_2009",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "bilateral_consult",
+        "china_poultry_retaliation": "targeted_retaliation",
+        "consumer_cost_focus": "bilateral_consult"
+      },
+      "label": "中国政府回应（双边磋商 vs 肉鸡汽车反制预警）"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "congress_labor_belt",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "obama_ustr",
+        "tpsc_2009",
+        "usw_tire_union"
+      ],
+      "label": "工业州议员联名施压白宫批准特保关税"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "congress_ag_trade_2009",
+      "skill_code": "congressional_letter",
+      "receivers": [
+        "obama_ustr",
+        "tpsc_2009",
+        "us_poultry_export_2009"
+      ],
+      "label": "农业州议员呼吁以国家经济利益为由否决或大幅降税"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "tpsc_2009",
+      "skill_code": "review_recommendation",
+      "label": "TPSC权衡劳工就业、车主成本与中美关系提交建议"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "obama_ustr",
+      "skill_code": "final_decision",
+      "label": "白宫就421轮胎特保案作出最终决定"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "obama_ustr",
+      "skill_code": "post_adjustment",
+      "label": "白宫应对WTO争端与后续关税到期处置"
+    }
+  ],
+  "branch_after_index": 5,
+  "comparison_options": [
+    "china_poultry_retaliation",
+    "consumer_cost_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：折中税率回应工会诉求同时控制消费冲击",
+      "committee_instruction": "在回应劳工工会法定救济诉求与避免55%畸高税率过度冲击工薪车主之间寻找折中方案。",
+      "foreign_instruction": "中方通过双边经贸高层对话呼吁美方在金融危机时期共同抵制保护主义。"
+    },
+    "china_poultry_retaliation": {
+      "label": "只改「外方回应」：中方明确释放对美肉鸡与汽车产品双反调查信号",
+      "committee_instruction": "重点评估中方对美禽肉和汽车产品启动精准反制对美国农业出口州造成的直接经济损失。",
+      "foreign_instruction": "中方明确释放信号，一旦美方实施421轮胎特保关税，将立即对美国产白羽肉鸡与汽车产品启动反倾销反补贴调查。"
+    },
+    "consumer_cost_focus": {
+      "label": "只改「审查权重」：重点评估贸易转移效应与低收入车主负担",
+      "committee_instruction": "重点分析加税后低端轮胎订单转向东南亚而非回流美国的风险，以及低收入家庭换胎支出的净福利损失。",
+      "foreign_instruction": "中方通过双边经贸高层对话呼吁美方抵制保护主义。"
+    }
+  },
+  "history_file": "evaluation/section421_china_tires_2009_historical_results.json"
+}

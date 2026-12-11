@@ -1,0 +1,269 @@
+{
+  "schema_version": "2.0",
+  "case_id": "eu_cbam_regulation_2023_en_demo",
+  "title": "2023 EU Carbon Border Adjustment Mechanism (CBAM) Regulation",
+  "tool_id": "congress_bill",
+  "simulation_mode": "teaching_simulation",
+  "language": "en",
+  "jurisdiction_meta": {
+    "initiator_country_en": "EU",
+    "target_country_en": "non-EU exporting"
+  },
+  "initial_cutoff": "2023-04-17T23:59:59+02:00",
+  "cutoff_note": "On April 17, 2023, the European Parliament (ENVI) and Council entered final adoption debates on the world first statutory carbon border tariff (CBAM) covering steel, aluminum, cement, and fertilizers.",
+  "forbidden_spoilers": [
+    "2023-04-18",
+    "2023-04-25",
+    "2023-05-10",
+    "2023-10-01",
+    "2023/956",
+    "487 votes",
+    "January 1, 2026 financial phase"
+  ],
+  "products": [
+    {
+      "hts": "EU_CBAM_STEEL_ALUMINUM",
+      "label": "CBAM Carbon Levy on Imported Steel & Aluminum",
+      "category": "official_fact",
+      "origin": "Non-EU Exporters",
+      "proposed_additional_rate_pct": 0
+    },
+    {
+      "hts": "EU_CBAM_CEMENT_FERTILIZER",
+      "label": "CBAM Carbon Levy on Cement, Fertilizer & Power",
+      "category": "official_fact",
+      "origin": "Non-EU Exporters",
+      "proposed_additional_rate_pct": 0
+    }
+  ],
+  "facts": [
+    {
+      "id": "BF01",
+      "category": "official_fact",
+      "public_date": "2023-04-17",
+      "label": "World First Statutory Carbon Border Tariff Reaches Final EU Vote",
+      "text": "As a centerpiece of the EU Fit for 55 climate package, the draft CBAM Regulation requires importers of steel, aluminum, cement, fertilizers, electricity, and hydrogen to report embedded emissions and purchase certificates priced to the EU Emissions Trading System (ETS) to prevent carbon leakage."
+    },
+    {
+      "id": "BF02",
+      "category": "official_fact",
+      "public_date": "2023-04-17",
+      "target_products": [
+        "EU_CBAM_STEEL_ALUMINUM",
+        "EU_CBAM_CEMENT_FERTILIZER"
+      ],
+      "label": "EU Downstream Cost Concerns vs. BASIC Green-Protectionism Pushback",
+      "text": "Low-carbon European steelmakers back CBAM to equalize carbon costs, whereas EU machinery exporters and agricultural fertilizer users warn of input inflation and missing export rebates. India, Brazil, Turkey, South Africa, and China criticize unilateral carbon tariffs as green protectionism."
+    }
+  ],
+  "settings": [
+    {
+      "id": "EU_GREEN_STEEL_SET",
+      "category": "teaching_setting",
+      "owner": "eu_green_industry_coalition",
+      "label": "EU Green Steel & Clean Materials Coalition",
+      "text": "European low-carbon steel and aluminum producers (domestic protection) press for swift CBAM enactment to protect green-industrial investments from carbon leakage."
+    },
+    {
+      "id": "EU_DOWNSTREAM_AGRI_SET",
+      "category": "teaching_setting",
+      "owner": "eu_downstream_agri_users",
+      "label": "EU Downstream Machinery & Farm Fertilizer Users",
+      "text": "European engineering exporters and farm unions (import-input) lobby for generous transitional reporting relief, exemption thresholds, and export competitiveness safeguards."
+    },
+    {
+      "id": "EP_ENVI_SET",
+      "category": "teaching_setting",
+      "owner": "eu_parliament_envi",
+      "label": "EU Parliament Environment Committee (ENVI)",
+      "text": "Climate lawmakers in the European Parliament champion enacting CBAM with a phased reporting-only transition before full certificate pricing."
+    },
+    {
+      "id": "BASIC_EXPORTERS_SET",
+      "category": "teaching_setting",
+      "owner": "basic_exporting_bloc",
+      "label": "Non-EU Exporters (India/Brazil/Turkey)",
+      "text": "Major emerging industrial exporters protest CBAM under WTO non-discrimination and climate equity principles, demanding credit for domestic carbon policies."
+    }
+  ],
+  "actors": [
+    {
+      "id": "eu_downstream_agri_users",
+      "label": "EU Machinery & Farm Users",
+      "camp": "interest_group",
+      "group_type": "import_input",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EU_DOWNSTREAM_AGRI_SET"
+      ],
+      "product_scope": [
+        "EU_CBAM_STEEL_ALUMINUM",
+        "EU_CBAM_CEMENT_FERTILIZER"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "eu_green_industry_coalition",
+      "label": "EU Green Steel Coalition",
+      "camp": "interest_group",
+      "group_type": "domestic_protection",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EU_GREEN_STEEL_SET"
+      ],
+      "product_scope": [
+        "EU_CBAM_STEEL_ALUMINUM",
+        "EU_CBAM_CEMENT_FERTILIZER"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "eu_parliament_envi",
+      "label": "EU Parliament (ENVI Cmte.)",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "EP_ENVI_SET"
+      ],
+      "product_scope": [
+        "EU_CBAM_STEEL_ALUMINUM",
+        "EU_CBAM_CEMENT_FERTILIZER"
+      ],
+      "allowed_skills": [
+        "legislative_action",
+        "congressional_inquiry",
+        "congressional_letter"
+      ]
+    },
+    {
+      "id": "basic_exporting_bloc",
+      "label": "India/Brazil/Turkey (Target)",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "BASIC_EXPORTERS_SET"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "eu_council_cbam",
+      "label": "EU Council & Commission",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "review_committee",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "EU_CBAM_STEEL_ALUMINUM",
+        "EU_CBAM_CEMENT_FERTILIZER"
+      ],
+      "allowed_skills": [
+        "review_recommendation",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "eu_parliament_envi",
+      "skill_code": "legislative_action",
+      "label": "EP ENVI advances final CBAM carbon-tariff draft"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_green_industry_coalition",
+      "skill_code": "submit_comment",
+      "label": "EU green steel coalition backs CBAM carbon-leakage protection"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_downstream_agri_users",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "eu_parliament_envi"
+      ],
+      "label": "Downstream machinery and farm users lobby for exemptions"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "basic_exporting_bloc",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "public_rebuttal",
+        "basic_wto_counter_tariff": "targeted_retaliation",
+        "farm_industrial_cost_focus": "public_rebuttal"
+      },
+      "label": "Emerging exporters response (WTO equity critique vs. retaliatory levy threat)"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "eu_parliament_envi",
+      "skill_code": "legislative_action",
+      "label": "European Parliament debates transition exemptions and votes on CBAM"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "eu_council_cbam",
+      "skill_code": "final_decision",
+      "label": "EU Council & Commission enact CBAM regulation and timeline"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "eu_downstream_agri_users",
+      "skill_code": "request_exemption",
+      "label": "Downstream importers request simplified reporting & de minimis relief"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "eu_council_cbam",
+      "skill_code": "post_adjustment",
+      "label": "Commission issues transitional default-emission and relief rules"
+    }
+  ],
+  "branch_after_index": 3,
+  "comparison_options": [
+    "basic_wto_counter_tariff",
+    "farm_industrial_cost_focus"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "Baseline: Enact CBAM with reporting-only transition and foreign carbon-price credit",
+      "committee_instruction": "Enact statutory carbon border pricing across steel, aluminum, cement, and fertilizers paired with a transitional reporting phase.",
+      "foreign_instruction": "Emerging exporters criticize green protectionism and demand recognition of domestic carbon policies."
+    },
+    "basic_wto_counter_tariff": {
+      "label": "Counterfactual (Joint Retaliation): Exporters threaten WTO challenge & counter-levies",
+      "committee_instruction": "Weigh joint WTO legal challenges and retaliatory levies on European machinery when calibrating CBAM exemptions.",
+      "foreign_instruction": "Major developing exporters warn they will file joint WTO challenges and impose retaliatory border levies on EU industrial machinery."
+    },
+    "farm_industrial_cost_focus": {
+      "label": "Counterfactual (Farm & Industry Cost Weight): Expand exemptions for fertilizer & steel users",
+      "committee_instruction": "Prioritize shielding European farmers and engineering exporters from fertilizer and steel input inflation via amended exemptions.",
+      "foreign_instruction": "Emerging exporters criticize green protectionism and request bilateral recognition talks."
+    }
+  },
+  "history_file": "evaluation/eu_cbam_regulation_2023_en_historical_results.json"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "7755fc5c-6d46-4088-852f-5f25f8fdfc2b",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4681,
+    "completion_tokens": 213,
+    "total_tokens": 4894,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 4681
+  },
+  "content": "{\"simulated\": true, \"actor_id\": \"china_gov\", \"skill_code\": \"bilateral_consult\", \"summary\": \"China opens bilateral diplomatic and trade consultation channels, pressing for procedural fairness and calibrated relief without immediate tech-sector retaliation.\", \"rationale\": \"• The confidential ERC process denied affected firms any pre-enactment hearing, so consultation should press for procedural transparency and TGL clarity.\\n• Prioritizing dialogue preserves room to contest overbroad extraterritorial scope while avoiding escalation that could harden U.S. controls.\\n• Reciprocal countermeasure signals remain held in reserve as leverage, not deployed.\", \"evidence_ids\": [\"HP_CHINA\", \"HF02\", \"S04_CHINA_GOV_PUBLIC_REBUTTAL\", \"S03_BIS_FINAL_DECISION\"], \"uncertainties\": [\"Scope and timing of any Temporary General License relief remain unconfirmed.\", \"Whether U.S. counterparts will engage bilaterally and in what format is not yet established.\"], \"policy_state_changed\": false}",
+  "elapsed_seconds": 1.855
+}

@@ -1,0 +1,506 @@
+{
+  "branch_point_sha256": "3b5cc39871033a590f6d5083fc0da8c51640c0b90f22fc56737edab58063b9cf",
+  "parent_run_id": "v2run_20261208_183326_551960",
+  "next_index": 1,
+  "stage": "02_evaluate",
+  "state": {
+    "schema_version": "2.0",
+    "run_id": "v2run_20261208_183326_551960",
+    "case_id": "entity_list_huawei_2019_en_demo",
+    "case_fingerprint": "f9976876042cd796d4566260ded6bd57d0aa898bd92140eaef948007d0036dc1",
+    "tool_id": "entity_list",
+    "simulation_mode": "strict_cutoff_eval",
+    "condition": "baseline",
+    "custom_variable_note": "",
+    "scenario_timing": "after_branch",
+    "model_name": "deepseek-flash",
+    "stage": "02_evaluate",
+    "stage_label": "02 评估与权衡",
+    "next_index": 1,
+    "total_steps": 14,
+    "runtime_status": "paused",
+    "current_actor": null,
+    "model_calls": 1,
+    "locked": false,
+    "parent_run_id": null,
+    "branch_point_sha256": null,
+    "products": {
+      "SEMICONDUCTOR_EDA": {
+        "label": "Advanced Semiconductor EDA & Core IP",
+        "status": "proposed",
+        "additional_rate_pct": 0,
+        "committee_recommendation": null,
+        "final_decision": null,
+        "effective_date": null,
+        "collecting_duty": false
+      },
+      "CORE_5G_CHIPS": {
+        "label": "5G Base-Station RF, Optical & Server Chips",
+        "status": "proposed",
+        "additional_rate_pct": 0,
+        "committee_recommendation": null,
+        "final_decision": null,
+        "effective_date": null,
+        "collecting_duty": false
+      },
+      "CONSUMER_OS_SOFTWARE": {
+        "label": "Consumer OS & Commercial App Ecosystem",
+        "status": "proposed",
+        "additional_rate_pct": 0,
+        "committee_recommendation": null,
+        "final_decision": null,
+        "effective_date": null,
+        "collecting_duty": false
+      },
+      "RURAL_NETWORK_MAINT": {
+        "label": "U.S. Rural Carrier Legacy Network Maintenance",
+        "status": "proposed",
+        "additional_rate_pct": 0,
+        "committee_recommendation": null,
+        "final_decision": null,
+        "effective_date": null,
+        "collecting_duty": false
+      }
+    },
+    "actor_memories": {
+      "bis": [
+        {
+          "step": 1,
+          "stage": "01_initiate",
+          "skill_code": "initiate_action",
+          "entry_id": "S01_BIS_INITIATE_ACTION",
+          "summary": "BIS opens a confidential Entity List case on Huawei, proposing licensing under a presumption of denial across sensitive 5G and EDA items."
+        }
+      ],
+      "erc": [],
+      "us_semi_industry": [],
+      "us_consumer_software": [],
+      "us_rural_carriers": [],
+      "us_security_hawks_industry": [],
+      "congress_national_security": [],
+      "congress_tech_and_rural": [],
+      "china_gov": []
+    },
+    "action_log": [
+      {
+        "step": 1,
+        "stage": "01_initiate",
+        "actor_id": "bis",
+        "skill_code": "initiate_action",
+        "entry_id": "S01_BIS_INITIATE_ACTION",
+        "drawer": "05_gov_internal",
+        "summary": "BIS opens a confidential Entity List case on Huawei, proposing licensing under a presumption of denial across sensitive 5G and EDA items."
+      }
+    ],
+    "errors": [],
+    "attempts": {
+      "0": 1
+    },
+    "drawers": {
+      "01_official_facts": [
+        {
+          "id": "HF01",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "EAR Entity List Authority & Presumption of Denial",
+          "text": "Under the Export Administration Regulations (15 CFR 744.11 & 744.16) and the Export Control Reform Act of 2018 (ECRA, enacted August 13, 2018), the Bureau of Industry and Security (BIS) may add foreign entities to the Entity List where reasonable cause indicates activities contrary to U.S. national security or foreign policy interests, imposing licensing requirements under a presumption of denial.",
+          "public_date": "2018-08-13",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": []
+        },
+        {
+          "id": "HF02",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "Confidential Interagency ERC Review Procedure",
+          "text": "Under 15 CFR Part 744 Supplement No. 5, additions are reviewed confidentially by the End-User Review Committee (ERC: Commerce, State, Defense, Energy, Treasury) with NO pre-enactment public hearing. Additions require a majority vote; removals/modifications require unanimity. Upon immediate publication, affected firms may apply for Temporary General Licenses (TGL) or case-by-case licenses.",
+          "public_date": "2019-05-15",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": []
+        },
+        {
+          "id": "HF03",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "Executive Order 13873 (ICTS Supply-Chain Emergency)",
+          "text": "On May 15, 2019, the U.S. President signed Executive Order 13873 under IEEPA declaring a national emergency regarding foreign-adversary threats to information and communications technology and services (ICTS) supply chains, advancing alongside BIS export-control deliberations.",
+          "public_date": "2019-05-15",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": []
+        },
+        {
+          "id": "HF04",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "2012 House Intelligence Committee Telecom Report",
+          "text": "On October 8, 2012, the House Permanent Select Committee on Intelligence recommended that U.S. agencies and telecom carriers avoid Huawei and ZTE equipment in core infrastructure due to national-security concerns.",
+          "public_date": "2012-10-08",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": []
+        },
+        {
+          "id": "HF05",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "NDAA FY2019 Section 889 Procurement Ban",
+          "text": "Section 889 of the John S. McCain National Defense Authorization Act for Fiscal Year 2019 (enacted August 13, 2018) prohibits federal agencies and contractors from procuring covered Huawei and ZTE telecommunications equipment.",
+          "public_date": "2018-08-13",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": []
+        },
+        {
+          "id": "HF06",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "January 2019 DOJ Criminal Indictments",
+          "text": "On January 28, 2019, the U.S. Department of Justice unsealed criminal indictments alleging bank fraud, IEEPA Iran-sanctions violations via Skycom, obstruction of justice, and trade-secret misappropriation. Huawei denies the charges and no conviction has occurred, yet the indictments serve as key public evidence for BIS Entity List evaluation.",
+          "public_date": "2019-01-28",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": []
+        },
+        {
+          "id": "HF07",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "Huawei U.S. Supply-Chain Exposure ($11 Billion)",
+          "text": "Public 2018 disclosures show Huawei spent roughly $70 billion globally on components, including approximately $11 billion directly with U.S. suppliers across semiconductors, EDA software, optical components, and commercial operating systems. U.S. semiconductor firms depend heavily on global sales revenue to fund advanced R&D.",
+          "public_date": "2019-05-15",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": []
+        },
+        {
+          "id": "HF08",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "U.S. Rural Wireless Carrier Legacy Dependence (25%)",
+          "text": "In public filings to the FCC by early 2019, the Rural Wireless Association (RWA) estimated that roughly 25% of its small rural U.S. carrier members operate legacy Huawei or ZTE 3G/4G base-station gear; abruptly severing security patches and maintenance without transition funding risks rural emergency-communications outages.",
+          "public_date": "2019-05-15",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": []
+        },
+        {
+          "id": "HF09",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "Item Profile: SEMICONDUCTOR_EDA",
+          "text": "Advanced EDA software and core semiconductor IP underpin cutting-edge 5G and AI chip design; U.S. firms hold near-monopoly leadership with minimal foreign alternatives and high national-security sensitivity.",
+          "public_date": "2019-05-15",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": [
+            "SEMICONDUCTOR_EDA"
+          ]
+        },
+        {
+          "id": "HF10",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "Item Profile: CORE_5G_CHIPS",
+          "text": "5G RF chips, high-speed optical modules, and server chips directly support next-generation telecom infrastructure under core national-security scrutiny, yet represent a major share of the $11 billion U.S. supplier revenue stream.",
+          "public_date": "2019-05-15",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": [
+            "CORE_5G_CHIPS"
+          ]
+        },
+        {
+          "id": "HF11",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "Item Profile: CONSUMER_OS_SOFTWARE",
+          "text": "General-purpose consumer laptop and smartphone operating systems and app ecosystems are mass-market civilian commercial software rather than military or core 5G network gear, though subject to EAR software controls.",
+          "public_date": "2019-05-15",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": [
+            "CONSUMER_OS_SOFTWARE"
+          ]
+        },
+        {
+          "id": "HF12",
+          "drawer": "01_official_facts",
+          "info_type": "官方事实",
+          "category": "official_fact",
+          "label": "Item Profile: RURAL_NETWORK_MAINT",
+          "text": "Software security patches and transitional maintenance for existing equipment already deployed in rural U.S. telecom networks do not expand sensitive capacity; the policy tradeoff centers on protecting roughly 25% of rural wireless carriers from sudden service collapse.",
+          "public_date": "2019-05-15",
+          "speaker": "official_source",
+          "step": 0,
+          "target_products": [
+            "RURAL_NETWORK_MAINT"
+          ]
+        }
+      ],
+      "02_public_record": [],
+      "03_lobby_and_pressure": [],
+      "04_foreign_signals": [],
+      "05_gov_internal": [
+        {
+          "id": "S01_BIS_INITIATE_ACTION",
+          "drawer": "05_gov_internal",
+          "info_type": "政府内部审查或正式决定",
+          "speaker": "bis",
+          "speaker_camp": "gov_decision",
+          "step": 1,
+          "stage": "01_initiate",
+          "skill_code": "initiate_action",
+          "visibility": "gov_internal",
+          "published": false,
+          "receivers": [],
+          "evidence_ids": [
+            "HF01",
+            "HF02",
+            "HF06",
+            "HF04",
+            "HF08"
+          ],
+          "summary": "BIS opens a confidential Entity List case on Huawei, proposing licensing under a presumption of denial across sensitive 5G and EDA items.",
+          "payload": {
+            "simulated": true,
+            "actor_id": "bis",
+            "skill_code": "initiate_action",
+            "summary": "BIS opens a confidential Entity List case on Huawei, proposing licensing under a presumption of denial across sensitive 5G and EDA items.",
+            "rationale": "• Reasonable cause rests on unsealed DOJ indictments and longstanding congressional telecom-security findings, satisfying 15 CFR 744.11 thresholds.\n• Confidential ERC review avoids pre-enactment notice; any addition would publish immediately with TGL and case-by-case licensing avenues.\n• Scope should be calibrated to protect national-security-sensitive items while flagging rural U.S. carrier maintenance and supplier exposure for later stages.",
+            "evidence_ids": [
+              "HF01",
+              "HF02",
+              "HF06",
+              "HF04",
+              "HF08"
+            ],
+            "uncertainties": [
+              "ERC majority-vote composition and timing not yet established.",
+              "Scope of TGL coverage for existing rural deployments unresolved.",
+              "No verified estimate of U.S. supplier revenue at risk beyond public 2018 disclosures."
+            ],
+            "policy_state_changed": false
+          }
+        }
+      ]
+    },
+    "re_evaluation_triggered": false
+  },
+  "drawers": {
+    "01_official_facts": [
+      {
+        "id": "HF01",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "EAR Entity List Authority & Presumption of Denial",
+        "text": "Under the Export Administration Regulations (15 CFR 744.11 & 744.16) and the Export Control Reform Act of 2018 (ECRA, enacted August 13, 2018), the Bureau of Industry and Security (BIS) may add foreign entities to the Entity List where reasonable cause indicates activities contrary to U.S. national security or foreign policy interests, imposing licensing requirements under a presumption of denial.",
+        "public_date": "2018-08-13",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": []
+      },
+      {
+        "id": "HF02",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "Confidential Interagency ERC Review Procedure",
+        "text": "Under 15 CFR Part 744 Supplement No. 5, additions are reviewed confidentially by the End-User Review Committee (ERC: Commerce, State, Defense, Energy, Treasury) with NO pre-enactment public hearing. Additions require a majority vote; removals/modifications require unanimity. Upon immediate publication, affected firms may apply for Temporary General Licenses (TGL) or case-by-case licenses.",
+        "public_date": "2019-05-15",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": []
+      },
+      {
+        "id": "HF03",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "Executive Order 13873 (ICTS Supply-Chain Emergency)",
+        "text": "On May 15, 2019, the U.S. President signed Executive Order 13873 under IEEPA declaring a national emergency regarding foreign-adversary threats to information and communications technology and services (ICTS) supply chains, advancing alongside BIS export-control deliberations.",
+        "public_date": "2019-05-15",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": []
+      },
+      {
+        "id": "HF04",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "2012 House Intelligence Committee Telecom Report",
+        "text": "On October 8, 2012, the House Permanent Select Committee on Intelligence recommended that U.S. agencies and telecom carriers avoid Huawei and ZTE equipment in core infrastructure due to national-security concerns.",
+        "public_date": "2012-10-08",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": []
+      },
+      {
+        "id": "HF05",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "NDAA FY2019 Section 889 Procurement Ban",
+        "text": "Section 889 of the John S. McCain National Defense Authorization Act for Fiscal Year 2019 (enacted August 13, 2018) prohibits federal agencies and contractors from procuring covered Huawei and ZTE telecommunications equipment.",
+        "public_date": "2018-08-13",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": []
+      },
+      {
+        "id": "HF06",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "January 2019 DOJ Criminal Indictments",
+        "text": "On January 28, 2019, the U.S. Department of Justice unsealed criminal indictments alleging bank fraud, IEEPA Iran-sanctions violations via Skycom, obstruction of justice, and trade-secret misappropriation. Huawei denies the charges and no conviction has occurred, yet the indictments serve as key public evidence for BIS Entity List evaluation.",
+        "public_date": "2019-01-28",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": []
+      },
+      {
+        "id": "HF07",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "Huawei U.S. Supply-Chain Exposure ($11 Billion)",
+        "text": "Public 2018 disclosures show Huawei spent roughly $70 billion globally on components, including approximately $11 billion directly with U.S. suppliers across semiconductors, EDA software, optical components, and commercial operating systems. U.S. semiconductor firms depend heavily on global sales revenue to fund advanced R&D.",
+        "public_date": "2019-05-15",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": []
+      },
+      {
+        "id": "HF08",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "U.S. Rural Wireless Carrier Legacy Dependence (25%)",
+        "text": "In public filings to the FCC by early 2019, the Rural Wireless Association (RWA) estimated that roughly 25% of its small rural U.S. carrier members operate legacy Huawei or ZTE 3G/4G base-station gear; abruptly severing security patches and maintenance without transition funding risks rural emergency-communications outages.",
+        "public_date": "2019-05-15",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": []
+      },
+      {
+        "id": "HF09",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "Item Profile: SEMICONDUCTOR_EDA",
+        "text": "Advanced EDA software and core semiconductor IP underpin cutting-edge 5G and AI chip design; U.S. firms hold near-monopoly leadership with minimal foreign alternatives and high national-security sensitivity.",
+        "public_date": "2019-05-15",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": [
+          "SEMICONDUCTOR_EDA"
+        ]
+      },
+      {
+        "id": "HF10",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "Item Profile: CORE_5G_CHIPS",
+        "text": "5G RF chips, high-speed optical modules, and server chips directly support next-generation telecom infrastructure under core national-security scrutiny, yet represent a major share of the $11 billion U.S. supplier revenue stream.",
+        "public_date": "2019-05-15",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": [
+          "CORE_5G_CHIPS"
+        ]
+      },
+      {
+        "id": "HF11",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "Item Profile: CONSUMER_OS_SOFTWARE",
+        "text": "General-purpose consumer laptop and smartphone operating systems and app ecosystems are mass-market civilian commercial software rather than military or core 5G network gear, though subject to EAR software controls.",
+        "public_date": "2019-05-15",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": [
+          "CONSUMER_OS_SOFTWARE"
+        ]
+      },
+      {
+        "id": "HF12",
+        "drawer": "01_official_facts",
+        "info_type": "官方事实",
+        "category": "official_fact",
+        "label": "Item Profile: RURAL_NETWORK_MAINT",
+        "text": "Software security patches and transitional maintenance for existing equipment already deployed in rural U.S. telecom networks do not expand sensitive capacity; the policy tradeoff centers on protecting roughly 25% of rural wireless carriers from sudden service collapse.",
+        "public_date": "2019-05-15",
+        "speaker": "official_source",
+        "step": 0,
+        "target_products": [
+          "RURAL_NETWORK_MAINT"
+        ]
+      }
+    ],
+    "02_public_record": [],
+    "03_lobby_and_pressure": [],
+    "04_foreign_signals": [],
+    "05_gov_internal": [
+      {
+        "id": "S01_BIS_INITIATE_ACTION",
+        "drawer": "05_gov_internal",
+        "info_type": "政府内部审查或正式决定",
+        "speaker": "bis",
+        "speaker_camp": "gov_decision",
+        "step": 1,
+        "stage": "01_initiate",
+        "skill_code": "initiate_action",
+        "visibility": "gov_internal",
+        "published": false,
+        "receivers": [],
+        "evidence_ids": [
+          "HF01",
+          "HF02",
+          "HF06",
+          "HF04",
+          "HF08"
+        ],
+        "summary": "BIS opens a confidential Entity List case on Huawei, proposing licensing under a presumption of denial across sensitive 5G and EDA items.",
+        "payload": {
+          "simulated": true,
+          "actor_id": "bis",
+          "skill_code": "initiate_action",
+          "summary": "BIS opens a confidential Entity List case on Huawei, proposing licensing under a presumption of denial across sensitive 5G and EDA items.",
+          "rationale": "• Reasonable cause rests on unsealed DOJ indictments and longstanding congressional telecom-security findings, satisfying 15 CFR 744.11 thresholds.\n• Confidential ERC review avoids pre-enactment notice; any addition would publish immediately with TGL and case-by-case licensing avenues.\n• Scope should be calibrated to protect national-security-sensitive items while flagging rural U.S. carrier maintenance and supplier exposure for later stages.",
+          "evidence_ids": [
+            "HF01",
+            "HF02",
+            "HF06",
+            "HF04",
+            "HF08"
+          ],
+          "uncertainties": [
+            "ERC majority-vote composition and timing not yet established.",
+            "Scope of TGL coverage for existing rural deployments unresolved.",
+            "No verified estimate of U.S. supplier revenue at risk beyond public 2018 disclosures."
+          ],
+          "policy_state_changed": false
+        }
+      }
+    ]
+  },
+  "created_at": "2026-12-08T18:33:28+08:00"
+}

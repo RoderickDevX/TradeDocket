@@ -1,0 +1,17 @@
+{
+  "id": "0f756dff-7d78-4a78-b996-640299058975",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 5231,
+    "completion_tokens": 278,
+    "total_tokens": 5509,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 5231
+  },
+  "content": "{\"simulated\": true, \"actor_id\": \"best_buy\", \"skill_code\": \"submit_comment\", \"summary\": \"Best Buy urges USTR to delete flat-panel TVs and thermostats from the proposed list, citing disproportionate harm to U.S. households.\", \"rationale\": \"• As a U.S. retailer selling directly to households, we bear the importer-of-record duty cost that would pass through to consumer prices.\\n• Finished TV assembly is not a 'Made in China 2025' frontier sector, and U.S. domestic TV assembly capacity is negligible, so the duty cannot shift sourcing.\\n• Thermostats are widely sold to U.S. households and used as intermediate components by U.S. appliance and building-equipment manufacturers, compounding cost pass-through.\", \"evidence_ids\": [\"P_BESTBUY\", \"F02\", \"F03\", \"F08\", \"F13\"], \"uncertainties\": [\"Whether USTR will retain, remove, or add these subheadings after comments and hearings.\", \"The final additional rate and any product exclusions.\"], \"policy_state_changed\": false, \"product_requests\": [{\"hts\": \"8528.72.64\", \"request\": \"delete\"}, {\"hts\": \"9032.10.00\", \"request\": \"delete\"}]}",
+  "elapsed_seconds": 1.625
+}

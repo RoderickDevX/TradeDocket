@@ -1,0 +1,17 @@
+{
+  "category": "historical_comparison",
+  "purpose": "两场同源对照推演完成并锁定后的历史真相比较，禁止作为角色资料输入",
+  "source": "欧盟条例 (EU) 2023/2675（欧洲议会2023年10月3日以578票高票通过、理事会10月23日批准，12月27日正式生效；同时保留理事会QMV认定胁迫及外交前置与最后手段约束）",
+  "official_url": "https://eur-lex.europa.eu/eli/reg/2023/2675/oj",
+  "products": {
+    "EU_ACI_TARIFF_QUOTA": {
+      "result": "立法通过并签署生效，保留理事会QMV认定与最后手段限制",
+      "source_locator": "Regulation (EU) 2023/2675, Art. 4 & 8"
+    },
+    "EU_ACI_SERVICES_PROCUREMENT_IP": {
+      "result": "立法通过并签署生效，纳入服务、公共采购、投资与知识产权反制工具箱并附企业影响评估",
+      "source_locator": "Regulation (EU) 2023/2675, Annex I"
+    }
+  },
+  "boundary": "留出历史结果仅用于人类研究者在锁定双场对照实验后核对，严禁进入任何智能体输入。"
+}

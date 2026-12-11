@@ -1,0 +1,272 @@
+{
+  "schema_version": "2.0",
+  "case_id": "russia_pntr_revocation_2022",
+  "title": "2022年《终止与俄罗斯和白俄罗斯正常贸易关系法案》（取消PNTR）",
+  "tool_id": "congress_bill",
+  "simulation_mode": "teaching_simulation",
+  "initial_cutoff": "2022-03-11T23:59:59-05:00",
+  "cutoff_note": "白宫与G7呼吁剥夺俄罗斯WTO最惠国待遇，国会两院快速推进H.R. 7108立法将俄白商品推入高税率第二栏（Column 2）并授权总统进一步加税。",
+  "forbidden_spoilers": [
+    "2022-04-07",
+    "2022-04-08",
+    "4月8日签署",
+    "Public Law 117-110",
+    "200%俄铝关税"
+  ],
+  "products": [
+    {
+      "hts": "RUSSIA_METALS_COL2",
+      "label": "俄罗斯原产铝、钢铁及基础工业金属",
+      "category": "official_fact",
+      "origin": "俄罗斯与白俄罗斯",
+      "proposed_additional_rate_pct": 0
+    },
+    {
+      "hts": "RUSSIA_TIMBER_SEAFOOD",
+      "label": "俄罗斯原产桦木胶合板、海产品与化工制品",
+      "category": "official_fact",
+      "origin": "俄罗斯与白俄罗斯",
+      "proposed_additional_rate_pct": 0
+    },
+    {
+      "hts": "CRITICAL_FERTILIZER_INPUTS",
+      "label": "俄罗斯原产化肥与关键农工原料例外评估",
+      "category": "official_fact",
+      "origin": "俄罗斯与白俄罗斯",
+      "proposed_additional_rate_pct": 0
+    }
+  ],
+  "facts": [
+    {
+      "id": "BF01",
+      "category": "official_fact",
+      "label": "G7协调与国会取消PNTR法案启动",
+      "public_date": "2022-03-11",
+      "text": "白宫与G7领导人宣布推动取消俄罗斯的最惠国待遇（在美国法律中称为永久正常贸易关系 PNTR）。国会众院筹款委员会与参院财政委员会迅速起草H.R. 7108法案，拟将俄罗斯和白俄罗斯移出正常关税栏、适用大幅提高的《协调关税表》第二栏（Column 2）惩罚性税率，并授权总统在需要时进一步提高关税。"
+    },
+    {
+      "id": "BF02",
+      "category": "official_fact",
+      "label": "通胀压力与关键农工投入品分化",
+      "public_date": "2022-03-11",
+      "target_products": [
+        "RUSSIA_METALS_COL2",
+        "RUSSIA_TIMBER_SEAFOOD",
+        "CRITICAL_FERTILIZER_INPUTS"
+      ],
+      "text": "美国国内正处于高通胀周期：美国本土渔业与林木业支持对俄海产和胶合板施加重税，但中西部农业团体高度担忧若化肥及相关化工品被大幅加税或阻断，将推高春季春耕成本与食品价格。"
+    }
+  ],
+  "settings": [
+    {
+      "id": "US_SEAFOOD_WOOD_SETTING",
+      "category": "teaching_setting",
+      "owner": "us_seafood_timber_assoc",
+      "label": "美国海产捕捞与林木加工协会设定",
+      "text": "阿拉斯加海产与本土胶合板协会（国内生产保护类）全力支持立即剥夺俄白PNTR并适用高额第二栏关税，清除俄产低价资源品竞争。"
+    },
+    {
+      "id": "US_FARM_FERT_SETTING",
+      "category": "teaching_setting",
+      "owner": "us_farm_fertilizer_users",
+      "label": "美国农业与化肥用户联盟设定",
+      "text": "美国农场主与建筑制造用料协会（进口投入依赖类）不反对制裁侵略行为，但呼吁在立法授权与后续行政细则中避免对急需化肥和紧缺工业金属一刀切推高通胀。"
+    },
+    {
+      "id": "CONG_WAYS_FINANCE_SETTING",
+      "category": "teaching_setting",
+      "owner": "congress_ways_finance",
+      "label": "国会筹款与财政委员会跨党派提案团体设定",
+      "text": "国会两院两党高度一致推动以压倒性票数取消俄白PNTR，同时在法案中赋予总统后续调升税率与条件恢复的授权，并附带延长全球马格尼茨基人权问责授权。"
+    },
+    {
+      "id": "RUSSIA_PNTR_SETTING",
+      "category": "teaching_setting",
+      "owner": "russia_gov",
+      "label": "俄罗斯政府设定",
+      "text": "俄罗斯政府谴责美欧单方面剥夺WTO最惠国待遇违背多边规则，警告将对关键化肥、贵金属和木材原料采取出口反制。"
+    }
+  ],
+  "actors": [
+    {
+      "id": "us_seafood_timber_assoc",
+      "label": "美国海产捕捞与林木制造协会",
+      "camp": "interest_group",
+      "group_type": "domestic_protection",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "US_SEAFOOD_WOOD_SETTING"
+      ],
+      "product_scope": [
+        "RUSSIA_TIMBER_SEAFOOD",
+        "RUSSIA_METALS_COL2"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "targeted_lobby"
+      ]
+    },
+    {
+      "id": "us_farm_fertilizer_users",
+      "label": "美国农业与化肥投入品用户联盟",
+      "camp": "interest_group",
+      "group_type": "import_input",
+      "stance": "oppose_tariff",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "US_FARM_FERT_SETTING"
+      ],
+      "product_scope": [
+        "CRITICAL_FERTILIZER_INPUTS",
+        "RUSSIA_METALS_COL2"
+      ],
+      "allowed_skills": [
+        "submit_comment",
+        "targeted_lobby",
+        "request_exemption"
+      ]
+    },
+    {
+      "id": "congress_ways_finance",
+      "label": "国会两院筹款与财政审议委员会",
+      "camp": "congress",
+      "congress_type": "import_competing",
+      "stance": "support_protection",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "CONG_WAYS_FINANCE_SETTING"
+      ],
+      "product_scope": [
+        "RUSSIA_METALS_COL2",
+        "RUSSIA_TIMBER_SEAFOOD",
+        "CRITICAL_FERTILIZER_INPUTS"
+      ],
+      "allowed_skills": [
+        "legislative_action",
+        "congressional_inquiry",
+        "congressional_letter"
+      ]
+    },
+    {
+      "id": "russia_gov",
+      "label": "目标国政府（俄罗斯政府）",
+      "camp": "target_gov",
+      "stance": "counter_and_consult",
+      "policy_update_authority": false,
+      "setting_ids": [
+        "RUSSIA_PNTR_SETTING"
+      ],
+      "product_scope": [],
+      "allowed_skills": [
+        "public_rebuttal",
+        "bilateral_consult",
+        "targeted_retaliation"
+      ]
+    },
+    {
+      "id": "white_house_ustr",
+      "label": "白宫与USTR/海关执法部门",
+      "camp": "gov_decision",
+      "sub_role": "final_authority",
+      "sub_roles": [
+        "review_committee",
+        "final_authority"
+      ],
+      "stance": "neutral_review",
+      "policy_update_authority": true,
+      "setting_ids": [],
+      "product_scope": [
+        "RUSSIA_METALS_COL2",
+        "RUSSIA_TIMBER_SEAFOOD",
+        "CRITICAL_FERTILIZER_INPUTS"
+      ],
+      "allowed_skills": [
+        "review_recommendation",
+        "final_decision",
+        "post_adjustment"
+      ]
+    }
+  ],
+  "workflow_plan": [
+    {
+      "stage": "01_initiate",
+      "actor_id": "congress_ways_finance",
+      "skill_code": "legislative_action",
+      "label": "国会两院提出取消俄白PNTR法案（H.R. 7108）"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "us_seafood_timber_assoc",
+      "skill_code": "submit_comment",
+      "label": "海产与林木协会支持全面转入高税率第二栏"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "us_farm_fertilizer_users",
+      "skill_code": "targeted_lobby",
+      "receivers": [
+        "congress_ways_finance"
+      ],
+      "label": "农业联盟游说国会避免推高化肥与春耕通胀"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "russia_gov",
+      "skill_code": "targeted_retaliation",
+      "condition_skill_map": {
+        "baseline": "public_rebuttal",
+        "russia_fertilizer_export_ban": "targeted_retaliation",
+        "inflation_relief_carveout": "public_rebuttal"
+      },
+      "label": "俄方回应（WTO违约抗议 vs 限制化肥原材料出口）"
+    },
+    {
+      "stage": "02_evaluate",
+      "actor_id": "congress_ways_finance",
+      "skill_code": "legislative_action",
+      "label": "国会两院审议完善总统加税授权条款并高票表决"
+    },
+    {
+      "stage": "03_decide",
+      "actor_id": "white_house_ustr",
+      "skill_code": "final_decision",
+      "label": "总统签署法案正式终止俄白正常贸易关系"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "us_farm_fertilizer_users",
+      "skill_code": "request_exemption",
+      "label": "农业与工业用户申请化肥及特定关键矿产税率缓冲"
+    },
+    {
+      "stage": "04_adjust",
+      "actor_id": "white_house_ustr",
+      "skill_code": "post_adjustment",
+      "label": "白宫行使法定授权对俄钢铝胶合板加码并维持化肥免税例外"
+    }
+  ],
+  "branch_after_index": 3,
+  "comparison_options": [
+    "russia_fertilizer_export_ban",
+    "inflation_relief_carveout"
+  ],
+  "conditions": {
+    "baseline": {
+      "label": "基线实验：全面取消PNTR转入第二栏 + 授权总统分品类加码与保留化肥稳定",
+      "committee_instruction": "快速立法取消俄白最惠国待遇并授权行政部门差异化提税，同时注意维持第二栏下原本零税率的化肥等民生必需品稳定。",
+      "foreign_instruction": "俄罗斯政府发表声明谴责违背WTO规则，暂未全面切断全球化肥出口。"
+    },
+    "russia_fertilizer_export_ban": {
+      "label": "只改「外方回应」：俄方宣布暂停对“不友好国家”出口化肥与关键金属",
+      "committee_instruction": "在俄方主动限制化肥与金属出口加剧全球通胀的冲击下，评估立法与后续行政加税节奏。",
+      "foreign_instruction": "俄罗斯宣布将对不友好国家实施化肥、钯金及钛金属出口限制反制。"
+    },
+    "inflation_relief_carveout": {
+      "label": "只改「审查权重」：强化对美国国内农业与建筑通胀的保护条款",
+      "committee_instruction": "在取消PNTR立法中重点保护美国农场主和建筑业，要求对关键化肥与工业原料设置明确豁免保护机制。",
+      "foreign_instruction": "俄罗斯政府发表声明谴责违背WTO规则。"
+    }
+  },
+  "history_file": "evaluation/russia_pntr_revocation_2022_historical_results.json"
+}

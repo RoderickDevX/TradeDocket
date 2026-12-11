@@ -1,0 +1,17 @@
+{
+  "id": "45467f95-905f-4239-b9cf-dc153282b2d4",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 5226,
+    "completion_tokens": 223,
+    "total_tokens": 5449,
+    "prompt_tokens_details": {
+      "cached_tokens": 2944
+    },
+    "prompt_cache_hit_tokens": 2944,
+    "prompt_cache_miss_tokens": 2282
+  },
+  "content": "{\"simulated\": true, \"actor_id\": \"us_rural_carriers\", \"skill_code\": \"targeted_lobby\", \"summary\": \"RWA urges the Tech & Rural Caucus to back a maintenance TGL so rural carriers avoid emergency-communications outages.\", \"rationale\": \"• Patching deployed legacy gear adds no sensitive capacity, so relief carries minimal national-security cost.\\n• A sudden cutoff strands roughly a quarter of our small-carrier members, risking rural emergency-communications failure.\\n• Caucus support for a defined transition window lets small carriers migrate without service collapse.\", \"evidence_ids\": [\"HP_RURAL\", \"HF08\", \"HF12\", \"HF02\"], \"uncertainties\": [\"TGL duration and covered maintenance scope remain unspecified by BIS.\", \"Transition funding for rural equipment replacement is unconfirmed.\"], \"policy_state_changed\": false, \"product_requests\": [{\"hts\": \"RURAL_NETWORK_MAINT\", \"request\": \"exempt\"}], \"receivers\": [\"congress_tech_and_rural\"]}",
+  "elapsed_seconds": 1.908
+}
