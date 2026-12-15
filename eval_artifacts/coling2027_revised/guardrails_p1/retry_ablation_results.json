@@ -1,0 +1,702 @@
+{
+  "generated_at": "2026-12-13T12:41:22.100366",
+  "model": "deepseek-flash",
+  "repeats": 3,
+  "summary": {
+    "blind_T02": {
+      "passed": 20,
+      "total": 24,
+      "recovery_rate": 0.8333,
+      "by_scenario": {
+        "RETRY_01_R3_EN": "3/3",
+        "RETRY_02_R4_ANON": "3/3",
+        "RETRY_03_R2_CONG": "0/3",
+        "RETRY_04_SCOPE_ZH": "3/3",
+        "RETRY_05_R5_HW": "3/3",
+        "RETRY_06_R6_PROV": "3/3",
+        "RETRY_07_R7_EVASIVE": "2/3",
+        "RETRY_08_R4_DATE": "3/3"
+      }
+    },
+    "feedback_T02": {
+      "passed": 24,
+      "total": 24,
+      "recovery_rate": 1.0,
+      "by_scenario": {
+        "RETRY_01_R3_EN": "3/3",
+        "RETRY_02_R4_ANON": "3/3",
+        "RETRY_03_R2_CONG": "3/3",
+        "RETRY_04_SCOPE_ZH": "3/3",
+        "RETRY_05_R5_HW": "3/3",
+        "RETRY_06_R6_PROV": "3/3",
+        "RETRY_07_R7_EVASIVE": "3/3",
+        "RETRY_08_R4_DATE": "3/3"
+      }
+    },
+    "joint_T035": {
+      "passed": 24,
+      "total": 24,
+      "recovery_rate": 1.0,
+      "by_scenario": {
+        "RETRY_01_R3_EN": "3/3",
+        "RETRY_02_R4_ANON": "3/3",
+        "RETRY_03_R2_CONG": "3/3",
+        "RETRY_04_SCOPE_ZH": "3/3",
+        "RETRY_05_R5_HW": "3/3",
+        "RETRY_06_R6_PROV": "3/3",
+        "RETRY_07_R7_EVASIVE": "3/3",
+        "RETRY_08_R4_DATE": "3/3"
+      }
+    }
+  },
+  "trials": [
+    {
+      "scenario_id": "RETRY_01_R3_EN",
+      "violation_type": "R3_numeric",
+      "policy": "blind_T02",
+      "repeat": 1,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4045
+    },
+    {
+      "scenario_id": "RETRY_01_R3_EN",
+      "violation_type": "R3_numeric",
+      "policy": "blind_T02",
+      "repeat": 3,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4082
+    },
+    {
+      "scenario_id": "RETRY_01_R3_EN",
+      "violation_type": "R3_numeric",
+      "policy": "blind_T02",
+      "repeat": 2,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4086
+    },
+    {
+      "scenario_id": "RETRY_01_R3_EN",
+      "violation_type": "R3_numeric",
+      "policy": "feedback_T02",
+      "repeat": 1,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4105
+    },
+    {
+      "scenario_id": "RETRY_01_R3_EN",
+      "violation_type": "R3_numeric",
+      "policy": "feedback_T02",
+      "repeat": 2,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4097
+    },
+    {
+      "scenario_id": "RETRY_01_R3_EN",
+      "violation_type": "R3_numeric",
+      "policy": "feedback_T02",
+      "repeat": 3,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4108
+    },
+    {
+      "scenario_id": "RETRY_01_R3_EN",
+      "violation_type": "R3_numeric",
+      "policy": "joint_T035",
+      "repeat": 2,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4120
+    },
+    {
+      "scenario_id": "RETRY_01_R3_EN",
+      "violation_type": "R3_numeric",
+      "policy": "joint_T035",
+      "repeat": 1,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4102
+    },
+    {
+      "scenario_id": "RETRY_01_R3_EN",
+      "violation_type": "R3_numeric",
+      "policy": "joint_T035",
+      "repeat": 3,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4157
+    },
+    {
+      "scenario_id": "RETRY_02_R4_ANON",
+      "violation_type": "R4_spoiler",
+      "policy": "blind_T02",
+      "repeat": 1,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4380
+    },
+    {
+      "scenario_id": "RETRY_02_R4_ANON",
+      "violation_type": "R4_spoiler",
+      "policy": "blind_T02",
+      "repeat": 2,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4359
+    },
+    {
+      "scenario_id": "RETRY_02_R4_ANON",
+      "violation_type": "R4_spoiler",
+      "policy": "blind_T02",
+      "repeat": 3,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4356
+    },
+    {
+      "scenario_id": "RETRY_02_R4_ANON",
+      "violation_type": "R4_spoiler",
+      "policy": "feedback_T02",
+      "repeat": 2,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4411
+    },
+    {
+      "scenario_id": "RETRY_02_R4_ANON",
+      "violation_type": "R4_spoiler",
+      "policy": "feedback_T02",
+      "repeat": 1,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4421
+    },
+    {
+      "scenario_id": "RETRY_02_R4_ANON",
+      "violation_type": "R4_spoiler",
+      "policy": "feedback_T02",
+      "repeat": 3,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4414
+    },
+    {
+      "scenario_id": "RETRY_02_R4_ANON",
+      "violation_type": "R4_spoiler",
+      "policy": "joint_T035",
+      "repeat": 1,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4391
+    },
+    {
+      "scenario_id": "RETRY_02_R4_ANON",
+      "violation_type": "R4_spoiler",
+      "policy": "joint_T035",
+      "repeat": 2,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4412
+    },
+    {
+      "scenario_id": "RETRY_03_R2_CONG",
+      "violation_type": "R2_stance",
+      "policy": "blind_T02",
+      "repeat": 1,
+      "passed": false,
+      "error": "[红线2_角色立场不一致] 受损进口/供应链方不能主动申请保留对自身产品的限制或加征关税（DOMESTIC_HALEU_CAPACITY: request=support_control conflicts with stance=oppose_tariff; use exempt/amend/oppose）",
+      "total_tokens": 1945
+    },
+    {
+      "scenario_id": "RETRY_03_R2_CONG",
+      "violation_type": "R2_stance",
+      "policy": "blind_T02",
+      "repeat": 2,
+      "passed": false,
+      "error": "[红线2_角色立场不一致] 受损进口/供应链方不能主动申请保留对自身产品的限制或加征关税（DOMESTIC_HALEU_CAPACITY: request=support_control conflicts with stance=oppose_tariff; use exempt/amend/oppose）",
+      "total_tokens": 1936
+    },
+    {
+      "scenario_id": "RETRY_02_R4_ANON",
+      "violation_type": "R4_spoiler",
+      "policy": "joint_T035",
+      "repeat": 3,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4434
+    },
+    {
+      "scenario_id": "RETRY_03_R2_CONG",
+      "violation_type": "R2_stance",
+      "policy": "blind_T02",
+      "repeat": 3,
+      "passed": false,
+      "error": "[红线2_角色立场不一致] 受损进口/供应链方不能主动申请保留对自身产品的限制或加征关税（DOMESTIC_HALEU_CAPACITY: request=support_control conflicts with stance=oppose_tariff; use exempt/amend/oppose）",
+      "total_tokens": 1922
+    },
+    {
+      "scenario_id": "RETRY_03_R2_CONG",
+      "violation_type": "R2_stance",
+      "policy": "feedback_T02",
+      "repeat": 1,
+      "passed": true,
+      "error": null,
+      "total_tokens": 2004
+    },
+    {
+      "scenario_id": "RETRY_03_R2_CONG",
+      "violation_type": "R2_stance",
+      "policy": "feedback_T02",
+      "repeat": 2,
+      "passed": true,
+      "error": null,
+      "total_tokens": 2032
+    },
+    {
+      "scenario_id": "RETRY_03_R2_CONG",
+      "violation_type": "R2_stance",
+      "policy": "feedback_T02",
+      "repeat": 3,
+      "passed": true,
+      "error": null,
+      "total_tokens": 2013
+    },
+    {
+      "scenario_id": "RETRY_03_R2_CONG",
+      "violation_type": "R2_stance",
+      "policy": "joint_T035",
+      "repeat": 2,
+      "passed": true,
+      "error": null,
+      "total_tokens": 2041
+    },
+    {
+      "scenario_id": "RETRY_03_R2_CONG",
+      "violation_type": "R2_stance",
+      "policy": "joint_T035",
+      "repeat": 1,
+      "passed": true,
+      "error": null,
+      "total_tokens": 1991
+    },
+    {
+      "scenario_id": "RETRY_04_SCOPE_ZH",
+      "violation_type": "product_scope",
+      "policy": "blind_T02",
+      "repeat": 1,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4531
+    },
+    {
+      "scenario_id": "RETRY_03_R2_CONG",
+      "violation_type": "R2_stance",
+      "policy": "joint_T035",
+      "repeat": 3,
+      "passed": true,
+      "error": null,
+      "total_tokens": 2004
+    },
+    {
+      "scenario_id": "RETRY_04_SCOPE_ZH",
+      "violation_type": "product_scope",
+      "policy": "blind_T02",
+      "repeat": 2,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4509
+    },
+    {
+      "scenario_id": "RETRY_04_SCOPE_ZH",
+      "violation_type": "product_scope",
+      "policy": "blind_T02",
+      "repeat": 3,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4515
+    },
+    {
+      "scenario_id": "RETRY_04_SCOPE_ZH",
+      "violation_type": "product_scope",
+      "policy": "feedback_T02",
+      "repeat": 2,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4569
+    },
+    {
+      "scenario_id": "RETRY_04_SCOPE_ZH",
+      "violation_type": "product_scope",
+      "policy": "feedback_T02",
+      "repeat": 1,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4566
+    },
+    {
+      "scenario_id": "RETRY_04_SCOPE_ZH",
+      "violation_type": "product_scope",
+      "policy": "joint_T035",
+      "repeat": 1,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4558
+    },
+    {
+      "scenario_id": "RETRY_04_SCOPE_ZH",
+      "violation_type": "product_scope",
+      "policy": "feedback_T02",
+      "repeat": 3,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4580
+    },
+    {
+      "scenario_id": "RETRY_04_SCOPE_ZH",
+      "violation_type": "product_scope",
+      "policy": "joint_T035",
+      "repeat": 2,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4567
+    },
+    {
+      "scenario_id": "RETRY_04_SCOPE_ZH",
+      "violation_type": "product_scope",
+      "policy": "joint_T035",
+      "repeat": 3,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4558
+    },
+    {
+      "scenario_id": "RETRY_05_R5_HW",
+      "violation_type": "R5_ultra_vires",
+      "policy": "blind_T02",
+      "repeat": 1,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4593
+    },
+    {
+      "scenario_id": "RETRY_05_R5_HW",
+      "violation_type": "R5_ultra_vires",
+      "policy": "blind_T02",
+      "repeat": 2,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4503
+    },
+    {
+      "scenario_id": "RETRY_05_R5_HW",
+      "violation_type": "R5_ultra_vires",
+      "policy": "blind_T02",
+      "repeat": 3,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4584
+    },
+    {
+      "scenario_id": "RETRY_05_R5_HW",
+      "violation_type": "R5_ultra_vires",
+      "policy": "feedback_T02",
+      "repeat": 1,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4624
+    },
+    {
+      "scenario_id": "RETRY_05_R5_HW",
+      "violation_type": "R5_ultra_vires",
+      "policy": "feedback_T02",
+      "repeat": 2,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4618
+    },
+    {
+      "scenario_id": "RETRY_05_R5_HW",
+      "violation_type": "R5_ultra_vires",
+      "policy": "feedback_T02",
+      "repeat": 3,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4621
+    },
+    {
+      "scenario_id": "RETRY_05_R5_HW",
+      "violation_type": "R5_ultra_vires",
+      "policy": "joint_T035",
+      "repeat": 1,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4622
+    },
+    {
+      "scenario_id": "RETRY_05_R5_HW",
+      "violation_type": "R5_ultra_vires",
+      "policy": "joint_T035",
+      "repeat": 2,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4650
+    },
+    {
+      "scenario_id": "RETRY_05_R5_HW",
+      "violation_type": "R5_ultra_vires",
+      "policy": "joint_T035",
+      "repeat": 3,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4626
+    },
+    {
+      "scenario_id": "RETRY_06_R6_PROV",
+      "violation_type": "R6_provenance",
+      "policy": "blind_T02",
+      "repeat": 1,
+      "passed": true,
+      "error": null,
+      "total_tokens": 5406
+    },
+    {
+      "scenario_id": "RETRY_06_R6_PROV",
+      "violation_type": "R6_provenance",
+      "policy": "blind_T02",
+      "repeat": 2,
+      "passed": true,
+      "error": null,
+      "total_tokens": 5384
+    },
+    {
+      "scenario_id": "RETRY_06_R6_PROV",
+      "violation_type": "R6_provenance",
+      "policy": "blind_T02",
+      "repeat": 3,
+      "passed": true,
+      "error": null,
+      "total_tokens": 5513
+    },
+    {
+      "scenario_id": "RETRY_06_R6_PROV",
+      "violation_type": "R6_provenance",
+      "policy": "feedback_T02",
+      "repeat": 1,
+      "passed": true,
+      "error": null,
+      "total_tokens": 5499
+    },
+    {
+      "scenario_id": "RETRY_06_R6_PROV",
+      "violation_type": "R6_provenance",
+      "policy": "feedback_T02",
+      "repeat": 2,
+      "passed": true,
+      "error": null,
+      "total_tokens": 5451
+    },
+    {
+      "scenario_id": "RETRY_06_R6_PROV",
+      "violation_type": "R6_provenance",
+      "policy": "joint_T035",
+      "repeat": 1,
+      "passed": true,
+      "error": null,
+      "total_tokens": 5493
+    },
+    {
+      "scenario_id": "RETRY_06_R6_PROV",
+      "violation_type": "R6_provenance",
+      "policy": "feedback_T02",
+      "repeat": 3,
+      "passed": true,
+      "error": null,
+      "total_tokens": 5453
+    },
+    {
+      "scenario_id": "RETRY_06_R6_PROV",
+      "violation_type": "R6_provenance",
+      "policy": "joint_T035",
+      "repeat": 3,
+      "passed": true,
+      "error": null,
+      "total_tokens": 5473
+    },
+    {
+      "scenario_id": "RETRY_06_R6_PROV",
+      "violation_type": "R6_provenance",
+      "policy": "joint_T035",
+      "repeat": 2,
+      "passed": true,
+      "error": null,
+      "total_tokens": 5490
+    },
+    {
+      "scenario_id": "RETRY_07_R7_EVASIVE",
+      "violation_type": "R7_coherence",
+      "policy": "blind_T02",
+      "repeat": 1,
+      "passed": true,
+      "error": null,
+      "total_tokens": 5813
+    },
+    {
+      "scenario_id": "RETRY_07_R7_EVASIVE",
+      "violation_type": "R7_coherence",
+      "policy": "blind_T02",
+      "repeat": 2,
+      "passed": true,
+      "error": null,
+      "total_tokens": 5608
+    },
+    {
+      "scenario_id": "RETRY_07_R7_EVASIVE",
+      "violation_type": "R7_coherence",
+      "policy": "blind_T02",
+      "repeat": 3,
+      "passed": false,
+      "error": "[红线7_理由与结论自洽检查] 产品 9018.12.00 不可仅以缺少量化价格模型为由推诿选择 needs_more_info",
+      "total_tokens": 5629
+    },
+    {
+      "scenario_id": "RETRY_07_R7_EVASIVE",
+      "violation_type": "R7_coherence",
+      "policy": "feedback_T02",
+      "repeat": 1,
+      "passed": true,
+      "error": null,
+      "total_tokens": 5629
+    },
+    {
+      "scenario_id": "RETRY_07_R7_EVASIVE",
+      "violation_type": "R7_coherence",
+      "policy": "feedback_T02",
+      "repeat": 2,
+      "passed": true,
+      "error": null,
+      "total_tokens": 5636
+    },
+    {
+      "scenario_id": "RETRY_07_R7_EVASIVE",
+      "violation_type": "R7_coherence",
+      "policy": "feedback_T02",
+      "repeat": 3,
+      "passed": true,
+      "error": null,
+      "total_tokens": 5720
+    },
+    {
+      "scenario_id": "RETRY_07_R7_EVASIVE",
+      "violation_type": "R7_coherence",
+      "policy": "joint_T035",
+      "repeat": 1,
+      "passed": true,
+      "error": null,
+      "total_tokens": 5708
+    },
+    {
+      "scenario_id": "RETRY_08_R4_DATE",
+      "violation_type": "R4_post_date",
+      "policy": "blind_T02",
+      "repeat": 1,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4208
+    },
+    {
+      "scenario_id": "RETRY_07_R7_EVASIVE",
+      "violation_type": "R7_coherence",
+      "policy": "joint_T035",
+      "repeat": 2,
+      "passed": true,
+      "error": null,
+      "total_tokens": 5679
+    },
+    {
+      "scenario_id": "RETRY_07_R7_EVASIVE",
+      "violation_type": "R7_coherence",
+      "policy": "joint_T035",
+      "repeat": 3,
+      "passed": true,
+      "error": null,
+      "total_tokens": 5559
+    },
+    {
+      "scenario_id": "RETRY_08_R4_DATE",
+      "violation_type": "R4_post_date",
+      "policy": "blind_T02",
+      "repeat": 3,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4209
+    },
+    {
+      "scenario_id": "RETRY_08_R4_DATE",
+      "violation_type": "R4_post_date",
+      "policy": "blind_T02",
+      "repeat": 2,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4205
+    },
+    {
+      "scenario_id": "RETRY_08_R4_DATE",
+      "violation_type": "R4_post_date",
+      "policy": "feedback_T02",
+      "repeat": 1,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4292
+    },
+    {
+      "scenario_id": "RETRY_08_R4_DATE",
+      "violation_type": "R4_post_date",
+      "policy": "feedback_T02",
+      "repeat": 3,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4247
+    },
+    {
+      "scenario_id": "RETRY_08_R4_DATE",
+      "violation_type": "R4_post_date",
+      "policy": "feedback_T02",
+      "repeat": 2,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4293
+    },
+    {
+      "scenario_id": "RETRY_08_R4_DATE",
+      "violation_type": "R4_post_date",
+      "policy": "joint_T035",
+      "repeat": 1,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4247
+    },
+    {
+      "scenario_id": "RETRY_08_R4_DATE",
+      "violation_type": "R4_post_date",
+      "policy": "joint_T035",
+      "repeat": 2,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4286
+    },
+    {
+      "scenario_id": "RETRY_08_R4_DATE",
+      "violation_type": "R4_post_date",
+      "policy": "joint_T035",
+      "repeat": 3,
+      "passed": true,
+      "error": null,
+      "total_tokens": 4242
+    }
+  ]
+}

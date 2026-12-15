@@ -17,7 +17,7 @@ from pydantic import BaseModel
 
 from .case_data import load_case, initial_state, actor_packet, CATALOG_PATH
 from .cabinet import build_actor_drawer_view
-from .config import load_config, save_env_config, ConfigError, ModelConfig
+from .config import load_config, save_env_config, ConfigError, ModelConfig, diagnose_config_error
 from .engine import (
     GenericSimulationSession,
     compare_paired_runs,
@@ -61,6 +61,7 @@ class V2ForkRequest(BaseModel):
 
 class V2CustomCaseRequest(BaseModel):
     title: str
+    language: str = 'zh'
     tool_id: str = 'tariff_301'
     cutoff_date: str
     simulation_mode: str = 'teaching_simulation'
@@ -159,10 +160,14 @@ class WebService:
             if any(not r['saved'] for r in self.runs.values()): fail('请先保存并结束当前现场推演，再开始新推演', 409)
             try:
                 config = load_config(self.config_file)
-                config = replace(config, model=self.model or config.model or 'deepseek-flash')
-                if not config.ready: fail('模型尚未配置。仍可使用已有记录回放。')
+                config = replace(config, model=self._resolve_model_name(config))
+                if not config.ready:
+                    fail(f'{diagnose_config_error(config)}。仍可使用已有记录回放。')
                 session = WorkflowSession(config, client=self.client, output_root=self.output_root)
-            except (ConfigError, OSError, ValueError): fail('模型配置或运行目录不可用，请检查启动设置。')
+            except ConfigError as err:
+                fail(f'{err}。仍可使用已有记录回放。')
+            except (OSError, ValueError):
+                fail('模型配置或运行目录不可用，请检查启动设置。')
             self.runs[session.run_id] = {'session': session, 'state': session.state, 'busy': False, 'error': None,
                                          'current': None, 'pause_requested': False, 'saved': False, 'events': []}
             return {'run_id': session.run_id}
@@ -231,31 +236,49 @@ class WebService:
             del self.runs[name]
             return {'status': 'discarded', 'run_id': name}
 
+    def _resolve_model_name(self, cfg: ModelConfig) -> str:
+        if self.model:
+            return self.model
+        if cfg.model:
+            return cfg.model
+        if cfg.provider in ('', 'deepseek'):
+            return 'deepseek-flash'
+        return ''
+
     def _v2_soft_config(self) -> ModelConfig:
         try:
             cfg = load_config(self.config_file)
-            return replace(cfg, model=self.model or cfg.model or 'deepseek-flash')
+            return replace(cfg, model=self._resolve_model_name(cfg))
         except ConfigError:
             return ModelConfig('', self.model or 'deepseek-flash', 'https://api.deepseek.com', '未配置')
 
     def _v2_config(self):
         try:
             config = load_config(self.config_file)
-            chosen_model = self.model or config.model or 'deepseek-flash'
-            config = replace(config, model=chosen_model)
+            config = replace(config, model=self._resolve_model_name(config))
         except ConfigError as err:
             fail(f'{err}。请点击右上角「配置模型」设置接口地址与密钥。', 400)
         if not config.ready:
-            fail('尚未配置模型 API 密钥。请点击右上角「配置模型」填写后重试。', 400)
+            fail(f'{diagnose_config_error(config)}。请点击右上角「配置模型」填写后重试。', 400)
         return config
 
     def v2_get_model_config(self) -> dict:
-        cfg = self._v2_soft_config()
+        config_error = ''
+        try:
+            cfg = load_config(self.config_file)
+            cfg = replace(cfg, model=self._resolve_model_name(cfg))
+            if not cfg.ready and (cfg.api_key or cfg.provider):
+                config_error = diagnose_config_error(cfg)
+        except ConfigError as err:
+            config_error = str(err)
+            cfg = ModelConfig('', self.model or 'deepseek-flash', 'https://api.deepseek.com', '未配置')
         return {
             'ready': cfg.ready,
             'model': cfg.model,
             'base_url': cfg.base_url,
             'key_configured': bool(cfg.api_key),
+            'provider': cfg.provider,
+            'error': config_error,
         }
 
     def v2_save_model_config(self, api_key: str, model: str, base_url: str) -> dict:

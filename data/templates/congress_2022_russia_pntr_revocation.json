@@ -77,7 +77,7 @@
       "category": "teaching_setting",
       "owner": "congress_ways_finance",
       "label": "国会筹款与财政委员会跨党派提案团体设定",
-      "text": "国会两院两党高度一致推动以压倒性票数取消俄白PNTR，同时在法案中赋予总统后续调升税率与条件恢复的授权，并附带延长全球马格尼茨基人权问责授权。"
+      "text": "国会两院两党筹款与财政委员会议员正在审议取消俄白PNTR的立法草案，权衡剥夺最惠国待遇、赋予总统关税调整授权与控制国内民生投入品通胀之间的平衡。"
     },
     {
       "id": "RUSSIA_PNTR_SETTING",
@@ -225,13 +225,13 @@
       "stage": "02_evaluate",
       "actor_id": "congress_ways_finance",
       "skill_code": "legislative_action",
-      "label": "国会两院审议完善总统加税授权条款并高票表决"
+      "label": "国会两院审议修正条款并进行模拟立法表决"
     },
     {
       "stage": "03_decide",
       "actor_id": "white_house_ustr",
       "skill_code": "final_decision",
-      "label": "总统签署法案正式终止俄白正常贸易关系"
+      "label": "行政部门作出模拟立法最终裁决"
     },
     {
       "stage": "04_adjust",
@@ -243,7 +243,7 @@
       "stage": "04_adjust",
       "actor_id": "white_house_ustr",
       "skill_code": "post_adjustment",
-      "label": "白宫行使法定授权对俄钢铝胶合板加码并维持化肥免税例外"
+      "label": "行政部门审议豁免申请并作出模拟事后调整"
     }
   ],
   "branch_after_index": 3,
@@ -253,8 +253,8 @@
   ],
   "conditions": {
     "baseline": {
-      "label": "基线实验：全面取消PNTR转入第二栏 + 授权总统分品类加码与保留化肥稳定",
-      "committee_instruction": "快速立法取消俄白最惠国待遇并授权行政部门差异化提税，同时注意维持第二栏下原本零税率的化肥等民生必需品稳定。",
+      "label": "基线实验：标准立法审议与外方外交抗议",
+      "committee_instruction": "逐项权衡取消最惠国待遇的外交安全目标、国内本土产业诉求与农业化肥及工业投入品通胀风险，按现实决策原则给出明确模拟裁决。",
       "foreign_instruction": "俄罗斯政府发表声明谴责违背WTO规则，暂未全面切断全球化肥出口。"
     },
     "russia_fertilizer_export_ban": {

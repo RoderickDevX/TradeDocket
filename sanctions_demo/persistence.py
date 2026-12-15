@@ -25,7 +25,7 @@ from langgraph.checkpoint.base import (
 from langgraph.checkpoint.serde.base import SerializerProtocol
 from langchain_core.runnables import RunnableConfig
 
-from .cabinet import RUNTIME_DRAWER_NAMES
+from .cabinet import RUNTIME_DRAWER_NAMES, validate_strict_cutoff_text
 
 
 def now_iso() -> str:
@@ -458,6 +458,7 @@ def fork_run_from_branch(
     child_state['run_id'] = child_run_id
     child_state['condition'] = new_condition
     child_state['custom_variable_note'] = (custom_variable_note or '').strip()
+    validate_strict_cutoff_text(case, child_state['custom_variable_note'], loc='custom_variable_note')
     child_state['parent_run_id'] = root_parent_id
     child_state['branch_point_sha256'] = branch_sha
     child_state['locked'] = False

@@ -18,10 +18,10 @@
   let currentLang = detectInitialLang();
 
   const EN_DICT = {
-    pageTitleHome: 'TradeWarSim · Multi-Agent Trade-Conflict Sandbox',
-    pageTitleStage: 'Simulation Stage · TradeWarSim',
-    brandTitle: 'TradeWarSim',
-    heroTitle: 'Auditable Multi-Agent Trade-Conflict Simulation & Policy Sandbox',
+    pageTitleHome: 'TradeDocket · Institutional Trade Policy Workbench',
+    pageTitleStage: 'Simulation Stage · TradeDocket',
+    brandTitle: 'TradeDocket',
+    heroTitle: 'Open-Source Multi-Agent Workbench for Institutional Trade Policy Simulation',
     settings: 'Settings',
     help: 'Guide',
     tabLibrary: 'Case Library',
@@ -82,7 +82,7 @@
     delRunTitle: 'Delete Saved Run',
     delRunKeep: 'Keep Run',
     delRunConfirm: 'Permanently Delete',
-    helpTitle: 'TradeWarSim Quick Guide',
+    helpTitle: 'TradeDocket Quick Guide',
     helpH1: '1. Three Switchable Statutory Tracks',
     helpP1: 'One configuration-driven engine executes Administrative Tariffs (public hearings), Export Controls / Entity List (confidential ERC review + post-enactment licensing), and Congressional Sanctions Bills (committee markup + signature/veto).',
     helpH2: '2. 6-Drawer RBAC Isolation & 7 Deterministic Guardrails',
@@ -248,7 +248,7 @@
         conditional_license: '附条件许可', pass_and_sign: '通过并签署生效', amend_exemptions: '修改豁免条款', veto_or_stall: '搁置或否决',
       },
       en: {
-        retain: 'Retain (+25%)', delete: 'Remove (0%)', conditional_exempt: 'Cond. Exempt', defer: 'Defer',
+        retain: 'Retain', delete: 'Remove', conditional_exempt: 'Cond. Exempt', defer: 'Defer',
         needs_more_info: 'Needs Info', list_entity: 'List Entity', reject_listing: 'Reject Listing',
         conditional_license: 'Cond. License', pass_and_sign: 'Pass & Sign', amend_exemptions: 'Amend Carve-Out', veto_or_stall: 'Veto / Stall',
       },

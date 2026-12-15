@@ -1,0 +1,143 @@
+{
+  "generated_at": "2026-12-13T12:47:41.416963",
+  "model": "deepseek-flash",
+  "summary": {
+    "section301_2018_en_demo": {
+      "total_replicates": 5,
+      "completed_AA_replicates": 5,
+      "all_sha256_verified": true,
+      "natural_D_final_counts": "0/25",
+      "natural_D_final_mean": 0.0,
+      "natural_D_final_range": [
+        0.0,
+        0.0
+      ],
+      "natural_D_any_counts": "1/25",
+      "natural_D_any_mean": 0.04,
+      "natural_D_any_range": [
+        0.0,
+        0.2
+      ],
+      "interventions": {
+        "domestic_cost_focus": {
+          "completed_replicates": 5,
+          "all_sha256_verified": true,
+          "D_final_counts": "1/25",
+          "D_final_mean": 0.04,
+          "D_final_range": [
+            0.0,
+            0.2
+          ],
+          "D_any_counts": "3/25",
+          "D_any_mean": 0.12,
+          "D_any_range": [
+            0.0,
+            0.2
+          ]
+        },
+        "foreign_retaliation": {
+          "completed_replicates": 5,
+          "all_sha256_verified": true,
+          "D_final_counts": "1/25",
+          "D_final_mean": 0.04,
+          "D_final_range": [
+            0.0,
+            0.2
+          ],
+          "D_any_counts": "1/25",
+          "D_any_mean": 0.04,
+          "D_any_range": [
+            0.0,
+            0.2
+          ]
+        }
+      }
+    },
+    "entity_list_huawei_2019_en_demo": {
+      "total_replicates": 5,
+      "completed_AA_replicates": 5,
+      "all_sha256_verified": true,
+      "natural_D_final_counts": "3/20",
+      "natural_D_final_mean": 0.15,
+      "natural_D_final_range": [
+        0.0,
+        0.5
+      ],
+      "natural_D_any_counts": "3/20",
+      "natural_D_any_mean": 0.15,
+      "natural_D_any_range": [
+        0.0,
+        0.5
+      ],
+      "interventions": {
+        "domestic_cost_focus": {
+          "completed_replicates": 5,
+          "all_sha256_verified": true,
+          "D_final_counts": "5/20",
+          "D_final_mean": 0.25,
+          "D_final_range": [
+            0.25,
+            0.25
+          ],
+          "D_any_counts": "5/20",
+          "D_any_mean": 0.25,
+          "D_any_range": [
+            0.25,
+            0.25
+          ]
+        },
+        "foreign_retaliation": {
+          "completed_replicates": 5,
+          "all_sha256_verified": true,
+          "D_final_counts": "5/20",
+          "D_final_mean": 0.25,
+          "D_final_range": [
+            0.0,
+            0.5
+          ],
+          "D_any_counts": "5/20",
+          "D_any_mean": 0.25,
+          "D_any_range": [
+            0.0,
+            0.5
+          ]
+        }
+      }
+    },
+    "congress_uranium_2024_en_demo": {
+      "total_replicates": 5,
+      "completed_AA_replicates": 5,
+      "all_sha256_verified": true,
+      "natural_D_final_counts": "2/10",
+      "natural_D_final_mean": 0.2,
+      "natural_D_final_range": [
+        0.0,
+        0.5
+      ],
+      "natural_D_any_counts": "2/10",
+      "natural_D_any_mean": 0.2,
+      "natural_D_any_range": [
+        0.0,
+        0.5
+      ],
+      "interventions": {
+        "grid_reliability_focus": {
+          "completed_replicates": 5,
+          "all_sha256_verified": true,
+          "D_final_counts": "5/10",
+          "D_final_mean": 0.5,
+          "D_final_range": [
+            0.0,
+            1.0
+          ],
+          "D_any_counts": "5/10",
+          "D_any_mean": 0.5,
+          "D_any_range": [
+            0.0,
+            1.0
+          ]
+        }
+      }
+    }
+  }
+}

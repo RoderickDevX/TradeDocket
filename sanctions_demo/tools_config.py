@@ -247,9 +247,9 @@ def validate_skill_card_usage(tool_id: str, actor: dict, skill_code: str, stage:
         raise ValueError(f"技能卡 {skill_code} 不允许在阶段 {stage} 使用")
     if card.only_tools and tool_id not in card.only_tools:
         raise ValueError(f"技能卡 {skill_code} 仅适用于工具 {card.only_tools}，当前工具为 {tool_id}")
-    if tool_id == 'entity_list' and stage == '02_evaluate' and skill_code == 'submit_comment':
-        # 实体清单无事前公开征集听证
-        raise ValueError('实体清单在 02 评估与权衡阶段无事前公开听证，不能使用 submit_comment')
+    if not profile.public_hearing_in_eval and stage == '02_evaluate' and card.target_drawer == '02_public_record':
+        # 实体清单等保密审查工具在 02 评估与权衡阶段无事前公开听证或公开记录质询
+        raise ValueError(f'{tool_id} 在 02 评估与权衡阶段为内部保密审查，无事前公开听证，不能使用 {skill_code}')
     if card.policy_update_authority and not actor.get('policy_update_authority', False):
         raise ValueError(f"角色 {actor.get('id')} 不具备最终拍板权，禁止执行 {skill_code}")
     if 'allowed_skills' in actor and skill_code not in actor['allowed_skills']:

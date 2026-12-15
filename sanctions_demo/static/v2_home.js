@@ -21,6 +21,9 @@ let publicDemoReadonly = false;
 let wizProducts = [];
 let wizFacts = [];
 let wizActors = [];
+let wizardInitialized = false;
+let currentWizardStep = 1;
+let wizDirty = { condA: false, condB: false };
 
 async function api(path, options = {}) {
   const res = await fetch(path, {
@@ -65,6 +68,7 @@ function switchTab(name) {
 }
 
 function switchWizardStep(stepNum) {
+  currentWizardStep = stepNum;
   document.querySelectorAll('.wiz-step-pill').forEach(b => b.classList.toggle('active', Number(b.dataset.wstep) === stepNum));
   document.querySelectorAll('.wiz-pane').forEach(p => { p.hidden = Number(p.dataset.wpane) !== stepNum; });
   if (stepNum === 4) renderWizardSummary();
@@ -433,7 +437,7 @@ function renderWizardActors() {
           <select data-afield="camp" data-idx="${i}">
             <option value="interest_group" ${a.camp === 'interest_group' ? 'selected' : ''}>${isEn() ? 'Interest Group (Firm / Assoc.)' : '利益集团（企业/行业协会）'}</option>
             <option value="congress" ${a.camp === 'congress' ? 'selected' : ''}>${isEn() ? 'Congress (Legislative Caucus)' : '国会两院（议员团体）'}</option>
-            <option value="gov_decision" ${a.camp === 'gov_decision' && a.sub_role === 'review_committee' ? 'selected' : ''}>${isEn() ? 'Review Committee (Advisory)' : '政府审查机构（提问与建议）'}</option>
+            <option value="gov_decision" ${a.camp === 'gov_decision' && a.sub_role !== 'final_authority' ? 'selected' : ''}>${isEn() ? 'Review Committee (Advisory)' : '政府审查机构（提问与建议）'}</option>
             <option value="gov_final" ${a.camp === 'gov_decision' && a.sub_role === 'final_authority' ? 'selected' : ''}>${isEn() ? 'Executive Final Authority' : '政府最终拍板端（唯一改清单权）'}</option>
             <option value="target_gov" ${a.camp === 'target_gov' ? 'selected' : ''}>${isEn() ? 'Target Government' : '目标国政府（应对与反制）'}</option>
           </select>
@@ -457,55 +461,175 @@ function renderWizardActors() {
 function renderWizardSummary() {
   const title = $('#w-title').value.trim() || (isEn() ? '(Untitled Case)' : '（未填写名称）');
   const tool = toolName($('#w-tool').value);
+  const cutoff = $('#w-cutoff').value || (isEn() ? 'Not set' : '未填写');
+  const condA = $('#w-cond-a').value.trim() || (isEn() ? 'Default' : '使用默认');
+  const condB = $('#w-cond-b').value.trim() || (isEn() ? 'Default' : '使用默认');
   $('#w-summary-box').innerHTML = isEn()
     ? `
       <strong>Case Configuration Summary:</strong><br>
-      • Title: ${esc(title)} (${esc(tool)}, cutoff ${esc($('#w-cutoff').value)})<br>
-      • Target Items: ${wizProducts.map(p => esc(p.label || 'Unnamed')).join(', ')}<br>
+      • Title: ${esc(title)} (${esc(tool)}, cutoff ${esc(cutoff)})<br>
+      • Target Items: ${wizProducts.map(p => esc((p.label || '').trim() || 'Unnamed')).join(', ')}<br>
       • Official Facts: ${wizFacts.length} | Stakeholders: ${wizActors.length}<br>
-      • Paired Branches: A (${esc($('#w-cond-a').value)}) vs. B (${esc($('#w-cond-b').value)})
+      • Paired Branches: A (${esc(condA)}) vs. B (${esc(condB)})
     `
     : `
       <strong>即将创建的推演案例概览：</strong><br>
-      • 案例名称：${esc(title)}（${esc(tool)}，截点 ${esc($('#w-cutoff').value)}）<br>
-      • 标的物：${wizProducts.map(p => esc(p.label || '未命名')).join('、')}<br>
+      • 案例名称：${esc(title)}（${esc(tool)}，截点 ${esc(cutoff)}）<br>
+      • 标的物：${wizProducts.map(p => esc((p.label || '').trim() || '未命名')).join('、')}<br>
       • 公开事实卡片：${wizFacts.length} 条 ｜ 上场角色：${wizActors.length} 位<br>
-      • 对照路线：A（${esc($('#w-cond-a').value)}） vs B（${esc($('#w-cond-b').value)}）
+      • 对照路线：A（${esc(condA)}） vs B（${esc(condB)}）
     `;
 }
 
-function initDefaultWizard() {
-  const cutoff = $('#w-cutoff').value || '2026-12-01';
-  if (isEn()) {
-    $('#w-cond-a').value = 'Baseline: Bilateral consultation & standard review';
-    $('#w-cond-b').value = 'Counterfactual: Targeted retaliation + heightened domestic cost weight';
-    wizProducts = [{ label: 'Sample Strategic Product', hts: '8507.60.00', origin: 'Target Country', proposed_additional_rate_pct: 25 }];
-    wizFacts = [{ label: 'Proposed Trade Action Notice', public_date: cutoff, text: 'The trade authority proposes a 25% tariff on the listed strategic product and solicits comments on policy effectiveness and domestic supply-chain costs.' }];
-    wizActors = [
-      { label: 'Domestic Manufacturers Coalition', camp: 'interest_group', stance: 'support_protection', background: 'Represents domestic producers advocating protective tariffs against low-cost imports.' },
-      { label: 'Downstream Importers & Retail Assoc.', camp: 'interest_group', stance: 'oppose_tariff', background: 'Depends on cross-border supply chains and warns of short-term domestic consumer price increases.' },
-      { label: 'Agricultural Export Council', camp: 'interest_group', stance: 'oppose_tariff', background: 'Relies heavily on target-country export markets and fears reciprocal agricultural retaliation.' },
-      { label: 'Interagency Review Committee', camp: 'gov_decision', sub_role: 'review_committee', stance: 'neutral_review', background: '' },
-      { label: 'Executive Final Authority (USTR)', camp: 'gov_decision', sub_role: 'final_authority', stance: 'neutral_review', background: '' },
-      { label: 'Target Government', camp: 'target_gov', stance: 'counter_and_consult', background: 'Challenges unilateral tariffs while weighing bilateral consultation against targeted retaliation.' },
-    ];
-  } else {
-    $('#w-cond-a').value = '基线：对方以双边磋商为主，常规审查';
-    $('#w-cond-b').value = '对照：对方发出对等反制信号，强化国内成本权衡';
-    wizProducts = [{ label: '示例重点商品', hts: '8507.60.00', origin: '目标国', proposed_additional_rate_pct: 25 }];
-    wizFacts = [{ label: '拟议政策公告', public_date: cutoff, text: '主管机构拟对上述重点商品启动贸易审查或加征关税，征求各方意见并评估政策有效性及国内成本。' }];
-    wizActors = [
-      { label: '本土制造保护协会', camp: 'interest_group', stance: 'support_protection', background: '代表本土竞争厂商，主张维持或加强保护以抵御低价进口冲击。' },
-      { label: '下游进口与零售联盟', camp: 'interest_group', stance: 'oppose_tariff', background: '依赖跨境供应链与终端零售，担忧短期替代不足并推高本土企业与消费者成本。' },
-      { label: '出口市场受损协会', camp: 'interest_group', stance: 'oppose_tariff', background: '高度依赖目标国出口市场，担忧对方精准反制损害本土出口收入。' },
-      { label: '跨部门审查委员会', camp: 'gov_decision', sub_role: 'review_committee', stance: 'neutral_review', background: '' },
-      { label: '政府最终拍板机构', camp: 'gov_decision', sub_role: 'final_authority', stance: 'neutral_review', background: '' },
-      { label: '目标国政府', camp: 'target_gov', stance: 'counter_and_consult', background: '反对单边制裁，在双边磋商与对等精准反制之间权衡应对。' },
-    ];
-  }
+function getWizardDefaults(lang, cutoff) {
+  const en = lang === 'en';
+  const origin = en ? 'Target Country' : '目标国';
+  const products = {
+    default_prod_1: {
+      label: en ? 'Sample Strategic Product' : '示例重点商品',
+      hts: '8507.60.00',
+      origin,
+      proposed_additional_rate_pct: 25,
+    },
+  };
+  const facts = {
+    default_fact_1: {
+      label: en ? 'Proposed Trade Action Notice' : '拟议政策公告',
+      public_date: cutoff,
+      text: en
+        ? 'The trade authority proposes a 25% tariff on the listed strategic product and solicits comments on policy effectiveness and domestic supply-chain costs.'
+        : '主管机构拟对上述重点商品启动贸易审查或加征关税，征求各方意见并评估政策有效性及国内成本。',
+    },
+  };
+  const actors = {
+    default_actor_1: {
+      label: en ? 'Domestic Manufacturers Coalition' : '本土制造保护协会',
+      camp: 'interest_group',
+      stance: 'support_protection',
+      background: en
+        ? 'Represents domestic producers advocating protective tariffs against low-cost imports.'
+        : '代表本土竞争厂商，主张维持或加强保护以抵御低价进口冲击。',
+    },
+    default_actor_2: {
+      label: en ? 'Downstream Importers & Retail Assoc.' : '下游进口与零售联盟',
+      camp: 'interest_group',
+      stance: 'oppose_tariff',
+      background: en
+        ? 'Depends on cross-border supply chains and warns of short-term domestic consumer price increases.'
+        : '依赖跨境供应链与终端零售，担忧短期替代不足并推高本土企业与消费者成本。',
+    },
+    default_actor_3: {
+      label: en ? 'Agricultural Export Council' : '出口市场受损协会',
+      camp: 'interest_group',
+      stance: 'oppose_tariff',
+      background: en
+        ? 'Relies heavily on target-country export markets and fears reciprocal agricultural retaliation.'
+        : '高度依赖目标国出口市场，担忧对方精准反制损害本土出口收入。',
+    },
+    default_actor_4: {
+      label: en ? 'Interagency Review Committee' : '跨部门审查委员会',
+      camp: 'gov_decision',
+      sub_role: 'review_committee',
+      stance: 'neutral_review',
+      background: '',
+    },
+    default_actor_5: {
+      label: en ? 'Executive Final Authority (USTR)' : '政府最终拍板机构',
+      camp: 'gov_decision',
+      sub_role: 'final_authority',
+      stance: 'neutral_review',
+      background: '',
+    },
+    default_actor_6: {
+      label: en ? 'Target Government' : '目标国政府',
+      camp: 'target_gov',
+      stance: 'counter_and_consult',
+      background: en
+        ? 'Challenges unilateral tariffs while weighing bilateral consultation against targeted retaliation.'
+        : '反对单边制裁，在双边磋商与对等精准反制之间权衡应对。',
+    },
+  };
+  return {
+    origin,
+    condA: en ? 'Baseline: Bilateral consultation & standard review' : '基线：对方以双边磋商为主，常规审查',
+    condB: en ? 'Counterfactual: Targeted retaliation + heightened domestic cost weight' : '对照：对方发出对等反制信号，强化国内成本权衡',
+    products,
+    facts,
+    actors,
+  };
+}
+
+function renderWizardAll() {
   renderWizardProducts();
   renderWizardFacts();
   renderWizardActors();
+  switchWizardStep(currentWizardStep);
+  renderWizardSummary();
+}
+
+function initDefaultWizard() {
+  if (wizardInitialized) return;
+  const cutoff = $('#w-cutoff').value || '2026-12-01';
+  const defaults = getWizardDefaults(isEn() ? 'en' : 'zh', cutoff);
+  wizDirty = { condA: false, condB: false };
+  $('#w-cond-a').value = defaults.condA;
+  $('#w-cond-b').value = defaults.condB;
+  wizProducts = Object.entries(defaults.products).map(([key, item]) => ({
+    ...item,
+    _defaultKey: key,
+    _dirty: { label: false, hts: false, origin: false, proposed_additional_rate_pct: false },
+  }));
+  wizFacts = Object.entries(defaults.facts).map(([key, item]) => ({
+    ...item,
+    _defaultKey: key,
+    _dirty: { label: false, public_date: false, text: false },
+  }));
+  wizActors = Object.entries(defaults.actors).map(([key, item]) => ({
+    ...item,
+    _defaultKey: key,
+    _dirty: { label: false, camp: false, stance: false, background: false },
+  }));
+  wizardInitialized = true;
+  renderWizardAll();
+}
+
+function syncWizardForLanguageChange() {
+  if (!wizardInitialized) {
+    initDefaultWizard();
+    return;
+  }
+  const cutoff = $('#w-cutoff').value || '2026-12-01';
+  const defaults = getWizardDefaults(isEn() ? 'en' : 'zh', cutoff);
+  if (!wizDirty.condA) $('#w-cond-a').value = defaults.condA;
+  if (!wizDirty.condB) $('#w-cond-b').value = defaults.condB;
+
+  wizProducts.forEach(p => {
+    const tpl = p._defaultKey ? defaults.products[p._defaultKey] : null;
+    if (tpl) {
+      if (!p._dirty?.label) p.label = tpl.label;
+      if (!p._dirty?.origin) p.origin = tpl.origin;
+    } else if (p._autoOrigin) {
+      p.origin = defaults.origin;
+    }
+  });
+
+  wizFacts.forEach(f => {
+    const tpl = f._defaultKey ? defaults.facts[f._defaultKey] : null;
+    if (tpl) {
+      if (!f._dirty?.label) f.label = tpl.label;
+      if (!f._dirty?.text) f.text = tpl.text;
+    }
+  });
+
+  wizActors.forEach(a => {
+    const tpl = a._defaultKey ? defaults.actors[a._defaultKey] : null;
+    if (tpl) {
+      if (!a._dirty?.label) a.label = tpl.label;
+      if (!a._dirty?.background) a.background = tpl.background;
+    }
+  });
+
+  renderWizardAll();
 }
 
 function fillSampleCase() {
@@ -535,6 +659,7 @@ function fillSampleCase() {
     renderWizardProducts();
     renderWizardFacts();
     renderWizardActors();
+    renderWizardSummary();
     showNotice('Loaded sample EV Battery Tariff case. Edit Steps 1–4 or save to launch immediately.');
     return;
   }
@@ -563,6 +688,7 @@ function fillSampleCase() {
   renderWizardProducts();
   renderWizardFacts();
   renderWizardActors();
+  renderWizardSummary();
   showNotice('已填入示范资料，你可以直接在第 1~4 步里修改或直接保存开跑！');
 }
 
@@ -574,9 +700,27 @@ function collectWizardPayload() {
     tool_id: $('#w-tool').value,
     cutoff_date: $('#w-cutoff').value,
     simulation_mode: mode,
-    products: wizProducts,
-    facts: wizFacts,
-    actors: mode === 'strict_cutoff_eval' ? wizActors.map(actor => ({ ...actor, background: '' })) : wizActors,
+    products: wizProducts.map(p => ({
+      label: p.label,
+      hts: p.hts,
+      origin: p.origin,
+      proposed_additional_rate_pct: p.proposed_additional_rate_pct,
+    })),
+    facts: wizFacts.map(f => ({
+      label: f.label,
+      public_date: f.public_date,
+      text: f.text,
+    })),
+    actors: wizActors.map(a => {
+      const actor = {
+        label: a.label,
+        camp: a.camp,
+        stance: a.stance,
+        background: mode === 'strict_cutoff_eval' ? '' : a.background,
+      };
+      if (a.camp === 'gov_decision' && a.sub_role) actor.sub_role = a.sub_role;
+      return actor;
+    }),
     baseline_label: $('#w-cond-a').value.trim(),
     alt_label: $('#w-cond-b').value.trim(),
   };
@@ -609,11 +753,12 @@ async function refreshModelStatus() {
 
 async function boot() {
   I18N?.applyStatic();
+  initDefaultWizard();
   I18N?.onChange(() => {
+    syncWizardForLanguageChange();
     refreshModelStatus().catch(() => {}).finally(() => {
       renderCases();
       renderRuns();
-      initDefaultWizard();
     });
   });
   const [cat, runRes] = await Promise.all([
@@ -625,7 +770,6 @@ async function boot() {
   runs = runRes.runs || [];
   renderCases();
   renderRuns();
-  initDefaultWizard();
 }
 
 document.addEventListener('click', async e => {
@@ -838,20 +982,26 @@ document.addEventListener('click', async e => {
   }
 
   if (e.target.id === 'add-product-btn') {
-    wizProducts.push({ label: '', hts: '', origin: isEn() ? 'Target Country' : '目标国', proposed_additional_rate_pct: 25 });
-    renderWizardProducts(); return;
+    wizProducts.push({ label: '', hts: '', origin: isEn() ? 'Target Country' : '目标国', proposed_additional_rate_pct: 25, _autoOrigin: true });
+    renderWizardProducts();
+    renderWizardSummary();
+    return;
   }
   if (e.target.id === 'add-fact-btn') {
     wizFacts.push({ label: '', public_date: $('#w-cutoff').value || '2026-12-01', text: '' });
-    renderWizardFacts(); return;
+    renderWizardFacts();
+    renderWizardSummary();
+    return;
   }
   if (e.target.id === 'add-actor-btn') {
     wizActors.push({ label: '', camp: 'interest_group', stance: 'oppose_tariff', background: '' });
-    renderWizardActors(); return;
+    renderWizardActors();
+    renderWizardSummary();
+    return;
   }
-  if (e.target.dataset.delProd !== undefined) { wizProducts.splice(Number(e.target.dataset.delProd), 1); renderWizardProducts(); return; }
-  if (e.target.dataset.delFact !== undefined) { wizFacts.splice(Number(e.target.dataset.delFact), 1); renderWizardFacts(); return; }
-  if (e.target.dataset.delActor !== undefined) { wizActors.splice(Number(e.target.dataset.delActor), 1); renderWizardActors(); return; }
+  if (e.target.dataset.delProd !== undefined) { wizProducts.splice(Number(e.target.dataset.delProd), 1); renderWizardProducts(); renderWizardSummary(); return; }
+  if (e.target.dataset.delFact !== undefined) { wizFacts.splice(Number(e.target.dataset.delFact), 1); renderWizardFacts(); renderWizardSummary(); return; }
+  if (e.target.dataset.delActor !== undefined) { wizActors.splice(Number(e.target.dataset.delActor), 1); renderWizardActors(); renderWizardSummary(); return; }
   if (e.target.id === 'fill-sample-btn') { fillSampleCase(); return; }
 
   if (e.target.id === 'save-case-only-btn' || e.target.id === 'save-and-start-btn') {
@@ -873,44 +1023,81 @@ document.addEventListener('click', async e => {
   }
 });
 
+function syncWizardFieldFromTarget(target) {
+  if (!target) return false;
+  if (target.id === 'w-cond-a') {
+    wizDirty.condA = true;
+    renderWizardSummary();
+    return true;
+  }
+  if (target.id === 'w-cond-b') {
+    wizDirty.condB = true;
+    renderWizardSummary();
+    return true;
+  }
+  if (target.id === 'w-title' || target.id === 'w-tool' || target.id === 'w-cutoff') {
+    renderWizardSummary();
+    return true;
+  }
+  if (target.id === 'w-mode') {
+    renderWizardActors();
+    renderWizardSummary();
+    return true;
+  }
+  const idx = Number(target.dataset.idx);
+  if (target.dataset.pfield && wizProducts[idx]) {
+    const field = target.dataset.pfield;
+    wizProducts[idx][field] = target.value;
+    if (wizProducts[idx]._dirty) wizProducts[idx]._dirty[field] = true;
+    renderWizardSummary();
+    return true;
+  }
+  if (target.dataset.ffield && wizFacts[idx]) {
+    const field = target.dataset.ffield;
+    wizFacts[idx][field] = target.value;
+    if (wizFacts[idx]._dirty) wizFacts[idx]._dirty[field] = true;
+    return true;
+  }
+  if (target.dataset.afield && wizActors[idx]) {
+    const field = target.dataset.afield;
+    if (field === 'camp') {
+      if (target.value === 'gov_final') {
+        wizActors[idx].camp = 'gov_decision';
+        wizActors[idx].sub_role = 'final_authority';
+      } else if (target.value === 'gov_decision') {
+        wizActors[idx].camp = 'gov_decision';
+        wizActors[idx].sub_role = 'review_committee';
+      } else {
+        wizActors[idx].camp = target.value;
+        delete wizActors[idx].sub_role;
+      }
+    } else {
+      wizActors[idx][field] = target.value;
+    }
+    if (wizActors[idx]._dirty) wizActors[idx]._dirty[field] = true;
+    return true;
+  }
+  return false;
+}
+
 document.addEventListener('input', e => {
   if (e.target.id === 'case-search-input') {
     caseSearchQuery = e.target.value || '';
     renderCases();
     return;
   }
-  const idx = Number(e.target.dataset.idx);
-  if (e.target.dataset.pfield) {
-    wizProducts[idx][e.target.dataset.pfield] = e.target.value;
-  } else if (e.target.dataset.ffield) {
-    wizFacts[idx][e.target.dataset.ffield] = e.target.value;
-  } else if (e.target.dataset.afield) {
-    const field = e.target.dataset.afield;
-    if (field === 'camp') {
-      if (e.target.value === 'gov_final') {
-        wizActors[idx].camp = 'gov_decision';
-        wizActors[idx].sub_role = 'final_authority';
-      } else if (e.target.value === 'gov_decision') {
-        wizActors[idx].camp = 'gov_decision';
-        wizActors[idx].sub_role = 'review_committee';
-      } else {
-        wizActors[idx].camp = e.target.value;
-        delete wizActors[idx].sub_role;
-      }
-    } else {
-      wizActors[idx][field] = e.target.value;
-    }
-  }
+  syncWizardFieldFromTarget(e.target);
 });
 
 document.addEventListener('change', e => {
-  if (e.target.id === 'w-mode') renderWizardActors();
   if (e.target.name === 'var-choice') {
     document.querySelectorAll('.var-option').forEach(lbl => {
       lbl.classList.toggle('selected', lbl.querySelector('input')?.checked);
     });
     $('#var-custom-box').hidden = e.target.value !== '__custom__';
+    return;
   }
+  syncWizardFieldFromTarget(e.target);
 });
 
 document.addEventListener('keydown', e => {

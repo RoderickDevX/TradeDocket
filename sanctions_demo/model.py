@@ -3,7 +3,7 @@ import json
 import ssl
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, build_opener, HTTPSHandler, HTTPRedirectHandler
-from .config import ModelConfig
+from .config import ModelConfig, diagnose_config_error
 
 
 class ModelError(RuntimeError):
@@ -28,11 +28,13 @@ class DeepSeekClient:
         self.opener = build_opener(HTTPSHandler(context=context), NoRedirect())
 
     def _request(self, endpoint, payload=None):
-        if not self.config.ready:
-            raise ModelError('模型或访问凭据尚未配置')
-        request = Request(self.config.base_url + endpoint,
+        config_error = diagnose_config_error(self.config)
+        if config_error:
+            raise ModelError(config_error)
+        base_url = self.config.base_url.strip().rstrip('/')
+        request = Request(base_url + endpoint,
                           data=None if payload is None else json.dumps(payload, ensure_ascii=False).encode(),
-                          headers={'Authorization': 'Bearer ' + self.config.api_key,
+                          headers={'Authorization': 'Bearer ' + self.config.api_key.strip(),
                                    'Content-Type': 'application/json', 'Accept': 'application/json'},
                           method='GET' if payload is None else 'POST')
         try:

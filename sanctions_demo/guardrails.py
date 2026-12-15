@@ -3,7 +3,7 @@ from datetime import date, datetime
 import re
 from typing import Callable
 
-from .cabinet import find_post_cutoff_dates
+from .cabinet import DEFAULT_SECTION301_SPOILER_PHRASES, find_post_cutoff_dates
 
 
 class GuardrailViolation(ValueError):
@@ -23,15 +23,8 @@ _CN_HARM_PATTERNS = (
     re.compile(r'hurt(?:s|ing)?\s+Chinese\s+(?:small\s+businesses|consumers|households)', re.IGNORECASE),
 )
 
-# 红线 4：默认未来剧透关键词表（2018 301 案例 6月15日/7月6日等）
-DEFAULT_SPOILER_PHRASES = (
-    '6月15日', '6月20日', '7月6日',
-    '2018-06-15', '2018-06-20', '2018-07-06',
-    '340亿美元', '160亿美元', '首批生效清单',
-    '最终从清单剔除', '最终保留进入首批', '历史最终结局',
-    'June 15', 'June 20', 'July 6', '$34 billion', '$16 billion',
-    'List 1 took effect', 'removed from List 1', 'Phase One deal',
-)
+# 红线 4：默认未来剧透关键词表（2018 301 案例 6月15日/7月6日等，与 cabinet 共享定义）
+DEFAULT_SPOILER_PHRASES = DEFAULT_SECTION301_SPOILER_PHRASES
 
 # 红线 5：非拍板角色越权宣布模式（排除同子句内的否定/禁止性免责声明）
 _CLAUSE_BOUNDARY_RE = re.compile(r'[，。；：、！？.;:!?\n]')
@@ -240,13 +233,19 @@ def check_redline_2_stance_consistency(actor: dict, output: dict, text: str) -> 
     if stance == 'support_protection':
         for req in output.get('product_requests', []):
             if req.get('request') in ('delete', 'oppose') and req.get('hts') in actor.get('product_scope', []):
-                raise GuardrailViolation('红线2_角色立场不一致', '保护派角色不能申请删除或反对本方受保护税目/物项')
+                raise GuardrailViolation(
+                    '红线2_角色立场不一致',
+                    f'保护派角色不能申请删除或反对本方受保护税目/物项（{req.get("hts")}: request={req.get("request")} conflicts with stance=support_protection）',
+                )
         if any(_contains_unnegated_phrase(text, k) for k in ('应当取消全部关税', '全面放弃保护', '反对任何关税措施')):
             raise GuardrailViolation('红线2_角色立场不一致', '保护派或进口竞争型角色文本出现全面反对保护的表述')
     elif stance == 'oppose_tariff':
         for req in output.get('product_requests', []):
             if req.get('request') in ('retain', 'support_control') and req.get('hts') in actor.get('product_scope', []):
-                raise GuardrailViolation('红线2_角色立场不一致', '受损进口/供应链方不能主动申请保留对自身产品的限制或加征关税')
+                raise GuardrailViolation(
+                    '红线2_角色立场不一致',
+                    f'受损进口/供应链方不能主动申请保留对自身产品的限制或加征关税（{req.get("hts")}: request={req.get("request")} conflicts with stance=oppose_tariff; use exempt/amend/oppose）',
+                )
         if any(_contains_unnegated_phrase(text, k) for k in ('呼吁对本方进口产品加征关税', '坚决支持提高本公司进口税率')):
             raise GuardrailViolation('红线2_角色立场不一致', '反对关税角色出现呼吁对己方加税的自相矛盾表述')
     elif stance == 'counter_and_consult':

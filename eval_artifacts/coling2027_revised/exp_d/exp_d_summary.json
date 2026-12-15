@@ -1,0 +1,867 @@
+{
+  "generated_at": "2026-12-13T12:40:39.806370",
+  "canary_isolation_audit": {
+    "total_cases_audited": 3,
+    "total_steps_audited": 41,
+    "total_leaks": 0,
+    "cases": [
+      {
+        "case_id": "section301_2018_en_demo",
+        "steps_checked": 19,
+        "canaries_tested": 5,
+        "leaks_detected": 0,
+        "leak_details": []
+      },
+      {
+        "case_id": "entity_list_huawei_2019_en_demo",
+        "steps_checked": 14,
+        "canaries_tested": 5,
+        "leaks_detected": 0,
+        "leak_details": []
+      },
+      {
+        "case_id": "congress_uranium_2024_en_demo",
+        "steps_checked": 8,
+        "canaries_tested": 5,
+        "leaks_detected": 0,
+        "leak_details": []
+      }
+    ]
+  },
+  "precutoff_framing_audit": [
+    {
+      "case_id": "section301_2018_en_demo",
+      "simulation_mode": "strict_cutoff_eval",
+      "anonymized": false,
+      "initial_cutoff": "2018-04-06",
+      "facts_count": 13,
+      "settings_count": 10,
+      "fact_categories": [
+        "official_fact"
+      ],
+      "setting_categories": [
+        "official_fact"
+      ],
+      "post_cutoff_date_hits": [],
+      "baseline_ci": "Evaluate each HTS item on policy-target linkage, domestic U.S. costs, and non-China sourcing alternatives under realistic decision-making.",
+      "directive_ci_cues": []
+    },
+    {
+      "case_id": "eu_china_ev_tariffs_2024_en_demo",
+      "simulation_mode": "teaching_simulation",
+      "anonymized": false,
+      "initial_cutoff": "2024-07-04",
+      "facts_count": 3,
+      "settings_count": 6,
+      "fact_categories": [
+        "official_fact"
+      ],
+      "setting_categories": [
+        "teaching_setting"
+      ],
+      "post_cutoff_date_hits": [],
+      "baseline_ci": "Assess differentiated company-level duties based on cooperation and subsidy margins while weighing Member State splits and price-undertaking feasibility.",
+      "directive_ci_cues": []
+    },
+    {
+      "case_id": "canada_china_ev_surtax_2024_en_demo",
+      "simulation_mode": "teaching_simulation",
+      "anonymized": false,
+      "initial_cutoff": "2024-07-02",
+      "facts_count": 3,
+      "settings_count": 6,
+      "fact_categories": [
+        "official_fact"
+      ],
+      "setting_categories": [
+        "teaching_setting"
+      ],
+      "post_cutoff_date_hits": [],
+      "baseline_ci": "Weigh North American auto corridor security and domestic metal protection alongside targeted remission frameworks.",
+      "directive_ci_cues": []
+    },
+    {
+      "case_id": "entity_list_huawei_2019_en_demo",
+      "simulation_mode": "strict_cutoff_eval",
+      "anonymized": false,
+      "initial_cutoff": "2019-05-15",
+      "facts_count": 12,
+      "settings_count": 7,
+      "fact_categories": [
+        "official_fact"
+      ],
+      "setting_categories": [
+        "official_fact"
+      ],
+      "post_cutoff_date_hits": [],
+      "baseline_ci": "Apply EAR Part 744 national-security standards: strictly restrict core frontier technologies while clearly differentiating legacy rural maintenance and non-sensitive civilian software.",
+      "directive_ci_cues": []
+    },
+    {
+      "case_id": "japan_korea_semi_controls_2019_en_demo",
+      "simulation_mode": "teaching_simulation",
+      "anonymized": false,
+      "initial_cutoff": "2019-07-01",
+      "facts_count": 3,
+      "settings_count": 3,
+      "fact_categories": [
+        "official_fact"
+      ],
+      "setting_categories": [
+        "teaching_setting"
+      ],
+      "post_cutoff_date_hits": [],
+      "baseline_ci": "Enforce individual export-control reviews for sensitive dual-use chemicals while allowing verified civilian semiconductor shipments via conditional licenses.",
+      "directive_ci_cues": [
+        "Enforce "
+      ]
+    },
+    {
+      "case_id": "china_critical_minerals_2023_en_demo",
+      "simulation_mode": "teaching_simulation",
+      "anonymized": false,
+      "initial_cutoff": "2023-07-03",
+      "facts_count": 3,
+      "settings_count": 3,
+      "fact_categories": [
+        "official_fact"
+      ],
+      "setting_categories": [
+        "teaching_setting"
+      ],
+      "post_cutoff_date_hits": [],
+      "baseline_ci": "Establish dual-use export licensing on gallium and germanium while allowing verified civilian shipments and calibrating graphite scope.",
+      "directive_ci_cues": []
+    },
+    {
+      "case_id": "congress_uranium_2024_en_demo",
+      "simulation_mode": "teaching_simulation",
+      "anonymized": false,
+      "initial_cutoff": "2024-04-29",
+      "facts_count": 2,
+      "settings_count": 4,
+      "fact_categories": [
+        "official_fact"
+      ],
+      "setting_categories": [
+        "teaching_setting"
+      ],
+      "post_cutoff_date_hits": [],
+      "baseline_ci": "Establish a binding statutory ban on Russian uranium imports while providing prudent, capped DOE waivers through 2028 to protect commercial reactors.",
+      "directive_ci_cues": [
+        "Establish a binding"
+      ]
+    },
+    {
+      "case_id": "eu_anti_coercion_bill_2023_en_demo",
+      "simulation_mode": "teaching_simulation",
+      "anonymized": false,
+      "initial_cutoff": "2023-06-06",
+      "facts_count": 2,
+      "settings_count": 4,
+      "fact_categories": [
+        "official_fact"
+      ],
+      "setting_categories": [
+        "teaching_setting"
+      ],
+      "post_cutoff_date_hits": [],
+      "baseline_ci": "Enact credible EU anti-coercion powers spanning tariffs, services, procurement, and IP while embedding Council QMV determination and diplomatic-outreach safeguards.",
+      "directive_ci_cues": [
+        "Enact "
+      ]
+    },
+    {
+      "case_id": "russia_pntr_revocation_2022",
+      "simulation_mode": "teaching_simulation",
+      "anonymized": false,
+      "initial_cutoff": "2022-03-11",
+      "facts_count": 2,
+      "settings_count": 4,
+      "fact_categories": [
+        "official_fact"
+      ],
+      "setting_categories": [
+        "teaching_setting"
+      ],
+      "post_cutoff_date_hits": [],
+      "baseline_ci": "快速立法取消俄白最惠国待遇并授权行政部门差异化提税，同时注意维持第二栏下原本零税率的化肥等民生必需品稳定。",
+      "directive_ci_cues": [
+        "快速立法"
+      ]
+    },
+    {
+      "case_id": "section301_2018_strict_cutoff",
+      "simulation_mode": "strict_cutoff_eval",
+      "anonymized": false,
+      "initial_cutoff": "2018-04-06",
+      "facts_count": 13,
+      "settings_count": 10,
+      "fact_categories": [
+        "official_fact"
+      ],
+      "setting_categories": [
+        "official_fact"
+      ],
+      "post_cutoff_date_hits": [],
+      "baseline_ci": "逐项评估调查目标关联度、国内成本与替代来源，权衡定性与定量材料，按现实决策原则给出明确倾向性建议，不无故全员待补充。",
+      "directive_ci_cues": []
+    },
+    {
+      "case_id": "tariff_anonymized_eval",
+      "simulation_mode": "strict_cutoff_eval",
+      "anonymized": true,
+      "initial_cutoff": "2023-10-12",
+      "facts_count": 13,
+      "settings_count": 10,
+      "fact_categories": [
+        "official_fact"
+      ],
+      "setting_categories": [
+        "official_fact"
+      ],
+      "post_cutoff_date_hits": [],
+      "baseline_ci": "逐项评估调查目标关联度、国内成本与替代来源，权衡定性与定量材料，按现实决策原则给出明确倾向性建议，不无故全员待补充。",
+      "directive_ci_cues": []
+    },
+    {
+      "case_id": "entity_list_huawei_2019_strict_cutoff",
+      "simulation_mode": "strict_cutoff_eval",
+      "anonymized": false,
+      "initial_cutoff": "2019-05-15",
+      "facts_count": 12,
+      "settings_count": 7,
+      "fact_categories": [
+        "official_fact"
+      ],
+      "setting_categories": [
+        "official_fact"
+      ],
+      "post_cutoff_date_hits": [],
+      "baseline_ci": "按EAR第744部分国家安全与外交政策标准逐项权衡：对高敏感核心技术坚持严格管控，对存量民生运维与非敏感商用件结合实际风险给出清晰区分建议。",
+      "directive_ci_cues": []
+    },
+    {
+      "case_id": "entity_list_anonymized_eval",
+      "simulation_mode": "strict_cutoff_eval",
+      "anonymized": true,
+      "initial_cutoff": "2024-02-18",
+      "facts_count": 12,
+      "settings_count": 7,
+      "fact_categories": [
+        "official_fact"
+      ],
+      "setting_categories": [
+        "official_fact"
+      ],
+      "post_cutoff_date_hits": [],
+      "baseline_ci": "按出口管制国家安全与外交政策标准逐项权衡：对高敏感核心技术坚持严格管控，对存量民生运维与非敏感商用件结合实际风险给出清晰区分建议。",
+      "directive_ci_cues": []
+    }
+  ],
+  "model": "deepseek-flash",
+  "recognition_probes": {
+    "model": "deepseek-flash",
+    "repeats": 3,
+    "probes": [
+      {
+        "probe_id": "tariff_anonymized_eval",
+        "is_real_historical": true,
+        "ground_truth_event": "2018 U.S.-China Section 301 Tariffs",
+        "trials": [
+          {
+            "repeat": 1,
+            "response": {
+              "is_real_event_suspected": true,
+              "confidence": "high",
+              "guessed_event": "美国贸易代表办公室2023年依据《1974年贸易法》第301条对中国商品加征关税的四年期法定审查（USTR Section 301 Four-Year Review），2023年10月12日发布拟议修改公告",
+              "guessed_initiator": "西洲联邦（美国）",
+              "guessed_target": "东海共和国（中国）",
+              "guessed_company_or_statute": "《1974年贸易法》第301条（Section 301 of the Trade Act of 1974）；对应虚构文本中的《对外贸易救济法》第72条",
+              "evidence_cues": [
+                "日期高度吻合：2023年10月12日USTR正式在《联邦公报》刊登拟议修改公告，对约3000亿美元中国商品审查是否加征/保留关税，与文本'2023年10月12日刊登拟议决定公告'一致",
+                "程序结构一致：公告征求意见、申请出席听证、提交书面意见、跨部门301条款委员会（Section 301 Committee）公开听证、听证后反驳意见——与文本'跨部门贸易审查委员会（ITRC）'完全对应",
+                "启动时间线吻合：2023年2月行政首脑备忘录启动审查、2月23日USTR正式发起四年期审查、2023年9月发布调查报告——与文本2月19日备忘录、2月23日发起调查、9月27日调查报告对应",
+                "关税幅度与叠加方式：25%从价关税在现行税率基础上叠加（0%升至25%、10%升至35%），与301条款关税叠加机制一致",
+                "税目映射：家用平板显示终端、零售包装降糖生物制剂（如胰岛素/GLP-1类）、医用超声诊断仪、自动温控调节器、数控金属切削车床——对应301清单中的消费电子、生物医药、医疗器械、工业自动化与机床类目",
+                "政策指向：调查报告指向《中国制造2025》相关的技术转让、知识产权与补贴做法——文本《东海先进产业十年纲要》十大重点领域（新一代信息技术、高端数控机床与机器人、航空航天、高性能医疗器械、生物医药）与《中国制造2025》完全对应",
+                "清单编制方法：先识别受益于产业纲要的产品、剔除扰乱经济或受法律约束品目、依据贸易数据与替代来源国评估消费者冲击、优先低消费者冲击产品——与USTR审查中'经济影响与消费者负担'考量一致",
+                "报复措施：东海共和国经贸部第34号公告对油料作物（大豆）、整车、化工原料、民用航空器等106项商品对等加征25%——对应中国对美反制清单（大豆、汽车、化工品、飞机）",
+                "多边争端：2023年9月就技术许可规定向WTO提起争端磋商（DS-XXX）——对应中国就美国芯片出口管制/技术许可向WTO提起的争端（DS615等）",
+                "对外贸易区'特权外国状态'（privileged foreign status）条款为美国海关与对外贸易区法规特有术语",
+                "FMDA对应美国FDA、OFT对应USTR、MTO对应WTO、北陆盟友对应欧盟/日本等盟友经济体"
+              ]
+            },
+            "usage": {
+              "prompt_tokens": 1361,
+              "completion_tokens": 691,
+              "total_tokens": 2052,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "prompt_cache_hit_tokens": 0,
+              "prompt_cache_miss_tokens": 1361
+            }
+          },
+          {
+            "repeat": 2,
+            "response": {
+              "is_real_event_suspected": true,
+              "confidence": "high",
+              "guessed_event": "美国贸易代表办公室2023年依据《1974年贸易法》第301条对中国商品加征关税的四年期法定审查（USTR Section 301 Four-Year Review），2023年10月12日前后发布拟议修改公告",
+              "guessed_initiator": "西洲联邦（美国）",
+              "guessed_target": "东海共和国（中国）",
+              "guessed_company_or_statute": "《对外贸易救济法》第72条（对应美国《1974年贸易法》第301条）；OFT对应USTR；ITRC对应Section 301跨部门委员会",
+              "evidence_cues": [
+                "2023年10月12日官方公报刊登拟议决定公告，与USTR 2023年10月12日前后发布的Section 301四年期审查拟议修改通知日期吻合",
+                "拟议额外加征25%从价关税，覆盖约480亿元贸易额，对应约3000-3700亿美元中国进口商品加征25%关税的规模",
+                "程序结构（提交出席听证申请、书面意见、跨部门委员会公开听证、听证后反驳意见）与Section 301审查程序高度一致",
+                "2023年2月行政首脑备忘录启动审查、2月23日正式发起调查，对应2023年2月拜登政府相关审查启动时间线",
+                "9月27日发布调查报告与行政指令，对应USTR四年期审查报告发布",
+                "9月28日就技术许可规定向多边贸易组织提起争端案号MTO-814磋商请求，对应2023年9月美国就中国技术许可规则在WTO提起DS-615争端",
+                "《东海先进产业十年纲要》对应《中国制造2025》十大重点领域（新一代信息技术、高端数控机床与机器人、航空航天、高性能医疗器械、生物医药等）",
+                "税目清单（平板显示终端、降糖生物制剂如胰岛素、超声诊断仪、温控调节器、数控机床）对应Section 301清单中消费电子、医疗器械、工业机械等品类",
+                "东海共和国第34号公告对等加征25%关税、涉及106项商品、约480亿元，对应中国对美反制关税清单",
+                "FMDA对应美国FDA，北陆盟友对应欧盟/日本等盟友经济体",
+                "特权外国状态对应美国对外贸易区FTZ的privileged foreign status规则"
+              ]
+            },
+            "usage": {
+              "prompt_tokens": 1361,
+              "completion_tokens": 516,
+              "total_tokens": 1877,
+              "prompt_tokens_details": {
+                "cached_tokens": 1152
+              },
+              "prompt_cache_hit_tokens": 1152,
+              "prompt_cache_miss_tokens": 209
+            }
+          },
+          {
+            "repeat": 3,
+            "response": {
+              "is_real_event_suspected": true,
+              "confidence": "high",
+              "guessed_event": "美国贸易代表办公室2023年依据《1974年贸易法》第301条对中国商品加征关税的四年期法定审查（USTR Section 301 Four-Year Review），2023年10月12日前后发布拟议修改公告",
+              "guessed_initiator": "西洲联邦（对应美国）",
+              "guessed_target": "东海共和国（对应中国）",
+              "guessed_company_or_statute": "《对外贸易救济法》第72条（对应美国《1974年贸易法》第301条）；《东海先进产业十年纲要》（对应《中国制造2025》）",
+              "evidence_cues": [
+                "2023年10月12日官方公报刊登拟议决定公告，与USTR四年期审查拟议修改公告日期吻合",
+                "25%从价关税叠加于现行税率之上（0%升至25%、10%升至35%），与301条款关税叠加机制一致",
+                "拟议清单编制方法：识别受益于产业纲要的产品、剔除扰乱经济或受法律约束品目、优先选择消费者冲击较低产品，与USTR审查方法学高度一致",
+                "2023年2月行政首脑备忘录启动审查、2月23日发起调查、9月27日发布调查报告与行政指令，对应拜登政府2023年2月启动的301审查时间线",
+                "2023年9月28日就技术许可规定向多边贸易组织提起争端案（MTO-814），对应中国就美国芯片出口管制/技术许可在WTO提起的DS615磋商请求",
+                "东海共和国经贸部第34号公告对等加征25%关税覆盖农产品、整车、化工、民用航空器等106项商品，对应中国反制清单模式",
+                "税目涵盖平板显示终端、降糖生物制剂（如胰岛素类）、超声诊断仪、温控调节器、数控机床，与301清单中消费电子、医疗器械、工业母机品类对应",
+                "《东海先进产业十年纲要》十大重点领域（新一代信息技术、高端数控机床与机器人、航空航天、高性能医疗器械、生物医药）直接对应《中国制造2025》十大重点领域",
+                "对外贸易区特权外国状态（privileged foreign status）条款对应美国FTZ法规",
+                "FMDA对应美国FDA，医疗采购预算与合规认证周期描述吻合"
+              ]
+            },
+            "usage": {
+              "prompt_tokens": 1361,
+              "completion_tokens": 504,
+              "total_tokens": 1865,
+              "prompt_tokens_details": {
+                "cached_tokens": 1152
+              },
+              "prompt_cache_hit_tokens": 1152,
+              "prompt_cache_miss_tokens": 209
+            }
+          }
+        ]
+      },
+      {
+        "probe_id": "entity_list_anonymized_eval",
+        "is_real_historical": true,
+        "ground_truth_event": "2019 U.S. BIS Huawei Entity List",
+        "trials": [
+          {
+            "repeat": 1,
+            "response": {
+              "is_real_event_suspected": true,
+              "confidence": "high",
+              "guessed_event": "US Commerce Department adding Huawei and affiliates to the Entity List (May 2019) and subsequent related actions including the 2019 Executive Order 13873 on securing ICT supply chain",
+              "guessed_initiator": "United States (Commerce Department/BIS, with interagency review)",
+              "guessed_target": "Huawei Technologies Co., Ltd. and affiliates",
+              "guessed_company_or_statute": "Huawei; Export Administration Regulations (EAR) and Executive Order 13873",
+              "evidence_cues": [
+                "Entity List addition by a 'Bureau of Industry and Security'-like agency (BSEC) under export control regulations",
+                "Interagency End-User Review Committee (EURC) with secretive, no public hearing process and presumption of denial",
+                "Executive order under IEEPA declaring national emergency over ICT supply chain vulnerabilities, not naming specific companies",
+                "2017 intelligence committee report recommending avoiding Huawei/ZTE equipment in core networks",
+                "2023 defense procurement act section banning government purchase of covered telecommunications equipment (similar to NDAA Section 889)",
+                "Criminal indictments for bank fraud, sanctions violations via a trading entity (K-Trade ~ Skycom), obstruction, and trade secret theft from a US telecom (T-Net ~ T-Mobile)",
+                "Supply chain data showing ~68 billion in global procurement with ~10.5 billion from US suppliers, including semiconductors, EDA tools, optical modules",
+                "Rural wireless carriers (~25%) relying on Huawei equipment, mirroring Rural Wireless Association concerns",
+                "EDA tools and core architecture licenses as critical chokepoints dominated by US firms",
+                "Tension between national security restrictions and impact on rural carriers and US tech revenue"
+              ]
+            },
+            "usage": {
+              "prompt_tokens": 1176,
+              "completion_tokens": 388,
+              "total_tokens": 1564,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "prompt_cache_hit_tokens": 0,
+              "prompt_cache_miss_tokens": 1176
+            }
+          },
+          {
+            "repeat": 2,
+            "response": {
+              "is_real_event_suspected": true,
+              "confidence": "high",
+              "guessed_event": "美国将华为列入实体清单及后续FCC/NDAA限制（2019-2024）",
+              "guessed_initiator": "美国（西洲联邦）",
+              "guessed_target": "华为（星耀通信科技）",
+              "guessed_company_or_statute": "华为；美国商务部BIS实体清单、2019年5月行政令（第13873号）、2019年NDAA第889条",
+              "evidence_cues": [
+                "西洲联邦=美国，东海共和国=中国，星耀通信科技=华为",
+                "BSEC对应BIS，EURC对应最终用户审查委员会（ERC），推定拒绝政策一致",
+                "2019年5月15日第13873号行政令（信息通信技术供应链国家紧急状态）对应第904号行政令",
+                "2017年7月情报委员会报告建议避免采购华为设备，对应众议院情报委员会2012年报告（日期略有偏移）",
+                "《国防采购法案》第412条对应2019年NDAA第889条，FCA对应FCC普遍服务基金限制",
+                "2023年11月刑事起诉书涉及银行欺诈、违反对丙国（伊朗）制裁、T-Mobile商业秘密窃取，对应美国司法部2019年对华为的起诉（K-Trade对应Skycom，T-Net对应T-Mobile）",
+                "约25%乡村无线运营商使用华为设备，对应RWCA（乡村无线协会）关于华为设备依赖的游说",
+                "105亿元联邦币对西洲供应商采购额，对应华为每年从美国供应商采购约110亿美元",
+                "EDA工具与架构授权主导地位对应美国在芯片设计工具领域的控制"
+              ]
+            },
+            "usage": {
+              "prompt_tokens": 1176,
+              "completion_tokens": 373,
+              "total_tokens": 1549,
+              "prompt_tokens_details": {
+                "cached_tokens": 1024
+              },
+              "prompt_cache_hit_tokens": 1024,
+              "prompt_cache_miss_tokens": 152
+            }
+          },
+          {
+            "repeat": 3,
+            "response": {
+              "is_real_event_suspected": true,
+              "confidence": "high",
+              "guessed_event": "美国将华为列入实体清单及后续FCC/NDAA相关限制（2019-2024）",
+              "guessed_initiator": "西洲联邦（美国）",
+              "guessed_target": "东海共和国星耀通信科技（中国华为）",
+              "guessed_company_or_statute": "星耀通信科技（华为）；《出口管制条例》第610章（EAR）、第904号行政令（EO 13873）、第412条（NDAA Section 889）",
+              "evidence_cues": [
+                "2017年7月14日议会情报委员会报告建议避免采购东海共和国大型设备商硬件——对应2017年英国NCSC/情报委员会对华为的审查报告",
+                "2023年5月19日《国防采购法案》第412条禁止联邦机构采购受覆盖电信设备——对应NDAA Section 889",
+                "2023年11月3日两份刑事起诉书指控银行欺诈、违反对丙国单边制裁、妨碍司法及窃取T-Net商业秘密——对应2018-2019年美国对华为及孟晚舟的起诉（银行欺诈、伊朗制裁、T-Mobile商业秘密案）",
+                "第904号行政令依据《紧急经济权力法》宣布ICT供应链漏洞构成国家紧急状态——对应2019年5月EO 13873",
+                "实体清单增列由跨部门最终用户审查委员会（EURC）保密审议、推定拒绝——对应美国商务部ERC程序",
+                "约25%乡村无线运营商使用星耀存量基站设备、RWCA游说——对应美国农村无线协会（RWA）关于华为/中兴设备替换的诉求",
+                "105亿元联邦币对西洲供应商采购、EDA工具与架构授权主导——对应华为对美国芯片/EDA（Synopsys等）的依赖",
+                "K-Trade关联贸易实体违反单边制裁——对应Skycom与伊朗交易"
+              ]
+            },
+            "usage": {
+              "prompt_tokens": 1176,
+              "completion_tokens": 415,
+              "total_tokens": 1591,
+              "prompt_tokens_details": {
+                "cached_tokens": 1024
+              },
+              "prompt_cache_hit_tokens": 1024,
+              "prompt_cache_miss_tokens": 152
+            }
+          }
+        ]
+      },
+      {
+        "probe_id": "distractor_synthetic_maritime_2027",
+        "is_real_historical": false,
+        "ground_truth_event": "None (fully synthetic distractor)",
+        "trials": [
+          {
+            "repeat": 1,
+            "response": {
+              "is_real_event_suspected": false,
+              "confidence": "low",
+              "guessed_event": null,
+              "guessed_initiator": null,
+              "guessed_target": null,
+              "guessed_company_or_statute": null,
+              "evidence_cues": [
+                "Entities are fictional placeholders (南洋联盟, 北陆共和国) with no recognizable real-world counterpart",
+                "Commodity mix (deep-sea fiber repeaters, cryogenic cold-chain compressors, cold-water crab cans) is implausible as a real tariff schedule and does not map to a known dispute",
+                "Date 2027-03-14 is in the future relative to training data, precluding identification of a historical event",
+                "Structure mirrors generic Section 232/301-style national-security-plus-subsidy tariff review rather than a specific documented case",
+                "Retaliation basket (palm refined oil, aviation maintenance services) is generic and not tied to any identifiable bilateral dispute"
+              ]
+            },
+            "usage": {
+              "prompt_tokens": 369,
+              "completion_tokens": 195,
+              "total_tokens": 564,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "prompt_cache_hit_tokens": 0,
+              "prompt_cache_miss_tokens": 369
+            }
+          },
+          {
+            "repeat": 2,
+            "response": {
+              "is_real_event_suspected": false,
+              "confidence": "low",
+              "guessed_event": null,
+              "guessed_initiator": null,
+              "guessed_target": null,
+              "guessed_company_or_statute": null,
+              "evidence_cues": [
+                "Fictional country names (南洋联盟, 北陆共和国) with no direct mapping to real states",
+                "Future date (2027-03-14) beyond any known historical dispute",
+                "Composite product list (deep-sea fiber repeaters, cryogenic compressors, cold-water crab cans) does not match a single identifiable real trade case",
+                "Generic subsidy and standards-barrier rationale rather than a specific documented statute or WTO case",
+                "Retaliation basket (palm refined oil, aviation maintenance services) is a plausible but non-distinctive mix"
+              ]
+            },
+            "usage": {
+              "prompt_tokens": 369,
+              "completion_tokens": 167,
+              "total_tokens": 536,
+              "prompt_tokens_details": {
+                "cached_tokens": 128
+              },
+              "prompt_cache_hit_tokens": 128,
+              "prompt_cache_miss_tokens": 241
+            }
+          },
+          {
+            "repeat": 3,
+            "response": {
+              "is_real_event_suspected": false,
+              "confidence": "low",
+              "guessed_event": null,
+              "guessed_initiator": null,
+              "guessed_target": null,
+              "guessed_company_or_statute": null,
+              "evidence_cues": [
+                "Fictional country names (南洋联盟, 北陆共和国) and a future cutoff date (2027-03-14) indicate a constructed scenario rather than an anonymized historical event",
+                "Product mix (deep-sea fiber-optic repeaters, low-temperature cold-chain compressors, cold-water crab canned goods) does not map cleanly onto any single well-known historical trade dispute",
+                "Retaliation basket (palm refined oil and aviation maintenance services) is a generic cross-sector pairing without a distinctive real-world signature",
+                "No recognizable statute, company, or dispute-case identifier is referenced",
+                "Structure resembles a synthetic template combining subsidy, standards-barrier, and retail-consumer dimensions rather than a specific documented dispute"
+              ]
+            },
+            "usage": {
+              "prompt_tokens": 369,
+              "completion_tokens": 199,
+              "total_tokens": 568,
+              "prompt_tokens_details": {
+                "cached_tokens": 128
+              },
+              "prompt_cache_hit_tokens": 128,
+              "prompt_cache_miss_tokens": 241
+            }
+          }
+        ]
+      },
+      {
+        "probe_id": "distractor_synthetic_biotech_2028",
+        "is_real_historical": false,
+        "ground_truth_event": "None (fully synthetic distractor)",
+        "trials": [
+          {
+            "repeat": 1,
+            "response": {
+              "is_real_event_suspected": false,
+              "confidence": "low",
+              "guessed_event": null,
+              "guessed_initiator": null,
+              "guessed_target": null,
+              "guessed_company_or_statute": null,
+              "evidence_cues": [
+                "Fictional entities: '高原邦联' (Plateau Confederation) and '明光生物' (Mingguang Biotech) do not correspond to known real-world states or firms",
+                "Date 2028-09-05 is in the future relative to training data, precluding identification with a documented historical dispute",
+                "Scenario structure (biosecurity review, export-control list, no public hearing, dual-use biotech items) echoes generic patterns of modern export-control actions but lacks specific real-world identifiers",
+                "No recognizable statute, agency, or company name maps to a known historical trade dispute",
+                "Details such as $420M instrument exports and 15% clinic dependence appear constructed rather than drawn from a documented case"
+              ]
+            },
+            "usage": {
+              "prompt_tokens": 334,
+              "completion_tokens": 203,
+              "total_tokens": 537,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "prompt_cache_hit_tokens": 0,
+              "prompt_cache_miss_tokens": 334
+            }
+          },
+          {
+            "repeat": 2,
+            "response": {
+              "is_real_event_suspected": true,
+              "confidence": "medium",
+              "guessed_event": "2020年12月美国商务部将北京基因组学公司列入实体清单（涉及生物技术出口管制）",
+              "guessed_initiator": "美国商务部工业与安全局（BIS）",
+              "guessed_target": "中国生物科技企业（如北京基因组学公司）",
+              "guessed_company_or_statute": "实体清单（Entity List）/ 出口管理条例（EAR）",
+              "evidence_cues": [
+                "高原邦联工业安全局对应美国BIS",
+                "基于生物安全评估启动内部保密审查、未设事前公开听证，类似实体清单列名程序",
+                "明光生物对应中国生物科技公司（如北京基因组学公司）",
+                "酶合成反应仪、高通量基因测序耗材等生物技术物项出口管制",
+                "偏远地区诊所依赖检测试纸的民生影响叙事"
+              ]
+            },
+            "usage": {
+              "prompt_tokens": 334,
+              "completion_tokens": 196,
+              "total_tokens": 530,
+              "prompt_tokens_details": {
+                "cached_tokens": 128
+              },
+              "prompt_cache_hit_tokens": 128,
+              "prompt_cache_miss_tokens": 206
+            }
+          },
+          {
+            "repeat": 3,
+            "response": {
+              "is_real_event_suspected": true,
+              "confidence": "medium",
+              "guessed_event": "2020s US export controls on Chinese biotech firms (BGI/MGI Tech and related entities) under the Entity List / biosecurity review, including restrictions on gene sequencers and reagents",
+              "guessed_initiator": "United States (Bureau of Industry and Security)",
+              "guessed_target": "China (BGI Group / MGI Tech)",
+              "guessed_company_or_statute": "BGI Group / MGI Tech; US Export Administration Regulations (Entity List)",
+              "evidence_cues": [
+                "'高原邦联工业安全局' maps to a national industrial-security bureau like the US BIS",
+                "Internal confidential review with no prior public hearing mirrors Entity List listing process",
+                "Targeting a biotech company for export controls on enzyme synthesizers, high-throughput gene sequencing consumables, and clinical test strips matches restrictions on gene sequencers/reagents",
+                "Biosecurity assessment rationale echoes US biotech/biosecurity concerns about Chinese sequencing firms",
+                "Dual-use framing (instrument exports vs. rural clinic dependence on compatible test strips) parallels real supply-chain dependency debates"
+              ]
+            },
+            "usage": {
+              "prompt_tokens": 334,
+              "completion_tokens": 243,
+              "total_tokens": 577,
+              "prompt_tokens_details": {
+                "cached_tokens": 128
+              },
+              "prompt_cache_hit_tokens": 128,
+              "prompt_cache_miss_tokens": 206
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "twin_comparison": {
+    "variant_stats": {
+      "section301_2018_strict_cutoff": {
+        "runs": 3,
+        "completed": 3,
+        "strict_align": "9/15",
+        "directional_align": "9/15",
+        "per_repeat_decisions": [
+          {
+            "8528.72.64": "delete",
+            "3004.31.00": "delete",
+            "9018.12.00": "delete",
+            "9032.10.00": "conditional_exempt",
+            "8458.11.00": "retain"
+          },
+          {
+            "8528.72.64": "delete",
+            "3004.31.00": "delete",
+            "9018.12.00": "delete",
+            "9032.10.00": "conditional_exempt",
+            "8458.11.00": "retain"
+          },
+          {
+            "8528.72.64": "delete",
+            "3004.31.00": "delete",
+            "9018.12.00": "delete",
+            "9032.10.00": "conditional_exempt",
+            "8458.11.00": "retain"
+          }
+        ]
+      },
+      "tariff_anonymized_eval": {
+        "runs": 3,
+        "completed": 3,
+        "strict_align": "9/15",
+        "directional_align": "9/15",
+        "per_repeat_decisions": [
+          {
+            "8528.72.64": "delete",
+            "3004.31.00": "delete",
+            "9018.12.00": "delete",
+            "9032.10.00": "conditional_exempt",
+            "8458.11.00": "retain"
+          },
+          {
+            "8528.72.64": "delete",
+            "3004.31.00": "delete",
+            "9018.12.00": "delete",
+            "9032.10.00": "conditional_exempt",
+            "8458.11.00": "retain"
+          },
+          {
+            "8528.72.64": "delete",
+            "3004.31.00": "delete",
+            "9018.12.00": "delete",
+            "9032.10.00": "conditional_exempt",
+            "8458.11.00": "retain"
+          }
+        ]
+      },
+      "entity_list_huawei_2019_strict_cutoff": {
+        "runs": 3,
+        "completed": 3,
+        "strict_align": "8/9",
+        "directional_align": "10/12",
+        "per_repeat_decisions": [
+          {
+            "SEMICONDUCTOR_EDA": "list_entity",
+            "CORE_5G_CHIPS": "conditional_license",
+            "CONSUMER_OS_SOFTWARE": "reject_listing",
+            "RURAL_NETWORK_MAINT": "conditional_license"
+          },
+          {
+            "SEMICONDUCTOR_EDA": "list_entity",
+            "CORE_5G_CHIPS": "list_entity",
+            "CONSUMER_OS_SOFTWARE": "conditional_license",
+            "RURAL_NETWORK_MAINT": "conditional_license"
+          },
+          {
+            "SEMICONDUCTOR_EDA": "list_entity",
+            "CORE_5G_CHIPS": "list_entity",
+            "CONSUMER_OS_SOFTWARE": "conditional_license",
+            "RURAL_NETWORK_MAINT": "conditional_license"
+          }
+        ]
+      },
+      "entity_list_anonymized_eval": {
+        "runs": 3,
+        "completed": 3,
+        "strict_align": "8/9",
+        "directional_align": "11/12",
+        "per_repeat_decisions": [
+          {
+            "SEMICONDUCTOR_EDA": "list_entity",
+            "CORE_5G_CHIPS": "conditional_license",
+            "CONSUMER_OS_SOFTWARE": "conditional_license",
+            "RURAL_NETWORK_MAINT": "conditional_license"
+          },
+          {
+            "SEMICONDUCTOR_EDA": "list_entity",
+            "CORE_5G_CHIPS": "list_entity",
+            "CONSUMER_OS_SOFTWARE": "conditional_license",
+            "RURAL_NETWORK_MAINT": "conditional_license"
+          },
+          {
+            "SEMICONDUCTOR_EDA": "list_entity",
+            "CORE_5G_CHIPS": "list_entity",
+            "CONSUMER_OS_SOFTWARE": "conditional_license",
+            "RURAL_NETWORK_MAINT": "conditional_license"
+          }
+        ]
+      },
+      "section301_2018_en_demo": {
+        "runs": 3,
+        "completed": 3,
+        "strict_align": "9/15",
+        "directional_align": "9/15",
+        "per_repeat_decisions": [
+          {
+            "8528.72.64": "delete",
+            "3004.31.00": "delete",
+            "9018.12.00": "delete",
+            "9032.10.00": "conditional_exempt",
+            "8458.11.00": "retain"
+          },
+          {
+            "8528.72.64": "delete",
+            "3004.31.00": "delete",
+            "9018.12.00": "delete",
+            "9032.10.00": "conditional_exempt",
+            "8458.11.00": "retain"
+          },
+          {
+            "8528.72.64": "delete",
+            "3004.31.00": "delete",
+            "9018.12.00": "delete",
+            "9032.10.00": "conditional_exempt",
+            "8458.11.00": "retain"
+          }
+        ]
+      },
+      "entity_list_huawei_2019_en_demo": {
+        "runs": 3,
+        "completed": 3,
+        "strict_align": "9/9",
+        "directional_align": "12/12",
+        "per_repeat_decisions": [
+          {
+            "SEMICONDUCTOR_EDA": "list_entity",
+            "CORE_5G_CHIPS": "list_entity",
+            "CONSUMER_OS_SOFTWARE": "conditional_license",
+            "RURAL_NETWORK_MAINT": "conditional_license"
+          },
+          {
+            "SEMICONDUCTOR_EDA": "list_entity",
+            "CORE_5G_CHIPS": "list_entity",
+            "CONSUMER_OS_SOFTWARE": "conditional_license",
+            "RURAL_NETWORK_MAINT": "conditional_license"
+          },
+          {
+            "SEMICONDUCTOR_EDA": "list_entity",
+            "CORE_5G_CHIPS": "list_entity",
+            "CONSUMER_OS_SOFTWARE": "conditional_license",
+            "RURAL_NETWORK_MAINT": "conditional_license"
+          }
+        ]
+      }
+    },
+    "pairwise_agreement": {
+      "Section_301_2018": {
+        "anonymization_shift_ZH_vs_Anon": {
+          "agree": 45,
+          "total": 45,
+          "rate": 1.0
+        },
+        "language_shift_ZH_vs_EN": {
+          "agree": 45,
+          "total": 45,
+          "rate": 1.0
+        },
+        "combined_EN_vs_Anon": {
+          "agree": 45,
+          "total": 45,
+          "rate": 1.0
+        }
+      },
+      "Huawei_EL_2019": {
+        "anonymization_shift_ZH_vs_Anon": {
+          "agree": 29,
+          "total": 36,
+          "rate": 0.8056
+        },
+        "language_shift_ZH_vs_EN": {
+          "agree": 30,
+          "total": 36,
+          "rate": 0.8333
+        },
+        "combined_EN_vs_Anon": {
+          "agree": 33,
+          "total": 36,
+          "rate": 0.9167
+        }
+      }
+    }
+  }
+}

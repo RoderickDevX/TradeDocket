@@ -5,14 +5,98 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from fastapi.testclient import TestClient
+
 from sanctions_demo.cabinet import build_actor_drawer_view, empty_drawers
 from sanctions_demo.config import ModelConfig
-from sanctions_demo.engine import build_v2_step_request, initial_v2_state, list_v2_cases, load_v2_case
+from sanctions_demo.engine import (
+    build_v2_step_request, initial_v2_state, list_v2_cases, load_v2_case, scenario_started_before_branch,
+)
 from sanctions_demo.guardrails import GuardrailViolation, run_all_guardrails
 from sanctions_demo.model import DeepSeekClient, OpenAICompatibleClient
+from sanctions_demo.persistence import write_json
+from sanctions_demo.web import WebService, create_app
 
 
 class EnglishDemoAndClientTests(unittest.TestCase):
+    def test_custom_case_language_survives_save_refresh_and_resume(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name)
+        service = WebService(
+            config_file=root / 'test.env', runs_root=root / 'runs', custom_cases_dir=root / 'cases',
+        )
+        self.addCleanup(service.executor.shutdown)
+        payload = {
+            'title': 'Battery review', 'cutoff_date': '2026-12-01',
+            'products': [{'label': 'Batteries'}],
+            'facts': [{'text': 'The authority has proposed a tariff.'}],
+            'actors': [
+                {'label': 'USTR', 'camp': 'gov_decision', 'sub_role': 'final_authority'},
+                {'label': 'Importers', 'camp': 'interest_group', 'background': 'Importers oppose tariffs.'},
+                {'label': 'Target Government', 'camp': 'target_gov'},
+            ],
+        }
+        with TestClient(create_app(service=service, public_demo=False)) as http:
+            http.headers['X-Demo-Action'] = 'local'
+            for language in ('en', 'zh', None):
+                with self.subTest(language=language):
+                    expected = language or 'zh'
+                    body = {**payload, 'language': language} if language else payload
+                    saved = http.post('/api/v2/cases', json=body).raise_for_status().json()
+                    case_id = saved['case']['case_id']
+                    self.assertEqual(saved['case']['language'], expected)
+                    refreshed = http.get('/api/v2/catalog').raise_for_status().json()
+                    for catalog in (saved, refreshed):
+                        entry = next(c for c in catalog['cases'] if c['case_id'] == case_id)
+                        self.assertEqual(entry['language'], expected)
+
+                    started = http.post('/api/v2/runs', json={'case_id': case_id}).raise_for_status().json()
+                    run_id = started['manifest']['run_id']
+                    service.v2_sessions.pop(run_id).close()
+                    self.assertEqual(started['case']['language'], expected)
+                    runs = http.get('/api/v2/runs').raise_for_status().json()['runs']
+                    self.assertEqual(next(r for r in runs if r['run_id'] == run_id)['case_id'], case_id)
+                    resumed = http.get(f'/api/v2/runs/{run_id}').raise_for_status().json()
+                    case, state = resumed['case'], resumed['state']
+                    self.assertEqual(case, saved['case'])
+                    self.assertEqual(case['facts'][0]['text'], payload['facts'][0]['text'])
+                    self.assertEqual(case['settings'][0]['text'], payload['actors'][1]['background'])
+                    self.assertEqual(state['stage_label'], '01 Initiate' if expected == 'en' else '01 发起制裁')
+                    conditions = case['conditions']
+                    self.assertRegex(conditions['baseline']['label'], '^Baseline' if expected == 'en' else '^基线')
+                    self.assertRegex(
+                        conditions['retaliation_and_cost']['label'], '^Counterfactual' if expected == 'en' else '^对照',
+                    )
+                    for index in range(state['total_steps']):
+                        request, *_ = build_v2_step_request(case, state, index)
+                        system, user = request['messages']
+                        if expected == 'en':
+                            self.assertIn('Respond strictly in English', system['content'])
+                            self.assertNotRegex(system['content'] + user['content'], r'[\u4e00-\u9fff]')
+                        else:
+                            self.assertIn('你正在参与', system['content'])
+                            self.assertRegex(json.loads(user['content'])['task_label'], r'[\u4e00-\u9fff]')
+
+    def test_english_run_detects_early_scenario_with_legacy_and_current_prefixes(self):
+        case = load_v2_case('section301_2018_en_demo')
+        state = initial_v2_state(case, run_id='en_legacy', condition='foreign_retaliation', model_name='mock')
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / 'steps' / 'step_002_china_gov_public_rebuttal_attempt1' / 'request.json'
+            request, *_ = build_v2_step_request(case, state, 1)
+            write_json(path, request)
+            self.assertFalse(scenario_started_before_branch(root, case, state))
+
+            state['scenario_timing'] = 'from_start'
+            request, *_ = build_v2_step_request(case, state, 1)
+            write_json(path, request)
+            self.assertTrue(scenario_started_before_branch(root, case, state))
+
+            instruction = case['conditions']['foreign_retaliation']['foreign_instruction']
+            write_json(path, {'messages': [{'role': 'system', 'content': f'本情景外方指令：{instruction}'}]})
+            self.assertTrue(scenario_started_before_branch(root, case, state))
+
     def test_english_showcase_cases_listed_and_generate_english_prompt(self):
         cases = list_v2_cases()
         by_id = {c['case_id']: c for c in cases}
@@ -168,10 +252,10 @@ class EnglishDemoAndClientTests(unittest.TestCase):
         self.assertIn('Japanese', req['messages'][0]['content'])
         self.assertIn('South Korean', req['messages'][0]['content'])
 
-        # All 15 English cases must produce zero CJK characters in both system and user step-0 prompts
+        # Only the built-in English cases have a fixed count and English-only source material.
         import re
         cjk = re.compile(r'[\u4e00-\u9fff]')
-        en_cases = [c for c in cases if c['language'] == 'en']
+        en_cases = [c for c in cases if c['language'] == 'en' and not c['is_custom']]
         self.assertEqual(len(en_cases), 15)
         for meta in en_cases:
             c = load_v2_case(meta['case_id'])

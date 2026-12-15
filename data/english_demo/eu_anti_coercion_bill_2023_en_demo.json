@@ -228,7 +228,7 @@
       "stage": "03_decide",
       "actor_id": "eu_council_commission",
       "skill_code": "final_decision",
-      "label": "Council & Commission enact ACI regulation and governance rules"
+      "label": "Council & Commission issue simulated ACI legislative determination"
     },
     {
       "stage": "04_adjust",
@@ -240,7 +240,7 @@
       "stage": "04_adjust",
       "actor_id": "eu_council_commission",
       "skill_code": "post_adjustment",
-      "label": "Commission issues ACI diplomatic-outreach and impact-assessment guidelines"
+      "label": "Commission adjudicates simulated post-enactment safeguard adjustments"
     }
   ],
   "branch_after_index": 3,
@@ -250,8 +250,8 @@
   ],
   "conditions": {
     "baseline": {
-      "label": "Baseline: Enact full ACI deterrence toolkit with Council QMV & last-resort safeguards",
-      "committee_instruction": "Enact credible EU anti-coercion powers spanning tariffs, services, procurement, and IP while embedding Council QMV determination and diplomatic-outreach safeguards.",
+      "label": "Baseline: Standard legislative review & diplomatic skepticism",
+      "committee_instruction": "Evaluate each proposed ACI remedy by weighing EU deterrence objectives, Member State QMV oversight, WTO compliance concerns, and European exporter harm risks under realistic decision-making.",
       "foreign_instruction": "Third-country partners question unilateral enforcement outside WTO dispute settlement without threatening immediate retaliation."
     },
     "foreign_preemptive_warning": {

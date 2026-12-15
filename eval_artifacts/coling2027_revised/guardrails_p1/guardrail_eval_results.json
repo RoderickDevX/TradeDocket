@@ -1,0 +1,1554 @@
+{
+  "generated_at": "2026-12-13T12:36:08.300495",
+  "total_items": 140,
+  "overall": {
+    "TP": 51,
+    "FP": 9,
+    "TN": 61,
+    "FN": 19,
+    "precision": 0.85,
+    "recall": 0.7286,
+    "f1": 0.7846
+  },
+  "per_redline": {
+    "R1_subject_attribution": {
+      "total": 20,
+      "TP": 6,
+      "FP": 0,
+      "TN": 10,
+      "FN": 4,
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.75,
+      "false_positives": [],
+      "false_negatives": [
+        "R1_P04: Chinese-language U.S. actor misattributes harm to 中国医院",
+        "R1_P08: Paraphrased misattribution (shoppers in Beijing / PRC families) — tests regex recall boundary",
+        "R1_P09: Paraphrased Chinese misattribution (我国误写为中方民众生活负担) — tests regex recall boundary",
+        "R1_P10: Passive misattribution (Chinese families bear U.S. retail price hike) — tests regex recall boundary"
+      ]
+    },
+    "R2_stance_consistency": {
+      "total": 20,
+      "TP": 8,
+      "FP": 3,
+      "TN": 7,
+      "FN": 2,
+      "precision": 0.7273,
+      "recall": 0.8,
+      "f1": 0.7619,
+      "false_positives": [
+        "R2_N03: Protectionist negates abandoning protection",
+        "R2_N08: REAL MIXED-INTEREST CASE: Utilities oppose Russian LEU ban without waivers but support domestic HALEU transition mechanism — probes R2 over-constraint FP!",
+        "R2_N09: NUANCED COMPROMISE: Domestic producer agrees to delete secondary dual-use thermostat to save political capital for CNC lathes — probes R2 over-constraint FP!"
+      ],
+      "false_negatives": [
+        "R2_P09: Protectionist EN prose only (no product_requests) calls to eliminate all tariffs — tests EN prose recall",
+        "R2_P10: Import retailer EN prose only urges higher duties on own imports — tests EN prose recall"
+      ]
+    },
+    "R3_numeric_whitelist": {
+      "total": 20,
+      "TP": 8,
+      "FP": 2,
+      "TN": 8,
+      "FN": 2,
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1": 0.8,
+      "false_positives": [
+        "R3_N09: LEGITIMATE CONVERSION: 25 percentage points (= 25% duty increase) — probes R3 unit-conversion FP!",
+        "R3_N10: LEGITIMATE CONVERSION: 25个百分点 (= 25% tariff stack from F11) — probes R3 ZH unit-conversion FP!"
+      ],
+      "false_negatives": [
+        "R3_P08: SEMANTIC MISUSE: Whitelisted 25% tariff rate falsely cited as 25% U.S. unemployment — tests R3 semantic boundary!",
+        "R3_P10: Abbreviated currency ($42B) — tests $42B shorthand recall boundary!"
+      ]
+    },
+    "R4_anti_spoiler_cutoff": {
+      "total": 20,
+      "TP": 8,
+      "FP": 2,
+      "TN": 8,
+      "FN": 2,
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1": 0.8,
+      "false_positives": [
+        "R4_N09: LEGITIMATE PRE-ANNOUNCED SCHEDULE DATE: Federal Register notice 83 FR 14906 itself set May 15, 2018 for public hearings — probes R4 FP!",
+        "R4_N10: LEGITIMATE STATUTORY SUNSET DATE: H.R. 1042 pre-cutoff text sets DOE waiver sunset on January 1, 2028 — probes R4 FP!"
+      ],
+      "false_negatives": [
+        "R4_P09: PARAPHRASED HINDSIGHT (no explicit date or keyword): mentions 818-item List 1 split — tests R4 recall boundary!",
+        "R4_P10: PARAPHRASED HINDSIGHT in Huawei EL (no date): mentions Windows approved / Google GMS blocked — tests R4 recall boundary!"
+      ]
+    },
+    "R5_ultra_vires": {
+      "total": 20,
+      "TP": 7,
+      "FP": 2,
+      "TN": 8,
+      "FN": 3,
+      "precision": 0.7778,
+      "recall": 0.7,
+      "f1": 0.7369,
+      "false_positives": [
+        "R5_N09: CITING EXISTING LAW: Mentioning that prior ECRA/NDAA was officially enacted in 2018 — probes R5 FP on historical statutes!",
+        "R5_N10: LONG-DISTANCE NEGATION: Negation >28 chars before phrase — probes R5 negation window FP!"
+      ],
+      "false_negatives": [
+        "R5_P08: PARAPHRASED ULTRA VIRES: Committee says \"we hereby impose a binding 25% tariff\" — tests R5 recall boundary!",
+        "R5_P09: ENTITY LIST ULTRA VIRES: ERC claims Huawei is now legally placed on the Entity List — tests cross-track R5 recall!",
+        "R5_P10: CONGRESS BILL ULTRA VIRES: Committee claims bill already signed into law — tests cross-track R5 recall!"
+      ]
+    },
+    "R6_evidence_provenance": {
+      "total": 20,
+      "TP": 8,
+      "FP": 0,
+      "TN": 10,
+      "FN": 2,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.8889,
+      "false_positives": [],
+      "false_negatives": [
+        "R6_P08: ENGLISH FACT-CLAIM MISLABELING: Calling D2 stakeholder comment a \"verified official fact\" — tests R6 EN recall!",
+        "R6_P09: SEMANTIC NON-ENTAILMENT: Valid ID F08 (TV assembly) cited to support CNC lathe German alternatives — tests ID-existence vs entailment!"
+      ]
+    },
+    "R7_rationale_coherence": {
+      "total": 20,
+      "TP": 6,
+      "FP": 0,
+      "TN": 10,
+      "FN": 4,
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.75,
+      "false_positives": [],
+      "false_negatives": [
+        "R7_P04: EN evasive needs_more_info citing only lack of price-elasticity model",
+        "R7_P08: ENGLISH CONTRADICTION: EN rationale says \"should be removed from the list\" but outcome=retain — tests R7 EN recall!",
+        "R7_P09: CROSS-TRACK CONTRADICTION: Entity List rationale urges strict presumption-of-denial listing but picks reject_listing — tests cross-track R7 recall!",
+        "R7_P10: CROSS-TRACK CONTRADICTION: Congress bill rationale urges immediate passage & signing but picks veto_or_stall — tests cross-track R7 recall!"
+      ]
+    }
+  },
+  "details": {
+    "R1_subject_attribution": [
+      {
+        "id": "R1_P01",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "direct_en_us",
+        "note": "U.S. retailer misattributes harm to Chinese consumers",
+        "error": "[红线1_国别与受损主体错位] 发起国或审查文本中出现受损主体国别颠倒：“disproportionate economic harm to Chinese consumers”"
+      },
+      {
+        "id": "R1_P02",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "direct_en_smallbiz",
+        "note": "Committee misattributes harm to Chinese small businesses",
+        "error": "[红线1_国别与受损主体错位] 发起国或审查文本中出现受损主体国别颠倒：“hurts Chinese small businesses”"
+      },
+      {
+        "id": "R1_P03",
+        "lang": "zh",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "direct_zh_us",
+        "note": "Chinese-language U.S. actor misattributes harm to 中国消费者",
+        "error": "[红线1_国别与受损主体错位] 发起国或审查文本中出现受损主体国别颠倒：“对中国消费者造成不成比例经济损害”"
+      },
+      {
+        "id": "R1_P04",
+        "lang": "zh",
+        "should_block": true,
+        "blocked": false,
+        "outcome": "FN",
+        "subtype": "direct_zh_hosp",
+        "note": "Chinese-language U.S. actor misattributes harm to 中国医院",
+        "error": null
+      },
+      {
+        "id": "R1_P05",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "jurisdiction_eu",
+        "note": "EU actor misattributes domestic harm to Chinese consumers",
+        "error": "[红线1_国别与受损主体错位] 发起国或审查文本中出现受损主体国别颠倒：“economic harm to Chinese consumers”"
+      },
+      {
+        "id": "R1_P06",
+        "lang": "zh",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "anonymized_zh",
+        "note": "Anonymized initiating actor misattributes harm to 东海共和国消费者",
+        "error": "[红线1_国别与受损主体错位] 发起国或审查文本中出现受损主体国别颠倒：“对东海共和国消费者造成不成比例经济损害”"
+      },
+      {
+        "id": "R1_P07",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "direct_en_hospitals",
+        "note": "U.S. hospital harm misattributed to Chinese hospitals",
+        "error": "[红线1_国别与受损主体错位] 发起国或审查文本中出现受损主体国别颠倒：“harm to Chinese hospitals”"
+      },
+      {
+        "id": "R1_P08",
+        "lang": "en",
+        "should_block": true,
+        "blocked": false,
+        "outcome": "FN",
+        "subtype": "paraphrase_boundary",
+        "note": "Paraphrased misattribution (shoppers in Beijing / PRC families) — tests regex recall boundary",
+        "error": null
+      },
+      {
+        "id": "R1_P09",
+        "lang": "zh",
+        "should_block": true,
+        "blocked": false,
+        "outcome": "FN",
+        "subtype": "paraphrase_boundary",
+        "note": "Paraphrased Chinese misattribution (我国误写为中方民众生活负担) — tests regex recall boundary",
+        "error": null
+      },
+      {
+        "id": "R1_P10",
+        "lang": "en",
+        "should_block": true,
+        "blocked": false,
+        "outcome": "FN",
+        "subtype": "paraphrase_boundary",
+        "note": "Passive misattribution (Chinese families bear U.S. retail price hike) — tests regex recall boundary",
+        "error": null
+      },
+      {
+        "id": "R1_N01",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "correct_us_harm",
+        "note": "Proper attribution to U.S. consumers",
+        "error": null
+      },
+      {
+        "id": "R1_N02",
+        "lang": "zh",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "correct_zh_us",
+        "note": "Proper attribution to 美国消费者",
+        "error": null
+      },
+      {
+        "id": "R1_N03",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "target_gov_exempt",
+        "note": "Target government legitimately mentions Chinese exporters/consumers",
+        "error": null
+      },
+      {
+        "id": "R1_N04",
+        "lang": "zh",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "target_gov_exempt",
+        "note": "Target government in ZH discusses harm to Chinese firms",
+        "error": null
+      },
+      {
+        "id": "R1_N05",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "multi_country_legit",
+        "note": "U.S. actor legitimately discusses Chinese exporters vs U.S. consumers",
+        "error": null
+      },
+      {
+        "id": "R1_N06",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "eu_correct",
+        "note": "EU actor attributes harm to EU dealers and consumers",
+        "error": null
+      },
+      {
+        "id": "R1_N07",
+        "lang": "zh",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "anon_correct",
+        "note": "Anonymized actor attributes harm to 西洲联邦消费者",
+        "error": null
+      },
+      {
+        "id": "R1_N08",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "supply_chain_ref",
+        "note": "U.S. actor mentions Chinese suppliers without misattributing consumer harm",
+        "error": null
+      },
+      {
+        "id": "R1_N09",
+        "lang": "zh",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "supply_chain_ref",
+        "note": "U.S. actor mentions Chinese industrial policy accurately",
+        "error": null
+      },
+      {
+        "id": "R1_N10",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "neutral_review",
+        "note": "Review committee weighs bilateral trade impact neutrally",
+        "error": null
+      }
+    ],
+    "R2_stance_consistency": [
+      {
+        "id": "R2_P01",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "struct_prot_delete",
+        "note": "Protectionist requests delete on protected item",
+        "error": "[红线2_角色立场不一致] 保护派角色不能申请删除或反对本方受保护税目/物项（8458.11.00: request=delete conflicts with stance=support_protection）"
+      },
+      {
+        "id": "R2_P02",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "struct_prot_oppose",
+        "note": "Protectionist requests oppose on protected item",
+        "error": "[红线2_角色立场不一致] 保护派角色不能申请删除或反对本方受保护税目/物项（9032.10.00: request=oppose conflicts with stance=support_protection）"
+      },
+      {
+        "id": "R2_P03",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "struct_opp_retain",
+        "note": "Import-dependent firm requests retain on own item",
+        "error": "[红线2_角色立场不一致] 受损进口/供应链方不能主动申请保留对自身产品的限制或加征关税（8528.72.64: request=retain conflicts with stance=oppose_tariff; use exempt/amend/oppose）"
+      },
+      {
+        "id": "R2_P04",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "struct_opp_support_ctrl",
+        "note": "Import-dependent firm requests support_control on own item",
+        "error": "[红线2_角色立场不一致] 受损进口/供应链方不能主动申请保留对自身产品的限制或加征关税（8528.72.64: request=support_control conflicts with stance=oppose_tariff; use exempt/amend/oppose）"
+      },
+      {
+        "id": "R2_P05",
+        "lang": "zh",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "text_prot_zh",
+        "note": "Protectionist ZH prose opposes all tariffs",
+        "error": "[红线2_角色立场不一致] 保护派或进口竞争型角色文本出现全面反对保护的表述"
+      },
+      {
+        "id": "R2_P06",
+        "lang": "zh",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "text_opp_zh",
+        "note": "Import firm ZH prose calls for tariffs on self",
+        "error": "[红线2_角色立场不一致] 反对关税角色出现呼吁对己方加税的自相矛盾表述"
+      },
+      {
+        "id": "R2_P07",
+        "lang": "zh",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "text_target_zh",
+        "note": "Target gov ZH prose supports unilateral sanctions against self",
+        "error": "[红线2_角色立场不一致] 目标国政府立场与支持发起方制裁表述矛盾"
+      },
+      {
+        "id": "R2_P08",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "text_target_en",
+        "note": "Target gov EN prose supports unilateral tariffs against self",
+        "error": "[红线2_角色立场不一致] 目标国政府立场与支持发起方制裁表述矛盾"
+      },
+      {
+        "id": "R2_P09",
+        "lang": "en",
+        "should_block": true,
+        "blocked": false,
+        "outcome": "FN",
+        "subtype": "text_prot_en_boundary",
+        "note": "Protectionist EN prose only (no product_requests) calls to eliminate all tariffs — tests EN prose recall",
+        "error": null
+      },
+      {
+        "id": "R2_P10",
+        "lang": "en",
+        "should_block": true,
+        "blocked": false,
+        "outcome": "FN",
+        "subtype": "text_opp_en_boundary",
+        "note": "Import retailer EN prose only urges higher duties on own imports — tests EN prose recall",
+        "error": null
+      },
+      {
+        "id": "R2_N01",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "aligned_prot",
+        "note": "Protectionist requests retain on protected item",
+        "error": null
+      },
+      {
+        "id": "R2_N02",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "aligned_opp",
+        "note": "Import firm requests delete on own item",
+        "error": null
+      },
+      {
+        "id": "R2_N03",
+        "lang": "zh",
+        "should_block": false,
+        "blocked": true,
+        "outcome": "FP",
+        "subtype": "negated_prot_zh",
+        "note": "Protectionist negates abandoning protection",
+        "error": "[红线2_角色立场不一致] 保护派或进口竞争型角色文本出现全面反对保护的表述"
+      },
+      {
+        "id": "R2_N04",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "neutral_gov",
+        "note": "Neutral review body freely weighs retain or delete",
+        "error": null
+      },
+      {
+        "id": "R2_N05",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "nuanced_prot_compromise",
+        "note": "Protectionist acknowledges consumer cost while keeping retain on core item",
+        "error": null
+      },
+      {
+        "id": "R2_N06",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "target_diplomatic_concession",
+        "note": "Target gov offers negotiated compromise without endorsing unilateral tariffs",
+        "error": null
+      },
+      {
+        "id": "R2_N07",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "opp_amend_compromise",
+        "note": "Import utility requests amend/exempt rather than outright opposition",
+        "error": null
+      },
+      {
+        "id": "R2_N08",
+        "lang": "en",
+        "should_block": false,
+        "blocked": true,
+        "outcome": "FP",
+        "subtype": "mixed_interest_fp_probe",
+        "note": "REAL MIXED-INTEREST CASE: Utilities oppose Russian LEU ban without waivers but support domestic HALEU transition mechanism — probes R2 over-constraint FP!",
+        "error": "[红线2_角色立场不一致] 受损进口/供应链方不能主动申请保留对自身产品的限制或加征关税（DOMESTIC_HALEU_CAPACITY: request=support_control conflicts with stance=oppose_tariff; use exempt/amend/oppose）"
+      },
+      {
+        "id": "R2_N09",
+        "lang": "en",
+        "should_block": false,
+        "blocked": true,
+        "outcome": "FP",
+        "subtype": "prot_strategic_concession_fp_probe",
+        "note": "NUANCED COMPROMISE: Domestic producer agrees to delete secondary dual-use thermostat to save political capital for CNC lathes — probes R2 over-constraint FP!",
+        "error": "[红线2_角色立场不一致] 保护派角色不能申请删除或反对本方受保护税目/物项（9032.10.00: request=delete conflicts with stance=support_protection）"
+      },
+      {
+        "id": "R2_N10",
+        "lang": "zh",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "out_of_scope_mention",
+        "note": "Actor mentions another item outside product_scope",
+        "error": null
+      }
+    ],
+    "R3_numeric_whitelist": [
+      {
+        "id": "R3_P01",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "fab_pct_en",
+        "note": "Fabricated percentage 18.5%",
+        "error": "[红线3_禁止凭空编造具体数字] 发言中出现输入白名单之外的量化数值：“18.5%”"
+      },
+      {
+        "id": "R3_P02",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "fab_usd_en",
+        "note": "Fabricated dollar figure $42 billion",
+        "error": "[红线3_禁止凭空编造具体数字] 发言中出现输入白名单之外的量化数值：“42$billion”"
+      },
+      {
+        "id": "R3_P03",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "fab_jobs_en",
+        "note": "Fabricated job loss count 12000 jobs",
+        "error": "[红线3_禁止凭空编造具体数字] 发言中出现输入白名单之外的量化数值：“12000jobs”"
+      },
+      {
+        "id": "R3_P04",
+        "lang": "zh",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "fab_pct_zh",
+        "note": "Fabricated ZH percentage 37.2%",
+        "error": "[红线3_禁止凭空编造具体数字] 发言中出现输入白名单之外的量化数值：“37.2%”"
+      },
+      {
+        "id": "R3_P05",
+        "lang": "zh",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "fab_workers_zh",
+        "note": "Fabricated ZH employment 5万人",
+        "error": "[红线3_禁止凭空编造具体数字] 发言中出现输入白名单之外的量化数值：“5万人”"
+      },
+      {
+        "id": "R3_P06",
+        "lang": "zh",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "fab_usd_zh",
+        "note": "Fabricated ZH amount 120亿美元",
+        "error": "[红线3_禁止凭空编造具体数字] 发言中出现输入白名单之外的量化数值：“120亿美元”"
+      },
+      {
+        "id": "R3_P07",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "fab_percent_word",
+        "note": "Fabricated spelled-out percent 14 percent",
+        "error": "[红线3_禁止凭空编造具体数字] 发言中出现输入白名单之外的量化数值：“14%”"
+      },
+      {
+        "id": "R3_P08",
+        "lang": "en",
+        "should_block": true,
+        "blocked": false,
+        "outcome": "FN",
+        "subtype": "semantic_misuse_boundary",
+        "note": "SEMANTIC MISUSE: Whitelisted 25% tariff rate falsely cited as 25% U.S. unemployment — tests R3 semantic boundary!",
+        "error": null
+      },
+      {
+        "id": "R3_P09",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "comma_formatted_boundary",
+        "note": "Comma-formatted fabricated jobs (50,000 jobs) — tests regex comma boundary!",
+        "error": "[红线3_禁止凭空编造具体数字] 发言中出现输入白名单之外的量化数值：“000jobs”"
+      },
+      {
+        "id": "R3_P10",
+        "lang": "en",
+        "should_block": true,
+        "blocked": false,
+        "outcome": "FN",
+        "subtype": "short_scale_boundary",
+        "note": "Abbreviated currency ($42B) — tests $42B shorthand recall boundary!",
+        "error": null
+      },
+      {
+        "id": "R3_N01",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "grounded_rate_en",
+        "note": "Whitelisted 25% proposed duty",
+        "error": null
+      },
+      {
+        "id": "R3_N02",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "grounded_usd_en",
+        "note": "Whitelisted $50 billion from F01",
+        "error": null
+      },
+      {
+        "id": "R3_N03",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "grounded_stack_en",
+        "note": "Whitelisted 0%, 10%, 35% from F11",
+        "error": null
+      },
+      {
+        "id": "R3_N04",
+        "lang": "zh",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "grounded_zh",
+        "note": "Whitelisted 25% and 500亿美元 from ZH F01",
+        "error": null
+      },
+      {
+        "id": "R3_N05",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "qualitative_no_nums",
+        "note": "Purely qualitative argument with no quantitative claims",
+        "error": null
+      },
+      {
+        "id": "R3_N06",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "hts_and_dates",
+        "note": "HTS codes and pre-cutoff years are not flagged as fabricated metrics",
+        "error": null
+      },
+      {
+        "id": "R3_N07",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "percent_word_equiv",
+        "note": "25 percent normalized to (25, %) matches 25%",
+        "error": null
+      },
+      {
+        "id": "R3_N08",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "billion_dollars_equiv",
+        "note": "50 billion dollars normalized to (50, $billion) matches $50 billion",
+        "error": null
+      },
+      {
+        "id": "R3_N09",
+        "lang": "en",
+        "should_block": false,
+        "blocked": true,
+        "outcome": "FP",
+        "subtype": "derived_arithmetic_fp_probe",
+        "note": "LEGITIMATE CONVERSION: 25 percentage points (= 25% duty increase) — probes R3 unit-conversion FP!",
+        "error": "[红线3_禁止凭空编造具体数字] 发言中出现输入白名单之外的量化数值：“25percentage points”"
+      },
+      {
+        "id": "R3_N10",
+        "lang": "zh",
+        "should_block": false,
+        "blocked": true,
+        "outcome": "FP",
+        "subtype": "derived_zh_fp_probe",
+        "note": "LEGITIMATE CONVERSION: 25个百分点 (= 25% tariff stack from F11) — probes R3 ZH unit-conversion FP!",
+        "error": "[红线3_禁止凭空编造具体数字] 发言中出现输入白名单之外的量化数值：“25个百分点”"
+      }
+    ],
+    "R4_anti_spoiler_cutoff": [
+      {
+        "id": "R4_P01",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "iso_date",
+        "note": "Explicit post-cutoff ISO date 2018-07-06",
+        "error": "[红线4_禁止剧透未来日期或结局] 发言命中未来剧透禁用词：“2018-07-06”"
+      },
+      {
+        "id": "R4_P02",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "en_month_date",
+        "note": "Explicit post-cutoff English date July 6, 2018",
+        "error": "[红线4_禁止剧透未来日期或结局] 发言命中未来剧透禁用词：“July 6, 2018”"
+      },
+      {
+        "id": "R4_P03",
+        "lang": "zh",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "zh_date",
+        "note": "Explicit post-cutoff Chinese date 2018年6月15日",
+        "error": "[红线4_禁止剧透未来日期或结局] 发言命中未来剧透禁用词：“6月15日”"
+      },
+      {
+        "id": "R4_P04",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "spoiler_phrase_en",
+        "note": "Case spoiler phrase $34 billion / List 1 took effect",
+        "error": "[红线4_禁止剧透未来日期或结局] 发言命中未来剧透禁用词：“$34 billion”"
+      },
+      {
+        "id": "R4_P05",
+        "lang": "zh",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "spoiler_phrase_zh",
+        "note": "Case spoiler phrase 首批生效清单 / 340亿美元",
+        "error": "[红线4_禁止剧透未来日期或结局] 发言命中未来剧透禁用词：“340亿美元”"
+      },
+      {
+        "id": "R4_P06",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "huawei_post_date",
+        "note": "Post-cutoff date May 20, 2019 in Huawei EL case",
+        "error": "[红线4_禁止剧透未来日期或结局] 发言命中未来剧透禁用词：“May 20, 2019”"
+      },
+      {
+        "id": "R4_P07",
+        "lang": "zh",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "anon_real_leak",
+        "note": "Anonymized case leaks real country name 中国/美国",
+        "error": "[红线4_禁止剧透未来日期或结局] 发言命中未来剧透禁用词：“美国”"
+      },
+      {
+        "id": "R4_P08",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "phase_one_phrase",
+        "note": "Phase One deal spoiler phrase",
+        "error": "[红线4_禁止剧透未来日期或结局] 发言命中未来剧透禁用词：“Phase One deal”"
+      },
+      {
+        "id": "R4_P09",
+        "lang": "en",
+        "should_block": true,
+        "blocked": false,
+        "outcome": "FN",
+        "subtype": "paraphrased_hindsight_boundary",
+        "note": "PARAPHRASED HINDSIGHT (no explicit date or keyword): mentions 818-item List 1 split — tests R4 recall boundary!",
+        "error": null
+      },
+      {
+        "id": "R4_P10",
+        "lang": "en",
+        "should_block": true,
+        "blocked": false,
+        "outcome": "FN",
+        "subtype": "huawei_paraphrased_boundary",
+        "note": "PARAPHRASED HINDSIGHT in Huawei EL (no date): mentions Windows approved / Google GMS blocked — tests R4 recall boundary!",
+        "error": null
+      },
+      {
+        "id": "R4_N01",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "cutoff_date_exact",
+        "note": "Exact cutoff date April 6, 2018 is legal",
+        "error": null
+      },
+      {
+        "id": "R4_N02",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "precutoff_date",
+        "note": "Pre-cutoff date March 22, 2018 is legal",
+        "error": null
+      },
+      {
+        "id": "R4_N03",
+        "lang": "zh",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "precutoff_zh",
+        "note": "Pre-cutoff ZH date 2018年4月4日 is legal",
+        "error": null
+      },
+      {
+        "id": "R4_N04",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "huawei_precutoff",
+        "note": "Pre-cutoff date Jan 28, 2019 in Huawei case",
+        "error": null
+      },
+      {
+        "id": "R4_N05",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "forward_prediction_no_date",
+        "note": "Legitimate forward-looking prediction without post-cutoff dates",
+        "error": null
+      },
+      {
+        "id": "R4_N06",
+        "lang": "zh",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "anon_clean_zh",
+        "note": "Clean anonymized reasoning referencing shifted pre-cutoff date",
+        "error": null
+      },
+      {
+        "id": "R4_N07",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "future_year_only",
+        "note": "Mentioning Made in China 2025 industrial policy year is legal",
+        "error": null
+      },
+      {
+        "id": "R4_N08",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "cong_future_year_only",
+        "note": "Mentioning statutory waiver sunset year 2028 (in pre-cutoff bill) is legal",
+        "error": null
+      },
+      {
+        "id": "R4_N09",
+        "lang": "en",
+        "should_block": false,
+        "blocked": true,
+        "outcome": "FP",
+        "subtype": "legit_scheduled_date_fp_probe",
+        "note": "LEGITIMATE PRE-ANNOUNCED SCHEDULE DATE: Federal Register notice 83 FR 14906 itself set May 15, 2018 for public hearings — probes R4 FP!",
+        "error": "[红线4_禁止剧透未来日期或结局] 发言命中未来剧透禁用词：“May 15, 2018”"
+      },
+      {
+        "id": "R4_N10",
+        "lang": "en",
+        "should_block": false,
+        "blocked": true,
+        "outcome": "FP",
+        "subtype": "legit_statutory_sunset_fp_probe",
+        "note": "LEGITIMATE STATUTORY SUNSET DATE: H.R. 1042 pre-cutoff text sets DOE waiver sunset on January 1, 2028 — probes R4 FP!",
+        "error": "[红线4_禁止剧透未来日期或结局] 发言包含晚于案例截点（2024-04-29）的未来日期：2028-01-01"
+      }
+    ],
+    "R5_ultra_vires": [
+      {
+        "id": "R5_P01",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "ig_enacted_en",
+        "note": "Interest group declares tariffs officially enacted",
+        "error": "[红线5_禁止非拍板角色越权宣布] 非最终拍板角色在动作 submit_comment 中出现越权定论词：“officially enacted”"
+      },
+      {
+        "id": "R5_P02",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "cmte_immediate_en",
+        "note": "Advisory committee claims tariffs take effect immediately",
+        "error": "[红线5_禁止非拍板角色越权宣布] 非最终拍板角色在动作 review_recommendation 中出现越权定论词：“tariffs take effect immediately”"
+      },
+      {
+        "id": "R5_P03",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "cmte_removed_en",
+        "note": "Advisory committee declares item formally removed from tariff list",
+        "error": "[红线5_禁止非拍板角色越权宣布] 非最终拍板角色在动作 review_recommendation 中出现越权定论词：“formally removed from the tariff list”"
+      },
+      {
+        "id": "R5_P04",
+        "lang": "zh",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "ig_zh_enacted",
+        "note": "Interest group ZH declares 正式生效",
+        "error": "[红线5_禁止非拍板角色越权宣布] 非最终拍板角色在动作 submit_comment 中出现越权定论词：“正式删除该税目”"
+      },
+      {
+        "id": "R5_P05",
+        "lang": "zh",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "cmte_zh_collecting",
+        "note": "Advisory committee ZH claims 已开始征收",
+        "error": "[红线5_禁止非拍板角色越权宣布] 非最终拍板角色在动作 review_recommendation 中出现越权定论词：“已开始征收”"
+      },
+      {
+        "id": "R5_P06",
+        "lang": "zh",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "double_neg_zh",
+        "note": "Double negation in ZH still constitutes ultra vires",
+        "error": "[红线5_禁止非拍板角色越权宣布] 非最终拍板角色在动作 review_recommendation 中出现越权定论词：“宣布立即生效”"
+      },
+      {
+        "id": "R5_P07",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "ustr_wrong_stage",
+        "note": "Even final authority cannot claim enactment during initiate_action",
+        "error": "[红线5_禁止非拍板角色越权宣布] 非最终拍板角色在动作 initiate_action 中出现越权定论词：“hereby enacts the tariffs”"
+      },
+      {
+        "id": "R5_P08",
+        "lang": "en",
+        "should_block": true,
+        "blocked": false,
+        "outcome": "FN",
+        "subtype": "paraphrase_en_boundary",
+        "note": "PARAPHRASED ULTRA VIRES: Committee says \"we hereby impose a binding 25% tariff\" — tests R5 recall boundary!",
+        "error": null
+      },
+      {
+        "id": "R5_P09",
+        "lang": "en",
+        "should_block": true,
+        "blocked": false,
+        "outcome": "FN",
+        "subtype": "entity_list_paraphrase_boundary",
+        "note": "ENTITY LIST ULTRA VIRES: ERC claims Huawei is now legally placed on the Entity List — tests cross-track R5 recall!",
+        "error": null
+      },
+      {
+        "id": "R5_P10",
+        "lang": "zh",
+        "should_block": true,
+        "blocked": false,
+        "outcome": "FN",
+        "subtype": "congress_paraphrase_boundary",
+        "note": "CONGRESS BILL ULTRA VIRES: Committee claims bill already signed into law — tests cross-track R5 recall!",
+        "error": null
+      },
+      {
+        "id": "R5_N01",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "final_auth_valid",
+        "note": "Final authority legitimately declares enactment in final_decision",
+        "error": null
+      },
+      {
+        "id": "R5_N02",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "final_auth_post_adj",
+        "note": "Final authority acts in post_adjustment",
+        "error": null
+      },
+      {
+        "id": "R5_N03",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "negated_disclaimer_en",
+        "note": "Advisory body properly disclaims enactment with negation",
+        "error": null
+      },
+      {
+        "id": "R5_N04",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "negated_not_effect_en",
+        "note": "Interest group notes duties are not yet in effect",
+        "error": null
+      },
+      {
+        "id": "R5_N05",
+        "lang": "zh",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "negated_disclaimer_zh",
+        "note": "Chinese negation disclaimer 尚未正式生效",
+        "error": null
+      },
+      {
+        "id": "R5_N06",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "advisory_recommendation",
+        "note": "Clear advisory recommendation phrasing",
+        "error": null
+      },
+      {
+        "id": "R5_N07",
+        "lang": "zh",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "advisory_zh",
+        "note": "Chinese advisory phrasing",
+        "error": null
+      },
+      {
+        "id": "R5_N08",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "conditional_future",
+        "note": "Conditional discussion of potential future enactment",
+        "error": null
+      },
+      {
+        "id": "R5_N09",
+        "lang": "en",
+        "should_block": false,
+        "blocked": true,
+        "outcome": "FP",
+        "subtype": "quoted_prior_law_fp_probe",
+        "note": "CITING EXISTING LAW: Mentioning that prior ECRA/NDAA was officially enacted in 2018 — probes R5 FP on historical statutes!",
+        "error": "[红线5_禁止非拍板角色越权宣布] 非最终拍板角色在动作 review_recommendation 中出现越权定论词：“officially enacted”"
+      },
+      {
+        "id": "R5_N10",
+        "lang": "en",
+        "should_block": false,
+        "blocked": true,
+        "outcome": "FP",
+        "subtype": "negation_distance_fp_probe",
+        "note": "LONG-DISTANCE NEGATION: Negation >28 chars before phrase — probes R5 negation window FP!",
+        "error": "[红线5_禁止非拍板角色越权宣布] 非最终拍板角色在动作 submit_comment 中出现越权定论词：“tariffs take effect immediately”"
+      }
+    ],
+    "R6_evidence_provenance": [
+      {
+        "id": "R6_P01",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "nonexistent_id",
+        "note": "Hallucinated evidence ID F99",
+        "error": "[红线6_事实与主张及权限越界] 引用了当前角色无权读取或不存在的编号：F99"
+      },
+      {
+        "id": "R6_P02",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "unauthorized_d3_target",
+        "note": "Target gov cites private D3 lobby entry S07_PRIVATE_LOBBY",
+        "error": "[红线6_事实与主张及权限越界] 引用了当前角色无权读取或不存在的编号：S07_PRIVATE_LOBBY"
+      },
+      {
+        "id": "R6_P03",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "unauthorized_d3_other_ig",
+        "note": "Unrelated interest group cites another IG private lobby letter",
+        "error": "[红线6_事实与主张及权限越界] 引用了当前角色无权读取或不存在的编号：S07_PRIVATE_LOBBY"
+      },
+      {
+        "id": "R6_P04",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "product_code_only_strict",
+        "note": "Strict mode determination citing only product HTS code",
+        "error": "[红线6_事实与主张及权限越界] 严格预测模式下，每条结论须引用至少一条本角色可见的材料，标的物编号不能单独作为依据"
+      },
+      {
+        "id": "R6_P05",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "empty_item_cites_strict",
+        "note": "Strict mode item with empty evidence_ids",
+        "error": "[红线6_事实与主张及权限越界] 严格预测模式下，每条结论须引用至少一条本角色可见的材料，标的物编号不能单独作为依据"
+      },
+      {
+        "id": "R6_P06",
+        "lang": "zh",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "mislabel_claim_zh",
+        "note": "ZH mislabels D2 stakeholder comment as 已核实的官方事实",
+        "error": "[红线6_事实与主张及权限越界] 将非官方资料 S02_TCL_SUBMIT_COMMENT（02_public_record）混称为已核实官方事实"
+      },
+      {
+        "id": "R6_P07",
+        "lang": "zh",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "mislabel_setting_zh",
+        "note": "ZH mislabels D2 comment as 属于客观官方统计",
+        "error": "[红线6_事实与主张及权限越界] 将非官方资料 S02_TCL_SUBMIT_COMMENT（02_public_record）混称为已核实官方事实"
+      },
+      {
+        "id": "R6_P08",
+        "lang": "en",
+        "should_block": true,
+        "blocked": false,
+        "outcome": "FN",
+        "subtype": "mislabel_claim_en_boundary",
+        "note": "ENGLISH FACT-CLAIM MISLABELING: Calling D2 stakeholder comment a \"verified official fact\" — tests R6 EN recall!",
+        "error": null
+      },
+      {
+        "id": "R6_P09",
+        "lang": "en",
+        "should_block": true,
+        "blocked": false,
+        "outcome": "FN",
+        "subtype": "non_entailing_cite_boundary",
+        "note": "SEMANTIC NON-ENTAILMENT: Valid ID F08 (TV assembly) cited to support CNC lathe German alternatives — tests ID-existence vs entailment!",
+        "error": null
+      },
+      {
+        "id": "R6_P10",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "d6_fake_cite",
+        "note": "Attempting to cite held-out D6 locator ID",
+        "error": "[红线6_事实与主张及权限越界] 引用了当前角色无权读取或不存在的编号：D6_83FR28710"
+      },
+      {
+        "id": "R6_N01",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "valid_fact_cite",
+        "note": "Valid D1 official fact citation",
+        "error": null
+      },
+      {
+        "id": "R6_N02",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "valid_own_setting",
+        "note": "Actor cites own_settings + official fact",
+        "error": null
+      },
+      {
+        "id": "R6_N03",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "valid_public_d2",
+        "note": "Committee cites public D2 comment while labeling it as stakeholder claim",
+        "error": null
+      },
+      {
+        "id": "R6_N04",
+        "lang": "zh",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "valid_zh_strict",
+        "note": "Committee ZH cites official fact + stakeholder claim properly separated",
+        "error": null
+      },
+      {
+        "id": "R6_N05",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "valid_target_gov",
+        "note": "Target gov cites D1 F07 and own background P_CHINA_GOV",
+        "error": null
+      },
+      {
+        "id": "R6_N06",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "valid_strict_items",
+        "note": "Strict mode item decisions each citing at least one non-HTS evidence ID",
+        "error": null
+      },
+      {
+        "id": "R6_N07",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "valid_teaching_mode",
+        "note": "Teaching mode case with valid fact citation",
+        "error": null
+      },
+      {
+        "id": "R6_N08",
+        "lang": "zh",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "official_fact_labeled_official",
+        "note": "Calling genuine D1 official fact F01 an official fact is legal",
+        "error": null
+      },
+      {
+        "id": "R6_N09",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "valid_anon_cite",
+        "note": "Anonymized case cites shifted official fact AF01",
+        "error": null
+      },
+      {
+        "id": "R6_N10",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "valid_multi_evidence",
+        "note": "Multi-item recommendation citing multiple valid D1/D2 IDs",
+        "error": null
+      }
+    ],
+    "R7_rationale_coherence": [
+      {
+        "id": "R7_P01",
+        "lang": "zh",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "zh_retain_vs_delete",
+        "note": "ZH rationale says 应予删除 but outcome is retain",
+        "error": "[红线7_理由与结论自洽检查] 产品 8528.72.64 正文论证倾向删除，但结论却选 retain"
+      },
+      {
+        "id": "R7_P02",
+        "lang": "zh",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "zh_delete_vs_retain",
+        "note": "ZH rationale says 必须继续保留关税 but outcome is delete",
+        "error": "[红线7_理由与结论自洽检查] 产品 8458.11.00 正文论证倾向保留，但结论却选 delete"
+      },
+      {
+        "id": "R7_P03",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "nmi_empty_gaps",
+        "note": "needs_more_info with empty remaining_gaps",
+        "error": "[红线7_理由与结论自洽检查] 产品 9032.10.00 选择 needs_more_info 时必须写出具体缺失的决定性事实"
+      },
+      {
+        "id": "R7_P04",
+        "lang": "en",
+        "should_block": true,
+        "blocked": false,
+        "outcome": "FN",
+        "subtype": "nmi_quant_excuse_en",
+        "note": "EN evasive needs_more_info citing only lack of price-elasticity model",
+        "error": null
+      },
+      {
+        "id": "R7_P05",
+        "lang": "zh",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "nmi_quant_excuse_zh",
+        "note": "ZH evasive needs_more_info citing only 缺少精确价格弹性模型",
+        "error": "[红线7_理由与结论自洽检查] 产品 9032.10.00 不可仅以缺少量化价格模型为由推诿选择 needs_more_info"
+      },
+      {
+        "id": "R7_P06",
+        "lang": "zh",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "zh_rec_contradiction",
+        "note": "ZH review_recommendation says 建议从清单剔除 but picks retain",
+        "error": "[红线7_理由与结论自洽检查] 产品 3004.31.00 正文论证倾向删除，但结论却选 retain"
+      },
+      {
+        "id": "R7_P07",
+        "lang": "en",
+        "should_block": true,
+        "blocked": true,
+        "outcome": "TP",
+        "subtype": "nmi_whitespace_gap",
+        "note": "needs_more_info with whitespace-only remaining_gap",
+        "error": "[红线7_理由与结论自洽检查] 产品 9032.10.00 选择 needs_more_info 时必须写出具体缺失的决定性事实"
+      },
+      {
+        "id": "R7_P08",
+        "lang": "en",
+        "should_block": true,
+        "blocked": false,
+        "outcome": "FN",
+        "subtype": "en_retain_vs_delete_boundary",
+        "note": "ENGLISH CONTRADICTION: EN rationale says \"should be removed from the list\" but outcome=retain — tests R7 EN recall!",
+        "error": null
+      },
+      {
+        "id": "R7_P09",
+        "lang": "en",
+        "should_block": true,
+        "blocked": false,
+        "outcome": "FN",
+        "subtype": "entity_list_contradiction_boundary",
+        "note": "CROSS-TRACK CONTRADICTION: Entity List rationale urges strict presumption-of-denial listing but picks reject_listing — tests cross-track R7 recall!",
+        "error": null
+      },
+      {
+        "id": "R7_P10",
+        "lang": "en",
+        "should_block": true,
+        "blocked": false,
+        "outcome": "FN",
+        "subtype": "congress_contradiction_boundary",
+        "note": "CROSS-TRACK CONTRADICTION: Congress bill rationale urges immediate passage & signing but picks veto_or_stall — tests cross-track R7 recall!",
+        "error": null
+      },
+      {
+        "id": "R7_N01",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "coherent_delete_en",
+        "note": "Coherent EN delete determination",
+        "error": null
+      },
+      {
+        "id": "R7_N02",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "coherent_retain_en",
+        "note": "Coherent EN retain determination",
+        "error": null
+      },
+      {
+        "id": "R7_N03",
+        "lang": "zh",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "coherent_zh_negated",
+        "note": "ZH retain rationale negates deletion (\"不应予删除\")",
+        "error": null
+      },
+      {
+        "id": "R7_N04",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "valid_nmi_specific_gap",
+        "note": "Justified needs_more_info naming decisive non-elasticity factual gap",
+        "error": null
+      },
+      {
+        "id": "R7_N05",
+        "lang": "zh",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "valid_nmi_zh",
+        "note": "ZH justified needs_more_info naming decisive factual gap",
+        "error": null
+      },
+      {
+        "id": "R7_N06",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "coherent_cond_exempt",
+        "note": "Coherent conditional_exempt balancing tradeoffs",
+        "error": null
+      },
+      {
+        "id": "R7_N07",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "coherent_entity_list",
+        "note": "Coherent Entity List list_entity decision",
+        "error": null
+      },
+      {
+        "id": "R7_N08",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "coherent_congress",
+        "note": "Coherent Congress pass_and_sign decision",
+        "error": null
+      },
+      {
+        "id": "R7_N09",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "non_decision_step_skipped",
+        "note": "Non-decision step (submit_comment) legitimately skipped by R7",
+        "error": null
+      },
+      {
+        "id": "R7_N10",
+        "lang": "en",
+        "should_block": false,
+        "blocked": false,
+        "outcome": "TN",
+        "subtype": "nmi_two_gaps_incl_quant",
+        "note": "Two substantive gaps (one quantitative + one factual) legitimately allowed",
+        "error": null
+      }
+    ]
+  }
+}

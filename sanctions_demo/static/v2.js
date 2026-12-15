@@ -8,7 +8,6 @@ const isEn = () => Boolean(I18N?.isEn());
 const campName = id => I18N ? I18N.map('campNames', id, id) : (CAMP_NAMES[id] || id);
 const toolShort = id => I18N ? I18N.map('toolShort', id, id) : (TOOL_SHORT[id] || id);
 const skillPlain = id => I18N ? I18N.map('skillPlain', id, id) : (SKILL_PLAIN[id] || id);
-const outcomeLabel = id => I18N ? I18N.map('outcomeLabels', id, id) : (OUTCOME_LABELS[id] || id);
 const requestLabel = id => I18N ? I18N.map('requestLabels', id, id) : (REQUEST_LABELS[id] || id);
 const adjLabel = id => I18N ? I18N.map('adjustmentLabels', id, id) : (ADJUSTMENT_LABELS[id] || id);
 const stagesPlain = () => I18N ? I18N.stages() : STAGES_PLAIN;
@@ -285,11 +284,38 @@ function shortNodeLabel(label) {
   return s || label;
 }
 
-function compactEdgeOutcome(code) {
-  if (!isEn()) return outcomeLabel(code);
+function tariffRate(value) {
+  if (typeof value === 'string' && value.trim()) value = Number(value);
+  return Number.isFinite(value) && value >= 0 ? value : null;
+}
+
+function proposedTariffRates(caseData) {
+  if (caseData.tool_id !== 'tariff_301') return null;
+  return new Map(list(caseData.products).map(p => [p.hts, tariffRate(p.proposed_additional_rate_pct)]));
+}
+
+function rateText(rate) {
+  return rate === 0 ? '0%' : `+${rate}%`;
+}
+
+function withRate(label, rate) {
+  if (rate == null) return label;
+  return isEn() ? `${label} (${rateText(rate)})` : `${label}（${rateText(rate)}）`;
+}
+
+function raisedRateLabel(rate) {
+  return isEn() ? `Raised to ${rate}%` : `上调至 ${rate}%`;
+}
+
+function outcomeLabel(code, rate) {
+  const label = I18N ? I18N.map('outcomeLabels', code, code) : (OUTCOME_LABELS[code] || code);
+  if (code === 'delete') return withRate(label, 0);
+  return code === 'retain' ? withRate(label, rate) : label;
+}
+
+function compactEdgeOutcome(code, rate) {
+  if (!isEn()) return outcomeLabel(code, rate);
   const map = {
-    retain: 'Retain (+25%)',
-    delete: 'Remove (0%)',
     conditional_exempt: 'Exempt',
     defer: 'Defer',
     needs_more_info: 'More Info',
@@ -300,7 +326,7 @@ function compactEdgeOutcome(code) {
     amend_exemptions: 'Amend',
     veto_or_stall: 'Stall',
   };
-  return map[code] || outcomeLabel(code);
+  return map[code] || outcomeLabel(code, rate);
 }
 
 function computeStepTargets(stepItem, entry, c, resolvedSteps) {
@@ -525,37 +551,76 @@ function computeInitialGraphPositions(nodes, edges) {
   return pos;
 }
 
-function buildGraphModel(d, payloadsByStep, effectiveStep) {
+// 加码改变的是后续税率，早先的审查建议和裁决仍按各自当时的税率展示。
+function productStatus(product, hts, rates) {
+  const rec = product.committee_recommendation;
+  const dec = product.final_decision;
+  const adjustment = product.adjustment_action;
+  const currentRate = rates ? tariffRate(product.additional_rate_pct) : null;
+  const escalated = adjustment === 'escalate';
+  const proposedRate = rates?.get(hts) ?? (dec === 'delete' || escalated ? null : currentRate);
+  const decisionRate = dec === 'retain' && !escalated ? currentRate ?? proposedRate : proposedRate;
+  const recommendationText = rec ? outcomeLabel(rec, proposedRate) : '';
+  const decisionText = dec ? outcomeLabel(dec, decisionRate) : '';
+  let adjustmentText = adjustment ? adjLabel(adjustment) : '';
+  let statusText = decisionText;
+  const previousRate = dec === 'delete' ? 0 : proposedRate ?? 0;
+  if (escalated && currentRate != null && currentRate > previousRate) {
+    adjustmentText = raisedRateLabel(currentRate);
+    statusText = adjustmentText;
+  } else if (!dec && proposedRate != null) {
+    statusText = isEn() ? `Proposed ${rateText(proposedRate)}` : `拟议 ${rateText(proposedRate)}`;
+  } else if (!dec) {
+    statusText = isEn() ? 'Under Review' : '审查中';
+  }
+  return { proposedRate, decisionRate, rec, dec, recommendationText, decisionText, adjustmentText, statusText };
+}
+
+function productStatusesAtStep(d, payloadsByStep, effectiveStep) {
+  const rates = proposedTariffRates(d.case);
+  const products = d.state.products || {};
+  const visible = new Map(Object.keys(products).map(hts => [hts, {}]));
+  for (const item of list(d.state.action_log).slice(0, effectiveStep)) {
+    const payload = payloadsByStep.get(item.step)?.payload || {};
+    for (const row of objectRows(payload.product_recommendations)) {
+      const product = visible.get(row.hts);
+      if (product && row.recommendation) product.committee_recommendation = row.recommendation;
+    }
+    for (const row of objectRows(payload.product_decisions)) {
+      const product = visible.get(row.hts);
+      if (product && row.outcome) product.final_decision = row.outcome;
+    }
+    for (const row of objectRows(payload.product_adjustments)) {
+      const product = visible.get(row.hts);
+      if (!product) continue;
+      product.adjustment_action = payload.adjustment_action;
+      product.additional_rate_pct = row.new_additional_rate_pct;
+    }
+  }
+
+  // 旧存档可能只有最终快照。回放早期步骤时只能使用已出现的记录。
+  const statuses = new Map();
+  for (const [hts, product] of visible) {
+    const snapshot = products[hts];
+    if (effectiveStep === d.state.next_index) {
+      product.committee_recommendation ??= snapshot.committee_recommendation;
+      product.final_decision ??= snapshot.final_decision;
+      product.adjustment_action ??= snapshot.adjustment_action;
+      product.additional_rate_pct ??= snapshot.additional_rate_pct;
+    }
+    statuses.set(hts, productStatus(product, hts, rates));
+  }
+  return statuses;
+}
+
+function buildGraphModel(d, payloadsByStep, effectiveStep, statuses) {
   const st = d.state;
   const c = d.case;
   const actors = c.actors || [];
   const products = st.products || {};
   const resolvedSteps = d.resolved_steps || c.workflow_plan || [];
-  const initialRates = new Map((c.products || []).map(product => [product.hts, product.proposed_additional_rate_pct]));
   const visibleLog = (st.action_log || []).slice(0, effectiveStep);
   const actorsById = new Map(actors.map(a => [a.id, a]));
-
-  // 统计截至 effectiveStep 的标的物状态
-  const prodStatusAtStep = new Map();
-  Object.entries(products).forEach(([hts, p]) => {
-    prodStatusAtStep.set(hts, {
-      label: p.label,
-      rec: null,
-      dec: null,
-      rate: p.additional_rate_pct,
-    });
-  });
-  visibleLog.forEach(item => {
-    const p = payloadsByStep.get(item.step)?.payload || {};
-    objectRows(p.product_recommendations).forEach(r => {
-      const info = prodStatusAtStep.get(r.hts);
-      if (info && r.recommendation) info.rec = r.recommendation;
-    });
-    objectRows(p.product_decisions).forEach(r => {
-      const info = prodStatusAtStep.get(r.hts);
-      if (info && r.outcome) info.dec = r.outcome;
-    });
-  });
 
   const nodes = [];
   actors.forEach(a => {
@@ -576,12 +641,6 @@ function buildGraphModel(d, payloadsByStep, effectiveStep) {
     });
   });
   Object.entries(products).forEach(([hts, p]) => {
-    const info = prodStatusAtStep.get(hts);
-    const dec = (viewStep != null && effectiveStep < st.next_index) ? info.dec : (info.dec || p.final_decision);
-    const rate = initialRates.get(hts) ?? p.additional_rate_pct;
-    const sub = dec
-      ? outcomeLabel(dec)
-      : (rate ? (isEn() ? `Prop. +${rate}%` : `拟议 +${rate}%`) : (isEn() ? 'Under Review' : '审查中'));
     nodes.push({
       id: `prod:${hts}`,
       hts,
@@ -589,7 +648,7 @@ function buildGraphModel(d, payloadsByStep, effectiveStep) {
       type: 'product',
       label: shortNodeLabel(p.label),
       fullLabel: `${p.label} (${hts})`,
-      sub,
+      sub: statuses.get(hts).statusText,
       r: 15,
     });
   });
@@ -682,7 +741,7 @@ function buildGraphModel(d, payloadsByStep, effectiveStep) {
         id: `e_${item.step}_rec_${idx}`,
         source: item.actor_id,
         target: `prod:${rec.hts}`,
-        label: `${isEn() ? 'Rec: ' : '建议:'}${compactEdgeOutcome(rec.recommendation)}`,
+        label: `${isEn() ? 'Rec: ' : '建议:'}${compactEdgeOutcome(rec.recommendation, statuses.get(rec.hts).proposedRate)}`,
         tone: 'gov',
         step: item.step,
         active: isActive,
@@ -695,7 +754,7 @@ function buildGraphModel(d, payloadsByStep, effectiveStep) {
         id: `e_${item.step}_dec_${idx}`,
         source: item.actor_id,
         target: `prod:${dec.hts}`,
-        label: `${isEn() ? 'Final: ' : '拍板:'}${compactEdgeOutcome(dec.outcome)}`,
+        label: `${isEn() ? 'Final: ' : '拍板:'}${compactEdgeOutcome(dec.outcome, statuses.get(dec.hts).decisionRate)}`,
         tone: 'gov',
         step: item.step,
         active: isActive,
@@ -722,7 +781,7 @@ function buildGraphModel(d, payloadsByStep, effectiveStep) {
   return { nodes, edges: dedupedEdges, lastItem: visibleLog[visibleLog.length - 1] || null };
 }
 
-function renderArena(d, payloadsByStep, effectiveStep) {
+function renderArena(d, payloadsByStep, effectiveStep, statuses = productStatusesAtStep(d, payloadsByStep, effectiveStep)) {
   const st = d.state;
   const c = d.case;
   const totalDone = st.next_index || 0;
@@ -753,7 +812,7 @@ function renderArena(d, payloadsByStep, effectiveStep) {
     if (stepLbl) stepLbl.textContent = isEn() ? `Step ${effectiveStep} / ${totalDone}` : `第 ${effectiveStep} / ${totalDone} 步`;
   }
 
-  const { nodes, edges, lastItem } = buildGraphModel(d, payloadsByStep, effectiveStep);
+  const { nodes, edges, lastItem } = buildGraphModel(d, payloadsByStep, effectiveStep, statuses);
 
   // 初始化或复用位置（切换案例时重置布局并自动居中填满画布）
   graphNodesCache = nodes;
@@ -828,7 +887,7 @@ function renderArena(d, payloadsByStep, effectiveStep) {
   nodes.forEach(n => {
     const p = graphPositions.get(n.id);
     if (!p) return;
-    const labelW = Math.min(185, Math.max(60, visualTextWidth(n.label, 14) + 10));
+    const labelW = Math.min(185, Math.max(60, visualTextWidth(n.label, 14) + 10, visualTextWidth(n.sub, 11.5) + 10));
     const box = {
       x1: p.x - n.r - 6,
       y1: p.y - n.r - 6,
@@ -1175,11 +1234,10 @@ function renderActors(actors, activeActorId) {
   $('#stage-actor-list').innerHTML = html;
 }
 
-function renderProducts(d, payloadsByStep, effectiveStep, totalSteps) {
+function renderProducts(d, payloadsByStep, effectiveStep, totalSteps, statuses) {
   const st = d.state;
   const c = d.case;
   const products = st.products || {};
-  const initialRates = new Map((c.products || []).map(product => [product.hts, product.proposed_additional_rate_pct]));
   const actorsById = new Map((c.actors || []).map(a => [a.id, a]));
   const visibleLog = (st.action_log || []).slice(0, effectiveStep);
 
@@ -1196,9 +1254,6 @@ function renderProducts(d, payloadsByStep, effectiveStep, totalSteps) {
   Object.keys(products).forEach(hts => tally.set(hts, {
     pro: new Map(),
     con: new Map(),
-    rec: null,
-    dec: null,
-    adjustment: null,
   }));
 
   visibleLog.forEach(item => {
@@ -1230,20 +1285,6 @@ function renderProducts(d, payloadsByStep, effectiveStep, totalSteps) {
         else if (actor.stance === 'oppose_tariff') bucket.con.set(item.actor_id, aShort);
       });
     }
-
-    // 3. 按当前回放步更新委员会建议与最终裁决
-    objectRows(payload.product_recommendations).forEach(r => {
-      const bucket = tally.get(r.hts);
-      if (bucket && r.recommendation) bucket.rec = r.recommendation;
-    });
-    objectRows(payload.product_decisions).forEach(r => {
-      const bucket = tally.get(r.hts);
-      if (bucket && r.outcome) bucket.dec = r.outcome;
-    });
-    objectRows(payload.product_adjustments).forEach(adjustment => {
-      const bucket = tally.get(adjustment.hts);
-      if (bucket) bucket.adjustment = payload.adjustment_action;
-    });
   });
 
   const prodEntries = Object.entries(products);
@@ -1254,27 +1295,19 @@ function renderProducts(d, payloadsByStep, effectiveStep, totalSteps) {
   const strip = $('#intel-products-strip');
   if (strip) {
     strip.innerHTML = prodEntries.map(([hts, p]) => {
-      const t = tally.get(hts) || { pro: new Map(), con: new Map(), rec: null, dec: null };
-      const dec = (viewStep != null && effectiveStep < st.next_index) ? t.dec : (t.dec || p.final_decision);
-      const rate = initialRates.get(hts) ?? p.additional_rate_pct;
-      const stText = dec ? outcomeLabel(dec) : (rate ? (isEn() ? `+${rate}%` : `拟+${rate}%`) : (isEn() ? 'Review' : '审查中'));
-      const stCls = dec ? outcomeClass(dec) : '';
+      const { dec, statusText } = statuses.get(hts);
       return `
         <button type="button" class="mini-prod-pill" data-focus-node="prod:${esc(hts)}">
           <span class="mini-prod-name">${esc(shortNodeLabel(p.label))}</span>
-          <span class="mini-prod-st ${stCls}">${esc(stText)}</span>
+          <span class="mini-prod-st ${outcomeClass(dec)}">${esc(statusText)}</span>
         </button>
       `;
     }).join('');
   }
 
   $('#stage-products').innerHTML = prodEntries.map(([hts, p]) => {
-    const t = tally.get(hts) || { pro: new Map(), con: new Map(), rec: null, dec: null };
-    const dec = (viewStep != null && effectiveStep < st.next_index) ? t.dec : (t.dec || p.final_decision);
-    const rec = (viewStep != null && effectiveStep < st.next_index) ? t.rec : (t.rec || p.committee_recommendation);
-    const rate = initialRates.get(hts) ?? p.additional_rate_pct;
-    const pillText = dec ? outcomeLabel(dec) : (rate ? (isEn() ? `Proposed +${rate}%` : `拟议加征 ${rate}%`) : (isEn() ? 'Under Review' : '拟议审查中'));
-    const pillCls = dec ? outcomeClass(dec) : '';
+    const t = tally.get(hts);
+    const { dec, rec, recommendationText, statusText, decisionText, adjustmentText } = statuses.get(hts);
 
     const proArr = Array.from(t.pro.values());
     const conArr = Array.from(t.con.values());
@@ -1305,20 +1338,20 @@ function renderProducts(d, payloadsByStep, effectiveStep, totalSteps) {
             <h3>${esc(p.label)}</h3>
             <span class="product-code">${esc(hts)}</span>
           </div>
-          <span class="prod-pill ${pillCls}">${esc(pillText)}</span>
+          <span class="prod-pill ${outcomeClass(dec)}">${esc(statusText)}</span>
         </div>
         ${tugHtml}
         <div class="prod-detail">
-          <div><span>${isEn() ? 'Review Rec.' : '审查建议'}</span><strong class="${rec ? 'verdict-' + outcomeClass(rec) : ''}">${esc(rec ? outcomeLabel(rec) : (isEn() ? 'Pending' : '待审查'))}</strong></div>
-          <div><span>${isEn() ? 'Final Decision' : '最终拍板'}</span><strong class="${dec ? 'verdict-' + outcomeClass(dec) : ''}">${esc(dec ? outcomeLabel(dec) : (isEn() ? 'Pending' : '待拍板'))}</strong></div>
-          ${t.adjustment ? `<div><span>${isEn() ? 'Post-Adj.' : '后续调整'}</span><strong>${esc(adjLabel(t.adjustment))}</strong></div>` : ''}
+          <div><span>${isEn() ? 'Review Rec.' : '审查建议'}</span><strong class="${rec ? 'verdict-' + outcomeClass(rec) : ''}">${esc(recommendationText || (isEn() ? 'Pending' : '待审查'))}</strong></div>
+          <div><span>${isEn() ? 'Final Decision' : '最终拍板'}</span><strong class="${dec ? 'verdict-' + outcomeClass(dec) : ''}">${esc(decisionText || (isEn() ? 'Pending' : '待拍板'))}</strong></div>
+          ${adjustmentText ? `<div><span>${isEn() ? 'Post-Adj.' : '后续调整'}</span><strong>${esc(adjustmentText)}</strong></div>` : ''}
         </div>
       </div>
     `;
   }).join('');
 }
 
-function renderFeed(d, payloadsByStep, effectiveStep) {
+function renderFeed(d, payloadsByStep, effectiveStep, statuses) {
   const st = d.state;
   const c = d.case;
   const steps = d.resolved_steps || c.workflow_plan;
@@ -1412,6 +1445,14 @@ function renderFeed(d, payloadsByStep, effectiveStep) {
       if (payload.adjustment_action) {
         const adjText = adjLabel(payload.adjustment_action);
         chips.push(`<span class="msg-chip retain">${isEn() ? 'Adjustment: ' : '调整：'}${esc(adjText)}</span>`);
+        if (c.tool_id === 'tariff_301' && payload.adjustment_action === 'escalate') {
+          for (const row of objectRows(payload.product_adjustments)) {
+            const rate = tariffRate(row.new_additional_rate_pct);
+            if (rate == null) continue;
+            const name = st.products?.[row.hts]?.label || row.hts;
+            chips.push(`<span class="msg-chip retain">${esc(name)} · ${raisedRateLabel(rate)}</span>`);
+          }
+        }
       }
       if (list(payload.retaliation_targets).length) {
         chips.push(`<span class="msg-chip warn">${isEn() ? '⚡ Retaliation Targets: ' : '⚡ 瞄准反制产业：'}${esc(payload.retaliation_targets.join(isEn() ? ', ' : '、'))}</span>`);
@@ -1423,19 +1464,23 @@ function renderFeed(d, payloadsByStep, effectiveStep) {
       let prodCompactHtml = '';
       let prodDetailHtml = '';
       if (prodRows.length) {
+        const outcomeBadge = row => {
+          const code = row.recommendation || row.outcome;
+          const status = statuses.get(row.hts);
+          const rate = row.recommendation ? status?.proposedRate : status?.decisionRate;
+          return `<span class="outcome-badge ${outcomeClass(code)}">${esc(outcomeLabel(code, rate))}</span>`;
+        };
         prodCompactHtml = `<div class="outcome-compact-list">` + prodRows.map(r => {
-          const code = r.recommendation || r.outcome;
           const pName = st.products?.[r.hts]?.label || r.hts;
           return `
             <span class="outcome-compact-item">
               <span class="outcome-compact-name">${esc(pName)}</span>
-              <span class="outcome-badge ${outcomeClass(code)}">${esc(outcomeLabel(code))}</span>
+              ${outcomeBadge(r)}
             </span>
           `;
         }).join('') + `</div>`;
 
         prodDetailHtml = `<div class="outcome-grid">` + prodRows.map(r => {
-          const code = r.recommendation || r.outcome;
           const pName = st.products?.[r.hts]?.label || r.hts;
           const subPoints = [
             r.rationale ? `<div><strong>${isEn() ? 'Rationale:' : '核心理由：'}</strong> ${esc(r.rationale)}</div>` : '',
@@ -1446,7 +1491,7 @@ function renderFeed(d, payloadsByStep, effectiveStep) {
             <div class="outcome-row">
               <div class="outcome-row-head">
                 <strong>${esc(pName)}</strong>
-                <span class="outcome-badge ${outcomeClass(code)}">${esc(outcomeLabel(code))}</span>
+                ${outcomeBadge(r)}
               </div>
               ${subPoints ? `<div class="outcome-row-body">${subPoints}</div>` : ''}
             </div>
@@ -1626,22 +1671,22 @@ async function renderCompareResult(runAId, runBId) {
           additional_rate_pct: '附加税率',
           adjustment_action: '后续调整',
         };
-    const showRate = currentRun.case.tool_id === 'tariff_301';
-    const renderOutcome = result => {
-      const { committee_recommendation: recommendation, final_decision: decision,
-        additional_rate_pct: rate, adjustment_action: adjustment } = result;
+    const rates = proposedTariffRates(currentRun.case);
+    const renderOutcome = (hts, result) => {
+      const { recommendationText, decisionText, adjustmentText } = productStatus(result, hts, rates);
+      const rate = tariffRate(result.additional_rate_pct);
       return `
-        <div>${fields.committee_recommendation}: ${esc(recommendation ? outcomeLabel(recommendation) : (isEn() ? 'N/A' : '无记录'))}</div>
-        <div>${fields.final_decision}: ${esc(decision ? outcomeLabel(decision) : (isEn() ? 'Pending' : '未拍板'))}</div>
-        ${showRate ? `<div>${fields.additional_rate_pct}: ${rate == null ? (isEn() ? 'N/A' : '无记录') : esc(rate) + '%'}</div>` : ''}
-        <div>${fields.adjustment_action}: ${esc(adjustment ? adjLabel(adjustment) : (isEn() ? 'None' : '无记录'))}</div>
+        <div>${fields.committee_recommendation}: ${esc(recommendationText || (isEn() ? 'N/A' : '无记录'))}</div>
+        <div>${fields.final_decision}: ${esc(decisionText || (isEn() ? 'Pending' : '未拍板'))}</div>
+        ${rates ? `<div>${fields.additional_rate_pct}: ${rate == null ? (isEn() ? 'N/A' : '无记录') : rate + '%'}</div>` : ''}
+        <div>${fields.adjustment_action}: ${esc(adjustmentText || (isEn() ? 'None' : '无记录'))}</div>
       `;
     };
     const prodRows = (cmp.product_comparison || []).map(p => `
       <tr>
         <td><strong>${esc(p.label)}</strong><br><span class="muted">${esc(p.hts)}</span></td>
-        <td>${renderOutcome(p.run_a)}</td>
-        <td>${renderOutcome(p.run_b)}</td>
+        <td>${renderOutcome(p.hts, p.run_a)}</td>
+        <td>${renderOutcome(p.hts, p.run_b)}</td>
         <td>${p.diverged
           ? `<span class="outcome-badge pending">${isEn() ? 'Diverged' : '存在差异'}</span><div class="muted">${esc(p.differences.map(field => fields[field]).join(isEn() ? ', ' : '、'))}</div>`
           : `<span class="outcome-badge delete">${isEn() ? 'Aligned' : '结论一致'}</span>`}</td>
@@ -1653,13 +1698,16 @@ async function renderCompareResult(runAId, runBId) {
       ? `<p class="muted mt-10">${isEn() ? 'No Drawer 6 held-out history configured for this case.' : '当前案例没有可用的抽屉 6 留出历史。'}</p>`
       : `<p class="muted mt-10">${isEn() ? 'Both branches share identical scenario parameters; Drawer 6 remains locked.' : '这两条路线使用相同的实验条件。可查看复跑结果，抽屉 6 仍锁定。'}</p>`;
     if (hist && hist.products) {
-      const hRows = Object.entries(hist.products).map(([hts, item]) => `
-        <div class="modal-card">
-          <strong>${esc(hts)}</strong>: ${esc(item.result || '')}
-          ${item.additional_rate_pct !== undefined ? ` (+${esc(item.additional_rate_pct)}%, ${isEn() ? 'effective' : '生效日期'} ${esc(item.effective_date || '—')})` : ''}
-          <div class="muted">${esc(item.source_locator || '')}</div>
-        </div>
-      `).join('');
+      const hRows = Object.entries(hist.products).map(([hts, item]) => {
+        const rate = rates ? tariffRate(item.additional_rate_pct) : null;
+        return `
+          <div class="modal-card">
+            <strong>${esc(hts)}</strong>: ${esc(item.result || '')}
+            ${rate != null ? ` (${rateText(rate)}, ${isEn() ? 'effective' : '生效日期'} ${esc(item.effective_date || '—')})` : ''}
+            <div class="muted">${esc(item.source_locator || '')}</div>
+          </div>
+        `;
+      }).join('');
       histHtml = `
         <div class="cmp-hist-box">
           <strong>${isEn() ? 'Drawer 6 · Held-Out Historical Ground Truth (Unlocked After Paired Lock)' : '抽屉 6 · 留出真实历史结果（双场锁定后已解锁）'}</strong>
@@ -1878,11 +1926,12 @@ function renderStage() {
     ? st.action_log?.[effectiveStep - 1]?.actor_id
     : (upcomingStep ? upcomingStep.actor_id : st.action_log?.[st.action_log.length - 1]?.actor_id);
 
+  const statuses = productStatusesAtStep(d, payloadsByStep, effectiveStep);
   renderActors(c.actors, activeActorId);
-  renderArena(d, payloadsByStep, effectiveStep);
-  renderProducts(d, payloadsByStep, effectiveStep, total);
+  renderArena(d, payloadsByStep, effectiveStep, statuses);
+  renderProducts(d, payloadsByStep, effectiveStep, total, statuses);
   renderBranchBar(d);
-  renderFeed(d, payloadsByStep, effectiveStep);
+  renderFeed(d, payloadsByStep, effectiveStep, statuses);
   syncIntelTabs();
 
   const primaryBtn = $('#footer-primary-btn');

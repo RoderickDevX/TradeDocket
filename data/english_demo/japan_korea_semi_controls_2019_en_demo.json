@@ -211,7 +211,7 @@
       "stage": "03_decide",
       "actor_id": "japan_meti",
       "skill_code": "final_decision",
-      "label": "METI issues individual licensing controls and Whitelist determination"
+      "label": "METI issues simulated export-control determination"
     },
     {
       "stage": "04_adjust",
@@ -243,7 +243,7 @@
       "stage": "04_adjust",
       "actor_id": "japan_meti",
       "skill_code": "post_adjustment",
-      "label": "METI adjudicates individual civilian permits and review posture"
+      "label": "METI adjudicates simulated post-enactment licensing adjustment"
     }
   ],
   "branch_after_index": 1,
@@ -253,8 +253,8 @@
   ],
   "conditions": {
     "baseline": {
-      "label": "Baseline: Individual licensing controls with selective civilian permit approvals",
-      "committee_instruction": "Enforce individual export-control reviews for sensitive dual-use chemicals while allowing verified civilian semiconductor shipments via conditional licenses.",
+      "label": "Baseline: Standard export-control review & bilateral consultations",
+      "committee_instruction": "Evaluate each semiconductor material by weighing export-control end-use security concerns, Japanese supplier market-share exposure, and bilateral trade-retaliation risks under realistic decision-making.",
       "foreign_instruction": "South Korea MOTIE protests publicly and requests working-level bilateral consultations."
     },
     "reciprocal_whitelist_retaliation": {

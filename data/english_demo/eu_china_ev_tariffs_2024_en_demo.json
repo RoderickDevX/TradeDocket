@@ -365,13 +365,13 @@
       "stage": "03_decide",
       "actor_id": "eu_commission",
       "skill_code": "final_decision",
-      "label": "European Commission issues definitive BEV countervailing determination"
+      "label": "European Commission issues simulated final BEV tariff determination"
     },
     {
       "stage": "04_adjust",
       "actor_id": "eu_commission",
       "skill_code": "post_adjustment",
-      "label": "Commission decides post-enactment price-undertaking and exemption adjustments"
+      "label": "Commission adjudicates simulated post-enactment adjustments"
     }
   ],
   "branch_after_index": 6,
@@ -381,8 +381,8 @@
   ],
   "conditions": {
     "baseline": {
-      "label": "Baseline: Differentiated countervailing duties with parallel price-undertaking talks",
-      "committee_instruction": "Assess differentiated company-level duties based on cooperation and subsidy margins while weighing Member State splits and price-undertaking feasibility.",
+      "label": "Baseline: Standard anti-subsidy review & price-undertaking consultations",
+      "committee_instruction": "Evaluate each automaker's proposed countervailing duty by weighing subsidy findings, EU manufacturing protection, Member State splits, consumer EV affordability, and price-undertaking feasibility under realistic decision-making.",
       "foreign_instruction": "China MOFCOM prioritizes bilateral technical talks on minimum price undertakings without escalating broad retaliation."
     },
     "agri_auto_retaliation": {

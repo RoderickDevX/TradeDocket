@@ -204,8 +204,14 @@ class Phase2Tests(unittest.TestCase):
 
         case_ent = load_v2_case('entity_list_export_control_demo')
         ig_actor = next(a for a in case_ent['actors'] if a['camp'] == 'interest_group')
+        for blocked_skill in ('submit_comment', 'hearing_response'):
+            with self.assertRaises(ValueError):
+                validate_skill_card_usage('entity_list', ig_actor, blocked_skill, '02_evaluate')
+        erc_actor = next(a for a in case_ent['actors'] if a['camp'] == 'gov_decision' and not a.get('policy_update_authority'))
         with self.assertRaises(ValueError):
-            validate_skill_card_usage('entity_list', ig_actor, 'submit_comment', '02_evaluate')
+            validate_skill_card_usage('entity_list', erc_actor, 'review_question', '02_evaluate')
+        with self.assertRaises(ValueError):
+            validate_skill_card_usage('entity_list', congress_actor, 'congressional_inquiry', '02_evaluate')
 
     def test_cabinet_permissions_and_strict_cutoff_anti_spoiler(self):
         case = load_v2_case('section301_2018_v2')
@@ -1553,3 +1559,138 @@ with patch('sanctions_demo.engine.persist_step_artifacts', exit_after_audit):
             check_redline_1_subject_mismatch(non_target_actor, '该关税会对东海共和国中小企业造成不成比例损害', tariff_anon)
         with self.assertRaises(GuardrailViolation):
             check_redline_4_no_future_spoilers(tariff_anon, '这类似于美国USTR的301关税调查。')
+
+    def test_strict_cutoff_validates_custom_variable_on_start_fork_and_resume(self):
+        root = Path(self.temp.name) / 'strict_custom_var'
+        runs_root = root / 'runs'
+        client = ScriptedV2Client()
+        service = WebService(
+            client=client,
+            output_root=root / 'records',
+            archives_root=root / 'archives',
+            runs_root=runs_root,
+            custom_cases_dir=root / 'custom_cases',
+            model='mock',
+        )
+        self.addCleanup(lambda: service.executor.shutdown(wait=True))
+        http = TestClient(create_app(service=service))
+        headers = {'X-Demo-Action': 'local'}
+
+        cases_to_test = [
+            (
+                'section301_2018_strict_cutoff',
+                ['2018-07-06 已正式生效', '首批生效清单维持340亿美元', '2018年8月23日升级'],
+                '假设审查委员会在听证后更加重视下游零售商短期成本压力',
+                '2018-07-06 已正式生效',
+            ),
+            (
+                'section301_2018_en_demo',
+                [
+                    'Tariffs officially took effect on July 6, 2018',
+                    'Tariffs take effect 23 August 2018',
+                    'Assume negotiators reach a phase one deal',
+                    'Flat-panel TVs are removed from list 1',
+                ],
+                'Assume the review committee prioritizes near-term U.S. retail price sensitivity',
+                'Tariffs officially took effect on July 6, 2018',
+            ),
+        ]
+
+        for case_id, bad_notes, good_note, legacy_bad_note in cases_to_test:
+            with self.subTest(case_id=case_id):
+                before_dirs = set(p.name for p in runs_root.iterdir()) if runs_root.is_dir() else set()
+                # 1. Start endpoint blocks post-cutoff dates and spoilers without leaving run directories
+                for note in bad_notes:
+                    res = http.post(
+                        '/api/v2/runs',
+                        json={'case_id': case_id, 'condition': 'baseline', 'custom_variable_note': note},
+                        headers=headers,
+                    )
+                    self.assertEqual(res.status_code, 400, f'{case_id} start should reject: {note}')
+                    self.assertIn('严格历史截点拦截', res.json()['detail'])
+                after_bad_start = set(p.name for p in runs_root.iterdir()) if runs_root.is_dir() else set()
+                self.assertEqual(before_dirs, after_bad_start)
+
+                # 2. Start endpoint allows clean pre-cutoff custom variable
+                ok_start = http.post(
+                    '/api/v2/runs',
+                    json={'case_id': case_id, 'condition': 'baseline', 'custom_variable_note': good_note},
+                    headers=headers,
+                )
+                self.assertEqual(ok_start.status_code, 200)
+
+                # 3. Advance baseline parent to branch point and test fork validation
+                parent = http.post(
+                    '/api/v2/runs',
+                    json={'case_id': case_id, 'condition': 'baseline'},
+                    headers=headers,
+                ).json()
+                parent_id = parent['manifest']['run_id']
+                branch_idx = parent['case']['branch_after_index']
+                for _ in range(branch_idx):
+                    adv = http.post(f'/api/v2/runs/{parent_id}/advance', json={'retry': False}, headers=headers)
+                    self.assertEqual(adv.status_code, 200)
+
+                dirs_before_bad_fork = set(p.name for p in runs_root.iterdir())
+                for note in bad_notes:
+                    bad_fork = http.post(
+                        f'/api/v2/runs/{parent_id}/fork',
+                        json={'condition': 'baseline', 'custom_variable_note': note},
+                        headers=headers,
+                    )
+                    self.assertEqual(bad_fork.status_code, 400, f'{case_id} fork should reject: {note}')
+                    self.assertIn('严格历史截点拦截', bad_fork.json()['detail'])
+                self.assertEqual(dirs_before_bad_fork, set(p.name for p in runs_root.iterdir()))
+
+                # Valid custom variable fork succeeds and appears in post-branch prompt
+                good_fork = http.post(
+                    f'/api/v2/runs/{parent_id}/fork',
+                    json={'condition': 'baseline', 'custom_variable_note': good_note},
+                    headers=headers,
+                )
+                self.assertEqual(good_fork.status_code, 200)
+                child_id = good_fork.json()['manifest']['run_id']
+                step_req, *_ = build_v2_step_request(
+                    good_fork.json()['case'], good_fork.json()['state'], branch_idx,
+                )
+                self.assertIn(good_note, step_req['messages'][0]['content'])
+
+                # 4. Simulated legacy run containing a post-cutoff custom_variable_note is blocked before LLM call
+                sess = service.v2_sessions.pop(child_id)
+                sess.close()
+                child_dir = runs_root / child_id
+                tainted_state = json.loads((child_dir / 'state_latest.json').read_text(encoding='utf-8'))
+                tainted_state['custom_variable_note'] = legacy_bad_note
+                (child_dir / 'state_latest.json').write_text(
+                    json.dumps(tainted_state, ensure_ascii=False, indent=2), encoding='utf-8',
+                )
+                (child_dir / 'checkpoint.sqlite').unlink()
+
+                # Read-only snapshot/resume remains viewable, while build_v2_step_request & advance are blocked
+                snap_res = http.get(f'/api/v2/runs/{child_id}')
+                self.assertEqual(snap_res.status_code, 200)
+                with self.assertRaises(CabinetError):
+                    build_v2_step_request(snap_res.json()['case'], snap_res.json()['state'], branch_idx)
+
+                calls_before = len(client.calls)
+                adv_tainted = http.post(f'/api/v2/runs/{child_id}/advance', json={'retry': False}, headers=headers)
+                self.assertEqual(adv_tainted.status_code, 400)
+                self.assertIn('严格历史截点拦截', adv_tainted.json()['detail'])
+                self.assertEqual(len(client.calls), calls_before)
+
+        # 5. Anonymized strict-cutoff case also rejects real-world country/agency leak in custom variable
+        anon_bad = http.post(
+            '/api/v2/runs',
+            json={'case_id': 'tariff_anonymized_eval', 'condition': 'baseline', 'custom_variable_note': '假设美国USTR施压维持税率'},
+            headers=headers,
+        )
+        self.assertEqual(anon_bad.status_code, 400)
+        self.assertIn('严格历史截点拦截', anon_bad.json()['detail'])
+
+        # 6. Teaching simulation mode still permits arbitrary counterfactual text
+        teach_ok = http.post(
+            '/api/v2/runs',
+            json={'case_id': 'section301_2018_v2', 'condition': 'baseline', 'custom_variable_note': '2018-07-06 教学假设情景'},
+            headers=headers,
+        )
+        self.assertEqual(teach_ok.status_code, 200)

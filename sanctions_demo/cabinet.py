@@ -48,10 +48,62 @@ _EN_DATE_RE = re.compile(
     r'(\d{1,2}),?\s+(20\d{2})(?!\d)',
     re.IGNORECASE,
 )
+_EN_DMY_DATE_RE = re.compile(
+    r'(?<!\d)(\d{1,2})\s+'
+    r'(January|Jan|February|Feb|March|Mar|April|Apr|May|June|Jun|July|Jul|'
+    r'August|Aug|September|Sept|Sep|October|Oct|November|Nov|December|Dec)\.?,?\s+'
+    r'(20\d{2})(?!\d)',
+    re.IGNORECASE,
+)
+
+
+# 2018 年 301 案例通用未来剧透关键词表（与红线 4 共用）
+DEFAULT_SECTION301_SPOILER_PHRASES = (
+    '6月15日', '6月20日', '7月6日',
+    '2018-06-15', '2018-06-20', '2018-07-06',
+    '340亿美元', '160亿美元', '首批生效清单',
+    '最终从清单剔除', '最终保留进入首批', '历史最终结局',
+    'June 15', 'June 20', 'July 6', '$34 billion', '$16 billion',
+    'List 1 took effect', 'removed from List 1', 'Phase One deal',
+)
 
 
 class CabinetError(ValueError):
     pass
+
+
+def strict_cutoff_spoilers(case: dict) -> list[str]:
+    spoilers: list[str] = []
+    seen: set[str] = set()
+    raw = list(case.get('forbidden_spoilers', []))
+    if str(case.get('case_id', '')).startswith('section301_2018'):
+        raw.extend(DEFAULT_SECTION301_SPOILER_PHRASES)
+    for phrase in raw:
+        if phrase and phrase not in seen:
+            seen.add(phrase)
+            spoilers.append(phrase)
+    return spoilers
+
+
+def validate_strict_cutoff_text(case: dict, text: str, *, loc: str = 'custom_variable_note') -> None:
+    """严格截点模式下，校验即将暴露给模型的文本不含剧透词或晚于截点的显式日期。"""
+    if case.get('simulation_mode') != 'strict_cutoff_eval':
+        return
+    if not text:
+        return
+    if 'initial_cutoff' not in case:
+        raise CabinetError('案例包缺少 initial_cutoff 日期封条')
+    cutoff = _parse_date(case['initial_cutoff'])
+    text_lower = text.lower()
+    for phrase in strict_cutoff_spoilers(case):
+        matched = (phrase.lower() in text_lower) if phrase.isascii() else (phrase in text)
+        if matched:
+            raise CabinetError(f"严格历史截点拦截：{loc} 含有未来剧透词「{phrase}」")
+    post_dates = find_post_cutoff_dates(text, cutoff)
+    if post_dates:
+        raise CabinetError(
+            f"严格历史截点拦截：{loc} 含有晚于截点（{cutoff.isoformat()}）的日期：{', '.join(post_dates)}"
+        )
 
 
 def find_post_cutoff_dates(text: str, cutoff_date: date) -> list[str]:
@@ -63,6 +115,10 @@ def find_post_cutoff_dates(text: str, cutoff_date: date) -> list[str]:
     for y, m, d in _ISO_DATE_RE.findall(text) + _CN_DATE_RE.findall(text):
         candidates.append((int(y), int(m), int(d)))
     for month_str, d, y in _EN_DATE_RE.findall(text):
+        m = _EN_MONTHS.get(month_str.lower())
+        if m:
+            candidates.append((int(y), m, int(d)))
+    for d, month_str, y in _EN_DMY_DATE_RE.findall(text):
         m = _EN_MONTHS.get(month_str.lower())
         if m:
             candidates.append((int(y), m, int(d)))
@@ -140,7 +196,6 @@ def validate_case_mode_and_dates(case: dict) -> None:
 
     # 严格历史截点模式：扫描全部对模型可见文本，确保无剧透词且无晚于截点的显式日期
     if mode == 'strict_cutoff_eval':
-        spoilers = list(case.get('forbidden_spoilers', []))
         visible_fields: list[tuple[str, str]] = [
             ('title', str(case.get('title') or '')),
             ('cutoff_note', str(case.get('cutoff_note') or '')),
@@ -163,14 +218,7 @@ def validate_case_mode_and_dates(case: dict) -> None:
             visible_fields.append((f"workflow_plan[{idx}].label", str(step.get('label') or '')))
 
         for loc, text in visible_fields:
-            for phrase in spoilers:
-                if phrase and phrase in text:
-                    raise CabinetError(f"严格历史截点拦截：{loc} 含有未来剧透词「{phrase}」")
-            post_dates = find_post_cutoff_dates(text, cutoff)
-            if post_dates:
-                raise CabinetError(
-                    f"严格历史截点拦截：{loc} 含有晚于截点（{cutoff.isoformat()}）的日期：{', '.join(post_dates)}"
-                )
+            validate_strict_cutoff_text(case, text, loc=loc)
 
 
 def empty_drawers(case: dict) -> dict[str, list[dict]]:

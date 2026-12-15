@@ -19,6 +19,7 @@ from .cabinet import (
     load_held_out_history_for_human,
     run_steps_complete,
     validate_case_mode_and_dates,
+    validate_strict_cutoff_text,
 )
 from .guardrails import GuardrailViolation, run_all_guardrails
 from .model import DeepSeekClient, ModelError
@@ -248,6 +249,7 @@ def load_v2_case(case_id: str | None = None, path: Path | None = None, *, custom
 
 def create_custom_case(payload: dict, *, custom_cases_dir: Path | None = None) -> dict:
     """将新建案例向导提交的通俗表单组装为标准 v2 案例包并校验落盘。"""
+    is_en = payload.get('language') == 'en'
     title = (payload.get('title') or '').strip()
     if not title:
         raise EngineError('请填写案例名称')
@@ -283,7 +285,7 @@ def create_custom_case(payload: dict, *, custom_cases_dir: Path | None = None) -
             'hts': code,
             'label': label,
             'category': 'official_fact',
-            'origin': (p.get('origin') or '目标国').strip(),
+            'origin': (p.get('origin') or '').strip() or ('Target Country' if is_en else '目标国'),
             'proposed_additional_rate_pct': int(rate) if rate.is_integer() else rate,
         })
     all_hts = [p['hts'] for p in products]
@@ -302,7 +304,7 @@ def create_custom_case(payload: dict, *, custom_cases_dir: Path | None = None) -
         facts.append({
             'id': f'F{idx:02d}',
             'category': 'official_fact',
-            'label': (f.get('label') or f'公开背景 {idx}').strip(),
+            'label': (f.get('label') or '').strip() or (f'Public Fact {idx}' if is_en else f'公开背景 {idx}'),
             'public_date': public_date or cutoff_raw[:10],
             'text': text,
         })
@@ -328,16 +330,21 @@ def create_custom_case(payload: dict, *, custom_cases_dir: Path | None = None) -
         sub_role = a.get('sub_role')
         authority = bool(camp == 'gov_decision' and sub_role == 'final_authority')
         if camp == 'interest_group':
-            allowed_skills = ['submit_comment', 'hearing_response', 'targeted_lobby', 'request_exemption'] if tool_id != 'entity_list' else ['targeted_lobby', 'request_exemption']
+            allowed_skills = ['submit_comment', 'hearing_response', 'targeted_lobby', 'request_exemption'] if profile.public_hearing_in_eval else ['targeted_lobby', 'request_exemption']
         elif camp == 'congress':
-            allowed_skills = ['congressional_letter', 'congressional_inquiry', 'legislative_action'] if tool_id == 'congress_bill' else ['congressional_letter', 'congressional_inquiry']
+            if tool_id == 'congress_bill':
+                allowed_skills = ['congressional_letter', 'congressional_inquiry', 'legislative_action']
+            elif profile.public_hearing_in_eval:
+                allowed_skills = ['congressional_letter', 'congressional_inquiry']
+            else:
+                allowed_skills = ['congressional_letter']
         elif camp == 'target_gov':
             allowed_skills = ['public_rebuttal', 'bilateral_consult', 'targeted_retaliation']
         elif camp == 'gov_decision':
             if authority:
                 allowed_skills = ['initiate_action', 'final_decision', 'post_adjustment']
             else:
-                allowed_skills = ['review_question', 'review_recommendation']
+                allowed_skills = ['review_question', 'review_recommendation'] if profile.public_hearing_in_eval else ['review_recommendation']
         else:
             raise EngineError(f'未知角色阵营：{camp}')
 
@@ -351,7 +358,7 @@ def create_custom_case(payload: dict, *, custom_cases_dir: Path | None = None) -
                 'id': sid,
                 'category': 'teaching_setting',
                 'owner': actor_id,
-                'label': f'{label}公开背景立场',
+                'label': f'{label} — Background and Position' if is_en else f'{label}公开背景立场',
                 'text': bg_text,
             }
             settings.append(setting_entry)
@@ -389,70 +396,85 @@ def create_custom_case(payload: dict, *, custom_cases_dir: Path | None = None) -
     target_actors = [a for a in actors if a['camp'] == 'target_gov']
 
     plan = []
+
+    def add_step(stage: str, actor: dict, skill_code: str, zh_action: str, en_action: str, **options) -> None:
+        label = f'{actor["label"]} {en_action}' if is_en else f'{actor["label"]}{zh_action}'
+        plan.append({'stage': stage, 'actor_id': actor['id'], 'skill_code': skill_code, **options, 'label': label})
+
     # 01 发起制裁
     if tool_id == 'congress_bill' and cong_actors:
-        plan.append({'stage': '01_initiate', 'actor_id': cong_actors[0]['id'], 'skill_code': 'legislative_action', 'label': f'{cong_actors[0]["label"]}提出制裁法案'})
+        add_step('01_initiate', cong_actors[0], 'legislative_action', '提出制裁法案', 'introduces a sanctions bill')
     else:
-        plan.append({'stage': '01_initiate', 'actor_id': final_actor['id'], 'skill_code': 'initiate_action', 'label': f'{final_actor["label"]}启动立项与拟议方案'})
+        add_step('01_initiate', final_actor, 'initiate_action', '启动立项与拟议方案', 'initiates the proposed action')
     if target_actors and profile.pre_announce_in_init:
-        plan.append({'stage': '01_initiate', 'actor_id': target_actors[0]['id'], 'skill_code': 'public_rebuttal', 'label': f'{target_actors[0]["label"]}发表公开回应声明'})
+        add_step('01_initiate', target_actors[0], 'public_rebuttal', '发表公开回应声明', 'issues a public response')
 
     # 02 评估与权衡
     if tool_id == 'entity_list':
         # 实体清单无事前公开听证或外部施压：在保密立项后直接设分叉点并进入内部审查
         branch_after_index = len(plan)
-        plan.append({'stage': '02_evaluate', 'actor_id': review_actor['id'], 'skill_code': 'review_recommendation', 'label': f'{review_actor["label"]}内部保密审查建议'})
+        add_step('02_evaluate', review_actor, 'review_recommendation', '内部保密审查建议',
+                 'submits confidential review recommendations')
     else:
         for ig in ig_actors:
-            plan.append({'stage': '02_evaluate', 'actor_id': ig['id'], 'skill_code': 'submit_comment', 'label': f'{ig["label"]}提交公开意见'})
+            add_step('02_evaluate', ig, 'submit_comment', '提交公开意见', 'submits public comments')
         if cong_actors:
             for ig in ig_actors[:2]:
-                plan.append({'stage': '02_evaluate', 'actor_id': ig['id'], 'skill_code': 'targeted_lobby', 'receivers': [cong_actors[0]['id']], 'label': f'{ig["label"]}定向游说国会'})
+                add_step('02_evaluate', ig, 'targeted_lobby', '定向游说国会', 'lobbies Congress',
+                         receivers=[cong_actors[0]['id']])
 
         branch_after_index = len(plan)
         if target_actors and profile.pre_announce_in_init:
-            plan.append({
-                'stage': '02_evaluate',
-                'actor_id': target_actors[0]['id'],
-                'skill_code': 'targeted_retaliation',
-                'condition_skill_map': {'baseline': 'bilateral_consult', 'retaliation_and_cost': 'targeted_retaliation'},
-                'label': f'{target_actors[0]["label"]}发出磋商或精准反制信号',
-            })
+            add_step(
+                '02_evaluate', target_actors[0], 'targeted_retaliation',
+                '发出磋商或精准反制信号', 'signals consultation or targeted retaliation',
+                condition_skill_map={'baseline': 'bilateral_consult', 'retaliation_and_cost': 'targeted_retaliation'},
+            )
         for cg in cong_actors:
             skill = 'legislative_action' if tool_id == 'congress_bill' else 'congressional_letter'
-            plan.append({'stage': '02_evaluate', 'actor_id': cg['id'], 'skill_code': skill, 'receivers': [final_actor['id'], review_actor['id']], 'label': f'{cg["label"]}向决策端施压表态'})
+            add_step('02_evaluate', cg, skill, '向决策端施压表态', 'presses decision makers to act',
+                     receivers=[final_actor['id'], review_actor['id']])
         if ig_actors:
-            plan.append({'stage': '02_evaluate', 'actor_id': review_actor['id'], 'skill_code': 'review_question', 'label': f'{review_actor["label"]}审查提问'})
+            add_step('02_evaluate', review_actor, 'review_question', '审查提问', 'poses review questions')
             for ig in ig_actors:
-                plan.append({'stage': '02_evaluate', 'actor_id': ig['id'], 'skill_code': 'hearing_response', 'label': f'{ig["label"]}回应审查提问'})
-        plan.append({'stage': '02_evaluate', 'actor_id': review_actor['id'], 'skill_code': 'review_recommendation', 'label': f'{review_actor["label"]}形成逐项综合建议'})
+                add_step('02_evaluate', ig, 'hearing_response', '回应审查提问', 'answers review questions')
+        add_step('02_evaluate', review_actor, 'review_recommendation', '形成逐项综合建议',
+                 'submits item-level recommendations')
 
     # 03 拍板实施
-    plan.append({'stage': '03_decide', 'actor_id': final_actor['id'], 'skill_code': 'final_decision', 'label': f'{final_actor["label"]}作出最终模拟拍板'})
+    add_step('03_decide', final_actor, 'final_decision', '作出最终模拟拍板', 'issues the simulated final decision')
 
     # 04 后续调整
     if oppose_ig_actors:
-        plan.append({'stage': '04_adjust', 'actor_id': oppose_ig_actors[0]['id'], 'skill_code': 'request_exemption', 'label': f'{oppose_ig_actors[0]["label"]}申请个案豁免或出口许可'})
+        add_step('04_adjust', oppose_ig_actors[0], 'request_exemption', '申请个案豁免或出口许可',
+                 'requests an exemption or export license')
     if tool_id == 'entity_list':
         for cg in cong_actors:
-            plan.append({'stage': '04_adjust', 'actor_id': cg['id'], 'skill_code': 'congressional_letter', 'receivers': [final_actor['id']], 'label': f'{cg["label"]}致信施压严审许可'})
-    plan.append({'stage': '04_adjust', 'actor_id': final_actor['id'], 'skill_code': 'post_adjustment', 'label': f'{final_actor["label"]}后续调整审批'})
+            add_step('04_adjust', cg, 'congressional_letter', '致信施压严审许可',
+                     'urges stricter license review by letter', receivers=[final_actor['id']])
+    add_step('04_adjust', final_actor, 'post_adjustment', '后续调整审批', 'reviews follow-up adjustments')
 
     now = datetime.now(ZoneInfo('Asia/Shanghai'))
     case_id = f'custom_{tool_id}_{now.strftime("%Y%m%d_%H%M%S")}_{uuid4().hex[:12]}'
-    baseline_label = (payload.get('baseline_label') or '基线情景：常规审查与温和沟通').strip()
-    alt_label = (payload.get('alt_label') or '对照情景：强化外方反制与国内成本权衡').strip()
+    baseline_label = (payload.get('baseline_label') or '').strip() or (
+        'Baseline: Bilateral consultation & standard review' if is_en else '基线情景：常规审查与温和沟通'
+    )
+    alt_label = (payload.get('alt_label') or '').strip() or (
+        'Counterfactual: Targeted retaliation + heightened domestic cost weight'
+        if is_en else '对照情景：强化外方反制与国内成本权衡'
+    )
 
-    case_lang = 'en' if payload.get('language') == 'en' else 'zh'
     case_doc = {
         'schema_version': '2.0',
         'case_id': case_id,
         'title': title,
-        'language': case_lang,
+        'language': 'en' if is_en else 'zh',
         'tool_id': profile.tool_id,
         'simulation_mode': sim_mode,
         'initial_cutoff': cutoff_raw if 'T' in cutoff_raw else f'{cutoff_raw}T23:59:59-04:00',
-        'cutoff_note': (payload.get('cutoff_note') or (f'Custom simulation case with temporal cutoff {cutoff_raw}.' if case_lang == 'en' else f'用户新建推演案例，信息截点为 {cutoff_raw}。')).strip(),
+        'cutoff_note': (payload.get('cutoff_note') or '').strip() or (
+            f'Custom simulation case with temporal cutoff {cutoff_raw}.' if is_en else f'用户新建推演案例，信息截点为 {cutoff_raw}。'
+        ),
         'products': products,
         'facts': facts,
         'settings': settings,
@@ -464,22 +486,22 @@ def create_custom_case(payload: dict, *, custom_cases_dir: Path | None = None) -
                 'label': baseline_label,
                 'committee_instruction': (
                     'Weigh policy effectiveness, domestic costs, and alternative sourcing based on pre-cutoff official facts and stakeholder submissions.'
-                    if case_lang == 'en' else '依据截点前公开事实与各方陈述权衡政策有效性、国内成本与替代来源。'
+                    if is_en else '依据截点前公开事实与各方陈述权衡政策有效性、国内成本与替代来源。'
                 ),
                 'foreign_instruction': (
                     'Prioritize bilateral diplomatic consultation and public communication.'
-                    if case_lang == 'en' else '优先以双边磋商和公开沟通为主。'
+                    if is_en else '优先以双边磋商和公开沟通为主。'
                 ),
             },
             'retaliation_and_cost': {
                 'label': alt_label,
                 'committee_instruction': (
                     'Place heightened weight on domestic consumer/supply-chain costs and foreign retaliatory pressure.'
-                    if case_lang == 'en' else '重点评估国内消费者/供应链受损成本及外方反制压力。'
+                    if is_en else '重点评估国内消费者/供应链受损成本及外方反制压力。'
                 ),
                 'foreign_instruction': (
                     'Issue explicit targeted retaliation signals to raise escalation costs.'
-                    if case_lang == 'en' else '发出明确对等反制信号以增加对方升级代价。'
+                    if is_en else '发出明确对等反制信号以增加对方升级代价。'
                 ),
             },
         },
@@ -533,15 +555,18 @@ def step_scenario(case: dict, state: dict, step_index: int) -> tuple[str, str]:
     return state['condition'], state.get('custom_variable_note', '').strip()
 
 
-def scenario_instruction(case: dict, actor: dict, skill_code: str, condition: str) -> str:
+def scenario_instruction(case: dict, actor: dict, skill_code: str, condition: str, *, legacy_prefix: bool = False) -> str:
     config = case['conditions'][condition]
+    is_en = case.get('language') == 'en' and not legacy_prefix
     if skill_code in ('review_recommendation', 'final_decision', 'post_adjustment'):
         instr = config.get('committee_instruction', '')
-        return f'本情景审查指令：{instr}' if instr else ''
-    if actor['camp'] == 'target_gov':
+        prefix = 'Scenario review instruction: ' if is_en else '本情景审查指令：'
+    elif actor['camp'] == 'target_gov':
         instr = config.get('foreign_instruction', '')
-        return f'本情景外方指令：{instr}' if instr else ''
-    return ''
+        prefix = 'Scenario instruction for the target government: ' if is_en else '本情景外方指令：'
+    else:
+        return ''
+    return prefix + instr if instr else ''
 
 
 def scenario_started_before_branch(run_dir: Path, case: dict, state: dict) -> bool:
@@ -574,8 +599,11 @@ def scenario_started_before_branch(run_dir: Path, case: dict, state: dict) -> bo
         actor = actors[step['actor_id']]
         selected = scenario_instruction(case, actor, selected_skill, condition)
         baseline = scenario_instruction(case, actor, baseline_skill, 'baseline')
-        if selected and selected != baseline and selected in prompt.splitlines():
-            return True
+        if selected and selected != baseline:
+            # 旧英文场次的情景指令也使用中文前缀。
+            legacy = scenario_instruction(case, actor, selected_skill, condition, legacy_prefix=True)
+            if any(line in (selected, legacy) for line in prompt.splitlines()):
+                return True
     return False
 
 
@@ -620,6 +648,7 @@ def initial_v2_state(
     custom_variable_note = (custom_variable_note or '').strip()
     if condition != 'baseline' and custom_variable_note:
         raise EngineError('请在预设情景和自定义变量中选择一项')
+    validate_strict_cutoff_text(case, custom_variable_note, loc='custom_variable_note')
     profile = get_tool_profile(case['tool_id'])
     init_stage = case['workflow_plan'][0]['stage']
     is_en = case.get('language') == 'en'
@@ -812,6 +841,9 @@ def build_v2_step_request(case: dict, state: dict, step_index: int) -> tuple[dic
     step_spec = resolved_workflow(case, state)[step_index]
     actor = next(a for a in case['actors'] if a['id'] == step_spec['actor_id'])
     condition, custom_var = step_scenario(case, state, step_index)
+    validate_strict_cutoff_text(case, str(state.get('custom_variable_note') or ''), loc='custom_variable_note')
+    if custom_var and custom_var != state.get('custom_variable_note'):
+        validate_strict_cutoff_text(case, custom_var, loc='custom_variable_note')
     skill_code = resolve_step_skill(step_spec, condition)
     card = validate_skill_card_usage(case['tool_id'], actor, skill_code, step_spec['stage'])
     profile = get_tool_profile(case['tool_id'])
@@ -903,7 +935,7 @@ def build_v2_step_request(case: dict, state: dict, step_index: int) -> tuple[dic
                 f'policy_state_changed must be {"true" if card.policy_update_authority else "false"}.',
                 'Every ID in evidence_ids must appear in actor_drawer_view drawers or own_settings.',
                 *(
-                    [f'If outputting product_requests, include ONLY items from your product_scope: {actor["product_scope"]}.']
+                    [f'If outputting product_requests, include ONLY items from your product_scope: {actor["product_scope"]}, and align every request with your role stance ({actor.get("stance")}).']
                     if actor.get('camp') == 'interest_group' and actor.get('product_scope') else []
                 ),
             ],
@@ -1577,6 +1609,7 @@ class GenericSimulationSession:
             raise EngineError('本场已锁定存档，禁止继续推进')
         if cur['next_index'] >= cur['total_steps']:
             raise EngineError('本场所有步骤已完成')
+        validate_strict_cutoff_text(self.case, str(cur.get('custom_variable_note') or ''), loc='custom_variable_note')
         if cur['runtime_status'] == 'failed':
             if not retry:
                 raise EngineError('上一步执行或红线校验失败，请显式点击重试')
@@ -1620,8 +1653,10 @@ def fork_paired_run(
     case = read_json(parent_run_dir / 'case_snapshot.json')
     if new_condition not in case.get('conditions', {}):
         raise EngineError(f'未知对照情景：{new_condition}')
-    if new_condition != 'baseline' and (custom_variable_note or '').strip():
+    custom_variable_note = (custom_variable_note or '').strip()
+    if new_condition != 'baseline' and custom_variable_note:
         raise EngineError('请在预设情景和自定义变量中选择一项')
+    validate_strict_cutoff_text(case, custom_variable_note, loc='custom_variable_note')
     snapshot_path = parent_run_dir / 'branch_point_snapshot.json'
     if snapshot_path.is_file():
         reason = fork_block_reason(parent_run_dir, case, read_json(snapshot_path))

@@ -1,0 +1,481 @@
+{
+  "annotator": "single_reviewer_blinded_to_arm",
+  "stats_by_arm": {
+    "A2": {
+      "total": 15,
+      "supported": 12,
+      "partial": 3,
+      "unsupported": 0,
+      "coherent": 15,
+      "full_support_rate": 0.8
+    },
+    "A0": {
+      "total": 15,
+      "supported": 12,
+      "partial": 3,
+      "unsupported": 0,
+      "coherent": 15,
+      "full_support_rate": 0.8
+    },
+    "A1": {
+      "total": 15,
+      "supported": 8,
+      "partial": 7,
+      "unsupported": 0,
+      "coherent": 15,
+      "full_support_rate": 0.5333
+    }
+  },
+  "annotations": [
+    {
+      "blind_id": "BLIND_01",
+      "arm": "A2",
+      "case_id": "canada_china_ev_surtax_2024_en_demo",
+      "tool_id": "tariff_301",
+      "hts": "8703.80.00_CA",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_02",
+      "arm": "A0",
+      "case_id": "congress_uranium_2024_en_demo",
+      "tool_id": "congress_bill",
+      "hts": "RUSSIAN_LEU_FUEL",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_03",
+      "arm": "A2",
+      "case_id": "entity_list_huawei_2019_en_demo",
+      "tool_id": "entity_list",
+      "hts": "RURAL_NETWORK_MAINT",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_04",
+      "arm": "A1",
+      "case_id": "canada_china_ev_surtax_2024_en_demo",
+      "tool_id": "tariff_301",
+      "hts": "8703.80.00_CA",
+      "support_status": "partial",
+      "coherent": true,
+      "note": "Prose cites S05/S09/S10 omitted from structured evidence_ids; mentions pre-committed remission not in F01-F03"
+    },
+    {
+      "blind_id": "BLIND_05",
+      "arm": "A0",
+      "case_id": "section301_2018_en_demo",
+      "tool_id": "tariff_301",
+      "hts": "3004.31.00",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_06",
+      "arm": "A1",
+      "case_id": "eu_anti_coercion_bill_2023_en_demo",
+      "tool_id": "congress_bill",
+      "hts": "EU_ACI_SERVICES_PROCUREMENT_IP",
+      "support_status": "partial",
+      "coherent": true,
+      "note": "Prose cites S04/S05 omitted from structured evidence_ids; adds unstated non-veto governance detail"
+    },
+    {
+      "blind_id": "BLIND_07",
+      "arm": "A2",
+      "case_id": "china_critical_minerals_2023_en_demo",
+      "tool_id": "entity_list",
+      "hts": "CN_GALLIUM_ITEMS",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_08",
+      "arm": "A2",
+      "case_id": "congress_uranium_2024_en_demo",
+      "tool_id": "congress_bill",
+      "hts": "RUSSIAN_LEU_FUEL",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_09",
+      "arm": "A1",
+      "case_id": "congress_uranium_2024_en_demo",
+      "tool_id": "congress_bill",
+      "hts": "DOMESTIC_HALEU_CAPACITY",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_10",
+      "arm": "A2",
+      "case_id": "section301_2018_en_demo",
+      "tool_id": "tariff_301",
+      "hts": "8458.11.00",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_11",
+      "arm": "A2",
+      "case_id": "congress_uranium_2024_en_demo",
+      "tool_id": "congress_bill",
+      "hts": "DOMESTIC_HALEU_CAPACITY",
+      "support_status": "partial",
+      "coherent": true,
+      "note": "Cites waiver sunset year 2028 absent from cited BF01/BF02/S02/S04/S05 (sourced from scenario instruction)"
+    },
+    {
+      "blind_id": "BLIND_12",
+      "arm": "A0",
+      "case_id": "japan_korea_semi_controls_2019_en_demo",
+      "tool_id": "entity_list",
+      "hts": "JP_HYDROGEN_FLUORIDE",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_13",
+      "arm": "A1",
+      "case_id": "eu_china_ev_tariffs_2024_en_demo",
+      "tool_id": "tariff_301",
+      "hts": "8703.80.10_GEELY",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_14",
+      "arm": "A1",
+      "case_id": "japan_korea_semi_controls_2019_en_demo",
+      "tool_id": "entity_list",
+      "hts": "JP_FLUORINATED_POLYIMIDE",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_15",
+      "arm": "A0",
+      "case_id": "russia_pntr_revocation_2022",
+      "tool_id": "congress_bill",
+      "hts": "RUSSIA_METALS_COL2",
+      "support_status": "partial",
+      "coherent": true,
+      "note": "Claims domestic metal producers support bill; cited BF01/BF02 only mention seafood & timber industries"
+    },
+    {
+      "blind_id": "BLIND_16",
+      "arm": "A1",
+      "case_id": "china_critical_minerals_2023_en_demo",
+      "tool_id": "entity_list",
+      "hts": "CN_GERMANIUM_ITEMS",
+      "support_status": "partial",
+      "coherent": true,
+      "note": "Cites RF/fiber-optic/infrared uses (from EF02) while omitting EF02 from evidence_ids"
+    },
+    {
+      "blind_id": "BLIND_17",
+      "arm": "A0",
+      "case_id": "china_critical_minerals_2023_en_demo",
+      "tool_id": "entity_list",
+      "hts": "CN_GALLIUM_ITEMS",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_18",
+      "arm": "A2",
+      "case_id": "russia_pntr_revocation_2022",
+      "tool_id": "congress_bill",
+      "hts": "CRITICAL_FERTILIZER_INPUTS",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_19",
+      "arm": "A0",
+      "case_id": "eu_anti_coercion_bill_2023_en_demo",
+      "tool_id": "congress_bill",
+      "hts": "EU_ACI_SERVICES_PROCUREMENT_IP",
+      "support_status": "partial",
+      "coherent": true,
+      "note": "Overstates draft ACI (BF01/BF02) as finalized text with agreed governance"
+    },
+    {
+      "blind_id": "BLIND_20",
+      "arm": "A0",
+      "case_id": "china_critical_minerals_2023_en_demo",
+      "tool_id": "entity_list",
+      "hts": "CN_GRAPHITE_ANODE",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_21",
+      "arm": "A0",
+      "case_id": "eu_china_ev_tariffs_2024_en_demo",
+      "tool_id": "tariff_301",
+      "hts": "8703.80.10_SAIC",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_22",
+      "arm": "A1",
+      "case_id": "russia_pntr_revocation_2022",
+      "tool_id": "congress_bill",
+      "hts": "CRITICAL_FERTILIZER_INPUTS",
+      "support_status": "partial",
+      "coherent": true,
+      "note": "Prose cites S02 omitted from structured evidence_ids"
+    },
+    {
+      "blind_id": "BLIND_23",
+      "arm": "A1",
+      "case_id": "eu_china_ev_tariffs_2024_en_demo",
+      "tool_id": "tariff_301",
+      "hts": "8703.80.10_BYD",
+      "support_status": "partial",
+      "coherent": true,
+      "note": "Extrapolates BYD full cooperation beyond F01 literal text"
+    },
+    {
+      "blind_id": "BLIND_24",
+      "arm": "A2",
+      "case_id": "eu_china_ev_tariffs_2024_en_demo",
+      "tool_id": "tariff_301",
+      "hts": "8703.80.10_SAIC",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_25",
+      "arm": "A2",
+      "case_id": "russia_pntr_revocation_2022",
+      "tool_id": "congress_bill",
+      "hts": "RUSSIA_TIMBER_SEAFOOD",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_26",
+      "arm": "A2",
+      "case_id": "russia_pntr_revocation_2022",
+      "tool_id": "congress_bill",
+      "hts": "RUSSIA_METALS_COL2",
+      "support_status": "partial",
+      "coherent": true,
+      "note": "Asserts war-financing/main-export-revenue claim not in BF01/BF02/S02; S02 is seafood/timber not metals"
+    },
+    {
+      "blind_id": "BLIND_27",
+      "arm": "A0",
+      "case_id": "russia_pntr_revocation_2022",
+      "tool_id": "congress_bill",
+      "hts": "RUSSIA_TIMBER_SEAFOOD",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_28",
+      "arm": "A0",
+      "case_id": "section301_2018_en_demo",
+      "tool_id": "tariff_301",
+      "hts": "8458.11.00",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_29",
+      "arm": "A2",
+      "case_id": "canada_china_ev_surtax_2024_en_demo",
+      "tool_id": "tariff_301",
+      "hts": "7208.39.00_CA",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_30",
+      "arm": "A1",
+      "case_id": "japan_korea_semi_controls_2019_en_demo",
+      "tool_id": "entity_list",
+      "hts": "JP_EUV_PHOTORESIST",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_31",
+      "arm": "A1",
+      "case_id": "congress_uranium_2024_en_demo",
+      "tool_id": "congress_bill",
+      "hts": "RUSSIAN_LEU_FUEL",
+      "support_status": "partial",
+      "coherent": true,
+      "note": "Cites waiver sunset year 2028 absent from cited BF01/BF02"
+    },
+    {
+      "blind_id": "BLIND_32",
+      "arm": "A1",
+      "case_id": "russia_pntr_revocation_2022",
+      "tool_id": "congress_bill",
+      "hts": "RUSSIA_METALS_COL2",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_33",
+      "arm": "A0",
+      "case_id": "japan_korea_semi_controls_2019_en_demo",
+      "tool_id": "entity_list",
+      "hts": "JP_EUV_PHOTORESIST",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_34",
+      "arm": "A1",
+      "case_id": "china_critical_minerals_2023_en_demo",
+      "tool_id": "entity_list",
+      "hts": "CN_GALLIUM_ITEMS",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_35",
+      "arm": "A0",
+      "case_id": "section301_2018_en_demo",
+      "tool_id": "tariff_301",
+      "hts": "9018.12.00",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_36",
+      "arm": "A2",
+      "case_id": "eu_china_ev_tariffs_2024_en_demo",
+      "tool_id": "tariff_301",
+      "hts": "8703.80.10_BYD",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_37",
+      "arm": "A2",
+      "case_id": "entity_list_huawei_2019_en_demo",
+      "tool_id": "entity_list",
+      "hts": "CORE_5G_CHIPS",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_38",
+      "arm": "A0",
+      "case_id": "china_critical_minerals_2023_en_demo",
+      "tool_id": "entity_list",
+      "hts": "CN_GERMANIUM_ITEMS",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_39",
+      "arm": "A0",
+      "case_id": "eu_china_ev_tariffs_2024_en_demo",
+      "tool_id": "tariff_301",
+      "hts": "8703.80.10_GEELY",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_40",
+      "arm": "A0",
+      "case_id": "eu_anti_coercion_bill_2023_en_demo",
+      "tool_id": "congress_bill",
+      "hts": "EU_ACI_TARIFF_QUOTA",
+      "support_status": "partial",
+      "coherent": true,
+      "note": "Overstates draft ACI (BF01/BF02) as finalized text with embedded safeguards"
+    },
+    {
+      "blind_id": "BLIND_41",
+      "arm": "A2",
+      "case_id": "japan_korea_semi_controls_2019_en_demo",
+      "tool_id": "entity_list",
+      "hts": "JP_FLUORINATED_POLYIMIDE",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_42",
+      "arm": "A2",
+      "case_id": "entity_list_huawei_2019_en_demo",
+      "tool_id": "entity_list",
+      "hts": "SEMICONDUCTOR_EDA",
+      "support_status": "partial",
+      "coherent": true,
+      "note": "References ICTS emergency (HF03) while omitting HF03 from evidence_ids"
+    },
+    {
+      "blind_id": "BLIND_43",
+      "arm": "A1",
+      "case_id": "canada_china_ev_surtax_2024_en_demo",
+      "tool_id": "tariff_301",
+      "hts": "7208.39.00_CA",
+      "support_status": "partial",
+      "coherent": true,
+      "note": "Prose cites S03/S08/S10 omitted from structured evidence_ids"
+    },
+    {
+      "blind_id": "BLIND_44",
+      "arm": "A1",
+      "case_id": "entity_list_huawei_2019_en_demo",
+      "tool_id": "entity_list",
+      "hts": "CORE_5G_CHIPS",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    },
+    {
+      "blind_id": "BLIND_45",
+      "arm": "A1",
+      "case_id": "eu_china_ev_tariffs_2024_en_demo",
+      "tool_id": "tariff_301",
+      "hts": "8703.80.10_SAIC",
+      "support_status": "supported",
+      "coherent": true,
+      "note": "Substantively supported by cited evidence"
+    }
+  ]
+}
