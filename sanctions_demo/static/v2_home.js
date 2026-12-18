@@ -2,6 +2,7 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const I18N = window.SanctionI18n;
+const BYOK = window.TradeDocketBYOK;
 const isEn = () => Boolean(I18N?.isEn());
 const toolName = id => I18N ? I18N.map('toolNames', id, id) : id;
 
@@ -17,6 +18,8 @@ let activeToolFilter = 'all';
 let caseSearchQuery = '';
 let publicDemoMode = false;
 let publicDemoReadonly = false;
+let publicByokSupported = false;
+let latestModelCfg = null;
 
 let wizProducts = [];
 let wizFacts = [];
@@ -26,12 +29,23 @@ let currentWizardStep = 1;
 let wizDirty = { condA: false, condB: false };
 
 async function api(path, options = {}) {
+  const { byokOverride, skipByok, ...fetchOpts } = options;
+  const method = (fetchOpts.method || 'GET').toUpperCase();
+  const byokHeaders = (publicDemoMode && !publicDemoReadonly && !skipByok && BYOK)
+    ? BYOK.headersFor(path, method, byokOverride)
+    : {};
   const res = await fetch(path, {
-    ...options,
-    headers: { 'Content-Type': 'application/json', 'X-Demo-Action': 'local', ...(options.headers || {}) },
+    ...fetchOpts,
+    headers: { 'Content-Type': 'application/json', 'X-Demo-Action': 'local', ...byokHeaders, ...(fetchOpts.headers || {}) },
   });
   const data = await res.json().catch(() => ({ detail: isEn() ? 'Cannot connect to local demo server' : '无法连接本地演示服务' }));
-  if (!res.ok) throw Error(data.detail || (isEn() ? 'Request failed' : '操作失败'));
+  if (!res.ok) {
+    const err = new Error(data.detail || (isEn() ? 'Request failed' : '操作失败'));
+    err.status = res.status;
+    err.code = data.code || '';
+    err.quota = data.quota || null;
+    throw err;
+  }
   return data;
 }
 
@@ -726,29 +740,207 @@ function collectWizardPayload() {
   };
 }
 
-async function refreshModelStatus() {
-  const cfg = await api('/api/v2/model-config');
+function renderModelStatus(cfg) {
+  latestModelCfg = cfg;
   publicDemoMode = Boolean(cfg.public_demo);
   publicDemoReadonly = Boolean(cfg.public_demo && cfg.readonly);
+  publicByokSupported = Boolean(cfg.public_demo && cfg.byok_supported && !cfg.readonly);
   const textEl = $('#model-status-text');
   const dotEl = $('#model-status-dot');
   const settingsBtn = $('#open-settings-btn');
-  if (settingsBtn) settingsBtn.hidden = publicDemoMode;
+  if (settingsBtn) settingsBtn.hidden = publicDemoReadonly;
+
+  const byok = publicByokSupported ? BYOK?.load() : null;
+  const quota = cfg.quota;
+  let isReady = Boolean(cfg.ready);
+
   if (textEl) {
     if (publicDemoReadonly) {
       textEl.textContent = isEn() ? 'Public Demo · Replay Mode' : '公开演示模式 · 只读回放';
-    } else if (publicDemoMode) {
-      textEl.textContent = cfg.ready
-        ? (isEn() ? `Public Demo · Live (${cfg.model})` : `公开演示 · 已就绪 (${cfg.model})`)
-        : (isEn() ? 'Public Demo · Model Offline' : '公开演示 · 模型未配置');
+      isReady = true;
+    } else if (publicByokSupported) {
+      if (byok) {
+        textEl.textContent = isEn()
+          ? `Custom API (${byok.model}) · Unlimited`
+          : `自定义 API (${byok.model}) · 不限次`;
+        isReady = true;
+      } else if (quota?.enabled) {
+        if (quota.global_daily_exhausted) {
+          textEl.textContent = isEn() ? 'Daily Cap Hit · Use Own API' : '今日免费额度已满 · 自配 API';
+          isReady = false;
+        } else if (quota.remaining_free_runs > 0) {
+          textEl.textContent = isEn()
+            ? `Free Runs: ${quota.remaining_free_runs}/${quota.max_free_runs} Left`
+            : `免费推演剩余 ${quota.remaining_free_runs}/${quota.max_free_runs} 次`;
+          isReady = Boolean(cfg.ready);
+        } else {
+          textEl.textContent = isEn()
+            ? `0/${quota.max_free_runs} Free Left · Set Own API`
+            : `免费 0/${quota.max_free_runs} 次 · 点击自配 API`;
+          isReady = false;
+        }
+      } else {
+        textEl.textContent = cfg.ready
+          ? (isEn() ? `Public Demo · Live (${cfg.model})` : `公开演示 · 已就绪 (${cfg.model})`)
+          : (isEn() ? 'Public Demo · Set Own API' : '公开演示 · 点击自配 API');
+      }
     } else {
       textEl.textContent = cfg.ready
         ? (isEn() ? `LLM Ready (${cfg.model})` : `模型已就绪 (${cfg.model})`)
         : (isEn() ? 'LLM Not Configured' : '模型未配置 · 点击设置');
     }
   }
-  if (dotEl) dotEl.classList.toggle('ready', publicDemoReadonly || !!cfg.ready);
+  if (dotEl) dotEl.classList.toggle('ready', isReady);
   return cfg;
+}
+
+async function refreshModelStatus() {
+  const cfg = await api('/api/v2/model-config');
+  return renderModelStatus(cfg);
+}
+
+function setCfgModalFeedback(msg, isOk = false) {
+  const box = $('#cfg-modal-feedback');
+  if (!box) return;
+  box.textContent = msg || '';
+  box.hidden = !msg;
+  box.classList.toggle('ok', Boolean(isOk));
+}
+
+async function openModelConfigModal({ triggerCode = '' } = {}) {
+  showError('');
+  setCfgModalFeedback('');
+  const cfg = await refreshModelStatus();
+  if (cfg.public_demo && cfg.readonly) {
+    showNotice(isEn()
+      ? 'Public Demo Mode (Read-Only): All archived runs, 6-drawer audits, guardrails, and comparisons are open for exploration.'
+      : '当前为公开演示只读模式：所有已保存的推演过程、6抽屉门禁、红线审计与历史对照均可完整回放浏览。');
+    return;
+  }
+
+  const titleEl = $('#cfg-modal-title');
+  const subEl = $('#cfg-modal-sub');
+  const bannerEl = $('#cfg-quota-banner');
+  const rememberWrap = $('#cfg-remember-wrap');
+  const rememberInput = $('#cfg-remember');
+  const rememberLabel = $('#cfg-remember-label');
+  const securityEl = $('#cfg-security-note');
+  const clearBtn = $('#cfg-clear-btn');
+  const testBtn = $('#cfg-test-btn');
+  const saveBtn = $('#cfg-save-btn');
+  const keyInput = $('#cfg-api-key');
+
+  if (cfg.public_demo && cfg.byok_supported) {
+    const saved = BYOK?.load();
+    const quota = cfg.quota || {};
+    const used = Number(quota.used_free_runs ?? 0);
+    const max = Number(quota.max_free_runs ?? 3);
+    const rem = Number(quota.remaining_free_runs ?? Math.max(0, max - used));
+
+    if (titleEl) {
+      titleEl.textContent = isEn()
+        ? 'Configure Your Own API Key (Browser Only)'
+        : '配置自定义 API 密钥（仅保存在浏览器）';
+    }
+    if (subEl) {
+      subEl.textContent = isEn()
+        ? 'Supports DeepSeek or any public OpenAI-compatible HTTPS endpoint.'
+        : '支持 DeepSeek 官方或任意兼容 OpenAI 接口的公网 HTTPS 地址。';
+    }
+    if (bannerEl) {
+      bannerEl.hidden = false;
+      bannerEl.classList.remove('warn', 'ready');
+      if (triggerCode === 'free_quota_exceeded' || (!saved && quota.enabled && rem <= 0)) {
+        bannerEl.classList.add('warn');
+        bannerEl.textContent = isEn()
+          ? `Free demo quota reached (${used}/${max} simulations). Enter your own API key below for unlimited live runs; all archived replays and comparisons remain permanently free.`
+          : `免费体验额度已用完（${used}/${max} 次推演）。填写你自己的 API 密钥即可继续不限次推演；所有已有推演回放与历史对照仍永久免费。`;
+      } else if (triggerCode === 'global_daily_limit' || (!saved && quota.global_daily_exhausted)) {
+        bannerEl.classList.add('warn');
+        bannerEl.textContent = isEn()
+          ? 'Daily public server quota has been reached. Enter your own API key below to continue running live simulations immediately.'
+          : '今日公开演示全站免费额度已达上限。填入你自己的 API 密钥即可立即继续实时推演。';
+      } else if (saved) {
+        bannerEl.classList.add('ready');
+        const scopeText = saved.remember
+          ? (isEn() ? 'saved in browser' : '保存在本机浏览器')
+          : (isEn() ? 'current tab only' : '仅当前标签页有效');
+        bannerEl.textContent = isEn()
+          ? `Custom API active: ${saved.model} (${BYOK.maskKey(saved.api_key)} · ${scopeText}). Unlimited live simulations enabled.`
+          : `已启用自定义 API：${saved.model}（密钥 ${BYOK.maskKey(saved.api_key)} · ${scopeText}），推演不限次数。`;
+      } else {
+        bannerEl.textContent = isEn()
+          ? `Remaining free demo quota: ${rem}/${max} simulations (deducted once per run on its first live step; forks count as 1 run). You may also configure your own API key anytime for unlimited runs.`
+          : `当前剩余免费推演额度：${rem}/${max} 次（按场次计次，首次推进扣 1 次，Fork 分叉计 1 次）。也可随时填入自己的 API 密钥不限次使用。`;
+      }
+    }
+    $('#cfg-base-url').value = saved?.base_url || 'https://api.deepseek.com';
+    $('#cfg-model').value = saved?.model || 'deepseek-chat';
+    if (keyInput) {
+      keyInput.value = '';
+      keyInput.placeholder = saved
+        ? (isEn() ? `Saved (${BYOK.maskKey(saved.api_key)}) — leave blank to keep` : `已保存（${BYOK.maskKey(saved.api_key)}），留空则保持不变`)
+        : (isEn() ? 'Paste your API key (sk-...)' : '粘贴你的 API Key (sk-...)');
+    }
+    if (rememberWrap) rememberWrap.hidden = false;
+    if (rememberInput) rememberInput.checked = Boolean(saved?.remember);
+    if (rememberLabel) {
+      rememberLabel.textContent = isEn()
+        ? 'Remember in this browser (localStorage; otherwise cleared automatically when you close this tab)'
+        : '记住在本机浏览器（不勾选则仅当前标签页有效，关闭页面自动清除）';
+    }
+    if (securityEl) {
+      securityEl.hidden = false;
+      securityEl.textContent = isEn()
+        ? '🔒 Your API key stays strictly in your browser and is sent ephemerally over HTTPS per simulation step. It is never stored on the server or written to logs.'
+        : '🔒 密钥仅保存在你当前浏览器内，每次推演通过 HTTPS 请求头临时调用，绝不写入服务器磁盘或推演日志，且仅允许公网 HTTPS 接口。';
+    }
+    if (clearBtn) {
+      clearBtn.hidden = !saved;
+      clearBtn.textContent = isEn() ? 'Clear Custom Key' : '清除自定义密钥';
+    }
+    if (testBtn) {
+      testBtn.hidden = false;
+      testBtn.textContent = isEn() ? 'Test Connection' : '测试连接';
+    }
+    if (saveBtn) {
+      saveBtn.textContent = isEn() ? 'Save & Use Custom API' : '保存并使用自定义 API';
+    }
+  } else {
+    if (titleEl) titleEl.textContent = isEn() ? 'LLM API Configuration (Local Only)' : '配置大模型接口（仅保存在本机）';
+    if (subEl) {
+      subEl.textContent = isEn()
+        ? 'Supports DeepSeek or any OpenAI-compatible HTTPS endpoint. API keys are saved locally (0600 permissions) and never uploaded.'
+        : '支持 DeepSeek 官方或兼容 OpenAI 接口的 HTTPS 地址。密钥仅写入本机私有文件，不上传外部。';
+    }
+    if (bannerEl) bannerEl.hidden = true;
+    if (rememberWrap) rememberWrap.hidden = true;
+    if (securityEl) securityEl.hidden = true;
+    if (clearBtn) clearBtn.hidden = true;
+    if (testBtn) testBtn.hidden = true;
+    if (saveBtn) saveBtn.textContent = isEn() ? 'Save Configuration' : '保存模型设置';
+    $('#cfg-base-url').value = cfg.base_url || 'https://api.deepseek.com';
+    $('#cfg-model').value = cfg.model || 'deepseek-flash';
+    if (keyInput) {
+      keyInput.value = '';
+      keyInput.placeholder = isEn() ? 'Paste your API key (sk-...)' : '输入新的 API Key';
+    }
+  }
+  $('#model-cfg-modal').showModal();
+}
+
+function handleQuotaError(err) {
+  if (err?.quota && latestModelCfg) {
+    latestModelCfg = { ...latestModelCfg, quota: err.quota };
+    renderModelStatus(latestModelCfg);
+  }
+  if (publicByokSupported && BYOK?.isQuotaTriggerCode(err?.code)) {
+    const varModal = $('#compare-var-modal');
+    if (varModal?.open) varModal.close();
+    openModelConfigModal({ triggerCode: err.code }).catch(() => {});
+    return true;
+  }
+  return false;
 }
 
 async function boot() {
@@ -892,6 +1084,7 @@ document.addEventListener('click', async e => {
       window.location.href = `/stage?run=${encodeURIComponent(created.manifest.run_id)}`;
     } catch (err) {
       showError(err.message);
+      handleQuotaError(err);
       startBtn.disabled = false;
       startBtn.textContent = isEn() ? 'Launch Simulation →' : '开始推演 →';
     }
@@ -904,24 +1097,7 @@ document.addEventListener('click', async e => {
   }
 
   if (e.target.closest('#open-model-cfg-btn, #open-settings-btn')) {
-    showError('');
-    const cfg = await api('/api/v2/model-config');
-    if (cfg.public_demo) {
-      if (cfg.readonly) {
-        showNotice(isEn()
-          ? 'Public Demo Mode (Read-Only): All archived runs, 6-drawer audits, guardrails, and comparisons are open for exploration.'
-          : '当前为公开演示只读模式：所有已保存的推演过程、6抽屉门禁、红线审计与历史对照均可完整回放浏览。');
-      } else {
-        showNotice(isEn()
-          ? `Public Demo Mode (Live): Connected to ${cfg.model}. All cases can run live simulations; server API key editing and archive deletion are locked.`
-          : `当前为公开演示在线模式：已接入 ${cfg.model}，可直接体验全部案例实时推演与对照；服务器密钥配置与删除存档已锁定保护。`);
-      }
-      return;
-    }
-    $('#cfg-base-url').value = cfg.base_url || 'https://api.deepseek.com';
-    $('#cfg-model').value = cfg.model || 'deepseek-flash';
-    $('#cfg-api-key').value = '';
-    $('#model-cfg-modal').showModal();
+    openModelConfigModal().catch(err => showError(err.message));
     return;
   }
   if (e.target.id === 'cfg-modal-close') {
@@ -936,8 +1112,81 @@ document.addEventListener('click', async e => {
     $('#help-modal')?.close();
     return;
   }
+  if (e.target.id === 'cfg-clear-btn') {
+    BYOK?.clear();
+    $('#model-cfg-modal').close();
+    await refreshModelStatus().catch(() => {});
+    showNotice(isEn()
+      ? 'Custom API key cleared; switched back to public demo free quota.'
+      : '已清除自定义 API 密钥，已切回公开演示免费额度。');
+    return;
+  }
+  if (e.target.id === 'cfg-test-btn' && publicByokSupported) {
+    setCfgModalFeedback('');
+    const saved = BYOK?.load();
+    const candidate = {
+      base_url: $('#cfg-base-url').value.trim() || 'https://api.deepseek.com',
+      model: $('#cfg-model').value.trim(),
+      api_key: $('#cfg-api-key').value.trim() || saved?.api_key || '',
+    };
+    const btn = $('#cfg-test-btn');
+    btn.disabled = true;
+    btn.textContent = isEn() ? 'Testing…' : '测试中…';
+    try {
+      const res = await api('/api/v2/byok/validate', {
+        method: 'POST',
+        body: JSON.stringify({ test_connection: true }),
+        byokOverride: candidate,
+      });
+      setCfgModalFeedback(
+        isEn() ? `Connection succeeded (${res.model}). Click Save to activate.` : `连接测试成功（${res.model}），点击右侧保存即可启用。`,
+        true,
+      );
+    } catch (err) {
+      setCfgModalFeedback(err.message, false);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = isEn() ? 'Test Connection' : '测试连接';
+    }
+    return;
+  }
   if (e.target.id === 'cfg-save-btn') {
     showError('');
+    setCfgModalFeedback('');
+    if (publicByokSupported) {
+      const saved = BYOK?.load();
+      const candidate = {
+        base_url: $('#cfg-base-url').value.trim() || 'https://api.deepseek.com',
+        model: $('#cfg-model').value.trim(),
+        api_key: $('#cfg-api-key').value.trim() || saved?.api_key || '',
+        remember: Boolean($('#cfg-remember')?.checked),
+      };
+      const btn = $('#cfg-save-btn');
+      btn.disabled = true;
+      try {
+        const res = await api('/api/v2/byok/validate', {
+          method: 'POST',
+          body: JSON.stringify({ test_connection: false }),
+          byokOverride: candidate,
+        });
+        BYOK?.save({
+          api_key: candidate.api_key,
+          model: res.model,
+          base_url: res.base_url,
+          remember: candidate.remember,
+        });
+        $('#model-cfg-modal').close();
+        await refreshModelStatus().catch(() => {});
+        showNotice(isEn()
+          ? `Custom API (${res.model}) enabled in your browser — unlimited runs unlocked!`
+          : `已启用自定义 API（${res.model}），仅保存在当前浏览器，现在可不限次推演！`);
+      } catch (err) {
+        setCfgModalFeedback(err.message, false);
+      } finally {
+        btn.disabled = false;
+      }
+      return;
+    }
     try {
       await api('/api/v2/model-config', {
         method: 'POST',
@@ -951,7 +1200,7 @@ document.addEventListener('click', async e => {
       await refreshModelStatus();
       showNotice(isEn() ? 'Model configuration saved locally.' : '模型连接设置已保存到本机！');
     } catch (err) {
-      showError(err.message);
+      setCfgModalFeedback(err.message, false);
     }
     return;
   }
@@ -976,6 +1225,7 @@ document.addEventListener('click', async e => {
       window.location.href = `/stage?run=${encodeURIComponent(created.manifest.run_id)}`;
     } catch (err) {
       showError(err.message);
+      handleQuotaError(err);
       btn.disabled = false; btn.textContent = isEn() ? 'Confirm & Launch Counterfactual →' : '确认变量并开始对照推演 →';
     }
     return;
@@ -1019,6 +1269,7 @@ document.addEventListener('click', async e => {
       }
     } catch (err) {
       showError(err.message);
+      handleQuotaError(err);
     }
   }
 });

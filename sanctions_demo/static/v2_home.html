@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>贸易制裁推演沙盘 · 多智能体贸易制裁推演与政策评估平台</title>
-  <link rel="stylesheet" href="/static/v2_home.css?v=20261210b">
-  <script src="/static/i18n.js?v=20261210b" defer></script>
-  <script src="/static/v2_home.js?v=20261212a" defer></script>
+  <link rel="stylesheet" href="/static/v2_home.css?v=20261218a">
+  <script src="/static/i18n.js?v=20261218a" defer></script>
+  <script src="/static/byok.js?v=20261218a" defer></script>
+  <script src="/static/v2_home.js?v=20261218a" defer></script>
 </head>
 <body>
 <!-- 顶部哑光深灰蓝学术导航栏 -->
@@ -261,11 +262,13 @@
 
 <dialog id="model-cfg-modal" class="var-modal">
   <div class="var-modal-head">
-    <h2 data-i18n="modelCfgTitle">配置大模型接口（仅保存在本机）</h2>
+    <h2 id="cfg-modal-title" data-i18n="modelCfgTitle">配置大模型接口（仅保存在本机）</h2>
     <button type="button" id="cfg-modal-close" class="ghost-btn" data-i18n="cancel">取消</button>
   </div>
   <div class="var-modal-body">
-    <p class="muted" data-i18n="modelCfgSub">支持 DeepSeek 官方或兼容 OpenAI 接口的 HTTPS 地址（如 JunieAPI 等中转地址）。密钥仅写入本机私有文件，不上传外部。</p>
+    <div id="cfg-quota-banner" class="cfg-quota-banner" hidden></div>
+    <p id="cfg-modal-sub" class="muted" data-i18n="modelCfgSub">支持 DeepSeek 官方或兼容 OpenAI 接口的 HTTPS 地址（如 JunieAPI 等中转地址）。密钥仅写入本机私有文件，不上传外部。</p>
+    <div id="cfg-modal-feedback" class="cfg-modal-feedback" hidden></div>
     <div class="var-custom-box">
       <label><span data-i18n="cfgBaseUrl">接口地址（Base URL）</span><input id="cfg-base-url" type="url" placeholder="https://api.deepseek.com"></label>
     </div>
@@ -275,7 +278,14 @@
     <div class="var-custom-box">
       <label><span data-i18n="cfgApiKey">API 密钥（API Key）</span><input id="cfg-api-key" type="password" data-i18n-placeholder="cfgApiKeyPlaceholder" placeholder="输入新的 API Key"></label>
     </div>
+    <label class="cfg-remember-row" id="cfg-remember-wrap" hidden>
+      <input type="checkbox" id="cfg-remember">
+      <span id="cfg-remember-label">记住在本机浏览器（不勾选则关闭当前标签页自动清除）</span>
+    </label>
+    <p id="cfg-security-note" class="cfg-security-note" hidden></p>
     <div class="var-modal-foot">
+      <button type="button" id="cfg-clear-btn" class="ghost-btn" hidden>清除自定义密钥</button>
+      <button type="button" id="cfg-test-btn" class="ghost-btn" hidden>测试连接</button>
       <button type="button" id="cfg-save-btn" class="primary-btn" data-i18n="saveModelCfg">保存模型设置</button>
     </div>
   </div>

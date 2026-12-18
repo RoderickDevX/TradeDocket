@@ -20,6 +20,7 @@ __pycache__/
 records/
 saved_runs/
 data/custom_cases/
+data/public_demo_quota.sqlite3
 界面版本备份/
 界面预览/
 界面验证/

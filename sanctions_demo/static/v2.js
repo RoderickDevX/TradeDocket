@@ -4,6 +4,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const list = value => Array.isArray(value) ? value : [];
 const objectRows = value => list(value).filter(row => row && typeof row === 'object');
 const I18N = window.SanctionI18n;
+const BYOK = window.TradeDocketBYOK;
 const isEn = () => Boolean(I18N?.isEn());
 const campName = id => I18N ? I18N.map('campNames', id, id) : (CAMP_NAMES[id] || id);
 const toolShort = id => I18N ? I18N.map('toolShort', id, id) : (TOOL_SHORT[id] || id);
@@ -85,6 +86,7 @@ const STAGES_PLAIN = [
 ];
 
 let currentRun = null;
+let stageModelCfg = null;
 let busy = false;
 let expandedSteps = new Set();
 let viewStep = null;         // null 表示实时最新步，数字 1..N 表示回放浏览到第 N 步
@@ -108,13 +110,212 @@ function stopReplay() {
 }
 
 async function api(path, options = {}) {
+  const { byokOverride, skipByok, ...fetchOpts } = options;
+  const method = (fetchOpts.method || 'GET').toUpperCase();
+  const useByok = Boolean(byokOverride) || Boolean(stageModelCfg?.public_demo && stageModelCfg?.byok_supported && !stageModelCfg?.readonly);
+  const byokHeaders = (useByok && !skipByok && BYOK)
+    ? BYOK.headersFor(path, method, byokOverride)
+    : {};
   const res = await fetch(path, {
-    ...options,
-    headers: { 'Content-Type': 'application/json', 'X-Demo-Action': 'local', ...(options.headers || {}) },
+    ...fetchOpts,
+    headers: { 'Content-Type': 'application/json', 'X-Demo-Action': 'local', ...byokHeaders, ...(fetchOpts.headers || {}) },
   });
   const data = await res.json().catch(() => ({ detail: isEn() ? 'Cannot connect to local demo server' : '无法连接本地演示服务' }));
-  if (!res.ok) throw Error(data.detail || (isEn() ? 'Request failed' : '操作未能完成'));
+  if (!res.ok) {
+    const err = new Error(data.detail || (isEn() ? 'Request failed' : '操作未能完成'));
+    err.status = res.status;
+    err.code = data.code || '';
+    err.quota = data.quota || null;
+    throw err;
+  }
   return data;
+}
+
+function updateStageModelButton() {
+  const btn = $('#stage-cfg-btn');
+  if (!btn || !stageModelCfg) return;
+  if (stageModelCfg.public_demo && stageModelCfg.readonly) {
+    btn.textContent = isEn() ? 'Demo Info' : '演示说明';
+    return;
+  }
+  if (stageModelCfg.public_demo && stageModelCfg.byok_supported) {
+    const saved = BYOK?.load();
+    if (saved) {
+      btn.textContent = isEn() ? `API: ${saved.model} · Unlimited` : `自定义 API (${saved.model})`;
+      return;
+    }
+    const q = stageModelCfg.quota;
+    if (q?.enabled) {
+      if (q.global_daily_exhausted) {
+        btn.textContent = isEn() ? 'Daily Cap · Set API' : '日额度已满 · 自配 API';
+      } else if (q.remaining_free_runs > 0) {
+        btn.textContent = isEn()
+          ? `Free ${q.remaining_free_runs}/${q.max_free_runs} · Set API`
+          : `免费 ${q.remaining_free_runs}/${q.max_free_runs} · 自配 API`;
+      } else {
+        btn.textContent = isEn()
+          ? `0/${q.max_free_runs} Free · Set API`
+          : `免费已满 · 自配 API`;
+      }
+      return;
+    }
+  }
+  btn.textContent = isEn() ? 'Model Config' : '模型设置';
+}
+
+function setStageByokFeedback(msg, isOk = false) {
+  const box = $('#st-byok-feedback');
+  if (!box) return;
+  box.textContent = msg || '';
+  box.hidden = !msg;
+  box.classList.toggle('ok', Boolean(isOk));
+}
+
+async function openStageModelConfigModal({ triggerCode = '' } = {}) {
+  const cfg = await api('/api/v2/model-config');
+  stageModelCfg = cfg;
+  updateStageModelButton();
+  if (cfg.public_demo && cfg.readonly) {
+    openModal(
+      isEn() ? 'Public Demo Mode' : '公开演示模式',
+      isEn() ? 'Read-Only Showcase Environment' : '只读展示与审计回放环境',
+      `
+      <div class="cfg-status-banner ready">
+        <span class="cfg-status-dot" aria-hidden="true"></span>
+        <span>${isEn() ? `Public Demo (Read-Only) · Reference Model: ${esc(cfg.model)}` : `公开演示只读模式 · 参考模型：${esc(cfg.model)}`}</span>
+      </div>
+      <p class="cfg-security-note">${isEn()
+        ? 'All archived simulations, interactive actor graph, 6-drawer isolation audits, 7 guardrails, and Drawer 6 held-out comparisons are fully accessible. Online API key modification and live LLM calls are disabled on the public demo server.'
+        : '本页面完整开放全部已保存推演的交互式博弈图谱、6 抽屉信息隔离审计、7 条红线校验及抽屉 6 历史对照。为保护服务器安全与额度，公开演示站点已禁用在线改写模型密钥与删除存档。'}</p>
+    `);
+    return;
+  }
+
+  if (cfg.public_demo && cfg.byok_supported) {
+    const saved = BYOK?.load();
+    const quota = cfg.quota || {};
+    const used = Number(quota.used_free_runs ?? 0);
+    const max = Number(quota.max_free_runs ?? 3);
+    const rem = Number(quota.remaining_free_runs ?? Math.max(0, max - used));
+
+    let bannerClass = 'info';
+    let bannerText = '';
+    if (triggerCode === 'free_quota_exceeded' || (!saved && quota.enabled && rem <= 0)) {
+      bannerClass = '';
+      bannerText = isEn()
+        ? `Free demo quota reached (${used}/${max} simulations). Enter your own DeepSeek or OpenAI-compatible API key below for unlimited runs; archived replays remain permanently free.`
+        : `免费体验额度已用完（${used}/${max} 次推演）。填写你自己的 DeepSeek 或 OpenAI 兼容 API 密钥即可继续不限次推演；所有已有推演回放与历史对照仍永久免费。`;
+    } else if (triggerCode === 'global_daily_limit' || (!saved && quota.global_daily_exhausted)) {
+      bannerClass = '';
+      bannerText = isEn()
+        ? 'Daily public server quota reached. Enter your own API key below to continue running live simulations immediately.'
+        : '今日公开演示全站免费额度已达上限。填入你自己的 API 密钥即可立即继续实时推演。';
+    } else if (triggerCode === 'run_step_limit') {
+      bannerClass = '';
+      bannerText = isEn()
+        ? 'This simulation reached the per-run free protection step cap. Configure your own API key below to continue.'
+        : '本场推演已达免费单场步数保护上限，请配置你自己的 API 密钥继续推进。';
+    } else if (saved) {
+      bannerClass = 'ready';
+      const scopeText = saved.remember
+        ? (isEn() ? 'saved in browser' : '保存在本机浏览器')
+        : (isEn() ? 'current tab only' : '仅当前标签页有效');
+      bannerText = isEn()
+        ? `Custom API Active · ${saved.model} (${BYOK.maskKey(saved.api_key)} · ${scopeText}) · Unlimited Runs`
+        : `已启用自定义 API · ${saved.model}（密钥 ${BYOK.maskKey(saved.api_key)} · ${scopeText}）· 不限次数`;
+    } else {
+      bannerClass = 'info';
+      bannerText = isEn()
+        ? `Free Demo Quota: ${rem}/${max} simulations remaining (deducted once per run on its first live step; forks count as 1 run). You may also supply your own API key anytime.`
+        : `公开演示免费额度：剩余 ${rem}/${max} 次推演（按场次计次，首次推进扣 1 次，Fork 分叉计 1 次）。也可随时填入自己的 API 密钥不限次使用。`;
+    }
+
+    const keyPlaceholder = saved
+      ? (isEn() ? `Saved (${BYOK.maskKey(saved.api_key)}) — leave blank to keep` : `已保存（${BYOK.maskKey(saved.api_key)}），留空则保持不变`)
+      : (isEn() ? 'Paste your sk-... key' : '粘贴你的 sk-... 密钥');
+
+    openModal(
+      isEn() ? 'Custom API Key (Browser Only)' : '配置自定义 API 密钥（仅浏览器保存）',
+      isEn() ? 'Public Demo Quota & Bring Your Own Key' : '公开演示额度与自带 API 配置',
+      `
+      <div class="cfg-status-banner ${bannerClass}">
+        <span class="cfg-status-dot" aria-hidden="true"></span>
+        <span>${esc(bannerText)}</span>
+      </div>
+      <div id="st-byok-feedback" class="cfg-modal-feedback" hidden></div>
+      <div class="cfg-form">
+        <label class="cfg-field">
+          <span class="cfg-label">${isEn() ? 'Base URL' : '接口地址 <small>Base URL</small>'}</span>
+          <input id="st-byok-url" class="cfg-input" type="url" placeholder="https://api.deepseek.com" value="${esc(saved?.base_url || 'https://api.deepseek.com')}">
+          <span class="cfg-help">${isEn() ? 'Supports DeepSeek or any public OpenAI-compatible HTTPS endpoint.' : '支持 DeepSeek 官方或任意兼容 OpenAI 的公网 HTTPS 地址。'}</span>
+        </label>
+        <label class="cfg-field">
+          <span class="cfg-label">${isEn() ? 'Model Name' : '模型名称 <small>Model</small>'}</span>
+          <input id="st-byok-model" class="cfg-input" type="text" placeholder="deepseek-chat" value="${esc(saved?.model || 'deepseek-chat')}">
+        </label>
+        <label class="cfg-field">
+          <span class="cfg-label">${isEn() ? 'API Key' : 'API 密钥 <small>API Key</small>'}</span>
+          <input id="st-byok-key" class="cfg-input" type="password" placeholder="${esc(keyPlaceholder)}">
+        </label>
+        <label class="cfg-remember-row">
+          <input type="checkbox" id="st-byok-remember"${saved?.remember ? ' checked' : ''}>
+          <span>${isEn() ? 'Remember in this browser (localStorage; otherwise cleared when you close this tab)' : '记住在本机浏览器（不勾选则仅当前标签页有效，关闭页面自动清除）'}</span>
+        </label>
+        <div class="cfg-actions">
+          <button type="button" id="st-byok-save" class="primary-btn">${isEn() ? 'Save & Use Custom API' : '保存并使用自定义 API'}</button>
+          <div class="cfg-actions-row">
+            <button type="button" id="st-byok-test" class="cfg-secondary-btn">${isEn() ? 'Test Connection' : '测试连接'}</button>
+            ${saved ? `<button type="button" id="st-byok-clear" class="cfg-secondary-btn">${isEn() ? 'Clear Custom Key' : '清除自定义密钥'}</button>` : ''}
+          </div>
+        </div>
+      </div>
+      <p class="cfg-security-note">${isEn()
+        ? '🔒 Your API key stays strictly inside your browser and is transmitted ephemerally over HTTPS per step. Never persisted on the server or written to logs.'
+        : '🔒 密钥仅保存在当前浏览器内，每次推演通过 HTTPS 请求头临时调用，绝不写入服务器磁盘或推演日志，且仅允许公网 HTTPS 地址。'}</p>
+    `);
+    return;
+  }
+
+  openModal(
+    isEn() ? 'LLM Configuration' : '模型连接设置',
+    isEn() ? 'Configure OpenAI-Compatible API' : '配置大模型接口',
+    `
+    <div class="cfg-status-banner ${cfg.ready ? 'ready' : ''}">
+      <span class="cfg-status-dot" aria-hidden="true"></span>
+      <span>${cfg.ready ? (isEn() ? `Connected · Active Model: ${esc(cfg.model)}` : `已连接就绪 · 当前模型：${esc(cfg.model)}`) : (isEn() ? 'API key not configured yet' : '尚未配置密钥 · 填写后即可开始推演')}</span>
+    </div>
+    <div class="cfg-form">
+      <label class="cfg-field">
+        <span class="cfg-label">${isEn() ? 'Base URL' : '接口地址 <small>Base URL</small>'}</span>
+        <input id="st-cfg-url" class="cfg-input" type="url" placeholder="https://api.deepseek.com" value="${esc(cfg.base_url || 'https://api.deepseek.com')}">
+        <span class="cfg-help">${isEn() ? 'Supports DeepSeek or any OpenAI-compatible HTTPS endpoint.' : '支持 DeepSeek 官方接口或兼容 OpenAI 的 HTTPS 地址。'}</span>
+      </label>
+      <label class="cfg-field">
+        <span class="cfg-label">${isEn() ? 'Model Name' : '模型名称 <small>Model</small>'}</span>
+        <input id="st-cfg-model" class="cfg-input" type="text" placeholder="deepseek-flash" value="${esc(cfg.model || 'deepseek-flash')}">
+      </label>
+      <label class="cfg-field">
+        <span class="cfg-label">${isEn() ? 'API Key' : 'API 密钥 <small>API Key</small>'}</span>
+        <input id="st-cfg-key" class="cfg-input" type="password" placeholder="${isEn() ? 'Paste sk-... key' : '粘贴你的 sk-... 密钥'}">
+      </label>
+      <div class="cfg-actions">
+        <button type="button" id="st-cfg-save" class="primary-btn">${isEn() ? 'Save Configuration' : '保存模型设置'}</button>
+      </div>
+    </div>
+    <p class="cfg-security-note">${isEn() ? '🔒 Stored locally in .env (0600); never written to simulation logs or exposed to the UI.' : '🔒 密钥仅保存在本机 <code>.env</code> 文件中，不会写入推演记录，也不会在页面上明文回显。'}</p>
+  `);
+}
+
+function handleStageQuotaError(err) {
+  if (err?.quota && stageModelCfg) {
+    stageModelCfg = { ...stageModelCfg, quota: err.quota };
+    updateStageModelButton();
+  }
+  if (stageModelCfg?.byok_supported && BYOK?.isQuotaTriggerCode(err?.code)) {
+    openStageModelConfigModal({ triggerCode: err.code }).catch(() => {});
+    return true;
+  }
+  return false;
 }
 
 function showError(msg) {
@@ -2192,9 +2393,18 @@ async function advanceStep(retry) {
       method: 'POST',
       body: JSON.stringify({ retry, expected_index: currentRun.state.next_index }),
     });
+    if (currentRun?.quota && stageModelCfg) {
+      stageModelCfg = { ...stageModelCfg, quota: currentRun.quota };
+      updateStageModelButton();
+    }
   } catch (e) {
     showError(e.message);
+    handleStageQuotaError(e);
     currentRun = await api(`/api/v2/runs/${encodeURIComponent(currentRun.manifest.run_id)}`).catch(() => currentRun);
+    if (currentRun?.quota && stageModelCfg) {
+      stageModelCfg = { ...stageModelCfg, quota: currentRun.quota };
+      updateStageModelButton();
+    }
   } finally {
     busy = false;
     renderStage();
@@ -2218,9 +2428,13 @@ async function lockRun() {
 
 async function boot() {
   I18N?.applyStatic();
-  I18N?.onChange(() => renderStage());
+  I18N?.onChange(() => {
+    renderStage();
+    updateStageModelButton();
+  });
   const params = new URLSearchParams(window.location.search);
   const runId = params.get('run');
+  const cfgPromise = api('/api/v2/model-config').catch(() => null);
   if (runId) {
     currentRun = await api(`/api/v2/runs/${encodeURIComponent(runId)}`);
   } else {
@@ -2231,11 +2445,16 @@ async function boot() {
     }
     currentRun = await api(`/api/v2/runs/${encodeURIComponent(runs[0].run_id)}`);
   }
+  stageModelCfg = await cfgPromise;
+  if (currentRun?.quota && stageModelCfg) {
+    stageModelCfg = { ...stageModelCfg, quota: currentRun.quota };
+  }
   const runLang = currentRun?.case?.language === 'en' ? 'en' : 'zh';
   if (I18N && I18N.getLang() !== runLang) {
     I18N.setLang(runLang);
     return;
   }
+  updateStageModelButton();
   renderStage();
 }
 
@@ -2695,12 +2914,17 @@ document.addEventListener('click', async e => {
       focusedNodeId = null;
       expandedSteps = new Set();
       currentRun = forked;
+      if (forked?.quota && stageModelCfg) {
+        stageModelCfg = { ...stageModelCfg, quota: forked.quota };
+        updateStageModelButton();
+      }
       window.history.replaceState(null, '', `/stage?run=${encodeURIComponent(forked.manifest.run_id)}`);
       renderStage();
     } catch (err) {
       showError(err.message);
       btn.disabled = false;
       btn.textContent = isEn() ? 'Fork & Switch to Counterfactual Branch →' : '派生并切换到这条对照路线 →';
+      handleStageQuotaError(err);
     }
     return;
   }
@@ -2709,59 +2933,77 @@ document.addEventListener('click', async e => {
     openFactsAndAuditModal(); return;
   }
   if (e.target.id === 'stage-cfg-btn') {
-    const cfg = await api('/api/v2/model-config');
-    if (cfg.public_demo) {
-      const isRo = Boolean(cfg.readonly);
-      openModal(
-        isEn() ? 'Public Demo Mode' : '公开演示模式',
-        isRo
-          ? (isEn() ? 'Read-Only Showcase Environment' : '只读展示与审计回放环境')
-          : (isEn() ? 'Live Public Showcase Environment' : '在线实时推演与审计展示环境'),
-        `
-        <div class="cfg-status-banner ${isRo || cfg.ready ? 'ready' : ''}">
-          <span class="cfg-status-dot" aria-hidden="true"></span>
-          <span>${isRo
-            ? (isEn() ? `Public Demo (Read-Only) · Reference Model: ${esc(cfg.model)}` : `公开演示只读模式 · 参考模型：${esc(cfg.model)}`)
-            : (isEn() ? `Public Demo Live · Active Model: ${esc(cfg.model)}` : `公开演示在线已就绪 · 当前模型：${esc(cfg.model)}`)}</span>
-        </div>
-        <p class="cfg-security-note">${isRo
-          ? (isEn()
-              ? 'All archived simulations, interactive actor graph, 6-drawer isolation audits, 7 guardrails, and Drawer 6 held-out comparisons are fully accessible. Online API key modification and live LLM calls are disabled on the public demo server.'
-              : '本页面完整开放全部已保存推演的交互式博弈图谱、6 抽屉信息隔离审计、7 条红线校验及抽屉 6 历史对照。为保护服务器安全与额度，公开演示站点已禁用在线改写模型密钥与删除存档。')
-          : (isEn()
-              ? 'Live multi-agent simulation, counterfactual branching, 6-drawer audits, and Drawer 6 comparisons are enabled (rate-limited per IP). Server API key configuration and archive deletion are locked for security.'
-              : '本公开演示环境已启用在线实时推演、同源分叉对照、6 抽屉审计与历史对照（含防刷限流保护）。为保障服务器安全，已禁用在线修改模型密钥与删除存档。')}</p>
-      `);
-      return;
-    }
-    openModal(
-      isEn() ? 'LLM Configuration' : '模型连接设置',
-      isEn() ? 'Configure OpenAI-Compatible API' : '配置大模型接口',
-      `
-      <div class="cfg-status-banner ${cfg.ready ? 'ready' : ''}">
-        <span class="cfg-status-dot" aria-hidden="true"></span>
-        <span>${cfg.ready ? (isEn() ? `Connected · Active Model: ${esc(cfg.model)}` : `已连接就绪 · 当前模型：${esc(cfg.model)}`) : (isEn() ? 'API key not configured yet' : '尚未配置密钥 · 填写后即可开始推演')}</span>
-      </div>
-      <div class="cfg-form">
-        <label class="cfg-field">
-          <span class="cfg-label">${isEn() ? 'Base URL' : '接口地址 <small>Base URL</small>'}</span>
-          <input id="st-cfg-url" class="cfg-input" type="url" placeholder="https://api.deepseek.com" value="${esc(cfg.base_url || 'https://api.deepseek.com')}">
-          <span class="cfg-help">${isEn() ? 'Supports DeepSeek or any OpenAI-compatible HTTPS endpoint.' : '支持 DeepSeek 官方接口或兼容 OpenAI 的 HTTPS 地址。'}</span>
-        </label>
-        <label class="cfg-field">
-          <span class="cfg-label">${isEn() ? 'Model Name' : '模型名称 <small>Model</small>'}</span>
-          <input id="st-cfg-model" class="cfg-input" type="text" placeholder="deepseek-flash" value="${esc(cfg.model || 'deepseek-flash')}">
-        </label>
-        <label class="cfg-field">
-          <span class="cfg-label">${isEn() ? 'API Key' : 'API 密钥 <small>API Key</small>'}</span>
-          <input id="st-cfg-key" class="cfg-input" type="password" placeholder="${isEn() ? 'Paste sk-... key' : '粘贴你的 sk-... 密钥'}">
-        </label>
-        <div class="cfg-actions">
-          <button type="button" id="st-cfg-save" class="primary-btn">${isEn() ? 'Save Configuration' : '保存模型设置'}</button>
-        </div>
-      </div>
-      <p class="cfg-security-note">${isEn() ? '🔒 Stored locally in .env (0600); never written to simulation logs or exposed to the UI.' : '🔒 密钥仅保存在本机 <code>.env</code> 文件中，不会写入推演记录，也不会在页面上明文回显。'}</p>
-    `);
+    openStageModelConfigModal().catch(err => showError(err.message));
+    return;
+  }
+  if (e.target.id === 'st-byok-clear') {
+    BYOK?.clear();
+    $('#stage-modal').close();
+    showError('');
+    api('/api/v2/model-config').then(cfg => {
+      stageModelCfg = cfg;
+      updateStageModelButton();
+    }).catch(() => updateStageModelButton());
+    return;
+  }
+  if (e.target.id === 'st-byok-test') {
+    setStageByokFeedback('');
+    const saved = BYOK?.load();
+    const candidate = {
+      base_url: $('#st-byok-url').value.trim() || 'https://api.deepseek.com',
+      model: $('#st-byok-model').value.trim(),
+      api_key: $('#st-byok-key').value.trim() || saved?.api_key || '',
+    };
+    const btn = $('#st-byok-test');
+    btn.disabled = true;
+    btn.textContent = isEn() ? 'Testing…' : '测试中…';
+    api('/api/v2/byok/validate', {
+      method: 'POST',
+      body: JSON.stringify({ test_connection: true }),
+      byokOverride: candidate,
+    }).then(res => {
+      setStageByokFeedback(
+        isEn() ? `Connection succeeded (${res.model}). Click Save to activate.` : `连接测试成功（${res.model}），点击上方保存即可启用。`,
+        true,
+      );
+    }).catch(err => {
+      setStageByokFeedback(err.message, false);
+    }).finally(() => {
+      btn.disabled = false;
+      btn.textContent = isEn() ? 'Test Connection' : '测试连接';
+    });
+    return;
+  }
+  if (e.target.id === 'st-byok-save') {
+    setStageByokFeedback('');
+    const saved = BYOK?.load();
+    const candidate = {
+      base_url: $('#st-byok-url').value.trim() || 'https://api.deepseek.com',
+      model: $('#st-byok-model').value.trim(),
+      api_key: $('#st-byok-key').value.trim() || saved?.api_key || '',
+      remember: Boolean($('#st-byok-remember')?.checked),
+    };
+    const btn = $('#st-byok-save');
+    btn.disabled = true;
+    api('/api/v2/byok/validate', {
+      method: 'POST',
+      body: JSON.stringify({ test_connection: false }),
+      byokOverride: candidate,
+    }).then(res => {
+      BYOK?.save({
+        api_key: candidate.api_key,
+        model: res.model,
+        base_url: res.base_url,
+        remember: candidate.remember,
+      });
+      $('#stage-modal').close();
+      showError('');
+      updateStageModelButton();
+    }).catch(err => {
+      setStageByokFeedback(err.message, false);
+    }).finally(() => {
+      btn.disabled = false;
+    });
     return;
   }
   if (e.target.id === 'st-cfg-save') {

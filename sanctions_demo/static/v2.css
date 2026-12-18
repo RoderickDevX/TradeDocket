@@ -1180,25 +1180,41 @@ code {
 .fork-option.selected { border-color: var(--harvard-navy); background: var(--gov-soft); }
 .fork-option input { margin-top: 3px; flex-shrink: 0; }
 .cfg-status-banner {
-  display: flex; align-items: center; gap: 9px; padding: 10px 13px;
-  border-radius: 5px; font-size: 13px; margin-bottom: 14px;
+  display: flex; align-items: flex-start; gap: 9px; padding: 10px 13px;
+  border-radius: 5px; font-size: 13px; line-height: 1.5; margin-bottom: 14px;
   background: var(--foreign-soft); color: var(--foreign); border: 1px solid #ecd4ad;
 }
 .cfg-status-banner.ready { background: var(--dove-soft); color: var(--dove); border-color: #b7ded8; }
-.cfg-status-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.cfg-status-banner.info { background: var(--gov-soft); color: var(--ink); border-color: var(--border-strong); }
+.cfg-status-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex-shrink: 0; margin-top: 6px; }
 .cfg-form { display: flex; flex-direction: column; gap: 13px; }
 .cfg-field { display: flex; flex-direction: column; gap: 5px; }
 .cfg-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
 .cfg-label small { font-size: 11.5px; font-weight: 400; color: var(--muted); }
 .cfg-help { font-size: 11.5px; color: var(--muted); }
-.cfg-actions { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--border); }
+.cfg-remember-row {
+  display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; line-height: 1.5; color: var(--ink); cursor: pointer;
+}
+.cfg-remember-row input { margin-top: 3px; flex-shrink: 0; }
+.cfg-modal-feedback {
+  border-radius: 5px; padding: 9px 11px; font-size: 12.5px; line-height: 1.5; margin-bottom: 12px;
+  background: #fdeeee; color: #8c2323; border: 1px solid #ecc0c0;
+}
+.cfg-modal-feedback.ok { background: var(--dove-soft); color: var(--dove); border-color: #b7ded8; }
+.cfg-actions { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+.cfg-actions-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.cfg-secondary-btn {
+  flex: 1; border: 1px solid var(--border-strong); background: #fff; color: var(--ink);
+  border-radius: 5px; padding: 8px 12px; font: inherit; font-size: 13px; cursor: pointer;
+}
+.cfg-secondary-btn:hover { background: var(--paper-alt); }
 .primary-btn {
   width: 100%; border: 0; background: var(--harvard-navy); color: #fff;
   border-radius: 5px; padding: 10px 16px; font: inherit; font-size: 13.5px; font-weight: 550; cursor: pointer;
 }
 .primary-btn:hover { background: var(--harvard-navy-hover); }
 .cfg-security-note {
-  font-size: 11.5px; color: var(--muted); background: var(--paper-alt);
+  font-size: 11.5px; line-height: 1.55; color: var(--muted); background: var(--paper-alt);
   border-radius: 5px; padding: 9px 11px; margin-top: 12px;
 }
 

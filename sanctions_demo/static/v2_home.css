@@ -757,7 +757,32 @@ h1, h2, h3, h4, p { margin: 0; }
 .var-custom-box textarea:focus, .var-custom-box input:focus {
   outline: none; border-color: var(--harvard-navy);
 }
-.var-modal-foot { display: flex; justify-content: flex-end; gap: 8px; padding-top: 6px; }
+.var-modal-foot { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 6px; }
+.cfg-quota-banner {
+  border-radius: 6px; padding: 10px 12px; font-size: 13px; line-height: 1.55;
+  background: var(--gov-soft, #eef3f8); color: var(--ink); border: 1px solid var(--line-strong);
+}
+.cfg-quota-banner.warn {
+  background: #fdf4e7; color: #7a460b; border-color: #e6c38d;
+}
+.cfg-quota-banner.ready {
+  background: #eaf5f1; color: #155c47; border-color: #b5ddd0;
+}
+.cfg-modal-feedback {
+  border-radius: 6px; padding: 9px 12px; font-size: 12.5px; line-height: 1.5;
+  background: #fdeeee; color: #8c2323; border: 1px solid #ecc0c0;
+}
+.cfg-modal-feedback.ok {
+  background: #eaf5f1; color: #155c47; border-color: #b5ddd0;
+}
+.cfg-remember-row {
+  display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; color: var(--ink); cursor: pointer;
+}
+.cfg-remember-row input { margin-top: 2px; flex-shrink: 0; }
+.cfg-security-note {
+  font-size: 12px; line-height: 1.55; color: var(--muted);
+  background: var(--paper-alt); border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px;
+}
 
 .help-block {
   background: var(--paper-alt);

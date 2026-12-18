@@ -1,8 +1,10 @@
 """从环境或指定配置文件读取连接参数，不将凭据写入报告。"""
 from dataclasses import dataclass, field
+import ipaddress
 import os
 from pathlib import Path
 import shlex
+import socket
 from urllib.parse import urlparse
 
 
@@ -57,6 +59,115 @@ def validate_https_base_url(url: str) -> str:
     if not is_valid_https_base_url(cleaned):
         raise ConfigError('模型接口地址必须为有效的 HTTPS 地址')
     return cleaned
+
+
+_BLOCKED_HOST_SUFFIXES = ('.localhost', '.local', '.localdomain', '.internal', '.home.arpa', '.lan')
+_BLOCKED_HOST_EXACT = {'localhost', 'localhost.localdomain', 'metadata.google.internal', 'metadata'}
+
+
+def _is_public_ip(raw_ip: str) -> bool:
+    ip = ipaddress.ip_address(raw_ip)
+    if isinstance(ip, ipaddress.IPv6Address) and ip.ipv4_mapped is not None:
+        ip = ip.ipv4_mapped
+    return bool(
+        ip.is_global
+        and not ip.is_private
+        and not ip.is_loopback
+        and not ip.is_link_local
+        and not ip.is_multicast
+        and not ip.is_reserved
+        and not ip.is_unspecified
+    )
+
+
+def validate_public_https_base_url(url: str, *, resolve_dns: bool = True) -> str:
+    """严格校验公网 BYOK 接口地址，防止 SSRF 指向本机、内网或云元数据地址。"""
+    cleaned = validate_https_base_url(url)
+    parsed = urlparse(cleaned)
+    host = (parsed.hostname or '').strip().lower().rstrip('.')
+    if not host:
+        raise ConfigError('自定义模型接口地址缺少有效域名 / Custom API base URL must specify a valid host')
+    if host in _BLOCKED_HOST_EXACT or any(host.endswith(suffix) for suffix in _BLOCKED_HOST_SUFFIXES):
+        raise ConfigError('自定义模型接口地址不允许指向本机或内网域名 / Custom API base URL cannot target local or internal hosts')
+
+    try:
+        ip_literal = ipaddress.ip_address(host)
+    except ValueError:
+        ip_literal = None
+
+    if ip_literal is not None:
+        if not _is_public_ip(str(ip_literal)):
+            raise ConfigError('自定义模型接口地址不允许指向本机或私有网络 IP / Custom API base URL cannot target private or loopback IPs')
+        return cleaned
+
+    if '.' not in host:
+        raise ConfigError('自定义模型接口地址必须使用公网域名 / Custom API base URL must use a public domain name')
+
+    if resolve_dns:
+        port = parsed.port or 443
+        try:
+            addr_infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+        except OSError:
+            raise ConfigError('无法解析自定义模型接口域名，请检查接口地址拼写 / Could not resolve custom API host; please check the Base URL') from None
+        if not addr_infos:
+            raise ConfigError('无法解析自定义模型接口域名 / Could not resolve custom API host')
+        for info in addr_infos:
+            sockaddr = info[4]
+            if not sockaddr:
+                continue
+            resolved_ip = sockaddr[0]
+            try:
+                if not _is_public_ip(resolved_ip):
+                    raise ConfigError('自定义模型接口域名解析到了本机或内网地址，已拒绝连接 / Custom API host resolves to a non-public IP address')
+            except ValueError:
+                raise ConfigError('自定义模型接口解析结果无效 / Custom API host resolved to an invalid address') from None
+    return cleaned
+
+
+def build_ephemeral_byok_config(
+    *,
+    api_key: str,
+    model: str,
+    base_url: str,
+    enforce_public_url: bool = True,
+    resolve_dns: bool = True,
+) -> 'ModelConfig':
+    """构建仅存在于本次请求内存中的 BYOK 配置，绝不写入服务器磁盘。"""
+    cleaned_key = (api_key or '').strip()
+    cleaned_model = (model or '').strip()
+    cleaned_url_raw = (base_url or '').strip() or 'https://api.deepseek.com'
+
+    if not cleaned_key:
+        raise ConfigError('请填写你的 API 密钥 / Please enter your API key')
+    if any(ch in cleaned_key for ch in ('\r', '\n')):
+        raise ConfigError('API 密钥格式无效 / Invalid API key format')
+    if len(cleaned_key) > 512:
+        raise ConfigError('API 密钥长度超出允许范围 / API key exceeds maximum length')
+    if not cleaned_model:
+        raise ConfigError('请填写模型名称（如 deepseek-chat、gpt-4o-mini）/ Please enter a model name')
+    if any(ord(ch) < 32 for ch in cleaned_model) or len(cleaned_model) > 160:
+        raise ConfigError('模型名称格式无效 / Invalid model name')
+
+    cleaned_url = (
+        validate_public_https_base_url(cleaned_url_raw, resolve_dns=resolve_dns)
+        if enforce_public_url
+        else validate_https_base_url(cleaned_url_raw)
+    )
+    lower_url = cleaned_url.lower()
+    lower_model = cleaned_model.lower()
+    if 'deepseek' in lower_url or 'deepseek' in lower_model:
+        provider = 'deepseek'
+    elif 'openai' in lower_url:
+        provider = 'openai'
+    else:
+        provider = 'byok'
+    return ModelConfig(
+        api_key=cleaned_key,
+        model=cleaned_model,
+        base_url=cleaned_url,
+        config_source='user_byok_header',
+        provider=provider,
+    )
 
 
 def read_env(path: Path) -> dict[str, str]:
